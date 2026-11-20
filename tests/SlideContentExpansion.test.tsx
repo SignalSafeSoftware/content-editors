@@ -1,0 +1,176 @@
+import { useState } from "react";
+import {
+    cleanup,
+    fireEvent,
+    render,
+    screen,
+    within,
+} from "@testing-library/react";
+import { afterEach, expect, it } from "vitest";
+import { LessonDocumentEditor } from "@signalsafe/lesson-editor-react/LessonDocumentEditor";
+import {
+    createSlideDocument,
+    slideDocumentSchema,
+} from "@signalsafe/lesson-editor-react/slideDocument";
+import { BootstrapBlockRenderer } from "@signalsafe/lesson-editor-react/BootstrapBlockRenderer";
+import {
+    BOOTSTRAP_BLOCK_TYPES,
+    bootstrapBlockDefinition,
+    createBootstrapBlock,
+} from "@signalsafe/lesson-editor-react/bootstrapRegistry";
+import { zBootstrapBlock } from "@signalsafe/lesson-editor-react/contracts/zod.gen";
+afterEach(cleanup);
+it("accepts every exposed Bootstrap property through the generated contract", () => {
+    for (const type of BOOTSTRAP_BLOCK_TYPES) {
+        const block = createBootstrapBlock(type, "block");
+        for (const field of bootstrapBlockDefinition(type).properties) {
+            if (["text", "href", "src"].includes(field.name)) continue;
+            const value =
+                field.kind === "number"
+                    ? (field.min ?? 1)
+                    : field.kind === "boolean"
+                      ? true
+                      : field.options?.[0]?.value;
+            if (value === undefined) continue;
+            expect(
+                zBootstrapBlock.safeParse({
+                    ...block,
+                    props: { ...block.props, [field.name]: value },
+                }).success,
+                `${type}.${field.name}`,
+            ).toBe(true);
+        }
+    }
+    const text = createBootstrapBlock("Text", "text");
+    for (const patch of [
+        { fontSize: true },
+        { fontSize: "2" },
+        { paddingTop: 6 },
+        { border: "custom" },
+    ])
+        expect(
+            zBootstrapBlock.safeParse({
+                ...text,
+                props: { ...text.props, ...patch },
+            }).success,
+        ).toBe(false);
+});
+it("renders table properties as Bootstrap markup", () => {
+    const table = createBootstrapBlock("Table", "table");
+    if (table.type !== "Table") throw new Error("Wrong block");
+    const { container } = render(
+        <BootstrapBlockRenderer
+            block={{
+                ...table,
+                props: {
+                    ...table.props,
+                    compact: true,
+                    borderless: true,
+                    stripedColumns: true,
+                    captionTop: true,
+                    variant: "dark",
+                    paddingStart: 0,
+                    rounded: "3",
+                },
+            }}
+        />,
+    );
+    expect(container.querySelector("table")).toHaveClass(
+        "table",
+        "table-sm",
+        "table-borderless",
+        "table-striped-columns",
+        "caption-top",
+        "table-dark",
+        "ps-0",
+        "rounded-3",
+    );
+});
+it("authors and reloads slide content with inspector appearance controls", async () => {
+    let saved = JSON.stringify(createSlideDocument());
+    function Editor() {
+        const [text, setText] = useState(saved);
+        return (
+            <LessonDocumentEditor
+                text={text}
+                onChange={(next) => {
+                    saved = next;
+                    setText(next);
+                }}
+                properties={<p>Metadata</p>}
+            />
+        );
+    }
+    const view = render(<Editor />);
+    for (const label of [
+        "Stack",
+        "Divider",
+        "Alert",
+        "List",
+        "Description list",
+    ]) {
+        fireEvent.click(
+            screen.getByRole("button", { name: "Add component", exact: true }),
+        );
+        fireEvent.click(
+            await screen.findByRole("button", { name: label, exact: true }),
+        );
+    }
+    const blocks = Object.values(
+        slideDocumentSchema.parse(JSON.parse(saved)).content,
+    ).flatMap((slide) => slide.content);
+    for (const type of [
+        "Stack",
+        "Divider",
+        "Alert",
+        "ContentList",
+        "ContentListItem",
+        "DescriptionList",
+        "DescriptionTerm",
+        "DescriptionDetails",
+    ])
+        expect(blocks.some((block) => block.type === type)).toBe(true);
+    const index = blocks.findIndex((block) => block.type === "Stack");
+    fireEvent.click(
+        screen.getByRole("button", { name: `${index + 1}. Stack` }),
+    );
+    fireEvent.change(
+        within(
+            screen.getByRole("region", { name: "Stack properties" }),
+        ).getByRole("textbox", { name: "Padding" }),
+        { target: { value: "2" } },
+    );
+    fireEvent.blur(screen.getByRole("textbox", { name: "Padding" }));
+    expect(
+        Object.values(slideDocumentSchema.parse(JSON.parse(saved)).content)
+            .flatMap((slide) => slide.content)
+            .find((block) => block.type === "Stack")?.props,
+    ).toMatchObject({ paddingStart: 2 });
+    fireEvent.change(screen.getByRole("textbox", { name: "Padding" }), {
+        target: { value: "3px, 0, 0, 3px" },
+    });
+    fireEvent.blur(screen.getByRole("textbox", { name: "Padding" }));
+    expect(
+        Object.values(slideDocumentSchema.parse(JSON.parse(saved)).content)
+            .flatMap((slide) => slide.content)
+            .find((block) => block.type === "Stack")?.props,
+    ).toMatchObject({
+        paddingTop: "3px",
+        paddingEnd: 0,
+        paddingBottom: 0,
+        paddingStart: "3px",
+    });
+    view.unmount();
+    render(
+        <LessonDocumentEditor
+            text={saved}
+            onChange={() => undefined}
+            properties={<p>Metadata</p>}
+        />,
+    );
+    expect(
+        screen
+            .getByRole("group", { name: "Slide canvas" })
+            .querySelector(".vstack"),
+    ).toHaveClass("lesson-custom-ps");
+});

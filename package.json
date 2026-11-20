@@ -1,0 +1,78 @@
+{
+    "name": "@signalsafe/lesson-editor-react",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "Portable Bootstrap lesson authoring, Puck canvas, playback, and draft workflow.",
+    "license": "UNLICENSED",
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "exports": {
+        "./styles.css": "./dist/lesson-slides.css",
+        "./*": {
+            "types": "./dist/*.d.ts",
+            "import": "./dist/*.js",
+            "default": "./dist/*.js"
+        },
+        "./lesson-slides.css": "./dist/lesson-slides.css",
+        "./JsonEditor.css": "./dist/JsonEditor.css"
+    },
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run --maxWorkers=2",
+        "lint": "eslint . --max-warnings 0"
+    },
+    "dependencies": {
+        "@mdxeditor/editor": "4.2.5",
+        "@puckeditor/core": "0.24.0",
+        "@signalsafe/api-philosophy": "0.3.0",
+        "@signalsafe/learning-react": "0.2.0",
+        "@signalsafe/simulator-core": "0.7.3",
+        "@signalsafe/simulator-device": "0.22.0",
+        "@signalsafe/simulator-editor-react": "0.1.2",
+        "@signalsafe/simulator-react": "0.22.0",
+        "@signalsafe/simulator-theme-bootstrap": "0.13.5",
+        "libphonenumber-js": "1.13.14",
+        "react-markdown": "10.1.0",
+        "rehype-raw": "7.0.0",
+        "rehype-sanitize": "6.0.0",
+        "remark-gfm": "4.0.1",
+        "zod": "4.6.7",
+        "@signalsafe/tree-spec-editor-theme-bootstrap": "0.3.8"
+    },
+    "peerDependencies": {
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "react-bootstrap": "^2.10.2",
+        "bootstrap": "^5.3.3"
+    },
+    "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/react": "^18.2.66",
+        "@types/react-dom": "^18.2.22",
+        "@types/node": "^22.10.2",
+        "vitest": "^3.2.6",
+        "@vitejs/plugin-react": "^4.3.1",
+        "jsdom": "31.0.1",
+        "@testing-library/react": "^16.0.1",
+        "@testing-library/dom": "^10.4.0",
+        "@testing-library/jest-dom": "^6.6.3",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "react-bootstrap": "^2.10.2",
+        "vite": "^6.4.4",
+        "@vitest/coverage-v8": "^3.2.6",
+        "eslint": "^9.17.0",
+        "@eslint/js": "^9.17.0",
+        "globals": "^15.0.0",
+        "eslint-plugin-jsx-a11y": "^6.10.2",
+        "eslint-plugin-react-hooks": "^5.0.0",
+        "typescript-eslint": "^8.55.0",
+        "bootstrap": "^5.3.3"
+    }
+}

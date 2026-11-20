@@ -1,0 +1,75 @@
+import { authoringUuid } from './authoringUuid';
+import type { PuckSlideContentInput } from './contracts/types.gen';
+import { layoutParent } from './layout';
+
+type Block = PuckSlideContentInput['content'][number];
+export function blockText(text: string): string {
+    return text
+        .replace(/<[^>]*>/g, '')
+        .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/[#*_`\n]/g, ' ')
+        .trim();
+}
+export function blockLabel(block: Block): string {
+    const text =
+        'text' in block.props
+            ? blockText(block.props.text)
+            : block.type === 'Image'
+              ? block.props.alt || block.props.caption
+              : '';
+    return text ? `${block.type} · ${text.slice(0, 48)}` : block.type;
+}
+export function blockFamily(blocks: readonly Block[], id: string): Block[] {
+    const ids = new Set([id]);
+    const visit = (parent: string) => {
+        for (const block of blocks) {
+            if (layoutParent(block) !== parent || ids.has(block.props.id)) continue;
+            ids.add(block.props.id);
+            visit(block.props.id);
+        }
+    };
+    visit(id);
+    return blocks.filter((block) => ids.has(block.props.id));
+}
+export function duplicateBlocks(
+    blocks: readonly Block[],
+    identities?: ReadonlyMap<string, string>
+): Block[] {
+    const ids = new Map(
+        blocks.map((block) => [block.props.id, identities?.get(block.props.id) ?? authoringUuid()])
+    );
+    function clone<BlockType extends Block>(block: BlockType): BlockType {
+        const parent = layoutParent(block);
+        return {
+            ...structuredClone(block),
+            props: {
+                ...structuredClone(block.props),
+                id: ids.get(block.props.id) ?? authoringUuid(),
+                ...(parent ? { parentId: ids.get(parent) ?? parent } : {}),
+            },
+        };
+    }
+    return blocks.map(clone);
+}
+
+/** Reorder complete sibling families without changing identities or hierarchy. */
+export function reorderBlocks(
+    blocks: readonly Block[],
+    sourceId: string,
+    targetId: string,
+    after = false
+): Block[] {
+    const source = blocks.find((block) => block.props.id === sourceId);
+    const target = blocks.find((block) => block.props.id === targetId);
+    if (!source || !target || source === target || layoutParent(source) !== layoutParent(target))
+        return [...blocks];
+    const moving = blockFamily(blocks, sourceId);
+    const movingIds = new Set(moving.map((block) => block.props.id));
+    const rest = blocks.filter((block) => !movingIds.has(block.props.id));
+    const targetIds = new Set(blockFamily(rest, targetId).map((block) => block.props.id));
+    const position = after
+        ? rest.reduce((last, block, index) => (targetIds.has(block.props.id) ? index + 1 : last), 0)
+        : rest.findIndex((block) => block.props.id === targetId);
+    rest.splice(position, 0, ...moving);
+    return rest;
+}
