@@ -17,3 +17,11 @@ From this directory, run `yarn install --frozen-lockfile` to install the package
 The frontend CI setup installs both lockfiles. Editor-owned tests live in this package; host API, authorization, recovery and publication integration tests remain in their applications. The frontend feature runner includes the `lesson-editor` surface by default and retains those related host tests.
 
 Text, paragraphs and callouts edit with MDXEditor on the canvas. Text blocks retain sanitized HTML storage. The shared checkmark finishes editing. Authoring slots size to their content; the title and toolbar wrap when space is limited.
+
+Slide authoring includes responsive Row/Column/Stack/Container layouts, semantic groups,
+media ratios, accordions, tabs, buttons with validated local actions, reveals, annotations,
+carousels, progress, dialogs/drawers, dropdowns, toasts, breadcrumbs, native media,
+restricted embeds and unscored practice controls. Responsive rules follow slide width.
+Hidden content remains editable on the canvas; learner interactions reset on navigation
+and seeking without remounting the simulator. Paragraph/callout boundaries stay visible
+while authoring. React callbacks and portal/focus management remain runtime-owned.

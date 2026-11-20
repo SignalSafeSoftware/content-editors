@@ -965,6 +965,10 @@ export function LessonSlides({
                 </aside>
                 <div className="lesson-slide-center">
                     <PuckSlideEditor
+                        playbackActive={playback.playing}
+                        interactionResetKey={`${slide.id}:${playback.revision}`}
+                        canNavigate={{previous: index > 0, next: index < document.lesson.slides.length - 1}}
+                        onNavigate={(direction) => select(Math.max(0, Math.min(document.lesson.slides.length - 1, index + (direction === 'next' ? 1 : -1))))}
                         previewViewport={previewWidth}
                         onCopyBlock={editing ? setCopyId : undefined}
                         onOverflowChange={(ids) =>
@@ -1127,7 +1131,7 @@ export function LessonSlides({
                     !editing ? undefined : (narration) => onChange?.({ ...document, narration })
                 }
                 segments={narration}
-                contextKey={`${slide.id}:${playback.revision}:${editing}`}
+                contextKey={`${slide.id}:${playback.revision}`}
                 settingsTarget={narrationTarget}
                 playing={playback.playing}
                 timeMs={playback.timeMs}

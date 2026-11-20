@@ -135,3 +135,23 @@ it('narrates nested Bootstrap text in visual order while retaining timed callout
     expect(narrationTimingWarnings([segments[0]!], 3200)).toEqual([]);
     expect(narrationTimingWarnings([segments[0]!], 3199)).toHaveLength(1);
 });
+
+it('excludes hidden interaction answers from automatic narration', async () => {
+    const { slideNarration } = await import('@signalsafe/lesson-editor-react/narration');
+    const { createBootstrapBlock } = await import('@signalsafe/lesson-editor-react/bootstrapRegistry');
+    const text = (id: string, parentId: string, prose: string) => ({
+        type: 'Text' as const, props: { id, parentId, text: prose, format: 'plain' as const, element: 'p' as const },
+    });
+    const tabs = createBootstrapBlock('Tabs', 'tabs');
+    const first = createBootstrapBlock('Tab', 'first', 'tabs');
+    const second = createBootstrapBlock('Tab', 'second', 'tabs');
+    const segments = slideNarration({ id: 'slide', title: '', body: '', note: '', events: [], durationMs: 10000, transition: 'none' }, {
+        root: { props: {} }, content: [
+            createBootstrapBlock('Reveal', 'answer'), text('secret', 'answer', 'Hidden answer'),
+            createBootstrapBlock('Modal', 'modal'), text('dialog', 'modal', 'Hidden dialog'),
+            tabs, first, text('visible', 'first', 'Visible panel'), second, text('inactive', 'second', 'Inactive answer'),
+            createBootstrapBlock('Accordion', 'accordion'), createBootstrapBlock('AccordionItem', 'item', 'accordion'), text('collapsed', 'item', 'Collapsed answer'),
+        ],
+    });
+    expect(segments).toEqual([{ id: 'intro', atMs: 0, text: 'Visible panel' }]);
+});

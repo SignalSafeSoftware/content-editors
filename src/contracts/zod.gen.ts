@@ -11,9 +11,14 @@ import { schemas } from './semantics.gen';
 
 import * as z from 'zod';
 
-export const zAlertProps = z
+export const zAccordionItemProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -38,12 +43,33 @@ export const zAlertProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        eventKey: z.string().refine((value) => Array.from(value).length <= 200),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -85,6 +111,18 @@ export const zAlertProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -113,6 +151,52 @@ export const zAlertProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -141,6 +225,18 @@ export const zAlertProps = z
                     ),
             ])
             .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         paddingStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -168,6 +264,14 @@ export const zAlertProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         parentId: z
             .string()
@@ -192,20 +296,28 @@ export const zAlertProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
-        variant: z
-            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+        title: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
             .optional()
-            .default('info'),
+            .default(''),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
         widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
     })
     .strict();
 
-export const zBadgeProps = z
+export const zAccordionProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        alwaysOpen: z.boolean().optional().default(false),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -230,13 +342,38 @@ export const zBadgeProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        defaultActiveKey: z
+            .string()
+            .refine((value) => Array.from(value).length <= 200)
+            .optional()
+            .default(''),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
-        element: z.enum(['div', 'span']).optional().default('span'),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        flush: z.boolean().optional().default(false),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -278,6 +415,18 @@ export const zBadgeProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -306,6 +455,52 @@ export const zBadgeProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -334,6 +529,18 @@ export const zBadgeProps = z
                     ),
             ])
             .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         paddingStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -361,6 +568,921 @@ export const zBadgeProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zAlertProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        dismissible: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        variant: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .optional()
+            .default('info'),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zAudioProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        autoPlay: z.boolean().optional().default(false),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        captionsLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default('Captions'),
+        captionsLanguage: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .optional()
+            .default('en'),
+        captionsSrc: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2048)
+            .optional()
+            .default(''),
+        controls: z.boolean().optional().default(true),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        loop: z.boolean().optional().default(false),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        muted: z.boolean().optional().default(false),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        src: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2048)
+            .optional()
+            .default(''),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zBadgeProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        element: z.enum(['div', 'span']).optional().default('span'),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         parentId: z
             .string()
@@ -387,6 +1509,7 @@ export const zBadgeProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         variant: z
@@ -400,7 +1523,12 @@ export const zBadgeProps = z
 
 export const zBootstrapProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -425,12 +1553,32 @@ export const zBootstrapProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -472,6 +1620,18 @@ export const zBootstrapProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -500,6 +1660,52 @@ export const zBootstrapProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -527,6 +1733,18 @@ export const zBootstrapProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -556,6 +1774,14 @@ export const zBootstrapProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -579,6 +1805,7 @@ export const zBootstrapProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -586,10 +1813,1234 @@ export const zBootstrapProps = z
     })
     .strict();
 
+export const zBreadcrumbItemProps = z
+    .object({
+        active: z.boolean().optional().default(false),
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        href: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2048)
+            .nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        text: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zBreadcrumbProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zButtonGroupProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        size: z.enum(['sm', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        vertical: z.boolean().optional().default(false),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zButtonProps = z
+    .object({
+        action: z
+            .enum([
+                'none',
+                'link',
+                'toggle',
+                'show',
+                'hide',
+                'select-tab',
+                'next-slide',
+                'previous-slide',
+            ])
+            .optional()
+            .default('none'),
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        disabled: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        href: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2048)
+            .nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        newWindow: z.boolean().optional().default(false),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        outline: z.boolean().optional().default(false),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        size: z.enum(['sm', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        targetId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        targetKey: z
+            .string()
+            .refine((value) => Array.from(value).length <= 200)
+            .nullish(),
+        text: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default('Button'),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        variant: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .optional()
+            .default('primary'),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
 export const zCardImageProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
         alt: z.string().refine((value) => Array.from(value).length <= 1000),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         aspectRatio: z.enum(['1x1', '4x3', '16x9', '21x9']).nullish(),
         background: z
             .enum([
@@ -615,12 +3066,32 @@ export const zCardImageProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -662,6 +3133,18 @@ export const zCardImageProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -690,7 +3173,53 @@ export const zCardImageProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
         objectFit: z.enum(['contain', 'cover', 'fill', 'scale-down', 'none']).nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -719,6 +3248,18 @@ export const zCardImageProps = z
                     ),
             ])
             .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         paddingStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -746,6 +3287,14 @@ export const zCardImageProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         parentId: z
             .string()
@@ -772,6 +3321,7 @@ export const zCardImageProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         thumbnail: z.boolean().nullish(),
@@ -782,7 +3332,12 @@ export const zCardImageProps = z
 
 export const zCardLinkProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -807,12 +3362,32 @@ export const zCardLinkProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -858,6 +3433,18 @@ export const zCardLinkProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -886,6 +3473,52 @@ export const zCardLinkProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -914,6 +3547,18 @@ export const zCardLinkProps = z
                     ),
             ])
             .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         paddingStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -941,6 +3586,14 @@ export const zCardLinkProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         parentId: z
             .string()
@@ -966,6 +3619,7 @@ export const zCardLinkProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -975,7 +3629,12 @@ export const zCardLinkProps = z
 
 export const zCardSubtitleProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -1000,13 +3659,33 @@ export const zCardSubtitleProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         element: z.enum(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']).optional().default('h6'),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -1049,6 +3728,18 @@ export const zCardSubtitleProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -1077,6 +3768,52 @@ export const zCardSubtitleProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -1104,6 +3841,18 @@ export const zCardSubtitleProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -1133,6 +3882,14 @@ export const zCardSubtitleProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -1157,6 +3914,7 @@ export const zCardSubtitleProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -1166,7 +3924,12 @@ export const zCardSubtitleProps = z
 
 export const zCardTitleProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -1191,13 +3954,33 @@ export const zCardTitleProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         element: z.enum(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']).optional().default('h5'),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -1240,6 +4023,18 @@ export const zCardTitleProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -1268,6 +4063,52 @@ export const zCardTitleProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -1295,6 +4136,18 @@ export const zCardTitleProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -1324,6 +4177,14 @@ export const zCardTitleProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -1348,6 +4209,7 @@ export const zCardTitleProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -1355,9 +4217,14 @@ export const zCardTitleProps = z
     })
     .strict();
 
-export const zContainerProps = z
+export const zCarouselItemProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -1382,13 +4249,38 @@ export const zContainerProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        caption: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
-        fluid: z.boolean().optional().default(false),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        eventKey: z.string().refine((value) => Array.from(value).length <= 200),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -1430,6 +4322,18 @@ export const zContainerProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -1458,6 +4362,660 @@ export const zContainerProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        title: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zCarouselProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        controls: z.boolean().optional().default(true),
+        defaultActiveKey: z
+            .string()
+            .refine((value) => Array.from(value).length <= 200)
+            .optional()
+            .default(''),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        fade: z.boolean().optional().default(false),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        indicators: z.boolean().optional().default(true),
+        interval: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(120000)
+            .optional()
+            .default(0),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zContainerProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fluid: z
+            .union([z.boolean(), z.enum(['sm', 'md', 'lg', 'xl', 'xxl'])])
+            .optional()
+            .default(false),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         padding: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -1493,6 +5051,18 @@ export const zContainerProps = z
                     ),
             ])
             .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         paddingStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -1521,6 +5091,14 @@ export const zContainerProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -1544,6 +5122,7 @@ export const zContainerProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -1553,7 +5132,12 @@ export const zContainerProps = z
 
 export const zContentListProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -1578,12 +5162,32 @@ export const zContentListProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -1626,6 +5230,18 @@ export const zContentListProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -1654,7 +5270,53 @@ export const zContentListProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
         ordered: z.boolean().optional().default(false),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -1682,6 +5344,18 @@ export const zContentListProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -1711,6 +5385,14 @@ export const zContentListProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -1734,6 +5416,7 @@ export const zContentListProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         unstyled: z.boolean().optional().default(false),
@@ -1744,7 +5427,12 @@ export const zContentListProps = z
 
 export const zDividerProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -1770,12 +5458,32 @@ export const zDividerProps = z
             .lte(5)
             .nullish(),
         direction: z.enum(['horizontal', 'vertical']).optional().default('horizontal'),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -1817,6 +5525,18 @@ export const zDividerProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -1845,6 +5565,52 @@ export const zDividerProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -1872,6 +5638,18 @@ export const zDividerProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -1901,6 +5679,14 @@ export const zDividerProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -1924,6 +5710,1235 @@ export const zDividerProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zDropdownItemProps = z
+    .object({
+        action: z
+            .enum([
+                'none',
+                'link',
+                'toggle',
+                'show',
+                'hide',
+                'select-tab',
+                'next-slide',
+                'previous-slide',
+            ])
+            .optional()
+            .default('none'),
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        disabled: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        href: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2048)
+            .nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        newWindow: z.boolean().optional().default(false),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        outline: z.boolean().optional().default(false),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        size: z.enum(['sm', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        targetId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        targetKey: z
+            .string()
+            .refine((value) => Array.from(value).length <= 200)
+            .nullish(),
+        text: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default('Button'),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        variant: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .optional()
+            .default('primary'),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zDropdownProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        text: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default('Options'),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        variant: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .optional()
+            .default('secondary'),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zEmbedProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        allowFullScreen: z.boolean().optional().default(true),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        src: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2048)
+            .optional()
+            .default(''),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        title: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zGroupProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        element: z.enum(['div', 'section', 'article', 'aside']).optional().default('div'),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -2011,7 +7026,12 @@ export const zLessonSimulatorStaffReleaseSource = z
 export const zListGroupItemProps = z
     .object({
         active: z.boolean().optional().default(false),
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -2037,12 +7057,32 @@ export const zListGroupItemProps = z
             .lte(5)
             .nullish(),
         disabled: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -2084,6 +7124,18 @@ export const zListGroupItemProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -2112,6 +7164,52 @@ export const zListGroupItemProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -2139,6 +7237,18 @@ export const zListGroupItemProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -2168,6 +7278,14 @@ export const zListGroupItemProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -2191,6 +7309,7 @@ export const zListGroupItemProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         variant: z
@@ -2203,7 +7322,12 @@ export const zListGroupItemProps = z
 
 export const zListGroupProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -2228,12 +7352,32 @@ export const zListGroupProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         flush: z.boolean().optional().default(false),
         fontSize: z
             .number()
@@ -2278,6 +7422,18 @@ export const zListGroupProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -2306,7 +7462,53 @@ export const zListGroupProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
         numbered: z.boolean().optional().default(false),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -2334,6 +7536,18 @@ export const zListGroupProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -2363,6 +7577,14 @@ export const zListGroupProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -2386,6 +7608,3035 @@ export const zListGroupProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zModalProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        centered: z.boolean().optional().default(true),
+        closeButton: z.boolean().optional().default(true),
+        defaultOpen: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        scrollable: z.boolean().optional().default(true),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        size: z.enum(['sm', 'lg', 'xl', 'fullscreen']).optional().default('lg'),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        title: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zOffcanvasProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        backdrop: z.boolean().optional().default(true),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        closeButton: z.boolean().optional().default(true),
+        defaultOpen: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        placement: z.enum(['start', 'end', 'top', 'bottom']).optional().default('end'),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        title: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zPopoverProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        placement: z.enum(['top', 'bottom', 'start', 'end']).optional().default('end'),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        text: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        title: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zPracticeCheckProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        defaultChecked: z.boolean().optional().default(false),
+        disabled: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        label: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        name: z
+            .string()
+            .refine((value) => Array.from(value).length <= 200)
+            .optional()
+            .default(''),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        type: z.enum(['checkbox', 'switch', 'radio']).optional().default('checkbox'),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zPracticeInputProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        defaultValue: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        disabled: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        label: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        placeholder: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        required: z.boolean().optional().default(false),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        type: z.enum(['text', 'email', 'number', 'textarea']).optional().default('text'),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zPracticeOption = z
+    .object({
+        disabled: z.boolean().optional().default(false),
+        label: z.string().refine((value) => Array.from(value).length <= 2000),
+        value: z.string().refine((value) => Array.from(value).length <= 200),
+    })
+    .strict();
+
+export const zPracticeRangeProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        defaultValue: z.number().optional().default(50),
+        disabled: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        label: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        max: z.number().optional().default(100),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        min: z.number().optional().default(0),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        step: z.number().gt(0).optional().default(1),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zPracticeSelectProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        defaultValue: z
+            .string()
+            .refine((value) => Array.from(value).length <= 200)
+            .optional()
+            .default(''),
+        disabled: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        label: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        options: z.array(zPracticeOption).max(50).optional(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        required: z.boolean().optional().default(false),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zProgressProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        animated: z.boolean().optional().default(false),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        label: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        max: z.number().optional().default(100),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        min: z.number().optional().default(0),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        striped: z.boolean().optional().default(false),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        value: z.number().optional().default(0),
+        variant: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .optional()
+            .default('primary'),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zRatioProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        aspectRatio: z.enum(['1x1', '4x3', '16x9', '21x9']).optional().default('16x9'),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zRevealProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        defaultOpen: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -2395,7 +10646,12 @@ export const zListGroupProps = z
 
 export const zRichTextProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -2420,12 +10676,32 @@ export const zRichTextProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -2468,6 +10744,18 @@ export const zRichTextProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -2496,6 +10784,52 @@ export const zRichTextProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -2523,6 +10857,18 @@ export const zRichTextProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -2552,6 +10898,14 @@ export const zRichTextProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -2576,6 +10930,7 @@ export const zRichTextProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -2585,7 +10940,12 @@ export const zRichTextProps = z
 
 export const zSemanticTextProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -2610,13 +10970,33 @@ export const zSemanticTextProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         element: z.enum(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'lead']),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -2659,6 +11039,18 @@ export const zSemanticTextProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -2687,6 +11079,52 @@ export const zSemanticTextProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -2714,6 +11152,18 @@ export const zSemanticTextProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -2743,6 +11193,14 @@ export const zSemanticTextProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -2767,6 +11225,7 @@ export const zSemanticTextProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -2774,10 +11233,31 @@ export const zSemanticTextProps = z
     })
     .strict();
 
+export const zSlideAccordion = z
+    .object({
+        props: zAccordionProps,
+        type: z.literal('Accordion'),
+    })
+    .strict();
+
+export const zSlideAccordionItem = z
+    .object({
+        props: zAccordionItemProps,
+        type: z.literal('AccordionItem'),
+    })
+    .strict();
+
 export const zSlideAlert = z
     .object({
         props: zAlertProps,
         type: z.literal('Alert'),
+    })
+    .strict();
+
+export const zSlideAudio = z
+    .object({
+        props: zAudioProps,
+        type: z.literal('Audio'),
     })
     .strict();
 
@@ -2795,9 +11275,42 @@ export const zSlideBlockquote = z
     })
     .strict();
 
+export const zSlideBreadcrumb = z
+    .object({
+        props: zBreadcrumbProps,
+        type: z.literal('Breadcrumb'),
+    })
+    .strict();
+
+export const zSlideBreadcrumbItem = z
+    .object({
+        props: zBreadcrumbItemProps,
+        type: z.literal('BreadcrumbItem'),
+    })
+    .strict();
+
+export const zSlideButton = z
+    .object({
+        props: zButtonProps,
+        type: z.literal('Button'),
+    })
+    .strict();
+
+export const zSlideButtonGroup = z
+    .object({
+        props: zButtonGroupProps,
+        type: z.literal('ButtonGroup'),
+    })
+    .strict();
+
 export const zSlideCalloutProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -2822,12 +11335,32 @@ export const zSlideCalloutProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -2870,6 +11403,18 @@ export const zSlideCalloutProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -2898,6 +11443,52 @@ export const zSlideCalloutProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -2925,6 +11516,18 @@ export const zSlideCalloutProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -2954,6 +11557,14 @@ export const zSlideCalloutProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -2979,6 +11590,7 @@ export const zSlideCalloutProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         variant: z.enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger']).nullish(),
@@ -3071,6 +11683,20 @@ export const zSlideCardTitle = z
     })
     .strict();
 
+export const zSlideCarousel = z
+    .object({
+        props: zCarouselProps,
+        type: z.literal('Carousel'),
+    })
+    .strict();
+
+export const zSlideCarouselItem = z
+    .object({
+        props: zCarouselItemProps,
+        type: z.literal('CarouselItem'),
+    })
+    .strict();
+
 export const zSlideCite = z
     .object({
         props: zBootstrapProps,
@@ -3080,6 +11706,11 @@ export const zSlideCite = z
 
 export const zSlideColumnProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -3104,11 +11735,60 @@ export const zSlideColumnProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        extraExtraLargeOffset: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(11)
+            .nullish(),
+        extraExtraLargeOrder: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        extraExtraLargeWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(12)
+            .nullish(),
+        extraExtraLargeWidthMode: z.enum(['fixed', 'equal', 'auto']).nullish(),
+        extraLargeOffset: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(11)
+            .nullish(),
+        extraLargeOrder: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
             .nullish(),
         extraLargeWidth: z
             .number()
@@ -3116,6 +11796,9 @@ export const zSlideColumnProps = z
             .gte(1)
             .lte(12)
             .nullish(),
+        extraLargeWidthMode: z.enum(['fixed', 'equal', 'auto']).nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -3128,12 +11811,25 @@ export const zSlideColumnProps = z
             .string()
             .refine((value) => Array.from(value).length >= 1)
             .refine((value) => Array.from(value).length <= 100),
+        largeOffset: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(11)
+            .nullish(),
+        largeOrder: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
         largeWidth: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(12)
             .nullish(),
+        largeWidthMode: z.enum(['fixed', 'equal', 'auto']).nullish(),
         lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
         marginBottom: z
             .union([
@@ -3163,6 +11859,18 @@ export const zSlideColumnProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -3191,22 +11899,79 @@ export const zSlideColumnProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        mediumOffset: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(11)
+            .nullish(),
+        mediumOrder: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
         mediumWidth: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(12)
             .nullish(),
+        mediumWidthMode: z.enum(['fixed', 'equal', 'auto']).nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
         mobileWidth: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(12),
+        mobileWidthMode: z.enum(['fixed', 'equal', 'auto']).nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         offset: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(0)
             .lte(11)
+            .nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
             .nullish(),
         order: z
             .number()
@@ -3214,6 +11979,9 @@ export const zSlideColumnProps = z
             .gte(0)
             .lte(5)
             .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -3241,6 +12009,18 @@ export const zSlideColumnProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -3270,18 +12050,39 @@ export const zSlideColumnProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
             .refine((value) => Array.from(value).length <= 100),
         rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
         shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        smallOffset: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(11)
+            .nullish(),
+        smallOrder: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
         smallWidth: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(12)
             .nullish(),
+        smallWidthMode: z.enum(['fixed', 'equal', 'auto']).nullish(),
         textColor: z
             .enum([
                 'primary',
@@ -3297,10 +12098,12 @@ export const zSlideColumnProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
         width: z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(1).lte(12),
+        widthMode: z.enum(['fixed', 'equal', 'auto']).nullish(),
         widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
     })
     .strict();
@@ -3435,6 +12238,27 @@ export const zSlideDivider = z
     })
     .strict();
 
+export const zSlideDropdown = z
+    .object({
+        props: zDropdownProps,
+        type: z.literal('Dropdown'),
+    })
+    .strict();
+
+export const zSlideDropdownItem = z
+    .object({
+        props: zDropdownItemProps,
+        type: z.literal('DropdownItem'),
+    })
+    .strict();
+
+export const zSlideEmbed = z
+    .object({
+        props: zEmbedProps,
+        type: z.literal('Embed'),
+    })
+    .strict();
+
 export const zSlideFigcaption = z
     .object({
         props: zBootstrapProps,
@@ -3449,9 +12273,21 @@ export const zSlideFigure = z
     })
     .strict();
 
+export const zSlideGroup = z
+    .object({
+        props: zGroupProps,
+        type: z.literal('Group'),
+    })
+    .strict();
+
 export const zSlideHeadingProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -3476,12 +12312,32 @@ export const zSlideHeadingProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -3533,6 +12389,18 @@ export const zSlideHeadingProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -3561,6 +12429,52 @@ export const zSlideHeadingProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -3588,6 +12502,18 @@ export const zSlideHeadingProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -3617,6 +12543,14 @@ export const zSlideHeadingProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -3641,6 +12575,7 @@ export const zSlideHeadingProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -3657,8 +12592,13 @@ export const zSlideHeading = z
 
 export const zSlideImageProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']),
         alt: z.string().refine((value) => Array.from(value).length <= 1000),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         aspectRatio: z.enum(['1x1', '4x3', '16x9', '21x9']).nullish(),
         background: z
             .enum([
@@ -3685,12 +12625,32 @@ export const zSlideImageProps = z
             .lte(5)
             .nullish(),
         caption: z.string().refine((value) => Array.from(value).length <= 2000),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -3732,6 +12692,18 @@ export const zSlideImageProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -3760,7 +12732,53 @@ export const zSlideImageProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
         objectFit: z.enum(['contain', 'cover', 'fill', 'scale-down', 'none']).nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -3788,6 +12806,18 @@ export const zSlideImageProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -3817,6 +12847,14 @@ export const zSlideImageProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -3841,6 +12879,7 @@ export const zSlideImageProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         thumbnail: z.boolean().nullish(),
@@ -3877,10 +12916,80 @@ export const zSlideListGroupItem = z
     })
     .strict();
 
+export const zSlideModal = z
+    .object({
+        props: zModalProps,
+        type: z.literal('Modal'),
+    })
+    .strict();
+
 export const zSlideNarration = z
     .object({
         enabled: z.boolean(),
         voice: z.string().refine((value) => Array.from(value).length <= 1000),
+    })
+    .strict();
+
+export const zSlideOffcanvas = z
+    .object({
+        props: zOffcanvasProps,
+        type: z.literal('Offcanvas'),
+    })
+    .strict();
+
+export const zSlidePopover = z
+    .object({
+        props: zPopoverProps,
+        type: z.literal('Popover'),
+    })
+    .strict();
+
+export const zSlidePracticeCheck = z
+    .object({
+        props: zPracticeCheckProps,
+        type: z.literal('PracticeCheck'),
+    })
+    .strict();
+
+export const zSlidePracticeInput = z
+    .object({
+        props: zPracticeInputProps,
+        type: z.literal('PracticeInput'),
+    })
+    .strict();
+
+export const zSlidePracticeRange = z
+    .object({
+        props: zPracticeRangeProps,
+        type: z.literal('PracticeRange'),
+    })
+    .strict();
+
+export const zSlidePracticeSelect = z
+    .object({
+        props: zPracticeSelectProps,
+        type: z.literal('PracticeSelect'),
+    })
+    .strict();
+
+export const zSlideProgress = z
+    .object({
+        props: zProgressProps,
+        type: z.literal('Progress'),
+    })
+    .strict();
+
+export const zSlideRatio = z
+    .object({
+        props: zRatioProps,
+        type: z.literal('Ratio'),
+    })
+    .strict();
+
+export const zSlideReveal = z
+    .object({
+        props: zRevealProps,
+        type: z.literal('Reveal'),
     })
     .strict();
 
@@ -3901,7 +13010,10 @@ export const zSlideRootContainer = z
             ])
             .optional()
             .default('transparent'),
-        fluid: z.boolean().optional().default(true),
+        fluid: z
+            .union([z.boolean(), z.enum(['sm', 'md', 'lg', 'xl', 'xxl'])])
+            .optional()
+            .default(true),
         padding: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -3914,7 +13026,12 @@ export const zSlideRootContainer = z
 
 export const zSlideRowProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end', 'stretch']),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -3939,12 +13056,68 @@ export const zSlideRowProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        columns: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        columnsLg: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        columnsMd: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        columnsSm: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        columnsXl: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        columnsXxl: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -3953,6 +13126,66 @@ export const zSlideRowProps = z
             .nullish(),
         fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
         gap: z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+        gutterXLg: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gutterXMd: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gutterXSm: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gutterXXl: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gutterXXxl: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gutterYLg: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gutterYMd: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gutterYSm: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gutterYXl: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gutterYXxl: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
         heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
         horizontalGap: z
             .number()
@@ -3994,6 +13227,18 @@ export const zSlideRowProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -4022,6 +13267,52 @@ export const zSlideRowProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -4049,6 +13340,18 @@ export const zSlideRowProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -4078,6 +13381,14 @@ export const zSlideRowProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -4100,6 +13411,7 @@ export const zSlideRowProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -4110,6 +13422,7 @@ export const zSlideRowProps = z
             .lte(5)
             .nullish(),
         widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        wrap: z.boolean().nullish(),
     })
     .strict();
 
@@ -4239,7 +13552,12 @@ export const zSlideText = z
 
 export const zSlideTextProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -4264,12 +13582,32 @@ export const zSlideTextProps = z
             .gte(1)
             .lte(5)
             .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -4311,6 +13649,18 @@ export const zSlideTextProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -4339,6 +13689,52 @@ export const zSlideTextProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -4366,6 +13762,18 @@ export const zSlideTextProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -4395,6 +13803,14 @@ export const zSlideTextProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -4419,6 +13835,7 @@ export const zSlideTextProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -4477,7 +13894,12 @@ export const zSlideLesson = z
 export const zStackProps = z
     .object({
         align: z.enum(['start', 'center', 'end', 'stretch']).optional().default('stretch'),
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -4503,12 +13925,37 @@ export const zStackProps = z
             .lte(5)
             .nullish(),
         direction: z.enum(['horizontal', 'vertical']).optional().default('vertical'),
+        directionLg: z.enum(['horizontal', 'vertical']).nullish(),
+        directionMd: z.enum(['horizontal', 'vertical']).nullish(),
+        directionSm: z.enum(['horizontal', 'vertical']).nullish(),
+        directionXl: z.enum(['horizontal', 'vertical']).nullish(),
+        directionXxl: z.enum(['horizontal', 'vertical']).nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -4523,6 +13970,36 @@ export const zStackProps = z
             .lte(5)
             .optional()
             .default(3),
+        gapLg: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gapMd: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gapSm: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gapXl: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
+        gapXxl: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(5)
+            .nullish(),
         heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
         id: z
             .string()
@@ -4561,6 +14038,18 @@ export const zStackProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -4589,6 +14078,52 @@ export const zStackProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -4616,6 +14151,18 @@ export const zStackProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -4645,6 +14192,14 @@ export const zStackProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -4668,6 +14223,7 @@ export const zStackProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -4683,9 +14239,14 @@ export const zSlideStack = z
     })
     .strict();
 
-export const zTableCellProps = z
+export const zTabProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -4710,19 +14271,34 @@ export const zTableCellProps = z
             .gte(1)
             .lte(5)
             .nullish(),
-        colSpan: z
-            .number()
-            .refine(Number.isInteger, { message: 'Expected integer' })
-            .gte(1)
-            .lte(12)
-            .optional()
-            .default(1),
+        disabled: z.boolean().optional().default(false),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        eventKey: z.string().refine((value) => Array.from(value).length <= 200),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -4764,6 +14340,18 @@ export const zTableCellProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -4792,6 +14380,52 @@ export const zTableCellProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -4820,6 +14454,18 @@ export const zTableCellProps = z
                     ),
             ])
             .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         paddingStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -4847,6 +14493,325 @@ export const zTableCellProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        title: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zSlideTab = z
+    .object({
+        props: zTabProps,
+        type: z.literal('Tab'),
+    })
+    .strict();
+
+export const zTableCellProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        colSpan: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(12)
+            .optional()
+            .default(1),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         parentId: z
             .string()
@@ -4878,6 +14843,7 @@ export const zTableCellProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -4894,7 +14860,12 @@ export const zSlideTableCell = z
 
 export const zTableHeaderProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -4926,12 +14897,32 @@ export const zTableHeaderProps = z
             .lte(12)
             .optional()
             .default(1),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -4973,6 +14964,18 @@ export const zTableHeaderProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -5001,6 +15004,52 @@ export const zTableHeaderProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -5029,6 +15078,18 @@ export const zTableHeaderProps = z
                     ),
             ])
             .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         paddingStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -5056,6 +15117,14 @@ export const zTableHeaderProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         parentId: z
             .string()
@@ -5088,6 +15157,7 @@ export const zTableHeaderProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
@@ -5104,7 +15174,12 @@ export const zSlideTableHeader = z
 
 export const zTableProps = z
     .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
         alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
         background: z
             .enum([
                 'primary',
@@ -5133,12 +15208,32 @@ export const zTableProps = z
         borderless: z.boolean().nullish(),
         captionTop: z.boolean().nullish(),
         compact: z.boolean().nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
         displayHeading: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
             .gte(1)
             .lte(6)
             .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
         fontSize: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -5181,6 +15276,18 @@ export const zTableProps = z
                     ),
             ])
             .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         marginStart: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -5209,6 +15316,52 @@ export const zTableProps = z
                     ),
             ])
             .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
         paddingBottom: z
             .union([
                 z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
@@ -5236,6 +15389,18 @@ export const zTableProps = z
                         )
                     ),
             ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
             .nullish(),
         paddingStart: z
             .union([
@@ -5265,6 +15430,14 @@ export const zTableProps = z
                     ),
             ])
             .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
         parentId: z
             .string()
             .refine((value) => Array.from(value).length >= 1)
@@ -5292,6 +15465,7 @@ export const zTableProps = z
                 'white',
             ])
             .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
         textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
         textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
         variant: z
@@ -5347,6 +15521,1291 @@ export const zBootstrapBlock = z.union([
     zSlideCardImage,
     zSlideCardImageOverlay,
     zSlideCardGroup,
+]);
+
+export const zTabsProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        defaultActiveKey: z
+            .string()
+            .refine((value) => Array.from(value).length <= 200)
+            .optional()
+            .default(''),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        fill: z.boolean().optional().default(false),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        justify: z.boolean().optional().default(false),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        variant: z.enum(['tabs', 'pills', 'underline']).optional().default('tabs'),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zSlideTabs = z
+    .object({
+        props: zTabsProps,
+        type: z.literal('Tabs'),
+    })
+    .strict();
+
+export const zToastProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        autohide: z.boolean().optional().default(false),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        defaultOpen: z.boolean().optional().default(true),
+        delay: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(120000)
+            .optional()
+            .default(5000),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        title: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zSlideToast = z
+    .object({
+        props: zToastProps,
+        type: z.literal('Toast'),
+    })
+    .strict();
+
+export const zTooltipProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        placement: z.enum(['top', 'bottom', 'start', 'end']).optional().default('top'),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        text: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default(''),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zSlideTooltip = z
+    .object({
+        props: zTooltipProps,
+        type: z.literal('Tooltip'),
+    })
+    .strict();
+
+export const zVideoProps = z
+    .object({
+        alignSelf: z.enum(['auto', 'start', 'end', 'center', 'baseline', 'stretch']).nullish(),
+        alignment: z.enum(['start', 'center', 'end']).nullish(),
+        ariaLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 1000)
+            .nullish(),
+        autoPlay: z.boolean().optional().default(false),
+        background: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'info',
+                'warning',
+                'danger',
+                'light',
+                'dark',
+                'body',
+                'transparent',
+            ])
+            .nullish(),
+        border: z.enum(['all', 'top', 'bottom', 'start', 'end', 'none']).nullish(),
+        borderColor: z
+            .enum(['primary', 'secondary', 'success', 'info', 'warning', 'danger', 'light', 'dark'])
+            .nullish(),
+        borderWidth: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(5)
+            .nullish(),
+        captionsLabel: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2000)
+            .optional()
+            .default('Captions'),
+        captionsLanguage: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .optional()
+            .default('en'),
+        captionsSrc: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2048)
+            .optional()
+            .default(''),
+        controls: z.boolean().optional().default(true),
+        display: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayHeading: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        displayLg: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayMd: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displaySm: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        displayXxl: z
+            .enum(['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid'])
+            .nullish(),
+        flexGrow: z.boolean().nullish(),
+        flexShrink: z.boolean().nullish(),
+        fontSize: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(1)
+            .lte(6)
+            .nullish(),
+        fontWeight: z.enum(['light', 'normal', 'medium', 'semibold', 'bold']).nullish(),
+        heightValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+        id: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100),
+        lineHeight: z.enum(['1', 'sm', 'base', 'lg']).nullish(),
+        loop: z.boolean().optional().default(false),
+        marginBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        marginXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        marginXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        maxHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        maxWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minHeight: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        minWidth: z
+            .string()
+            .refine((value) => Array.from(value).length <= 32)
+            .regex(
+                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
+            )
+            .nullish(),
+        muted: z.boolean().optional().default(false),
+        objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
+        opacity: z
+            .number()
+            .refine(Number.isInteger, { message: 'Expected integer' })
+            .gte(0)
+            .lte(100)
+            .nullish(),
+        overflow: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowX: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        overflowY: z.enum(['visible', 'hidden', 'auto', 'scroll']).nullish(),
+        paddingBottom: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingEnd: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingLg: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingMd: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingSm: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingStart: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingTop: z
+            .union([
+                z.number().refine(Number.isInteger, { message: 'Expected integer' }).gte(0).lte(5),
+                z
+                    .string()
+                    .refine((value) => Array.from(value).length <= 32)
+                    .regex(
+                        new RegExp(
+                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
+                            'u'
+                        )
+                    ),
+            ])
+            .nullish(),
+        paddingXl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        paddingXxl: z
+            .string()
+            .refine((value) => Array.from(value).length <= 160)
+            .nullish(),
+        parentId: z
+            .string()
+            .refine((value) => Array.from(value).length >= 1)
+            .refine((value) => Array.from(value).length <= 100)
+            .nullish(),
+        poster: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2048)
+            .optional()
+            .default(''),
+        rounded: z.enum(['0', '1', '2', '3', '4', '5', 'circle', 'pill']).nullish(),
+        shadow: z.enum(['none', 'sm', 'normal', 'lg']).nullish(),
+        spacing: z.enum(['compact', 'normal', 'relaxed']).nullish(),
+        src: z
+            .string()
+            .refine((value) => Array.from(value).length <= 2048)
+            .optional()
+            .default(''),
+        textColor: z
+            .enum([
+                'primary',
+                'secondary',
+                'success',
+                'danger',
+                'warning',
+                'info',
+                'light',
+                'dark',
+                'body',
+                'muted',
+                'white',
+            ])
+            .nullish(),
+        textDecoration: z.enum(['none', 'underline', 'line-through']).nullish(),
+        textTransform: z.enum(['lowercase', 'uppercase', 'capitalize']).nullish(),
+        textWrap: z.enum(['wrap', 'nowrap', 'break']).nullish(),
+        verticalAlign: z.enum(['baseline', 'top', 'middle', 'bottom']).nullish(),
+        widthValue: z.enum(['auto', '25', '50', '75', '100']).nullish(),
+    })
+    .strict();
+
+export const zSlideVideo = z
+    .object({
+        props: zVideoProps,
+        type: z.literal('Video'),
+    })
+    .strict();
+
+export const zInteractionBlock = z.union([
+    zSlideGroup,
+    zSlideRatio,
+    zSlideAccordion,
+    zSlideAccordionItem,
+    zSlideTabs,
+    zSlideTab,
+    zSlideButton,
+    zSlideButtonGroup,
+    zSlideReveal,
+    zSlideTooltip,
+    zSlidePopover,
+    zSlideCarousel,
+    zSlideCarouselItem,
+    zSlideProgress,
+    zSlideModal,
+    zSlideOffcanvas,
+    zSlideDropdown,
+    zSlideToast,
+    zSlidePracticeInput,
+    zSlidePracticeSelect,
+    zSlidePracticeCheck,
+    zSlidePracticeRange,
+    zSlideBreadcrumb,
+    zSlideBreadcrumbItem,
+    zSlideVideo,
+    zSlideAudio,
+    zSlideEmbed,
+    zSlideDropdownItem,
 ]);
 
 export const zWireIntIdOutput = z
@@ -5454,6 +16913,7 @@ export const zPuckSlideContentInput = z
                             zSlideRow,
                             zSlideColumn,
                             zBootstrapBlock,
+                            zInteractionBlock,
                         ])
                     )
                     .max(100)

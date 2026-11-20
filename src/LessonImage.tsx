@@ -37,12 +37,14 @@ export function LessonImage({
     objectFit,
     aspectRatio,
     thumbnail,
+    objectPosition,
     ...appearance
 }: Readonly<Omit<SlideImageProps, 'id' | 'parentId'>>) {
     const [failedSource, setFailedSource] = useState<string | null>(null);
     const source = imageSource(src);
     return (
         <figure
+            aria-label={appearance.ariaLabel ?? undefined}
             className={`lesson-image figure d-block ${IMAGE_ALIGNMENT[alignment]} ${slideAppearance(appearance)}`}
             style={{ width: IMAGE_WIDTHS[size], ...spacingStyles(appearance) }}
         >
@@ -50,7 +52,7 @@ export function LessonImage({
                 <img
                     key={src}
                     className={`figure-img img-fluid w-100 ${thumbnail ? 'img-thumbnail' : ''} ${objectFit ? `object-fit-${objectFit}` : ''}`}
-                    style={aspectRatio ? { aspectRatio: aspectRatio.replace('x', ' / '), objectFit: objectFit ?? 'cover' } : undefined}
+                    style={{ objectPosition: objectPosition ?? undefined, ...(aspectRatio ? { aspectRatio: aspectRatio.replace('x', ' / '), objectFit: objectFit ?? 'cover' } : {}) }}
                     src={source}
                     alt={alt}
                     referrerPolicy="no-referrer"

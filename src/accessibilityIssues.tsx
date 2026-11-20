@@ -43,7 +43,7 @@ export function lessonAccessibilityIssues(lesson: LessonSlideDocumentInput): Les
                 <LessonMarkdown
                     components={isHeading ? headingMarkdown(block.props.level) : undefined}
                 >
-                    {block.props.text}
+                    {block.props.text ?? ''}
                 </LessonMarkdown>
             );
             template.innerHTML = html;

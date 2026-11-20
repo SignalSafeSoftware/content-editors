@@ -1,3 +1,12 @@
+import {
+    responsiveContainerClassName,
+    stackLayoutStyle,
+} from "./responsiveLayout";
+import { useSlideInteractions } from "./SlideInteractions";
+import {
+    InteractiveBootstrapBlock,
+    isInteractiveBlock,
+} from "./InteractiveBootstrapBlocks";
 import { slideAppearance, spacingStyles } from "./slideAppearance";
 import { createElement, type HTMLAttributes, type ReactNode } from "react";
 import {
@@ -27,6 +36,7 @@ export function BootstrapBlockRenderer({
     surfaceProps,
     elementRef,
 }: BootstrapBlockRendererProps) {
+    const runtime = useSlideInteractions();
     const data = block.props;
     const className = [
         slideAppearance(data),
@@ -41,10 +51,18 @@ export function BootstrapBlockRenderer({
         .join(" ");
     const shared = {
         ...surfaceProps,
+        id: `${runtime.scopeId}-${data.id}`,
+        "aria-label": data.ariaLabel ?? surfaceProps?.["aria-label"],
         className,
         ref: elementRef,
         style: { ...surfaceProps?.style, ...spacingStyles(data) },
     };
+    if (isInteractiveBlock(block))
+        return (
+            <InteractiveBootstrapBlock block={block} shared={shared}>
+                {children}
+            </InteractiveBootstrapBlock>
+        );
     switch (block.type) {
         case "Stack":
             return (
@@ -52,7 +70,11 @@ export function BootstrapBlockRenderer({
                     {...shared}
                     direction={block.props.direction}
                     gap={block.props.gap}
-                    className={`${className} justify-content-${block.props.justify} align-items-${block.props.align} ${block.props.wrap ? "flex-wrap" : "flex-nowrap"}`}
+                    style={{
+                        ...shared.style,
+                        ...stackLayoutStyle(block.props),
+                    }}
+                    className={`${className} lesson-responsive-stack justify-content-${block.props.justify} align-items-${block.props.align} ${block.props.wrap ? "flex-wrap" : "flex-nowrap"}`}
                 >
                     {children}
                 </Stack>
@@ -70,7 +92,18 @@ export function BootstrapBlockRenderer({
             );
         case "Alert":
             return (
-                <Alert {...shared} variant={block.props.variant}>
+                <Alert
+                    {...shared}
+                    variant={block.props.variant}
+                    dismissible={!runtime.authoring && block.props.dismissible}
+                    show={
+                        runtime.authoring ||
+                        (runtime.state[block.props.id]?.open ?? true)
+                    }
+                    onClose={() =>
+                        runtime.update(block.props.id, { open: false })
+                    }
+                >
                     {children}
                 </Alert>
             );
@@ -96,7 +129,11 @@ export function BootstrapBlockRenderer({
                 <Container
                     {...shared}
                     fluid={block.props.fluid}
-                    className={[className, `p-${block.props.padding ?? 3}`]
+                    className={[
+                        className,
+                        responsiveContainerClassName(block.props.fluid),
+                        `p-${block.props.padding ?? 3}`,
+                    ]
                         .filter(Boolean)
                         .join(" ")}
                 >

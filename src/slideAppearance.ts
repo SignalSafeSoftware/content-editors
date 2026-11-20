@@ -1,6 +1,14 @@
 import type { CSSProperties } from "react";
+import { SLIDE_BREAKPOINTS, bootstrapSpacing } from "./responsiveLayout";
+import { parseSpacing } from "./spacingShorthand";
 import type { BootstrapProps } from "./contracts/types.gen";
 import type { BootstrapPropertyDefinition } from "./bootstrapRegistry";
+
+
+type ResponsiveAppearance = Partial<Record<`display${typeof SLIDE_BREAKPOINTS[number]['suffix']}`, string | null>>
+    & Partial<Record<`${'margin' | 'padding'}${Exclude<typeof SLIDE_BREAKPOINTS[number]['suffix'], ''>}`, string | null>>
+    & { overflow?: CSSProperties['overflow'] | null; overflowX?: CSSProperties['overflowX'] | null; overflowY?: CSSProperties['overflowY'] | null; opacity?: number | null; minWidth?: string | null; maxWidth?: string | null; minHeight?: string | null; maxHeight?: string | null; textDecoration?: CSSProperties['textDecoration'] | null; objectPosition?: string | null; flexGrow?: boolean | null; flexShrink?: boolean | null; alignSelf?: string | null; ariaLabel?: string | null };
+type AppearanceProps = Partial<Omit<BootstrapProps, 'alignment'>> & ResponsiveAppearance;
 
 const choices = (values: readonly string[]) =>
     values.map((value) => ({ label: value, value }));
@@ -15,6 +23,20 @@ const select = (
     options: choices(values),
 });
 export const appearanceProperties: readonly BootstrapPropertyDefinition[] = [
+    ...SLIDE_BREAKPOINTS.flatMap(({ suffix, css }) => [
+        select(`display${suffix}`, `Display (${css})`, ['none', 'block', 'inline', 'inline-block', 'flex', 'inline-flex', 'grid']),
+        ...(suffix ? ['margin', 'padding'].map(kind => ({ name: `${kind}${suffix}`, label: `${kind === 'margin' ? 'Margin' : 'Padding'} (${css})`, kind: 'text' as const })) : []),
+    ]),
+    ...['overflow', 'overflowX', 'overflowY'].map(name => select(name, name === 'overflow' ? 'Overflow' : `Overflow ${name.slice(-1).toLowerCase()}`, ['visible', 'hidden', 'auto', 'scroll'])),
+    { name: 'opacity', label: 'Opacity (%)', kind: 'number', min: 0, max: 100, step: 1 },
+    ...['minWidth', 'maxWidth', 'minHeight', 'maxHeight'].map(name => ({ name, label: name.replace(/([A-Z])/g, ' $1'), kind: 'text' as const })),
+    select('textDecoration', 'Text decoration', ['none', 'underline', 'line-through']),
+    select('objectPosition', 'Image position', ['center', 'top', 'bottom', 'left', 'right']),
+    { name: 'flexGrow', label: 'Grow to available space', kind: 'boolean' },
+    { name: 'flexShrink', label: 'Allow shrinking', kind: 'boolean' },
+    select('alignSelf', 'Self alignment', ['auto', 'start', 'end', 'center', 'baseline', 'stretch']),
+    { name: 'ariaLabel', label: 'Accessible label', kind: 'text' },
+
     select("background", "Background", [
         "primary",
         "secondary",
@@ -127,7 +149,7 @@ export const appearanceProperties: readonly BootstrapPropertyDefinition[] = [
     ]),
 ];
 export function slideAppearance(
-    props: Partial<Omit<BootstrapProps, "alignment">>,
+    props: AppearanceProps,
 ): string {
     const classes: string[] = [];
     for (const [prefix, short] of [
@@ -177,14 +199,21 @@ export function slideAppearance(
         classes.push(
             props.shadow === "normal" ? "shadow" : `shadow-${props.shadow}`,
         );
+    for (const { suffix, css } of SLIDE_BREAKPOINTS) {
+        if (props[`display${suffix}`] != null) classes.push(`lesson-display-${css}`);
+        if (props[`display${suffix}`] === "none") classes.push(`lesson-hidden-${css}`);
+        if (suffix) for (const kind of ['margin', 'padding'] as const) {
+            if (props[`${kind}${suffix}`]) classes.push(`lesson-${kind}-${css}`);
+        }
+    }
     return classes.join(" ");
 }
 
 export function spacingStyles(
-    props: Partial<Omit<BootstrapProps, "alignment">>,
+    props: AppearanceProps,
 ): CSSProperties & Record<`--lesson-${string}`, string | number | undefined> {
     const style: CSSProperties &
-        Record<`--lesson-${string}`, string | number | undefined> = {};
+        Record<`--lesson-${string}`, string | number | undefined> = { "--lesson-authoring-layout": "block" };
     for (const kind of ["margin", "padding"] as const) {
         for (const [side, cssSide] of [
             ["Top", "Top"],
@@ -199,11 +228,37 @@ export function spacingStyles(
             }
         }
     }
+    for (const key of ['overflow', 'overflowX', 'overflowY', 'minWidth', 'maxWidth', 'minHeight', 'maxHeight', 'textDecoration', 'objectPosition'] as const) {
+        const value = props[key];
+        if (value != null) Object.assign(style, { [key]: value });
+    }
+    if (props.opacity != null) style.opacity = props.opacity / 100;
+    if (props.flexGrow != null) style.flexGrow = props.flexGrow ? 1 : 0;
+    if (props.flexShrink != null) style.flexShrink = props.flexShrink ? 1 : 0;
+    if (props.alignSelf != null) style.alignSelf = props.alignSelf === 'start' ? 'flex-start' : props.alignSelf === 'end' ? 'flex-end' : props.alignSelf;
+    for (const { suffix, css } of SLIDE_BREAKPOINTS) {
+        const display = props[`display${suffix}`];
+        style[`--lesson-display-${css}`] = display ?? undefined;
+        style[`--lesson-authoring-display-${css}`] = display === 'none' ? 'var(--lesson-authoring-layout, block)' : display ?? undefined;
+        style[`--lesson-authoring-outline-${css}`] = display === 'none' ? '1px dashed var(--bs-secondary-color, #6c757d)' : 'none';
+        style[`--lesson-authoring-background-${css}`] = display === 'none' ? 'repeating-linear-gradient(135deg, transparent 0 8px, rgba(var(--bs-secondary-rgb, 108, 117, 125), 0.06) 8px 16px)' : 'none';
+        if (!suffix) continue;
+        for (const kind of ['margin', 'padding'] as const) {
+            const input = props[`${kind}${suffix}`];
+            if (!input) continue;
+            const parsed = parseSpacing(input, kind);
+            if (!parsed.success) continue;
+            for (const [side, physical] of [['Top', 'top'], ['End', 'right'], ['Bottom', 'bottom'], ['Start', 'left']] as const) {
+                const value = parsed.patch[`${kind}${side}`];
+                style[`--lesson-${kind}-${physical}-${css}`] = typeof value === 'number' ? bootstrapSpacing(value) : typeof value === 'string' ? value : undefined;
+            }
+        }
+    }
     return style;
 }
 
 export function headingAppearance(
-    props: Partial<Omit<BootstrapProps, "alignment">>,
+    props: AppearanceProps,
 ): string {
     return slideAppearance({
         fontSize: props.fontSize,
