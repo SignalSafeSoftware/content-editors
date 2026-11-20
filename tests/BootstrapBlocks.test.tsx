@@ -9,13 +9,15 @@ import {
     isBootstrapBlock,
     bootstrapPropertyValue,
 } from '@signalsafe/lesson-editor-react/bootstrapRegistry';
-import { zBootstrapBlock } from '@signalsafe/lesson-editor-react/contracts/zod.gen';
+import { zBootstrapBlock, zInteractionBlock } from '@signalsafe/lesson-editor-react/contracts/zod.gen';
+import { z } from 'zod';
+const zPortableBootstrapBlock = z.union([zBootstrapBlock, zInteractionBlock]);
 afterEach(cleanup);
 it.each(BOOTSTRAP_BLOCK_TYPES)(
     'creates strict generated %s defaults with discoverable properties',
     (type) => {
         const block = createBootstrapBlock(type, 'block-1', 'parent-1');
-        expect(zBootstrapBlock.parse(block)).toMatchObject({
+        expect(zPortableBootstrapBlock.parse(block)).toMatchObject({
             type,
             props: { id: 'block-1', parentId: 'parent-1' },
         });

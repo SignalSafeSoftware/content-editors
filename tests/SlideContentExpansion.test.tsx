@@ -18,7 +18,9 @@ import {
     bootstrapBlockDefinition,
     createBootstrapBlock,
 } from "@signalsafe/lesson-editor-react/bootstrapRegistry";
-import { zBootstrapBlock } from "@signalsafe/lesson-editor-react/contracts/zod.gen";
+import { zBootstrapBlock, zInteractionBlock } from "@signalsafe/lesson-editor-react/contracts/zod.gen";
+import { z } from "zod";
+const zPortableBootstrapBlock = z.union([zBootstrapBlock, zInteractionBlock]);
 afterEach(cleanup);
 it("accepts every exposed Bootstrap property through the generated contract", () => {
     for (const type of BOOTSTRAP_BLOCK_TYPES) {
@@ -33,7 +35,7 @@ it("accepts every exposed Bootstrap property through the generated contract", ()
                       : field.options?.[0]?.value;
             if (value === undefined) continue;
             expect(
-                zBootstrapBlock.safeParse({
+                zPortableBootstrapBlock.safeParse({
                     ...block,
                     props: { ...block.props, [field.name]: value },
                 }).success,
@@ -49,7 +51,7 @@ it("accepts every exposed Bootstrap property through the generated contract", ()
         { border: "custom" },
     ])
         expect(
-            zBootstrapBlock.safeParse({
+            zPortableBootstrapBlock.safeParse({
                 ...text,
                 props: { ...text.props, ...patch },
             }).success,

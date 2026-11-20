@@ -1,9 +1,17 @@
 // Generated lesson model closure. Run yarn lesson-editor:contracts; do not edit.
-export type AlertProps = {
+export type AccordionItemProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
     /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -41,9 +49,85 @@ export type AlertProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Eventkey
+     */
+    eventKey: string;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -73,6 +157,18 @@ export type AlertProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -80,6 +176,50 @@ export type AlertProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -89,6 +229,18 @@ export type AlertProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -96,6 +248,14 @@ export type AlertProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -129,6 +289,10 @@ export type AlertProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -137,17 +301,9 @@ export type AlertProps = {
      */
     textWrap?: 'wrap' | 'nowrap' | 'break' | null;
     /**
-     * Variant
+     * Title
      */
-    variant?:
-        | 'primary'
-        | 'secondary'
-        | 'success'
-        | 'info'
-        | 'warning'
-        | 'danger'
-        | 'light'
-        | 'dark';
+    title?: string;
     /**
      * Verticalalign
      */
@@ -158,11 +314,23 @@ export type AlertProps = {
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
 
-export type BadgeProps = {
+export type AccordionProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
     /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Alwaysopen
+     */
+    alwaysOpen?: boolean;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -200,13 +368,89 @@ export type BadgeProps = {
      */
     borderWidth?: number | null;
     /**
+     * Defaultactivekey
+     */
+    defaultActiveKey?: string;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
     /**
-     * Element
+     * Displaylg
      */
-    element?: 'div' | 'span';
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Flush
+     */
+    flush?: boolean;
     /**
      * Fontsize
      */
@@ -236,6 +480,18 @@ export type BadgeProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -243,6 +499,50 @@ export type BadgeProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -252,6 +552,18 @@ export type BadgeProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -259,6 +571,987 @@ export type BadgeProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type AlertProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Dismissible
+     */
+    dismissible?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Variant
+     */
+    variant?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark';
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type AudioProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Autoplay
+     */
+    autoPlay?: boolean;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Captionslabel
+     */
+    captionsLabel?: string;
+    /**
+     * Captionslanguage
+     */
+    captionsLanguage?: string;
+    /**
+     * Captionssrc
+     */
+    captionsSrc?: string;
+    /**
+     * Controls
+     */
+    controls?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Loop
+     */
+    loop?: boolean;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Muted
+     */
+    muted?: boolean;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Src
+     */
+    src?: string;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type BadgeProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Element
+     */
+    element?: 'div' | 'span';
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -299,6 +1592,10 @@ export type BadgeProps = {
         | 'muted'
         | 'white'
         | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
     /**
      * Texttransform
      */
@@ -370,9 +1667,17 @@ export type BootstrapBlock =
 
 export type BootstrapProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -410,9 +1715,81 @@ export type BootstrapProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -442,6 +1819,18 @@ export type BootstrapProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -449,6 +1838,50 @@ export type BootstrapProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -458,6 +1891,18 @@ export type BootstrapProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -465,6 +1910,14 @@ export type BootstrapProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -498,6 +1951,10 @@ export type BootstrapProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -515,7 +1972,1315 @@ export type BootstrapProps = {
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
 
+export type BreadcrumbItemProps = {
+    /**
+     * Active
+     */
+    active?: boolean;
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Href
+     */
+    href?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Text
+     */
+    text?: string;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type BreadcrumbProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type ButtonGroupProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Size
+     */
+    size?: 'sm' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Vertical
+     */
+    vertical?: boolean;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type ButtonProps = {
+    /**
+     * Action
+     */
+    action?:
+        | 'none'
+        | 'link'
+        | 'toggle'
+        | 'show'
+        | 'hide'
+        | 'select-tab'
+        | 'next-slide'
+        | 'previous-slide';
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Disabled
+     */
+    disabled?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Href
+     */
+    href?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Newwindow
+     */
+    newWindow?: boolean;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Outline
+     */
+    outline?: boolean;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Size
+     */
+    size?: 'sm' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Targetid
+     */
+    targetId?: string | null;
+    /**
+     * Targetkey
+     */
+    targetKey?: string | null;
+    /**
+     * Text
+     */
+    text?: string;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Variant
+     */
+    variant?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark';
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
 export type CardImageProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
     /**
      * Alignment
      */
@@ -524,6 +3289,10 @@ export type CardImageProps = {
      * Alt
      */
     alt: string;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Aspectratio
      */
@@ -565,9 +3334,81 @@ export type CardImageProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -597,6 +3438,18 @@ export type CardImageProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -605,9 +3458,53 @@ export type CardImageProps = {
      */
     marginTop?: number | string | null;
     /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
      * Objectfit
      */
     objectFit?: 'contain' | 'cover' | 'fill' | 'scale-down' | 'none' | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -617,6 +3514,18 @@ export type CardImageProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -624,6 +3533,14 @@ export type CardImageProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -665,6 +3582,10 @@ export type CardImageProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -688,9 +3609,17 @@ export type CardImageProps = {
 
 export type CardLinkProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -728,9 +3657,81 @@ export type CardLinkProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -764,6 +3765,18 @@ export type CardLinkProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -771,6 +3784,50 @@ export type CardLinkProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -780,6 +3837,18 @@ export type CardLinkProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -787,6 +3856,14 @@ export type CardLinkProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -823,6 +3900,10 @@ export type CardLinkProps = {
         | 'muted'
         | 'white'
         | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
     /**
      * Texttransform
      */
@@ -843,9 +3924,17 @@ export type CardLinkProps = {
 
 export type CardSubtitleProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -883,13 +3972,85 @@ export type CardSubtitleProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
     /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
      * Element
      */
     element?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -923,6 +4084,18 @@ export type CardSubtitleProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -930,6 +4103,50 @@ export type CardSubtitleProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -939,6 +4156,18 @@ export type CardSubtitleProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -946,6 +4175,14 @@ export type CardSubtitleProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -982,6 +4219,10 @@ export type CardSubtitleProps = {
         | 'muted'
         | 'white'
         | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
     /**
      * Texttransform
      */
@@ -1002,9 +4243,17 @@ export type CardSubtitleProps = {
 
 export type CardTitleProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -1042,13 +4291,85 @@ export type CardTitleProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
     /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
      * Element
      */
     element?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -1082,6 +4403,18 @@ export type CardTitleProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -1089,6 +4422,50 @@ export type CardTitleProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -1098,6 +4475,18 @@ export type CardTitleProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -1105,6 +4494,14 @@ export type CardTitleProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -1142,6 +4539,10 @@ export type CardTitleProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -1159,11 +4560,19 @@ export type CardTitleProps = {
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
 
-export type ContainerProps = {
+export type CarouselItemProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
     /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -1201,13 +4610,89 @@ export type ContainerProps = {
      */
     borderWidth?: number | null;
     /**
+     * Caption
+     */
+    caption?: string;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
     /**
-     * Fluid
+     * Displaylg
      */
-    fluid?: boolean;
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Eventkey
+     */
+    eventKey: string;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -1237,6 +4722,18 @@ export type ContainerProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -1245,9 +4742,49 @@ export type ContainerProps = {
      */
     marginTop?: number | string | null;
     /**
-     * Padding
+     * Marginxl
      */
-    padding?: number;
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -1257,6 +4794,18 @@ export type ContainerProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -1264,6 +4813,14 @@ export type ContainerProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -1297,6 +4854,10 @@ export type ContainerProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -1304,6 +4865,10 @@ export type ContainerProps = {
      * Textwrap
      */
     textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Title
+     */
+    title?: string;
     /**
      * Verticalalign
      */
@@ -1314,11 +4879,19 @@ export type ContainerProps = {
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
 
-export type ContentListProps = {
+export type CarouselProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
     /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -1356,9 +4929,723 @@ export type ContentListProps = {
      */
     borderWidth?: number | null;
     /**
+     * Controls
+     */
+    controls?: boolean;
+    /**
+     * Defaultactivekey
+     */
+    defaultActiveKey?: string;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Fade
+     */
+    fade?: boolean;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Indicators
+     */
+    indicators?: boolean;
+    /**
+     * Interval
+     */
+    interval?: number;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type ContainerProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fluid
+     */
+    fluid?: boolean | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Padding
+     */
+    padding?: number;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type ContentListProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -1392,6 +5679,18 @@ export type ContentListProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -1400,9 +5699,53 @@ export type ContentListProps = {
      */
     marginTop?: number | string | null;
     /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
      * Ordered
      */
     ordered?: boolean;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -1412,6 +5755,18 @@ export type ContentListProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -1419,6 +5774,14 @@ export type ContentListProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -1452,6 +5815,10 @@ export type ContentListProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -1475,9 +5842,17 @@ export type ContentListProps = {
 
 export type DividerProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -1519,9 +5894,81 @@ export type DividerProps = {
      */
     direction?: 'horizontal' | 'vertical';
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -1551,6 +5998,18 @@ export type DividerProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -1558,6 +6017,50 @@ export type DividerProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -1567,6 +6070,18 @@ export type DividerProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -1574,6 +6089,14 @@ export type DividerProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -1607,6 +6130,10 @@ export type DividerProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -1623,6 +6150,1352 @@ export type DividerProps = {
      */
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
+
+export type DropdownItemProps = {
+    /**
+     * Action
+     */
+    action?:
+        | 'none'
+        | 'link'
+        | 'toggle'
+        | 'show'
+        | 'hide'
+        | 'select-tab'
+        | 'next-slide'
+        | 'previous-slide';
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Disabled
+     */
+    disabled?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Href
+     */
+    href?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Newwindow
+     */
+    newWindow?: boolean;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Outline
+     */
+    outline?: boolean;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Size
+     */
+    size?: 'sm' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Targetid
+     */
+    targetId?: string | null;
+    /**
+     * Targetkey
+     */
+    targetKey?: string | null;
+    /**
+     * Text
+     */
+    text?: string;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Variant
+     */
+    variant?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark';
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type DropdownProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Text
+     */
+    text?: string;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Variant
+     */
+    variant?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark';
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type EmbedProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Allowfullscreen
+     */
+    allowFullScreen?: boolean;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Src
+     */
+    src?: string;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Title
+     */
+    title?: string;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type GroupProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Element
+     */
+    element?: 'div' | 'section' | 'article' | 'aside';
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type InteractionBlock =
+    | SlideGroup
+    | SlideRatio
+    | SlideAccordion
+    | SlideAccordionItem
+    | SlideTabs
+    | SlideTab
+    | SlideButton
+    | SlideButtonGroup
+    | SlideReveal
+    | SlideTooltip
+    | SlidePopover
+    | SlideCarousel
+    | SlideCarouselItem
+    | SlideProgress
+    | SlideModal
+    | SlideOffcanvas
+    | SlideDropdown
+    | SlideToast
+    | SlidePracticeInput
+    | SlidePracticeSelect
+    | SlidePracticeCheck
+    | SlidePracticeRange
+    | SlideBreadcrumb
+    | SlideBreadcrumbItem
+    | SlideVideo
+    | SlideAudio
+    | SlideEmbed
+    | SlideDropdownItem;
 
 export type JsonObjectInput = {
     [key: string]: JsonValueInput;
@@ -1778,9 +7651,17 @@ export type ListGroupItemProps = {
      */
     active?: boolean;
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -1822,9 +7703,81 @@ export type ListGroupItemProps = {
      */
     disabled?: boolean;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -1854,6 +7807,18 @@ export type ListGroupItemProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -1861,6 +7826,50 @@ export type ListGroupItemProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -1870,6 +7879,18 @@ export type ListGroupItemProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -1877,6 +7898,14 @@ export type ListGroupItemProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -1910,6 +7939,10 @@ export type ListGroupItemProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -1942,9 +7975,17 @@ export type ListGroupItemProps = {
 
 export type ListGroupProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -1982,9 +8023,81 @@ export type ListGroupProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Flush
      */
@@ -2026,6 +8139,18 @@ export type ListGroupProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -2034,9 +8159,53 @@ export type ListGroupProps = {
      */
     marginTop?: number | string | null;
     /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
      * Numbered
      */
     numbered?: boolean;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -2046,6 +8215,18 @@ export type ListGroupProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -2053,6 +8234,14 @@ export type ListGroupProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -2086,6 +8275,10 @@ export type ListGroupProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -2093,6 +8286,2657 @@ export type ListGroupProps = {
      * Textwrap
      */
     textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type ModalProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Centered
+     */
+    centered?: boolean;
+    /**
+     * Closebutton
+     */
+    closeButton?: boolean;
+    /**
+     * Defaultopen
+     */
+    defaultOpen?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Scrollable
+     */
+    scrollable?: boolean;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Size
+     */
+    size?: 'sm' | 'lg' | 'xl' | 'fullscreen';
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Title
+     */
+    title?: string;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type OffcanvasProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Backdrop
+     */
+    backdrop?: boolean;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Closebutton
+     */
+    closeButton?: boolean;
+    /**
+     * Defaultopen
+     */
+    defaultOpen?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Placement
+     */
+    placement?: 'start' | 'end' | 'top' | 'bottom';
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Title
+     */
+    title?: string;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type PopoverProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Placement
+     */
+    placement?: 'top' | 'bottom' | 'start' | 'end';
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Text
+     */
+    text?: string;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Title
+     */
+    title?: string;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type PracticeCheckProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Defaultchecked
+     */
+    defaultChecked?: boolean;
+    /**
+     * Disabled
+     */
+    disabled?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Label
+     */
+    label?: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Name
+     */
+    name?: string;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Type
+     */
+    type?: 'checkbox' | 'switch' | 'radio';
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type PracticeInputProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Defaultvalue
+     */
+    defaultValue?: string;
+    /**
+     * Disabled
+     */
+    disabled?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Label
+     */
+    label?: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Placeholder
+     */
+    placeholder?: string;
+    /**
+     * Required
+     */
+    required?: boolean;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Type
+     */
+    type?: 'text' | 'email' | 'number' | 'textarea';
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type PracticeOption = {
+    /**
+     * Disabled
+     */
+    disabled?: boolean;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Value
+     */
+    value: string;
+};
+
+export type PracticeRangeProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Defaultvalue
+     */
+    defaultValue?: number;
+    /**
+     * Disabled
+     */
+    disabled?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Label
+     */
+    label?: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Max
+     */
+    max?: number;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Min
+     */
+    min?: number;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Step
+     */
+    step?: number;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type PracticeSelectProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Defaultvalue
+     */
+    defaultValue?: string;
+    /**
+     * Disabled
+     */
+    disabled?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Label
+     */
+    label?: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Options
+     */
+    options?: Array<PracticeOption>;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Required
+     */
+    required?: boolean;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type ProgressProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Animated
+     */
+    animated?: boolean;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Label
+     */
+    label?: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Max
+     */
+    max?: number;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Min
+     */
+    min?: number;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Striped
+     */
+    striped?: boolean;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Value
+     */
+    value?: number;
+    /**
+     * Variant
+     */
+    variant?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark';
     /**
      * Verticalalign
      */
@@ -2128,15 +10972,28 @@ export type PuckSlideContentInput = {
         | SlideRow
         | SlideColumn
         | BootstrapBlock
+        | InteractionBlock
     >;
     root: PuckRootInput;
 };
 
-export type RichTextProps = {
+export type RatioProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
     /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Aspectratio
+     */
+    aspectRatio?: '1x1' | '4x3' | '16x9' | '21x9';
     /**
      * Background
      */
@@ -2174,9 +11031,699 @@ export type RichTextProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type RevealProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Defaultopen
+     */
+    defaultOpen?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type RichTextProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -2210,6 +11757,18 @@ export type RichTextProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -2217,6 +11776,50 @@ export type RichTextProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -2226,6 +11829,18 @@ export type RichTextProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -2233,6 +11848,14 @@ export type RichTextProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -2269,6 +11892,10 @@ export type RichTextProps = {
         | 'muted'
         | 'white'
         | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
     /**
      * Texttransform
      */
@@ -2289,9 +11916,17 @@ export type RichTextProps = {
 
 export type SemanticTextProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -2329,13 +11964,85 @@ export type SemanticTextProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
     /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
      * Element
      */
     element: 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div' | 'span' | 'lead';
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -2369,6 +12076,18 @@ export type SemanticTextProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -2376,6 +12095,50 @@ export type SemanticTextProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -2385,6 +12148,18 @@ export type SemanticTextProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -2392,6 +12167,14 @@ export type SemanticTextProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -2429,6 +12212,10 @@ export type SemanticTextProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -2446,12 +12233,36 @@ export type SemanticTextProps = {
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
 
+export type SlideAccordion = {
+    props: AccordionProps;
+    /**
+     * Type
+     */
+    type: 'Accordion';
+};
+
+export type SlideAccordionItem = {
+    props: AccordionItemProps;
+    /**
+     * Type
+     */
+    type: 'AccordionItem';
+};
+
 export type SlideAlert = {
     props: AlertProps;
     /**
      * Type
      */
     type: 'Alert';
+};
+
+export type SlideAudio = {
+    props: AudioProps;
+    /**
+     * Type
+     */
+    type: 'Audio';
 };
 
 export type SlideBadge = {
@@ -2470,6 +12281,38 @@ export type SlideBlockquote = {
     type: 'Blockquote';
 };
 
+export type SlideBreadcrumb = {
+    props: BreadcrumbProps;
+    /**
+     * Type
+     */
+    type: 'Breadcrumb';
+};
+
+export type SlideBreadcrumbItem = {
+    props: BreadcrumbItemProps;
+    /**
+     * Type
+     */
+    type: 'BreadcrumbItem';
+};
+
+export type SlideButton = {
+    props: ButtonProps;
+    /**
+     * Type
+     */
+    type: 'Button';
+};
+
+export type SlideButtonGroup = {
+    props: ButtonGroupProps;
+    /**
+     * Type
+     */
+    type: 'ButtonGroup';
+};
+
 export type SlideCallout = {
     props: SlideCalloutProps;
     /**
@@ -2480,9 +12323,17 @@ export type SlideCallout = {
 
 export type SlideCalloutProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -2520,9 +12371,81 @@ export type SlideCalloutProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -2556,6 +12479,18 @@ export type SlideCalloutProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -2563,6 +12498,50 @@ export type SlideCalloutProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -2572,6 +12551,18 @@ export type SlideCalloutProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -2579,6 +12570,14 @@ export type SlideCalloutProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -2619,6 +12618,10 @@ export type SlideCalloutProps = {
         | 'muted'
         | 'white'
         | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
     /**
      * Texttransform
      */
@@ -2729,6 +12732,22 @@ export type SlideCardTitle = {
     type: 'CardTitle';
 };
 
+export type SlideCarousel = {
+    props: CarouselProps;
+    /**
+     * Type
+     */
+    type: 'Carousel';
+};
+
+export type SlideCarouselItem = {
+    props: CarouselItemProps;
+    /**
+     * Type
+     */
+    type: 'CarouselItem';
+};
+
 export type SlideCite = {
     props: BootstrapProps;
     /**
@@ -2746,6 +12765,14 @@ export type SlideColumn = {
 };
 
 export type SlideColumnProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -2783,13 +12810,113 @@ export type SlideColumnProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
     /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Extraextralargeoffset
+     */
+    extraExtraLargeOffset?: number | null;
+    /**
+     * Extraextralargeorder
+     */
+    extraExtraLargeOrder?: number | null;
+    /**
+     * Extraextralargewidth
+     */
+    extraExtraLargeWidth?: number | null;
+    /**
+     * Extraextralargewidthmode
+     */
+    extraExtraLargeWidthMode?: 'fixed' | 'equal' | 'auto' | null;
+    /**
+     * Extralargeoffset
+     */
+    extraLargeOffset?: number | null;
+    /**
+     * Extralargeorder
+     */
+    extraLargeOrder?: number | null;
+    /**
      * Extralargewidth
      */
     extraLargeWidth?: number | null;
+    /**
+     * Extralargewidthmode
+     */
+    extraLargeWidthMode?: 'fixed' | 'equal' | 'auto' | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -2807,9 +12934,21 @@ export type SlideColumnProps = {
      */
     id: string;
     /**
+     * Largeoffset
+     */
+    largeOffset?: number | null;
+    /**
+     * Largeorder
+     */
+    largeOrder?: number | null;
+    /**
      * Largewidth
      */
     largeWidth?: number | null;
+    /**
+     * Largewidthmode
+     */
+    largeWidthMode?: 'fixed' | 'equal' | 'auto' | null;
     /**
      * Lineheight
      */
@@ -2823,6 +12962,18 @@ export type SlideColumnProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -2831,21 +12982,81 @@ export type SlideColumnProps = {
      */
     marginTop?: number | string | null;
     /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Mediumoffset
+     */
+    mediumOffset?: number | null;
+    /**
+     * Mediumorder
+     */
+    mediumOrder?: number | null;
+    /**
      * Mediumwidth
      */
     mediumWidth?: number | null;
+    /**
+     * Mediumwidthmode
+     */
+    mediumWidthMode?: 'fixed' | 'equal' | 'auto' | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
     /**
      * Mobilewidth
      */
     mobileWidth: number;
     /**
+     * Mobilewidthmode
+     */
+    mobileWidthMode?: 'fixed' | 'equal' | 'auto' | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
      * Offset
      */
     offset?: number | null;
     /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
      * Order
      */
     order?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -2855,6 +13066,18 @@ export type SlideColumnProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -2862,6 +13085,14 @@ export type SlideColumnProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -2875,9 +13106,21 @@ export type SlideColumnProps = {
      */
     shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
     /**
+     * Smalloffset
+     */
+    smallOffset?: number | null;
+    /**
+     * Smallorder
+     */
+    smallOrder?: number | null;
+    /**
      * Smallwidth
      */
     smallWidth?: number | null;
+    /**
+     * Smallwidthmode
+     */
+    smallWidthMode?: 'fixed' | 'equal' | 'auto' | null;
     /**
      * Textcolor
      */
@@ -2895,6 +13138,10 @@ export type SlideColumnProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -2910,6 +13157,10 @@ export type SlideColumnProps = {
      * Width
      */
     width: number;
+    /**
+     * Widthmode
+     */
+    widthMode?: 'fixed' | 'equal' | 'auto' | null;
     /**
      * Widthvalue
      */
@@ -3054,6 +13305,30 @@ export type SlideDivider = {
     type: 'Divider';
 };
 
+export type SlideDropdown = {
+    props: DropdownProps;
+    /**
+     * Type
+     */
+    type: 'Dropdown';
+};
+
+export type SlideDropdownItem = {
+    props: DropdownItemProps;
+    /**
+     * Type
+     */
+    type: 'DropdownItem';
+};
+
+export type SlideEmbed = {
+    props: EmbedProps;
+    /**
+     * Type
+     */
+    type: 'Embed';
+};
+
 export type SlideFigcaption = {
     props: BootstrapProps;
     /**
@@ -3070,6 +13345,14 @@ export type SlideFigure = {
     type: 'Figure';
 };
 
+export type SlideGroup = {
+    props: GroupProps;
+    /**
+     * Type
+     */
+    type: 'Group';
+};
+
 export type SlideHeading = {
     props: SlideHeadingProps;
     /**
@@ -3080,9 +13363,17 @@ export type SlideHeading = {
 
 export type SlideHeadingProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -3120,9 +13411,81 @@ export type SlideHeadingProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -3156,6 +13519,18 @@ export type SlideHeadingProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -3163,6 +13538,50 @@ export type SlideHeadingProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -3172,6 +13591,18 @@ export type SlideHeadingProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -3179,6 +13610,14 @@ export type SlideHeadingProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -3216,6 +13655,10 @@ export type SlideHeadingProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -3243,6 +13686,10 @@ export type SlideImage = {
 
 export type SlideImageProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment: 'start' | 'center' | 'end';
@@ -3250,6 +13697,10 @@ export type SlideImageProps = {
      * Alt
      */
     alt: string;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Aspectratio
      */
@@ -3295,9 +13746,81 @@ export type SlideImageProps = {
      */
     caption: string;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -3327,6 +13850,18 @@ export type SlideImageProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -3335,9 +13870,53 @@ export type SlideImageProps = {
      */
     marginTop?: number | string | null;
     /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
      * Objectfit
      */
     objectFit?: 'contain' | 'cover' | 'fill' | 'scale-down' | 'none' | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -3347,6 +13926,18 @@ export type SlideImageProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -3354,6 +13945,14 @@ export type SlideImageProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -3390,6 +13989,10 @@ export type SlideImageProps = {
         | 'muted'
         | 'white'
         | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
     /**
      * Texttransform
      */
@@ -3447,6 +14050,14 @@ export type SlideListGroupItem = {
     type: 'ListGroupItem';
 };
 
+export type SlideModal = {
+    props: ModalProps;
+    /**
+     * Type
+     */
+    type: 'Modal';
+};
+
 export type SlideNarration = {
     /**
      * Enabled
@@ -3474,12 +14085,84 @@ export type SlideNavigateEvent = {
     id: string;
 };
 
+export type SlideOffcanvas = {
+    props: OffcanvasProps;
+    /**
+     * Type
+     */
+    type: 'Offcanvas';
+};
+
 export type SlideParagraph = {
     props: SlideTextProps;
     /**
      * Type
      */
     type: 'Paragraph';
+};
+
+export type SlidePopover = {
+    props: PopoverProps;
+    /**
+     * Type
+     */
+    type: 'Popover';
+};
+
+export type SlidePracticeCheck = {
+    props: PracticeCheckProps;
+    /**
+     * Type
+     */
+    type: 'PracticeCheck';
+};
+
+export type SlidePracticeInput = {
+    props: PracticeInputProps;
+    /**
+     * Type
+     */
+    type: 'PracticeInput';
+};
+
+export type SlidePracticeRange = {
+    props: PracticeRangeProps;
+    /**
+     * Type
+     */
+    type: 'PracticeRange';
+};
+
+export type SlidePracticeSelect = {
+    props: PracticeSelectProps;
+    /**
+     * Type
+     */
+    type: 'PracticeSelect';
+};
+
+export type SlideProgress = {
+    props: ProgressProps;
+    /**
+     * Type
+     */
+    type: 'Progress';
+};
+
+export type SlideRatio = {
+    props: RatioProps;
+    /**
+     * Type
+     */
+    type: 'Ratio';
+};
+
+export type SlideReveal = {
+    props: RevealProps;
+    /**
+     * Type
+     */
+    type: 'Reveal';
 };
 
 export type SlideRootContainer = {
@@ -3500,7 +14183,7 @@ export type SlideRootContainer = {
     /**
      * Fluid
      */
-    fluid?: boolean;
+    fluid?: boolean | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
     /**
      * Padding
      */
@@ -3517,9 +14200,17 @@ export type SlideRow = {
 
 export type SlideRowProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment: 'start' | 'center' | 'end' | 'stretch';
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -3557,9 +14248,105 @@ export type SlideRowProps = {
      */
     borderWidth?: number | null;
     /**
+     * Columns
+     */
+    columns?: number | null;
+    /**
+     * Columnslg
+     */
+    columnsLg?: number | null;
+    /**
+     * Columnsmd
+     */
+    columnsMd?: number | null;
+    /**
+     * Columnssm
+     */
+    columnsSm?: number | null;
+    /**
+     * Columnsxl
+     */
+    columnsXl?: number | null;
+    /**
+     * Columnsxxl
+     */
+    columnsXxl?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -3572,6 +14359,46 @@ export type SlideRowProps = {
      * Gap
      */
     gap: number;
+    /**
+     * Gutterxlg
+     */
+    gutterXLg?: number | null;
+    /**
+     * Gutterxmd
+     */
+    gutterXMd?: number | null;
+    /**
+     * Gutterxsm
+     */
+    gutterXSm?: number | null;
+    /**
+     * Gutterxxl
+     */
+    gutterXXl?: number | null;
+    /**
+     * Gutterxxxl
+     */
+    gutterXXxl?: number | null;
+    /**
+     * Gutterylg
+     */
+    gutterYLg?: number | null;
+    /**
+     * Gutterymd
+     */
+    gutterYMd?: number | null;
+    /**
+     * Gutterysm
+     */
+    gutterYSm?: number | null;
+    /**
+     * Gutteryxl
+     */
+    gutterYXl?: number | null;
+    /**
+     * Gutteryxxl
+     */
+    gutterYXxl?: number | null;
     /**
      * Heightvalue
      */
@@ -3601,6 +14428,18 @@ export type SlideRowProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -3608,6 +14447,50 @@ export type SlideRowProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -3617,6 +14500,18 @@ export type SlideRowProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -3624,6 +14519,14 @@ export type SlideRowProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -3653,6 +14556,10 @@ export type SlideRowProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -3672,6 +14579,10 @@ export type SlideRowProps = {
      * Widthvalue
      */
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Wrap
+     */
+    wrap?: boolean | null;
 };
 
 export type SlideSimulatorDestination = {
@@ -3749,6 +14660,14 @@ export type SlideStack = {
     type: 'Stack';
 };
 
+export type SlideTab = {
+    props: TabProps;
+    /**
+     * Type
+     */
+    type: 'Tab';
+};
+
 export type SlideTable = {
     props: TableProps;
     /**
@@ -3813,6 +14732,14 @@ export type SlideTableRow = {
     type: 'TableRow';
 };
 
+export type SlideTabs = {
+    props: TabsProps;
+    /**
+     * Type
+     */
+    type: 'Tabs';
+};
+
 export type SlideText = {
     props: SemanticTextProps;
     /**
@@ -3823,9 +14750,17 @@ export type SlideText = {
 
 export type SlideTextProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -3863,9 +14798,81 @@ export type SlideTextProps = {
      */
     borderWidth?: number | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -3895,6 +14902,18 @@ export type SlideTextProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -3902,6 +14921,50 @@ export type SlideTextProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -3911,6 +14974,18 @@ export type SlideTextProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -3918,6 +14993,14 @@ export type SlideTextProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -3955,6 +15038,10 @@ export type SlideTextProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -3980,15 +15067,47 @@ export type SlideTimelineEvent =
           command: 'cursor';
       } & SlideCursorEvent);
 
+export type SlideToast = {
+    props: ToastProps;
+    /**
+     * Type
+     */
+    type: 'Toast';
+};
+
+export type SlideTooltip = {
+    props: TooltipProps;
+    /**
+     * Type
+     */
+    type: 'Tooltip';
+};
+
+export type SlideVideo = {
+    props: VideoProps;
+    /**
+     * Type
+     */
+    type: 'Video';
+};
+
 export type StackProps = {
     /**
      * Align
      */
     align?: 'start' | 'center' | 'end' | 'stretch';
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -4030,9 +15149,101 @@ export type StackProps = {
      */
     direction?: 'horizontal' | 'vertical';
     /**
+     * Directionlg
+     */
+    directionLg?: 'horizontal' | 'vertical' | null;
+    /**
+     * Directionmd
+     */
+    directionMd?: 'horizontal' | 'vertical' | null;
+    /**
+     * Directionsm
+     */
+    directionSm?: 'horizontal' | 'vertical' | null;
+    /**
+     * Directionxl
+     */
+    directionXl?: 'horizontal' | 'vertical' | null;
+    /**
+     * Directionxxl
+     */
+    directionXxl?: 'horizontal' | 'vertical' | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -4045,6 +15256,26 @@ export type StackProps = {
      * Gap
      */
     gap?: number;
+    /**
+     * Gaplg
+     */
+    gapLg?: number | null;
+    /**
+     * Gapmd
+     */
+    gapMd?: number | null;
+    /**
+     * Gapsm
+     */
+    gapSm?: number | null;
+    /**
+     * Gapxl
+     */
+    gapXl?: number | null;
+    /**
+     * Gapxxl
+     */
+    gapXxl?: number | null;
     /**
      * Heightvalue
      */
@@ -4070,6 +15301,18 @@ export type StackProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -4077,6 +15320,50 @@ export type StackProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -4086,6 +15373,18 @@ export type StackProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -4093,6 +15392,14 @@ export type StackProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -4125,6 +15432,10 @@ export type StackProps = {
         | 'muted'
         | 'white'
         | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
     /**
      * Texttransform
      */
@@ -4189,11 +15500,338 @@ export type StaffImagePage = {
     next_cursor: string | null;
 };
 
-export type TableCellProps = {
+export type TabProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
     /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Disabled
+     */
+    disabled?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Eventkey
+     */
+    eventKey: string;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Title
+     */
+    title?: string;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type TableCellProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -4235,9 +15873,81 @@ export type TableCellProps = {
      */
     colSpan?: number;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -4267,6 +15977,18 @@ export type TableCellProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -4274,6 +15996,50 @@ export type TableCellProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -4283,6 +16049,18 @@ export type TableCellProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -4290,6 +16068,14 @@ export type TableCellProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -4327,6 +16113,10 @@ export type TableCellProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -4346,9 +16136,17 @@ export type TableCellProps = {
 
 export type TableHeaderProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -4390,9 +16188,81 @@ export type TableHeaderProps = {
      */
     colSpan?: number;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -4422,6 +16292,18 @@ export type TableHeaderProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -4429,6 +16311,50 @@ export type TableHeaderProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -4438,6 +16364,18 @@ export type TableHeaderProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -4445,6 +16383,14 @@ export type TableHeaderProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -4486,6 +16432,10 @@ export type TableHeaderProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -4505,9 +16455,17 @@ export type TableHeaderProps = {
 
 export type TableProps = {
     /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
      * Alignment
      */
     alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
     /**
      * Background
      */
@@ -4561,9 +16519,81 @@ export type TableProps = {
      */
     compact?: boolean | null;
     /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
      * Displayheading
      */
     displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
     /**
      * Fontsize
      */
@@ -4597,6 +16627,18 @@ export type TableProps = {
      */
     marginEnd?: number | string | null;
     /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
      * Marginstart
      */
     marginStart?: number | string | null;
@@ -4604,6 +16646,50 @@ export type TableProps = {
      * Margintop
      */
     marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
     /**
      * Paddingbottom
      */
@@ -4613,6 +16699,18 @@ export type TableProps = {
      */
     paddingEnd?: number | string | null;
     /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
      * Paddingstart
      */
     paddingStart?: number | string | null;
@@ -4620,6 +16718,14 @@ export type TableProps = {
      * Paddingtop
      */
     paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
     /**
      * Parentid
      */
@@ -4669,6 +16775,10 @@ export type TableProps = {
         | 'white'
         | null;
     /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
      * Texttransform
      */
     textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
@@ -4689,6 +16799,1310 @@ export type TableProps = {
         | 'light'
         | 'dark'
         | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type TabsProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Defaultactivekey
+     */
+    defaultActiveKey?: string;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Fill
+     */
+    fill?: boolean;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Justify
+     */
+    justify?: boolean;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Variant
+     */
+    variant?: 'tabs' | 'pills' | 'underline';
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type ToastProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Autohide
+     */
+    autohide?: boolean;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Defaultopen
+     */
+    defaultOpen?: boolean;
+    /**
+     * Delay
+     */
+    delay?: number;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Title
+     */
+    title?: string;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type TooltipProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Placement
+     */
+    placement?: 'top' | 'bottom' | 'start' | 'end';
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Text
+     */
+    text?: string;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+export type VideoProps = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+    /**
+     * Autoplay
+     */
+    autoPlay?: boolean;
+    /**
+     * Background
+     */
+    background?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'transparent'
+        | null;
+    /**
+     * Border
+     */
+    border?: 'all' | 'top' | 'bottom' | 'start' | 'end' | 'none' | null;
+    /**
+     * Bordercolor
+     */
+    borderColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | null;
+    /**
+     * Borderwidth
+     */
+    borderWidth?: number | null;
+    /**
+     * Captionslabel
+     */
+    captionsLabel?: string;
+    /**
+     * Captionslanguage
+     */
+    captionsLanguage?: string;
+    /**
+     * Captionssrc
+     */
+    captionsSrc?: string;
+    /**
+     * Controls
+     */
+    controls?: boolean;
+    /**
+     * Display
+     */
+    display?: 'none' | 'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | null;
+    /**
+     * Displayheading
+     */
+    displayHeading?: number | null;
+    /**
+     * Displaylg
+     */
+    displayLg?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaymd
+     */
+    displayMd?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displaysm
+     */
+    displaySm?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxl
+     */
+    displayXl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Displayxxl
+     */
+    displayXxl?:
+        | 'none'
+        | 'block'
+        | 'inline'
+        | 'inline-block'
+        | 'flex'
+        | 'inline-flex'
+        | 'grid'
+        | null;
+    /**
+     * Flexgrow
+     */
+    flexGrow?: boolean | null;
+    /**
+     * Flexshrink
+     */
+    flexShrink?: boolean | null;
+    /**
+     * Fontsize
+     */
+    fontSize?: number | null;
+    /**
+     * Fontweight
+     */
+    fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
+    /**
+     * Heightvalue
+     */
+    heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Lineheight
+     */
+    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    /**
+     * Loop
+     */
+    loop?: boolean;
+    /**
+     * Marginbottom
+     */
+    marginBottom?: number | string | null;
+    /**
+     * Marginend
+     */
+    marginEnd?: number | string | null;
+    /**
+     * Marginlg
+     */
+    marginLg?: string | null;
+    /**
+     * Marginmd
+     */
+    marginMd?: string | null;
+    /**
+     * Marginsm
+     */
+    marginSm?: string | null;
+    /**
+     * Marginstart
+     */
+    marginStart?: number | string | null;
+    /**
+     * Margintop
+     */
+    marginTop?: number | string | null;
+    /**
+     * Marginxl
+     */
+    marginXl?: string | null;
+    /**
+     * Marginxxl
+     */
+    marginXxl?: string | null;
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+    /**
+     * Muted
+     */
+    muted?: boolean;
+    /**
+     * Objectposition
+     */
+    objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+    /**
+     * Opacity
+     */
+    opacity?: number | null;
+    /**
+     * Overflow
+     */
+    overflow?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowx
+     */
+    overflowX?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Overflowy
+     */
+    overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
+    /**
+     * Paddingbottom
+     */
+    paddingBottom?: number | string | null;
+    /**
+     * Paddingend
+     */
+    paddingEnd?: number | string | null;
+    /**
+     * Paddinglg
+     */
+    paddingLg?: string | null;
+    /**
+     * Paddingmd
+     */
+    paddingMd?: string | null;
+    /**
+     * Paddingsm
+     */
+    paddingSm?: string | null;
+    /**
+     * Paddingstart
+     */
+    paddingStart?: number | string | null;
+    /**
+     * Paddingtop
+     */
+    paddingTop?: number | string | null;
+    /**
+     * Paddingxl
+     */
+    paddingXl?: string | null;
+    /**
+     * Paddingxxl
+     */
+    paddingXxl?: string | null;
+    /**
+     * Parentid
+     */
+    parentId?: string | null;
+    /**
+     * Poster
+     */
+    poster?: string;
+    /**
+     * Rounded
+     */
+    rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+    /**
+     * Shadow
+     */
+    shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+    /**
+     * Spacing
+     */
+    spacing?: 'compact' | 'normal' | 'relaxed' | null;
+    /**
+     * Src
+     */
+    src?: string;
+    /**
+     * Textcolor
+     */
+    textColor?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'danger'
+        | 'warning'
+        | 'info'
+        | 'light'
+        | 'dark'
+        | 'body'
+        | 'muted'
+        | 'white'
+        | null;
+    /**
+     * Textdecoration
+     */
+    textDecoration?: 'none' | 'underline' | 'line-through' | null;
+    /**
+     * Texttransform
+     */
+    textTransform?: 'lowercase' | 'uppercase' | 'capitalize' | null;
+    /**
+     * Textwrap
+     */
+    textWrap?: 'wrap' | 'nowrap' | 'break' | null;
     /**
      * Verticalalign
      */

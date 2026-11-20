@@ -1,3 +1,6 @@
+import { SlideInteractionProvider } from './SlideInteractions';
+import { rowLayoutClassName, rowLayoutStyle, columnLayoutStyle, responsiveContainerClassName } from './responsiveLayout';
+import { LayoutPropertyFields } from './LayoutPropertyFields';
 import { slideAppearance, spacingStyles, headingAppearance } from './slideAppearance';
 import { InteractiveSlideCanvas } from './PuckCanvasAdapter';
 import type {
@@ -58,7 +61,6 @@ import {
     useId,
     useRef,
     useMemo,
-    type CSSProperties,
     type KeyboardEvent,
     type ReactNode,
 } from 'react';
@@ -179,7 +181,7 @@ function SlideRoot({
     return (
         <Container
             fluid={container?.fluid ?? true}
-            className={`p-${container?.padding ?? 3} bg-${container?.background ?? 'transparent'} lesson-slide-container`}
+            className={`p-${container?.padding ?? 3} bg-${container?.background ?? 'transparent'} lesson-slide-container ${responsiveContainerClassName(container?.fluid ?? true)}`}
         >
             <div
                 className={`simulator-placement-${layout.position} simulator-size-${layout.size}${layout.visible ? '' : ' simulator-omitted'}`}
@@ -206,24 +208,6 @@ const renderInteractiveSlideRoot: RootRenderer = (props) => (
     </SlideRoot>
 );
 
-function columnAppearance(props: Partial<Components['Column']>): string {
-    return [slideAppearance(props), props.smallWidth != null ? `col-sm-${props.smallWidth}` : '',
-        props.largeWidth != null ? `col-lg-${props.largeWidth}` : '',
-        props.extraLargeWidth != null ? `col-xl-${props.extraLargeWidth}` : '', props.offset != null ? `offset-md-${props.offset}` : '',
-        props.order != null ? `order-md-${props.order}` : ''].filter(Boolean).join(' ');
-}
-function columnStyle(props: Partial<Components['Column']>): CSSProperties & Record<`--lesson-${string}`, string | number | undefined> {
-    return {
-        ...spacingStyles(props),
-        '--lesson-mobile-width': props.mobileWidth,
-        '--lesson-width-sm': props.smallWidth ?? props.mobileWidth,
-        '--lesson-width-md': props.mediumWidth ?? props.width,
-        '--lesson-width-lg': props.largeWidth ?? props.mediumWidth ?? props.width,
-        '--lesson-width-xl': props.extraLargeWidth ?? props.largeWidth ?? props.mediumWidth ?? props.width,
-        '--lesson-column-offset': props.offset ?? 0,
-        '--lesson-column-order': props.order ?? 0,
-    };
-}
 const SPACING_CLASSES = { compact: 'mb-2', normal: 'mb-3', relaxed: 'mb-4' } as const;
 function textAppearance(props: Pick<Components['Paragraph'], 'alignment' | 'spacing'> & Partial<import('./contracts/types.gen').BootstrapProps>): string {
     return [
@@ -263,6 +247,7 @@ function TimedCallout({
             data-selected={editing && id === selectedId ? true : undefined}
             data-narration-segment="timed"
             data-narration-id={id}
+            aria-label={appearance.ariaLabel ?? undefined}
             style={spacingStyles(appearance)}
             className={`${variant ? `alert alert-${variant}` : 'slide-callout'} ${textAppearance({ alignment, spacing })} ${slideAppearance(appearance)}`}
             hidden={
@@ -348,6 +333,35 @@ function configAt(
             render: interactive ? renderInteractiveSlideRoot : renderSlideRoot,
         },
         components: {
+            Group: { inline: true, render: BootstrapCanvasBlock },
+            Ratio: { inline: true, render: BootstrapCanvasBlock },
+            Accordion: { inline: true, render: BootstrapCanvasBlock },
+            AccordionItem: { inline: true, render: BootstrapCanvasBlock },
+            Tabs: { inline: true, render: BootstrapCanvasBlock },
+            Tab: { inline: true, render: BootstrapCanvasBlock },
+            Button: { inline: true, render: BootstrapCanvasBlock },
+            ButtonGroup: { inline: true, render: BootstrapCanvasBlock },
+            Reveal: { inline: true, render: BootstrapCanvasBlock },
+            Tooltip: { inline: true, render: BootstrapCanvasBlock },
+            Popover: { inline: true, render: BootstrapCanvasBlock },
+            Carousel: { inline: true, render: BootstrapCanvasBlock },
+            CarouselItem: { inline: true, render: BootstrapCanvasBlock },
+            Progress: { inline: true, render: BootstrapCanvasBlock },
+            Modal: { inline: true, render: BootstrapCanvasBlock },
+            Offcanvas: { inline: true, render: BootstrapCanvasBlock },
+            Dropdown: { inline: true, render: BootstrapCanvasBlock },
+            DropdownItem: { inline: true, render: BootstrapCanvasBlock },
+            Toast: { inline: true, render: BootstrapCanvasBlock },
+            PracticeInput: { inline: true, render: BootstrapCanvasBlock },
+            PracticeSelect: { inline: true, render: BootstrapCanvasBlock },
+            PracticeCheck: { inline: true, render: BootstrapCanvasBlock },
+            PracticeRange: { inline: true, render: BootstrapCanvasBlock },
+            Breadcrumb: { inline: true, render: BootstrapCanvasBlock },
+            BreadcrumbItem: { inline: true, render: BootstrapCanvasBlock },
+            Video: { inline: true, render: BootstrapCanvasBlock },
+            Audio: { inline: true, render: BootstrapCanvasBlock },
+            Embed: { inline: true, render: BootstrapCanvasBlock },
+
             Stack: { inline: true, render: BootstrapCanvasBlock },
             Divider: { inline: true, render: BootstrapCanvasBlock },
             Alert: { inline: true, render: BootstrapCanvasBlock },
@@ -393,6 +407,7 @@ function configAt(
                         <div
                             ref={puck.dragRef}
                             className="lesson-layout-row"
+                            aria-label={appearance.ariaLabel ?? undefined}
                             data-block-id={id}
                             data-selected={editing && id === selectedId ? true : undefined}
                         >
@@ -400,8 +415,8 @@ function configAt(
                                 zone="children"
                                 as={Row}
                                 allow={['Column']}
-                                style={spacingStyles(appearance)}
-                                className={`g-${gap} ${appearance.horizontalGap != null ? `gx-${appearance.horizontalGap}` : ''} ${appearance.verticalGap != null ? `gy-${appearance.verticalGap}` : ''} ${appearance.justify ? `justify-content-${appearance.justify}` : ''} align-items-${alignment} ${slideAppearance(appearance)}`}
+                                style={{ ...spacingStyles(appearance), ...rowLayoutStyle({ ...appearance, gap, alignment }) }}
+                                className={`${rowLayoutClassName({ ...appearance, alignment })} ${slideAppearance(appearance)}`}
                             />
                         </div>
                     ) : (
@@ -418,8 +433,9 @@ function configAt(
                             ref={puck.dragRef}
                             data-block-id={id}
                             data-selected={editing && id === selectedId ? true : undefined}
-                            className={`lesson-layout-column col-${mobileWidth} col-md-${appearance.mediumWidth ?? width} ${columnAppearance(appearance)}`}
-                            style={columnStyle({ ...appearance, mobileWidth, width })}
+                            aria-label={appearance.ariaLabel ?? undefined}
+                            className={`lesson-layout-column ${slideAppearance(appearance)}`}
+                            style={{ ...spacingStyles(appearance), ...columnLayoutStyle({ ...appearance, mobileWidth, width }) }}
                         >
                             <puck.renderDropZone
                                 zone="children"
@@ -441,6 +457,7 @@ function configAt(
                         data-block-id={id}
                         data-selected={editing && id === selectedId ? true : undefined}
                         data-narration-segment="intro"
+                        aria-label={appearance.ariaLabel ?? undefined}
                         style={spacingStyles(appearance)}
                         className={`${textAppearance({ alignment, spacing })} ${slideAppearance(appearance)}`}
                     >
@@ -464,6 +481,7 @@ function configAt(
                     <div
                         data-block-id={id}
                         data-selected={editing && id === selectedId ? true : undefined}
+                        aria-label={appearance.ariaLabel ?? undefined}
                         style={spacingStyles(appearance)}
                         className={`slide-paragraph ${textAppearance({ alignment, spacing })} ${slideAppearance(appearance)}`}
                         data-authoring-text-boundary={editing ? true : undefined}
@@ -557,8 +575,9 @@ function ReadOnlyBlock({ block }: Readonly<{ block: SlideBlock }>) {
             return (
                 <Row
                     data-block-id={block.props.id}
-                    style={spacingStyles(block.props)}
-                    className={`g-${block.props.gap} ${block.props.horizontalGap != null ? `gx-${block.props.horizontalGap}` : ''} ${block.props.verticalGap != null ? `gy-${block.props.verticalGap}` : ''} ${block.props.justify ? `justify-content-${block.props.justify}` : ''} align-items-${block.props.alignment} ${slideAppearance(block.props)}`}
+                    aria-label={block.props.ariaLabel ?? undefined}
+                    style={{ ...spacingStyles(block.props), ...rowLayoutStyle(block.props) }}
+                    className={`${rowLayoutClassName(block.props)} ${slideAppearance(block.props)}`}
                 >
                     {children}
                 </Row>
@@ -567,8 +586,9 @@ function ReadOnlyBlock({ block }: Readonly<{ block: SlideBlock }>) {
             return (
                 <Col
                     data-block-id={block.props.id}
-                    className={`lesson-layout-column col-${block.props.mobileWidth} col-md-${block.props.mediumWidth ?? block.props.width} ${columnAppearance(block.props)}`}
-                    style={columnStyle(block.props)}
+                    aria-label={block.props.ariaLabel ?? undefined}
+                    className={`lesson-layout-column ${slideAppearance(block.props)}`}
+                    style={{ ...spacingStyles(block.props), ...columnLayoutStyle(block.props) }}
                 >
                     {children}
                 </Col>
@@ -578,6 +598,7 @@ function ReadOnlyBlock({ block }: Readonly<{ block: SlideBlock }>) {
                 <div
                     data-block-id={block.props.id}
                     data-narration-segment="intro"
+                    aria-label={block.props.ariaLabel ?? undefined}
                     style={spacingStyles(block.props)}
                     className={textAppearance(block.props)}
                 >
@@ -591,6 +612,7 @@ function ReadOnlyBlock({ block }: Readonly<{ block: SlideBlock }>) {
                 <div
                     data-block-id={block.props.id}
                     data-narration-segment="intro"
+                    aria-label={block.props.ariaLabel ?? undefined}
                     style={spacingStyles(block.props)}
                     className={`slide-paragraph ${textAppearance(block.props)}`}
                 >
@@ -620,10 +642,15 @@ export function LessonSlidePreview({
     data,
     timeMs = 0,
     simulator,
-}: Readonly<{ data: PuckSlideData; timeMs?: number; simulator?: ReactNode }>) {
+    resetKey,
+    playbackActive,
+    onNavigate,
+    canNavigate,
+}: Readonly<{ data: PuckSlideData; timeMs?: number; simulator?: ReactNode; resetKey?: string | number; playbackActive?: boolean; onNavigate?: (direction: 'next' | 'previous') => void; canNavigate?: { next: boolean; previous: boolean } }>) {
     return (
         <SimulatorLayout.Provider value={simulatorSettings(data)}>
             <SimulatorSlot.Provider value={simulator}>
+                <SlideInteractionProvider playbackActive={playbackActive} resetKey={resetKey} blocks={data.content} onNavigate={onNavigate} canNavigate={canNavigate}>
                 <LayoutData.Provider value={{ data, timeMs, editing: false }}>
                     <SlideRoot id="root" container={data.root.props?.container}>
                         {data.content
@@ -633,6 +660,7 @@ export function LessonSlidePreview({
                             ))}
                     </SlideRoot>
                 </LayoutData.Provider>
+                </SlideInteractionProvider>
             </SimulatorSlot.Provider>
         </SimulatorLayout.Provider>
     );
@@ -662,7 +690,15 @@ export function PuckSlideEditor({
     simulatorEventsRef,
     simulatorSource,
     timelineOverlay,
+    interactionResetKey,
+    playbackActive,
+    onNavigate,
+    canNavigate,
 }: Readonly<{
+    interactionResetKey?: string | number;
+    playbackActive?: boolean;
+    onNavigate?: (direction: 'next' | 'previous') => void;
+    canNavigate?: { next: boolean; previous: boolean };
     properties?: ReactNode;
     jsonEditor?: ReactNode;
     addOpen: boolean;
@@ -713,7 +749,7 @@ export function PuckSlideEditor({
                     timelineOverlay={timelineOverlay}
                     editing={editing}
                 >
-                    <LessonSlidePreview data={data} timeMs={timeMs} simulator={simulator} />
+                    <LessonSlidePreview data={data} timeMs={timeMs} simulator={simulator} resetKey={interactionResetKey} playbackActive={playbackActive} onNavigate={onNavigate} canNavigate={canNavigate} />
                 </SlideAuthoringEditor>
             </SimulatorSlot.Provider>
         </SimulatorLayout.Provider>
@@ -954,7 +990,15 @@ function SlideAuthoringEditor({
                 )
             ];
         onChange(
-            { ...data, content: data.content.filter((block) => !removed.has(block.props.id)) },
+            { ...data, content: data.content.filter((block) => !removed.has(block.props.id)).map((block) => {
+                if ((block.type === 'Button' || block.type === 'DropdownItem') && block.props.targetId && removed.has(block.props.targetId)) {
+                    return {...block, props: {...block.props, action: 'none' as const, targetId: undefined, targetKey: undefined}};
+                }
+                if ((block.type === 'Accordion' || block.type === 'Tabs' || block.type === 'Carousel') && block.props.defaultActiveKey && !data.content.some((child) => !removed.has(child.props.id) && parentId(child) === block.props.id && 'eventKey' in child.props && child.props.eventKey === block.props.defaultActiveKey)) {
+                    return {...block, props: {...block.props, defaultActiveKey: ''}};
+                }
+                return block;
+            }) },
             'Component deleted'
         );
         focusBlock(next?.props.id ?? '');
@@ -1076,7 +1120,7 @@ function SlideAuthoringEditor({
         selectionPath.unshift(container);
         containerId = parentId(container);
     }
-    const updateSelectedProperty = (name: string, value: string | number | null) => {
+    const updateSelectedProperty = (name: string, value: BootstrapPropertyValue) => {
         const result = zPuckSlideContentInput.safeParse({
             ...data,
             content: data.content.map((block) =>
@@ -1156,7 +1200,23 @@ function SlideAuthoringEditor({
             additions.push(item);
             return item;
         };
-        if (type === 'Table') {
+        if (['Accordion', 'Tabs', 'Carousel'].includes(type)) {
+            const kind = type === 'Accordion' ? 'AccordionItem' : type === 'Tabs' ? 'Tab' : 'CarouselItem';
+            for (let position = 0; position < 2; position += 1) {
+                const item = child(kind, block);
+                if ('eventKey' in item.props) item.props.eventKey = item.props.id;
+                child('Text', item);
+            }
+        } else if (type === 'ButtonGroup') {
+            child('Button', block);
+            child('Button', block);
+        } else if (type === 'Dropdown') {
+            child('DropdownItem', block);
+        } else if (type === 'Breadcrumb') {
+            child('BreadcrumbItem', block);
+        } else if (type === 'Ratio') {
+            additions.push({type: 'Image', props: {...IMAGE_DEFAULT_PROPS, id: authoringUuid(), parentId: block.props.id}});
+        } else if (type === 'Table') {
             const head = child('TableHead', block);
             const headRow = child('TableRow', head);
             child('Text', child('TableHeader', headRow));
@@ -1182,6 +1242,7 @@ function SlideAuthoringEditor({
             child('Text', block);
         } else if (
             [
+                'Group', 'Reveal', 'Modal', 'Offcanvas', 'Tooltip', 'Popover', 'Toast', 'AccordionItem', 'Tab', 'CarouselItem',
                 'Stack', 'Alert', 'ContentListItem', 'DescriptionTerm', 'DescriptionDetails',
                 'Container',
                 'Blockquote',
@@ -1525,7 +1586,7 @@ function SlideAuthoringEditor({
                                         </span>
                                         {'text' in block.props && (
                                             <small className="d-block text-truncate text-muted">
-                                                {blockText(block.props.text)}
+                                                {blockText(block.props.text ?? '')}
                                             </small>
                                         )}
                                     </button>
@@ -1671,14 +1732,18 @@ function SlideAuthoringEditor({
                                                 })
                                             }
                                         />
-                                        <Form.Check
-                                            id={`${tabId}-slide-fluid`}
-                                            label="Full-width slide container"
-                                            checked={data.root.props?.container?.fluid ?? true}
-                                            onChange={(event) =>
-                                                updateContainer({ fluid: event.target.checked })
-                                            }
-                                        />
+                                        <Form.Label>
+                                            Slide container
+                                            <Form.Select aria-label="Slide container" value={String(data.root.props?.container?.fluid ?? true)} onChange={(event) => {
+                                                const value = event.target.value;
+                                                if (value === 'true' || value === 'false') updateContainer({fluid: value === 'true'});
+                                                else if (value === 'sm' || value === 'md' || value === 'lg' || value === 'xl' || value === 'xxl') updateContainer({fluid: value});
+                                            }}>
+                                                <option value="true">Full width</option>
+                                                <option value="false">Responsive fixed width</option>
+                                                {['sm','md','lg','xl','xxl'].map((value) => <option key={value} value={value}>Full width below {value}</option>)}
+                                            </Form.Select>
+                                        </Form.Label>
                                         <Form.Label>
                                             Slide padding
                                             <Form.Select
@@ -1762,6 +1827,7 @@ function SlideAuthoringEditor({
                                     </summary>
                                     <div className="editor-panel-fields">
                                         <BootstrapProperties
+                                            blocks={data.content}
                                             block={selected}
                                             onChange={updateBootstrapProperties}
                                         />
@@ -1799,50 +1865,9 @@ function SlideAuthoringEditor({
                                             data={data}
                                             onChange={onChange}
                                         />
-                                        {(selected.type === 'Row' || selected.type === 'Column') &&
-                                            Object.entries(
-                                                selected.type === 'Row' ? rowFields : columnFields
-                                            ).map(([name, field]) =>
-                                                name !== 'alignment' ? (
-                                                    <AuthoringNumberField
-                                                        key={name}
-                                                        path={[
-                                                            'content',
-                                                            slideId,
-                                                            'content',
-                                                            data.content.indexOf(selected),
-                                                            'props',
-                                                            name,
-                                                        ]}
-                                                        label={field.label ?? name}
-                                                        value={
-                                                            selected.type === 'Row'
-                                                                ? selected.props.gap
-                                                                : name === 'width'
-                                                                  ? selected.props.width
-                                                                  : selected.props.mobileWidth
-                                                        }
-                                                        min={selected.type === 'Row' ? 0 : 1}
-                                                        max={selected.type === 'Row' ? 5 : 12}
-                                                        onChange={(value) =>
-                                                            updateSelectedProperty(name, value)
-                                                        }
-                                                    />
-                                                ) : (
-                                                    <PuckPropertyField
-                                                        key={name}
-                                                        field={field}
-                                                        value={
-                                                            selected.type === 'Row'
-                                                                ? selected.props.alignment
-                                                                : ''
-                                                        }
-                                                        onChange={(value: string | number) =>
-                                                            updateSelectedProperty(name, value)
-                                                        }
-                                                    />
-                                                )
-                                            )}
+                                        {(selected.type === 'Row' || selected.type === 'Column') && (
+                                            <LayoutPropertyFields block={selected} onChange={updateSelectedProperty} />
+                                        )}
 
                                         {selected.type !== 'Row' &&
                                             selected.type !== 'Column' &&
@@ -2220,6 +2245,7 @@ function SlideAuthoringEditor({
                                             <LayoutData.Provider
                                                 value={{ data, timeMs: 0, editing: true }}
                                             >
+                                                <SlideInteractionProvider authoring blocks={data.content}>
                                                 <InteractiveSlideCanvas
                                                     config={canvasConfig}
                                                     data={data}
@@ -2227,6 +2253,7 @@ function SlideAuthoringEditor({
                                                     onSelect={selectBlock}
                                                     onChange={onChange}
                                                 />
+                                                </SlideInteractionProvider>
                                             </LayoutData.Provider>
                                         </CanvasToolsContext.Provider>
                                     </CanvasInlineContext.Provider>

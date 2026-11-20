@@ -9,7 +9,7 @@ import {
 } from '@signalsafe/lesson-editor-react/bootstrapRegistry';
 import type { PuckSlideContentInput } from '@signalsafe/lesson-editor-react/contracts/types.gen';
 import { LessonDocumentEditor } from '@signalsafe/lesson-editor-react/LessonDocumentEditor';
-import { createSlideDocument, slideDocumentSchema } from '@signalsafe/lesson-editor-react/slideDocument';
+import { createSlideDocument, slideDocumentSchema, validateSlideContent } from '@signalsafe/lesson-editor-react/slideDocument';
 vi.hoisted(() => {
     vi.stubGlobal(
         'ResizeObserver',
@@ -97,7 +97,7 @@ it('inserts a Bootstrap card with its default nested content', async () => {
     expect(screen.getByRole('group', { name: 'Slide canvas' }).querySelector('.card .card-title')).not.toBeNull();
 });
 
-it('previews every Bootstrap and legacy family with native table/list structure and semantic headings', () => {
+it('previews every Bootstrap and legacy family with native table/list structure and semantic headings', async () => {
     const errors = vi.spyOn(console, 'error');
     const data: PuckSlideContentInput = {
         root: {
@@ -155,6 +155,55 @@ it('previews every Bootstrap and legacy family with native table/list structure 
     add('Text', add('CardFooter', card));
     add('CardImage', card);
     add('Text', add('CardImageOverlay', card));
+    add('Group', container);
+    add('Ratio', container);
+    const accordion = add('Accordion', container);
+    add('Text', add('AccordionItem', accordion));
+    const tabs = add('Tabs', container);
+    add('Text', add('Tab', tabs));
+    add('Button', add('ButtonGroup', container));
+    const reveal = add('Reveal', container);
+    add('Tooltip', container);
+    add('Popover', container);
+    add('Text', add('CarouselItem', add('Carousel', container)));
+    add('Progress', container);
+    const modal = add('Modal', container);
+    const offcanvas = add('Offcanvas', container);
+    const dropdown = add('Dropdown', container);
+    add('DropdownItem', dropdown);
+    add('Toast', container);
+    add('PracticeInput', container);
+    add('PracticeSelect', container);
+    add('PracticeCheck', container);
+    add('PracticeRange', container);
+    add('BreadcrumbItem', add('Breadcrumb', container));
+    add('Video', container);
+    add('Audio', container);
+    add('Embed', container);
+    for (const block of data.content) {
+        if (block.type === 'Reveal') block.props.defaultOpen = true;
+        if (block.type === 'Carousel') block.props.fade = true;
+        if (block.type === 'Modal') block.props.title = 'Example modal';
+        if (block.type === 'Offcanvas') block.props.title = 'Example drawer';
+        if (block.type === 'PracticeInput') block.props.label = 'Practice answer';
+        if (block.type === 'PracticeSelect') block.props.label = 'Practice choice';
+        if (block.type === 'PracticeCheck') block.props.label = 'Practice confirmation';
+        if (block.type === 'PracticeRange') block.props.label = 'Practice confidence';
+        if (block.type === 'Embed') block.props.title = 'Embedded example';
+    }
+    const modalTrigger = createBootstrapBlock('Button', `preview-${++next}`, container);
+    if (modalTrigger.type === 'Button') {
+        modalTrigger.props.text = 'Open example modal';
+        modalTrigger.props.action = 'show';
+        modalTrigger.props.targetId = modal;
+    }
+    const drawerTrigger = createBootstrapBlock('Button', `preview-${++next}`, container);
+    if (drawerTrigger.type === 'Button') {
+        drawerTrigger.props.text = 'Open example drawer';
+        drawerTrigger.props.action = 'show';
+        drawerTrigger.props.targetId = offcanvas;
+    }
+    data.content.push(modalTrigger, drawerTrigger);
     data.content.push(
         {
             type: 'Heading',
@@ -172,7 +221,7 @@ it('previews every Bootstrap and legacy family with native table/list structure 
         },
         {
             type: 'Image',
-            props: { id: 'legacy-image', src: '/lesson.png', alt: 'Legacy illustration' },
+            props: { id: 'legacy-image', src: '/lesson.png', alt: 'Legacy illustration', caption: '', size: 'full', alignment: 'center' },
         },
         { type: 'Row', props: { id: 'legacy-row', gap: 3, alignment: 'start' } },
         {
@@ -184,9 +233,9 @@ it('previews every Bootstrap and legacy family with native table/list structure 
             props: { id: 'legacy-nested', parentId: 'legacy-column', text: 'Legacy nested column' },
         }
     );
-    expect(new Set(data.content.map((block) => block.type)).size).toBe(
-        BOOTSTRAP_BLOCK_TYPES.length + 6
-    );
+    expect(new Set(data.content.filter(block => block.type !== 'Heading' && block.type !== 'Paragraph' && block.type !== 'Callout' && block.type !== 'Image' && block.type !== 'Row' && block.type !== 'Column').map(block => block.type))).toEqual(new Set(BOOTSTRAP_BLOCK_TYPES));
+    const validation = validateSlideContent(data);
+    if (!validation.success) throw new Error(JSON.stringify(validation.error.issues));
     const view = render(<LessonSlidePreview data={data} timeMs={1000} simulator={null} />);
     const renderedTable = view.container.querySelector('table');
     expect(renderedTable).not.toBeNull();
@@ -212,6 +261,35 @@ it('previews every Bootstrap and legacy family with native table/list structure 
     expect(screen.getByRole('heading', { level: 6, name: 'Card subtitle' })).toBeVisible();
     expect(screen.getByText('Legacy nested column')).toBeVisible();
     expect(view.container.querySelector('.card-group > .card > .card-body')).not.toBeNull();
+    expect(view.container.querySelector('.accordion .accordion-item')).not.toBeNull();
+    expect(screen.getByRole('tablist')).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel')).toBeInTheDocument();
+    expect(view.container.querySelector('.carousel-fade .carousel-item.active')).not.toBeNull();
+    expect(view.container.querySelector('.ratio')).not.toBeNull();
+    expect(view.container.querySelector(`[data-block-id="${reveal}"]`)).toBeVisible();
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+    expect(screen.getByLabelText('Practice answer')).toBeInTheDocument();
+    expect(screen.getByLabelText('Practice choice')).toBeInTheDocument();
+    expect(screen.getByLabelText('Practice confirmation')).toBeInTheDocument();
+    expect(screen.getByLabelText('Practice confidence')).toBeInTheDocument();
+    expect(view.container.querySelector('video')).not.toBeNull();
+    expect(view.container.querySelector('audio')).not.toBeNull();
+    expect(screen.getByTitle('Embedded example')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Options' }));
+    expect(view.container.querySelector('.dropdown-menu.show')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Options' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open example modal' }));
+    const modalDialog = screen.getByRole('dialog', { name: 'Example modal' });
+    await waitFor(() => expect(modalDialog).toHaveClass('show'));
+    fireEvent.click(within(modalDialog).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(modalDialog).not.toBeInTheDocument());
+    await waitFor(() => expect(document.querySelector('.modal-backdrop')).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: 'Open example drawer' }));
+    const drawerDialog = screen.getByRole('dialog', { name: 'Example drawer' });
+    await waitFor(() => expect(drawerDialog).toHaveClass('show'));
+    fireEvent.click(within(drawerDialog).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(drawerDialog).not.toBeInTheDocument());
+    await waitFor(() => expect(document.querySelector('.offcanvas-backdrop')).toBeNull());
     expect(
         errors.mock.calls
             .flat()

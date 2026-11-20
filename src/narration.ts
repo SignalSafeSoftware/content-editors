@@ -19,7 +19,7 @@ export function slideNarration(slide: LessonSlide, puck?: PuckSlideData): Narrat
             text: orderedSlideBlocks(puck.content)
                 .flatMap((block) => {
                     if (block.type === 'Callout' || !('text' in block.props)) return [];
-                    const { text } = block.props;
+                    const text = block.props.text ?? '';
                     if (!('format' in block.props) || block.props.format !== 'html') return [text];
                     // Rich text is validated inline HTML; narrate its visible prose and decoded entities.
                     const document = new DOMParser().parseFromString(text, 'text/html');

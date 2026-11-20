@@ -429,12 +429,6 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
-@container (max-width: 600px) {
-    .lesson-slides .lesson-slide .row > [class*='col-'] {
-        flex: 0 0 auto;
-        width: calc(var(--lesson-mobile-width, 12) / 12 * 100%);
-    }
-}
 .lesson-slides {
     container-type: inline-size;
 }
@@ -1049,29 +1043,11 @@
     margin-inline-end: 0.5rem;
 }
 
-/* Preview breakpoints follow the slide container, including narrow editor canvases. */
-.lesson-slides .lesson-layout-column {
-    flex: 0 0 auto;
-    width: calc(var(--lesson-mobile-width, 12) / 12 * 100%);
-}
-@container (min-width: 576px) {
-    .lesson-slides .lesson-layout-column { width: calc(var(--lesson-width-sm, 12) / 12 * 100%); }
-}
-@container (min-width: 768px) {
-    .lesson-slides .lesson-layout-column {
-        width: calc(var(--lesson-width-md, 12) / 12 * 100%);
-        margin-inline-start: calc(var(--lesson-column-offset, 0) / 12 * 100%);
-        order: var(--lesson-column-order, 0);
-    }
-}
-@container (min-width: 992px) {
-    .lesson-slides .lesson-layout-column { width: calc(var(--lesson-width-lg, 12) / 12 * 100%); }
-}
-@container (min-width: 1200px) {
-    .lesson-slides .lesson-layout-column { width: calc(var(--lesson-width-xl, 12) / 12 * 100%); }
-}
-
-
+/* A named query prevents nested device containers and viewport media rules from
+   changing slide layouts. All authored responsive utilities follow this width. */
+.lesson-slides .lesson-slide { container-name: lesson-slide; }
+.lesson-slides .lesson-layout-column { min-width: 0; max-width: 100%; }
+.lesson-slides .lesson-responsive-container { width: 100%; margin-inline: auto; }
 /* Exact spacing lengths override Bootstrap spacing utility defaults on this block. */
 .lesson-slides .lesson-custom-mt { margin-top: var(--lesson-marginTop) !important; }
 .lesson-slides .lesson-custom-mb { margin-bottom: var(--lesson-marginBottom) !important; }
@@ -1090,4 +1066,272 @@
 /* Nested authoring slots follow content instead of each filling the slide height. */
 .lesson-slides .slide-editor-canvas [data-puck-dropzone] {
     height: auto;
+}
+
+.lesson-slides .lesson-layout-column {
+    flex: var(--lesson-row-child-flex-xs, var(--lesson-column-flex-xs, 0 0 auto));
+    width: var(--lesson-row-child-width-xs, var(--lesson-column-width-xs, 100%));
+    margin-inline-start: var(--lesson-column-offset-xs, 0);
+    order: var(--lesson-column-order-xs, 0);
+}
+.lesson-slides .lesson-responsive-row {
+    --bs-gutter-x: var(--lesson-row-gutter-x-xs, 1rem);
+    --bs-gutter-y: var(--lesson-row-gutter-y-xs, 1rem);
+}
+.lesson-slides .lesson-responsive-stack {
+    flex-direction: var(--lesson-stack-direction-xs, column);
+    gap: var(--lesson-stack-gap-xs, 0) !important;
+}
+
+@container lesson-slide (min-width: 576px) {
+.lesson-slides .lesson-layout-column {
+    flex: var(--lesson-row-child-flex-sm, var(--lesson-column-flex-sm, 0 0 auto));
+    width: var(--lesson-row-child-width-sm, var(--lesson-column-width-sm, 100%));
+    margin-inline-start: var(--lesson-column-offset-sm, 0);
+    order: var(--lesson-column-order-sm, 0);
+}
+.lesson-slides .lesson-responsive-row {
+    --bs-gutter-x: var(--lesson-row-gutter-x-sm, 1rem);
+    --bs-gutter-y: var(--lesson-row-gutter-y-sm, 1rem);
+}
+.lesson-slides .lesson-responsive-stack {
+    flex-direction: var(--lesson-stack-direction-sm, column);
+    gap: var(--lesson-stack-gap-sm, 0) !important;
+}
+}
+
+@container lesson-slide (min-width: 768px) {
+.lesson-slides .lesson-layout-column {
+    flex: var(--lesson-row-child-flex-md, var(--lesson-column-flex-md, 0 0 auto));
+    width: var(--lesson-row-child-width-md, var(--lesson-column-width-md, 100%));
+    margin-inline-start: var(--lesson-column-offset-md, 0);
+    order: var(--lesson-column-order-md, 0);
+}
+.lesson-slides .lesson-responsive-row {
+    --bs-gutter-x: var(--lesson-row-gutter-x-md, 1rem);
+    --bs-gutter-y: var(--lesson-row-gutter-y-md, 1rem);
+}
+.lesson-slides .lesson-responsive-stack {
+    flex-direction: var(--lesson-stack-direction-md, column);
+    gap: var(--lesson-stack-gap-md, 0) !important;
+}
+}
+
+@container lesson-slide (min-width: 992px) {
+.lesson-slides .lesson-layout-column {
+    flex: var(--lesson-row-child-flex-lg, var(--lesson-column-flex-lg, 0 0 auto));
+    width: var(--lesson-row-child-width-lg, var(--lesson-column-width-lg, 100%));
+    margin-inline-start: var(--lesson-column-offset-lg, 0);
+    order: var(--lesson-column-order-lg, 0);
+}
+.lesson-slides .lesson-responsive-row {
+    --bs-gutter-x: var(--lesson-row-gutter-x-lg, 1rem);
+    --bs-gutter-y: var(--lesson-row-gutter-y-lg, 1rem);
+}
+.lesson-slides .lesson-responsive-stack {
+    flex-direction: var(--lesson-stack-direction-lg, column);
+    gap: var(--lesson-stack-gap-lg, 0) !important;
+}
+}
+
+@container lesson-slide (min-width: 1200px) {
+.lesson-slides .lesson-layout-column {
+    flex: var(--lesson-row-child-flex-xl, var(--lesson-column-flex-xl, 0 0 auto));
+    width: var(--lesson-row-child-width-xl, var(--lesson-column-width-xl, 100%));
+    margin-inline-start: var(--lesson-column-offset-xl, 0);
+    order: var(--lesson-column-order-xl, 0);
+}
+.lesson-slides .lesson-responsive-row {
+    --bs-gutter-x: var(--lesson-row-gutter-x-xl, 1rem);
+    --bs-gutter-y: var(--lesson-row-gutter-y-xl, 1rem);
+}
+.lesson-slides .lesson-responsive-stack {
+    flex-direction: var(--lesson-stack-direction-xl, column);
+    gap: var(--lesson-stack-gap-xl, 0) !important;
+}
+}
+
+@container lesson-slide (min-width: 1400px) {
+.lesson-slides .lesson-layout-column {
+    flex: var(--lesson-row-child-flex-xxl, var(--lesson-column-flex-xxl, 0 0 auto));
+    width: var(--lesson-row-child-width-xxl, var(--lesson-column-width-xxl, 100%));
+    margin-inline-start: var(--lesson-column-offset-xxl, 0);
+    order: var(--lesson-column-order-xxl, 0);
+}
+.lesson-slides .lesson-responsive-row {
+    --bs-gutter-x: var(--lesson-row-gutter-x-xxl, 1rem);
+    --bs-gutter-y: var(--lesson-row-gutter-y-xxl, 1rem);
+}
+.lesson-slides .lesson-responsive-stack {
+    flex-direction: var(--lesson-stack-direction-xxl, column);
+    gap: var(--lesson-stack-gap-xxl, 0) !important;
+}
+}
+.lesson-slides .lesson-display-xs { display: var(--lesson-display-xs) !important; }
+@container lesson-slide (min-width: 576px) {
+.lesson-slides .lesson-display-sm { display: var(--lesson-display-sm) !important; }
+.lesson-slides .lesson-margin-sm {
+    margin-top: var(--lesson-margin-top-sm) !important;
+    margin-right: var(--lesson-margin-right-sm) !important;
+    margin-bottom: var(--lesson-margin-bottom-sm) !important;
+    margin-left: var(--lesson-margin-left-sm) !important;
+}
+.lesson-slides .lesson-padding-sm {
+    padding-top: var(--lesson-padding-top-sm) !important;
+    padding-right: var(--lesson-padding-right-sm) !important;
+    padding-bottom: var(--lesson-padding-bottom-sm) !important;
+    padding-left: var(--lesson-padding-left-sm) !important;
+}
+}
+@container lesson-slide (min-width: 768px) {
+.lesson-slides .lesson-display-md { display: var(--lesson-display-md) !important; }
+.lesson-slides .lesson-margin-md {
+    margin-top: var(--lesson-margin-top-md) !important;
+    margin-right: var(--lesson-margin-right-md) !important;
+    margin-bottom: var(--lesson-margin-bottom-md) !important;
+    margin-left: var(--lesson-margin-left-md) !important;
+}
+.lesson-slides .lesson-padding-md {
+    padding-top: var(--lesson-padding-top-md) !important;
+    padding-right: var(--lesson-padding-right-md) !important;
+    padding-bottom: var(--lesson-padding-bottom-md) !important;
+    padding-left: var(--lesson-padding-left-md) !important;
+}
+}
+@container lesson-slide (min-width: 992px) {
+.lesson-slides .lesson-display-lg { display: var(--lesson-display-lg) !important; }
+.lesson-slides .lesson-margin-lg {
+    margin-top: var(--lesson-margin-top-lg) !important;
+    margin-right: var(--lesson-margin-right-lg) !important;
+    margin-bottom: var(--lesson-margin-bottom-lg) !important;
+    margin-left: var(--lesson-margin-left-lg) !important;
+}
+.lesson-slides .lesson-padding-lg {
+    padding-top: var(--lesson-padding-top-lg) !important;
+    padding-right: var(--lesson-padding-right-lg) !important;
+    padding-bottom: var(--lesson-padding-bottom-lg) !important;
+    padding-left: var(--lesson-padding-left-lg) !important;
+}
+}
+@container lesson-slide (min-width: 1200px) {
+.lesson-slides .lesson-display-xl { display: var(--lesson-display-xl) !important; }
+.lesson-slides .lesson-margin-xl {
+    margin-top: var(--lesson-margin-top-xl) !important;
+    margin-right: var(--lesson-margin-right-xl) !important;
+    margin-bottom: var(--lesson-margin-bottom-xl) !important;
+    margin-left: var(--lesson-margin-left-xl) !important;
+}
+.lesson-slides .lesson-padding-xl {
+    padding-top: var(--lesson-padding-top-xl) !important;
+    padding-right: var(--lesson-padding-right-xl) !important;
+    padding-bottom: var(--lesson-padding-bottom-xl) !important;
+    padding-left: var(--lesson-padding-left-xl) !important;
+}
+}
+@container lesson-slide (min-width: 1400px) {
+.lesson-slides .lesson-display-xxl { display: var(--lesson-display-xxl) !important; }
+.lesson-slides .lesson-margin-xxl {
+    margin-top: var(--lesson-margin-top-xxl) !important;
+    margin-right: var(--lesson-margin-right-xxl) !important;
+    margin-bottom: var(--lesson-margin-bottom-xxl) !important;
+    margin-left: var(--lesson-margin-left-xxl) !important;
+}
+.lesson-slides .lesson-padding-xxl {
+    padding-top: var(--lesson-padding-top-xxl) !important;
+    padding-right: var(--lesson-padding-right-xxl) !important;
+    padding-bottom: var(--lesson-padding-bottom-xxl) !important;
+    padding-left: var(--lesson-padding-left-xxl) !important;
+}
+}
+
+.lesson-slides .lesson-responsive-container { max-width: none; }
+@container lesson-slide (min-width: 576px) {
+    .lesson-slides .lesson-responsive-container.lesson-container-fixed,
+    .lesson-slides .lesson-responsive-container.lesson-container-sm { max-width: 540px; }
+}
+@container lesson-slide (min-width: 768px) {
+    .lesson-slides .lesson-responsive-container.lesson-container-fixed,
+    .lesson-slides .lesson-responsive-container.lesson-container-sm,
+    .lesson-slides .lesson-responsive-container.lesson-container-md { max-width: 720px; }
+}
+@container lesson-slide (min-width: 992px) {
+    .lesson-slides .lesson-responsive-container.lesson-container-fixed,
+    .lesson-slides .lesson-responsive-container.lesson-container-sm,
+    .lesson-slides .lesson-responsive-container.lesson-container-md,
+    .lesson-slides .lesson-responsive-container.lesson-container-lg { max-width: 960px; }
+}
+@container lesson-slide (min-width: 1200px) {
+    .lesson-slides .lesson-responsive-container.lesson-container-fixed,
+    .lesson-slides .lesson-responsive-container.lesson-container-sm,
+    .lesson-slides .lesson-responsive-container.lesson-container-md,
+    .lesson-slides .lesson-responsive-container.lesson-container-lg,
+    .lesson-slides .lesson-responsive-container.lesson-container-xl { max-width: 1140px; }
+}
+@container lesson-slide (min-width: 1400px) {
+    .lesson-slides .lesson-responsive-container.lesson-container-fixed,
+    .lesson-slides .lesson-responsive-container.lesson-container-sm,
+    .lesson-slides .lesson-responsive-container.lesson-container-md,
+    .lesson-slides .lesson-responsive-container.lesson-container-lg,
+    .lesson-slides .lesson-responsive-container.lesson-container-xl,
+    .lesson-slides .lesson-responsive-container.lesson-container-xxl { max-width: 1320px; }
+}
+
+/* Hidden learner content stays reachable and editable on the authoring canvas.
+   Later authored breakpoints restore normal display and remove the ghost affordance. */
+.lesson-slides .slide-editor-canvas .lesson-display-xs {
+    display: var(--lesson-authoring-display-xs) !important;
+    outline: var(--lesson-authoring-outline-xs);
+    outline-offset: -1px;
+    background-image: var(--lesson-authoring-background-xs);
+}
+@container lesson-slide (min-width: 576px) {
+.lesson-slides .slide-editor-canvas .lesson-display-sm {
+    display: var(--lesson-authoring-display-sm) !important;
+    outline: var(--lesson-authoring-outline-sm);
+    outline-offset: -1px;
+    background-image: var(--lesson-authoring-background-sm);
+}
+}
+@container lesson-slide (min-width: 768px) {
+.lesson-slides .slide-editor-canvas .lesson-display-md {
+    display: var(--lesson-authoring-display-md) !important;
+    outline: var(--lesson-authoring-outline-md);
+    outline-offset: -1px;
+    background-image: var(--lesson-authoring-background-md);
+}
+}
+@container lesson-slide (min-width: 992px) {
+.lesson-slides .slide-editor-canvas .lesson-display-lg {
+    display: var(--lesson-authoring-display-lg) !important;
+    outline: var(--lesson-authoring-outline-lg);
+    outline-offset: -1px;
+    background-image: var(--lesson-authoring-background-lg);
+}
+}
+@container lesson-slide (min-width: 1200px) {
+.lesson-slides .slide-editor-canvas .lesson-display-xl {
+    display: var(--lesson-authoring-display-xl) !important;
+    outline: var(--lesson-authoring-outline-xl);
+    outline-offset: -1px;
+    background-image: var(--lesson-authoring-background-xl);
+}
+}
+@container lesson-slide (min-width: 1400px) {
+.lesson-slides .slide-editor-canvas .lesson-display-xxl {
+    display: var(--lesson-authoring-display-xxl) !important;
+    outline: var(--lesson-authoring-outline-xxl);
+    outline-offset: -1px;
+    background-image: var(--lesson-authoring-background-xxl);
+}
+}
+
+/* Compound gallery slides switch by identity; animate only the newly active item. */
+@keyframes lesson-carousel-enter {
+    from { opacity: 0; }
+}
+.lesson-slides .carousel-fade .carousel-item.active {
+    animation: lesson-carousel-enter 0.3s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+    .lesson-slides .carousel-fade .carousel-item.active { animation: none; }
 }

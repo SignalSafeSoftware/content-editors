@@ -3,13 +3,16 @@ import { lessonSimulatorPayload } from './LessonSimulatorLibrary';
 import { layoutParent, orderedSlideBlocks } from './layout';
 import { cursorTimingIssues } from './timelineCursor';
 import { authoringUuid } from './authoringUuid';
-import type {
-    PuckSlideContentInput,
-    LessonSlideDocumentInput,
-} from './contracts/types.gen';
+import { parseSpacing } from './spacingShorthand';
+import type { PuckSlideContentInput, LessonSlideDocumentInput } from './contracts/types.gen';
 import { zLessonSlideDocumentInput } from './contracts/zod.gen';
 import { validateDeviceJson } from '@signalsafe/simulator-core/validateDeviceJson';
 const requiredParents: Readonly<Record<string, readonly string[]>> = {
+    AccordionItem: ['Accordion'],
+    Tab: ['Tabs'],
+    CarouselItem: ['Carousel'],
+    DropdownItem: ['Dropdown'],
+    BreadcrumbItem: ['Breadcrumb'],
     ContentListItem: ['ContentList'],
     DescriptionTerm: ['DescriptionList'],
     DescriptionDetails: ['DescriptionList'],
@@ -43,6 +46,12 @@ const requiredParents: Readonly<Record<string, readonly string[]>> = {
     Cite: ['Blockquote', 'Figcaption', 'TableCaption'],
 };
 const structuralChildren: Readonly<Record<string, readonly string[]>> = {
+    Accordion: ['AccordionItem'],
+    Tabs: ['Tab'],
+    Carousel: ['CarouselItem'],
+    Dropdown: ['DropdownItem'],
+    Breadcrumb: ['BreadcrumbItem'],
+    ButtonGroup: ['Button', 'Dropdown'],
     ContentList: ['ContentListItem'],
     DescriptionList: ['DescriptionTerm', 'DescriptionDetails'],
     Row: ['Column'],
@@ -68,7 +77,22 @@ const structuralChildren: Readonly<Record<string, readonly string[]>> = {
     Cite: ['Text'],
 };
 const flowParents = new Set([
-    'Stack', 'Alert', 'ContentListItem', 'DescriptionDetails', 'DescriptionTerm',
+    'Stack',
+    'Alert',
+    'ContentListItem',
+    'DescriptionDetails',
+    'DescriptionTerm',
+    'Group',
+    'Ratio',
+    'AccordionItem',
+    'Tab',
+    'Reveal',
+    'Tooltip',
+    'Popover',
+    'CarouselItem',
+    'Modal',
+    'Offcanvas',
+    'Toast',
     'Container',
     'Column',
     'ListGroupItem',
@@ -91,6 +115,144 @@ export function canContainSlideBlock(
     if (required && (!parent || !required.includes(parent))) return false;
     return !parent || (structuralChildren[parent]?.includes(child) ?? flowParents.has(parent));
 }
+type BlockIssue = (message: string, property?: string) => void;
+const visibilityTargets: ReadonlySet<string> = new Set(['Reveal', 'Modal', 'Offcanvas', 'Toast']);
+const spacingProperties = [
+    'marginSm',
+    'marginMd',
+    'marginLg',
+    'marginXl',
+    'marginXxl',
+    'paddingSm',
+    'paddingMd',
+    'paddingLg',
+    'paddingXl',
+    'paddingXxl',
+] as const;
+function validResponsiveSpacing(value: string): boolean {
+    return parseSpacing(value, 'margin').success;
+}
+function validEmbedSource(value: string): boolean {
+    if (!validSlideUrl(value)) return false;
+    try {
+        const url = new URL(value);
+        return (
+            url.protocol === 'https:' &&
+            !url.hash &&
+            ((url.hostname === 'www.youtube-nocookie.com' && url.pathname.startsWith('/embed/')) ||
+                (url.hostname === 'player.vimeo.com' && url.pathname.startsWith('/video/')))
+        );
+    } catch {
+        return false;
+    }
+}
+function validateSlideButton(
+    block: Extract<SlideBlock, { type: 'Button' | 'DropdownItem' }>,
+    blocks: ReadonlyMap<string, SlideBlock>,
+    issue: BlockIssue
+): void {
+    const props = block.props;
+    const action = props.action ?? 'none';
+    if (action === 'link') {
+        if (!props.href || !validSlideUrl(props.href, true))
+            issue('Link actions require a safe URL.', 'href');
+    } else if (props.href != null || props.newWindow)
+        issue('Only link actions may use URLs or open a new window.', 'href');
+    const requiresTarget = ['toggle', 'show', 'hide', 'select-tab'].includes(action);
+    if (requiresTarget && !props.targetId)
+        issue('This action requires a target identity.', 'targetId');
+    if (!requiresTarget && props.targetId != null)
+        issue('This action cannot use a target identity.', 'targetId');
+    if (action !== 'select-tab' && props.targetKey != null)
+        issue('Only tab actions may use a target key.', 'targetKey');
+    const target = props.targetId ? blocks.get(props.targetId) : undefined;
+    if (
+        ['toggle', 'show', 'hide'].includes(action) &&
+        (!target || !visibilityTargets.has(target.type))
+    )
+        issue('Visibility actions require a reveal, modal, offcanvas or toast target.', 'targetId');
+    if (action === 'select-tab') {
+        if (target?.type !== 'Tabs') issue('Tab actions require a tabs target.', 'targetId');
+        else if (
+            !props.targetKey ||
+            !Array.from(blocks.values()).some(
+                (child) =>
+                    child.type === 'Tab' &&
+                    child.props.parentId === target.props.id &&
+                    child.props.eventKey === props.targetKey &&
+                    !child.props.disabled
+            )
+        )
+            issue('Tab actions require an enabled direct tab key.', 'targetKey');
+    }
+}
+function validateInteractionBlock(
+    block: SlideBlock,
+    blocks: ReadonlyMap<string, SlideBlock>,
+    issue: BlockIssue
+): void {
+    for (const property of spacingProperties) {
+        const value = block.props[property];
+        if (value != null && !validResponsiveSpacing(value))
+            issue(
+                'Responsive spacing requires one to four safe Bootstrap or length values.',
+                property
+            );
+    }
+    if (block.type === 'Button' || block.type === 'DropdownItem')
+        validateSlideButton(block, blocks, issue);
+    if (block.type === 'AccordionItem' || block.type === 'Tab' || block.type === 'CarouselItem') {
+        if (!block.props.eventKey) issue('Interactive child keys cannot be empty.', 'eventKey');
+    }
+    if (block.type === 'Accordion' || block.type === 'Tabs' || block.type === 'Carousel') {
+        const keys = Array.from(blocks.values()).flatMap((child) =>
+            child.props.parentId === block.props.id && 'eventKey' in child.props
+                ? [child.props.eventKey]
+                : []
+        );
+        if (new Set(keys).size !== keys.length)
+            issue('Interactive child keys must be unique within their parent.', 'defaultActiveKey');
+        if (block.props.defaultActiveKey && !keys.includes(block.props.defaultActiveKey))
+            issue('The default active key must name a direct child.', 'defaultActiveKey');
+    }
+    if (block.type === 'Progress' || block.type === 'PracticeRange') {
+        const min = block.props.min ?? 0;
+        const max = block.props.max ?? 100;
+        const value =
+            block.type === 'Progress' ? (block.props.value ?? 0) : (block.props.defaultValue ?? 50);
+        if (max <= min || value < min || value > max)
+            issue(
+                'Value must fall between increasing minimum and maximum bounds.',
+                block.type === 'Progress' ? 'value' : 'defaultValue'
+            );
+    }
+    if (block.type === 'PracticeSelect') {
+        const values = (block.props.options ?? []).map((option) => option.value);
+        if (new Set(values).size !== values.length)
+            issue('Practice option values must be unique.', 'options');
+        if (block.props.defaultValue && !values.includes(block.props.defaultValue))
+            issue('The default selection must name an option.', 'defaultValue');
+    }
+    if (block.type === 'Video' || block.type === 'Audio') {
+        const sources = {
+            src: block.props.src,
+            captionsSrc: block.props.captionsSrc,
+            ...(block.type === 'Video' ? { poster: block.props.poster } : {}),
+        };
+        for (const [property, source] of Object.entries(sources))
+            if (source && (source.startsWith('#') || !validSlideUrl(source)))
+                issue('Media requires a safe web URL or local path.', property);
+    }
+    if (block.type === 'Embed' && block.props.src && !validEmbedSource(block.props.src))
+        issue('Embeds require an approved HTTPS YouTube privacy or Vimeo player URL.', 'src');
+    if (
+        block.type === 'BreadcrumbItem' &&
+        block.props.href &&
+        !validSlideUrl(block.props.href, true)
+    )
+        issue('Breadcrumb links require a safe URL.', 'href');
+}
+
 /** Rendering requires safe identities, layout relationships and portable device data. */
 export const slideDocumentStructureSchema = zLessonSlideDocumentInput.superRefine(
     (document, context) => {
@@ -143,6 +305,20 @@ export const slideDocumentStructureSchema = zLessonSlideDocumentInput.superRefin
             }
             const blocks = new Map(content.content.map((block) => [block.props.id, block]));
             for (const [index, block] of content.content.entries()) {
+                validateInteractionBlock(block, blocks, (message, property) =>
+                    context.addIssue({
+                        code: 'custom',
+                        path: [
+                            'content',
+                            slideId,
+                            'content',
+                            index,
+                            'props',
+                            ...(property ? [property] : []),
+                        ],
+                        message,
+                    })
+                );
                 if (
                     'format' in block.props &&
                     block.props.format === 'html' &&
@@ -253,7 +429,10 @@ export const slideDocumentStructureSchema = zLessonSlideDocumentInput.superRefin
             if (document.simulator_content)
                 lessonSimulatorPayload(document.simulator, document.simulator_content);
         } catch {
-            context.addIssue({ code: 'custom', message: 'Invalid simulator content.' });
+            context.addIssue({
+                code: 'custom',
+                message: 'Invalid simulator content.',
+            });
         }
     }
 );
@@ -366,7 +545,11 @@ export function createSlideDocument(
                     root: {
                         props: {
                             title: slide.title,
-                            simulator: { visible: false, size: 'medium', position: 'right' },
+                            simulator: {
+                                visible: false,
+                                size: 'medium',
+                                position: 'right',
+                            },
                         },
                     },
                     content: [
