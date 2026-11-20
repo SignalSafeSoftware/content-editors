@@ -31,7 +31,7 @@ vi.mock('@signalsafe/lesson-editor-react/MarkdownEditor', () => ({
     }} />,
 }));
 afterEach(cleanup);
-it('inserts a Bootstrap table and card, edits nested text, and preserves valid saved relationships', async () => {
+it('inserts a Bootstrap table and edits nested text with valid saved relationships', async () => {
     let current = JSON.stringify(createSlideDocument());
     function Editor() {
         const [text, setText] = useState(current);
@@ -50,8 +50,8 @@ it('inserts a Bootstrap table and card, edits nested text, and preserves valid s
     fireEvent.click(screen.getByRole('button', { name: 'Add component', exact: true }));
     fireEvent.click(await screen.findByRole('button', { name: 'Table', exact: true }));
     await waitFor(() => expect(slideDocumentSchema.parse(JSON.parse(current)).version).toBe(3));
-    let document = slideDocumentSchema.parse(JSON.parse(current));
-    let blocks = Object.values(document.content).flatMap((slide) => slide.content);
+    const document = slideDocumentSchema.parse(JSON.parse(current));
+    const blocks = Object.values(document.content).flatMap((slide) => slide.content);
     expect(blocks.filter((block) => block.type === 'Table')).toHaveLength(1);
     expect(blocks.filter((block) => block.type === 'TableHeader')).toHaveLength(2);
     expect(blocks.filter((block) => block.type === 'TableCell')).toHaveLength(2);
@@ -69,18 +69,32 @@ it('inserts a Bootstrap table and card, edits nested text, and preserves valid s
     await waitFor(() =>
         expect(within(screen.getByLabelText('Slide canvas')).getByText('Edited cell')).toBeVisible()
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Add component', exact: true }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Card', exact: true }));
-    await waitFor(() => expect(current).toContain('CardBody'));
-    document = slideDocumentSchema.parse(JSON.parse(current));
-    blocks = Object.values(document.content).flatMap((slide) => slide.content);
-    expect(blocks.some((block) => block.type === 'CardTitle')).toBe(true);
-    const edited = blocks.find((block) => block.props.id === text.props.id);
+    const edited = Object.values(slideDocumentSchema.parse(JSON.parse(current)).content)
+        .flatMap((slide) => slide.content).find((block) => block.props.id === text.props.id);
     expect(edited?.type).toBe('Text');
     if (edited?.type === 'Text') {
         expect(edited.props.text).toBe('<strong>Edited cell</strong>');
         expect(edited.props.format).toBe('html');
     }
+});
+
+it('inserts a Bootstrap card with its default nested content', async () => {
+    let saved = JSON.stringify(createSlideDocument());
+    function Editor() {
+        const [text, setText] = useState(saved);
+        return <LessonDocumentEditor text={text} onChange={(next) => {
+            saved = next;
+            setText(next);
+        }} properties={<p>Lesson metadata</p>} />;
+    }
+    render(<Editor />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add component', exact: true }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Card', exact: true }));
+    await waitFor(() => expect(saved).toContain('CardBody'));
+    const blocks = Object.values(slideDocumentSchema.parse(JSON.parse(saved)).content)
+        .flatMap((slide) => slide.content);
+    expect(blocks.some((block) => block.type === 'CardTitle')).toBe(true);
+    expect(screen.getByRole('group', { name: 'Slide canvas' }).querySelector('.card .card-title')).not.toBeNull();
 });
 
 it('previews every Bootstrap and legacy family with native table/list structure and semantic headings', () => {

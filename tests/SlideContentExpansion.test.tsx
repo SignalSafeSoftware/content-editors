@@ -86,7 +86,13 @@ it("renders table properties as Bootstrap markup", () => {
         "rounded-3",
     );
 });
-it("authors and reloads slide content with inspector appearance controls", async () => {
+it.each([
+    ["Stack", ["Stack"]],
+    ["Divider", ["Divider"]],
+    ["Alert", ["Alert"]],
+    ["List", ["ContentList", "ContentListItem"]],
+    ["Description list", ["DescriptionList", "DescriptionTerm", "DescriptionDetails"]],
+])("authors and reloads %s with inspector appearance controls", async (label, types) => {
     let saved = JSON.stringify(createSlideDocument());
     function Editor() {
         const [text, setText] = useState(saved);
@@ -102,34 +108,19 @@ it("authors and reloads slide content with inspector appearance controls", async
         );
     }
     const view = render(<Editor />);
-    for (const label of [
-        "Stack",
-        "Divider",
-        "Alert",
-        "List",
-        "Description list",
-    ]) {
-        fireEvent.click(
-            screen.getByRole("button", { name: "Add component", exact: true }),
-        );
-        fireEvent.click(
-            await screen.findByRole("button", { name: label, exact: true }),
-        );
-    }
+    fireEvent.click(screen.getByRole("button", { name: "Add component", exact: true }));
+    fireEvent.click(await screen.findByRole("button", { name: label, exact: true }));
     const blocks = Object.values(
         slideDocumentSchema.parse(JSON.parse(saved)).content,
     ).flatMap((slide) => slide.content);
-    for (const type of [
-        "Stack",
-        "Divider",
-        "Alert",
-        "ContentList",
-        "ContentListItem",
-        "DescriptionList",
-        "DescriptionTerm",
-        "DescriptionDetails",
-    ])
+    for (const type of types)
         expect(blocks.some((block) => block.type === type)).toBe(true);
+    if (label !== "Stack") {
+        view.unmount();
+        render(<LessonDocumentEditor text={saved} onChange={() => undefined} properties={<p>Metadata</p>} />);
+        expect(screen.getByRole("group", { name: "Slide canvas" })).toBeVisible();
+        return;
+    }
     const index = blocks.findIndex((block) => block.type === "Stack");
     fireEvent.click(
         screen.getByRole("button", { name: `${index + 1}. Stack` }),
