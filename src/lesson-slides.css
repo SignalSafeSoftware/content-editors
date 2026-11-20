@@ -1022,6 +1022,17 @@
     border-color: var(--bs-primary);
 }
 
+/* Authoring boundaries survive populated text and inline editing without changing layout.
+   Empty placeholders already draw their own boundary. Preview has no authoring attribute. */
+.lesson-slides .slide-editor-canvas [data-authoring-text-boundary='true']:not(:has(> .lesson-empty-canvas-text)) {
+    outline: 1px dashed var(--bs-secondary-color, #6c757d);
+    outline-offset: -1px;
+}
+.lesson-slides .slide-editor-canvas [data-authoring-text-boundary='true'][data-selected='true'] {
+    outline: 2px dashed var(--bs-primary);
+    outline-offset: -2px;
+}
+
 /* Empty authored text still needs a visible target for canvas editing. */
 .lesson-slides .lesson-empty-canvas-text {
     display: block;

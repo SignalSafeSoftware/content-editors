@@ -259,6 +259,7 @@ function TimedCallout({
     return (
         <aside
             data-block-id={id}
+            data-authoring-text-boundary={editing ? true : undefined}
             data-selected={editing && id === selectedId ? true : undefined}
             data-narration-segment="timed"
             data-narration-id={id}
@@ -465,6 +466,7 @@ function configAt(
                         data-selected={editing && id === selectedId ? true : undefined}
                         style={spacingStyles(appearance)}
                         className={`slide-paragraph ${textAppearance({ alignment, spacing })} ${slideAppearance(appearance)}`}
+                        data-authoring-text-boundary={editing ? true : undefined}
                         data-narration-segment="intro"
                     >
                         <CanvasText id={id} text={text} type="Paragraph">

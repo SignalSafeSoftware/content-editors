@@ -125,6 +125,29 @@ it('keeps empty paragraphs visible and editable without adding placeholder conte
     expect(screen.queryByText('Add paragraph text')).not.toBeInTheDocument();
 });
 
+it.each(['Paragraph', 'Callout'] as const)('keeps %s boundaries while populated and editing, but removes them in preview', async (type) => {
+    const initial = createSlideDocument();
+    const slide = initial.lesson.slides[0];
+    if (!slide) throw new Error('Missing slide');
+    const content = initial.content[slide.id];
+    content.content.push(type === 'Paragraph'
+        ? { type: 'Paragraph', props: { id: 'boundary-text', text: 'Visible authored text' } }
+        : { type: 'Callout', props: { id: 'boundary-text', text: 'Visible authored text', showAfterSeconds: 0, hideAfterSeconds: 20 } });
+    editor(initial);
+    const canvas = screen.getByRole('group', { name: 'Slide canvas' });
+    const text = await within(canvas).findByText('Visible authored text');
+    const boundary = text.closest('[data-authoring-text-boundary]');
+    expect(boundary).toHaveAttribute('data-authoring-text-boundary', 'true');
+    fireEvent.doubleClick(text);
+    const input = await screen.findByLabelText(`Edit ${type.toLowerCase()} on canvas`);
+    expect(input.closest('[data-authoring-text-boundary]')).toHaveAttribute('data-authoring-text-boundary', 'true');
+    fireEvent.change(input, { target: { value: 'Still editable' } });
+    fireEvent.click(screen.getByLabelText('Done editing'));
+    expect(within(canvas).getByText('Still editable').closest('[data-authoring-text-boundary]')).toHaveAttribute('data-authoring-text-boundary', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Preview' }));
+    expect(screen.getByText('Still editable').closest('[data-authoring-text-boundary]')).toBeNull();
+});
+
 it('offers keyboard entry to inline editing and closes it for Preview', async () => {
     const state = editor();
     fireEvent.click(screen.getByRole('button', { name: '2. Paragraph' }));
