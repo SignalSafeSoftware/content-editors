@@ -480,7 +480,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    border: 2px solid var(--bs-primary);
+    border: 2px dashed var(--bs-primary);
     pointer-events: none;
     z-index: 3;
 }
@@ -492,7 +492,7 @@
     content: '';
     position: absolute;
     inset: 0 max(calc(var(--bs-gutter-x, 1.5rem) / 2), 0.75rem);
-    border: 2px solid var(--bs-primary);
+    border: 2px dashed var(--bs-primary);
     pointer-events: none;
 }
 /* The host owns one selection outline; Puck slots highlight only during a drag. */
@@ -1016,13 +1016,13 @@
     border-color: var(--bs-primary);
 }
 
-/* Authoring boundaries survive populated text and inline editing without changing layout.
-   Empty placeholders already draw their own boundary. Preview has no authoring attribute. */
-.lesson-slides .slide-editor-canvas [data-authoring-text-boundary='true']:not(:has(> .lesson-empty-canvas-text)) {
+/* Every authored component retains its boundary without changing layout or saved styles.
+   Empty text placeholders already draw their own boundary; preview/playback omit these guides. */
+.lesson-slides .slide-authoring[data-editing='true'] .slide-editor-canvas [data-block-id]:not([data-selected='true']):not(:has(> .lesson-empty-canvas-text)) {
     outline: 1px dashed var(--bs-secondary-color, #6c757d);
     outline-offset: -1px;
 }
-.lesson-slides .slide-editor-canvas [data-authoring-text-boundary='true'][data-selected='true'] {
+.lesson-slides .slide-authoring[data-editing='true'] .slide-editor-canvas [data-block-id][data-selected='true']:not(.lesson-layout-row):not(.lesson-layout-column) {
     outline: 2px dashed var(--bs-primary);
     outline-offset: -2px;
 }
