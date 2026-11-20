@@ -1,3 +1,4 @@
+import { zPuckSlideContentInput } from "./contracts/zod.gen";
 import { safeBootstrapUrl } from "./BootstrapInlineText";
 import { SpacingEditor } from "./SpacingEditor";
 import { appearanceProperties } from "./slideAppearance";
@@ -24,6 +25,11 @@ export function BootstrapProperties({
     const id = useId();
     const change = (name: string, value: BootstrapPropertyValue) =>
         onChange({ [name]: value });
+    const acceptsValue = (name: string, value: BootstrapPropertyValue) =>
+        zPuckSlideContentInput.safeParse({
+            root: { props: { title: "", simulator: { visible: false, size: "medium", position: "right" } } },
+            content: [{ ...block, props: { ...block.props, [name]: value } }],
+        }).success;
     const definition = isBootstrapBlock(block)
         ? bootstrapBlockDefinition(block.type)
         : {
@@ -203,7 +209,7 @@ export function BootstrapProperties({
                                     )
                                 }
                             >
-                                <option value="">Default</option>
+                                {acceptsValue(field.name, null) ? <option value="">Default</option> : null}
                                 {field.options?.map((option) => (
                                     <option
                                         key={option.value}
@@ -213,6 +219,14 @@ export function BootstrapProperties({
                                     </option>
                                 ))}
                             </Form.Select>
+                        ) : field.kind === "text" ? (
+                            <DraftTextProperty
+                                key={`${block.props.id}-${field.name}`}
+                                value={typeof value === "string" ? value : ""}
+                                nullable={acceptsValue(field.name, null)}
+                                accepts={(candidate) => acceptsValue(field.name, candidate)}
+                                onCommit={(candidate) => change(field.name, candidate)}
+                            />
                         ) : (
                             <Form.Control
                                 type={
@@ -242,6 +256,38 @@ export function BootstrapProperties({
             })}
         </section>
     );
+}
+
+/** Keep incomplete units and URLs local until the author finishes the field. */
+function DraftTextProperty({ value, nullable, accepts, onCommit }: Readonly<{
+    value: string;
+    nullable: boolean;
+    accepts: (value: string | null) => boolean;
+    onCommit: (value: string | null) => void;
+}>) {
+    const [draft, setDraft] = useState(value);
+    const [invalid, setInvalid] = useState(false);
+    useEffect(() => { setDraft(value); setInvalid(false); }, [value]);
+    const commit = () => {
+        const candidate = draft === "" && nullable ? null : draft;
+        if (!accepts(candidate)) { setInvalid(true); return; }
+        setInvalid(false);
+        if (draft !== value) onCommit(candidate);
+    };
+    return <>
+        <Form.Control
+            value={draft}
+            isInvalid={invalid}
+            aria-invalid={invalid || undefined}
+            onChange={(event) => { setDraft(event.currentTarget.value); setInvalid(false); }}
+            onBlur={commit}
+            onKeyDown={(event) => {
+                if (event.key === "Enter") { event.preventDefault(); commit(); }
+                if (event.key === "Escape") { setDraft(value); setInvalid(false); }
+            }}
+        />
+        {invalid ? <Form.Control.Feedback type="invalid">Enter a valid value.</Form.Control.Feedback> : null}
+    </>;
 }
 
 type PracticeOption = Readonly<{

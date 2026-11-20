@@ -140,9 +140,11 @@ function CompoundBlock({
                 current.filter((existing) => existing.key !== item.key),
             );
     });
-    const selected =
-        runtime.state[block.props.id]?.selected ??
-        (block.props.defaultActiveKey || items[0]?.key || "");
+    const availableItems = block.type === "Tabs" ? items.filter((item) => !item.disabled) : items;
+    const requestedKey = runtime.state[block.props.id]?.selected ?? block.props.defaultActiveKey;
+    const selected = availableItems.some((item) => item.key === requestedKey)
+        ? requestedKey ?? ""
+        : availableItems[0]?.key ?? "";
     const select = (key: string) =>
         runtime.update(block.props.id, { selected: key });
     const move = (offset: number) => {
@@ -707,6 +709,7 @@ export function InteractiveBootstrapBlock({
                 <video
                     key={runtime.revision}
                     {...shared}
+                    className={`${shared.className ?? ''} lesson-slide-video`}
                     ref={(node) => {
                         media.current = node;
                         shared.ref?.(node);
@@ -722,7 +725,7 @@ export function InteractiveBootstrapBlock({
                     muted={block.props.muted}
                     loop={block.props.loop}
                     preload="metadata"
-                    aria-label="Video"
+                    aria-label={block.props.ariaLabel || "Video"}
                 >
                     <track
                         kind="captions"
@@ -740,6 +743,7 @@ export function InteractiveBootstrapBlock({
                 <audio
                     key={runtime.revision}
                     {...shared}
+                    className={`${shared.className ?? ''} lesson-slide-audio`}
                     ref={(node) => {
                         media.current = node;
                         shared.ref?.(node);
@@ -754,7 +758,7 @@ export function InteractiveBootstrapBlock({
                     muted={block.props.muted}
                     loop={block.props.loop}
                     preload="metadata"
-                    aria-label="Audio"
+                    aria-label={block.props.ariaLabel || "Audio"}
                 >
                     <track
                         kind="captions"

@@ -132,3 +132,28 @@ export function reorderBlocks(
     rest.splice(position, 0, ...moving);
     return rest;
 }
+
+/** Remove a subtree and neutralize references to its targets and tab keys. */
+export function removeBlockFamily(blocks: readonly Block[], id: string): Block[] {
+    const removed = new Set(blockFamily(blocks, id).map(block => block.props.id));
+    const remaining = blocks.filter(block => !removed.has(block.props.id));
+    return remaining.map(block => {
+        if (block.type === 'Button' || block.type === 'DropdownItem') {
+            const target = block.props.targetId;
+            const missingTarget = target && removed.has(target);
+            const missingTab = block.props.action === 'select-tab' && !remaining.some(child =>
+                child.type === 'Tab' && layoutParent(child) === target &&
+                child.props.eventKey === block.props.targetKey && !child.props.disabled);
+            if (missingTarget || missingTab) {
+                const { targetId: _target, targetKey: _key, ...props } = block.props;
+                return {...block, props: {...props, action: 'none'}};
+            }
+        }
+        if ((block.type === 'Accordion' || block.type === 'Tabs' || block.type === 'Carousel') &&
+            block.props.defaultActiveKey && !remaining.some(child =>
+                layoutParent(child) === block.props.id && 'eventKey' in child.props && child.props.eventKey === block.props.defaultActiveKey)) {
+            return {...block, props: {...block.props, defaultActiveKey: ''}};
+        }
+        return block;
+    });
+}

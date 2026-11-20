@@ -1,6 +1,6 @@
 {
     "name": "@signalsafe/lesson-editor-react",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "type": "module",
     "description": "Portable Bootstrap lesson authoring, Puck canvas, playback, and draft workflow.",
     "license": "UNLICENSED",

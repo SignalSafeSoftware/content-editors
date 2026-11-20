@@ -24,6 +24,7 @@ import {
     blockText,
     duplicateBlocks,
     reorderBlocks,
+    removeBlockFamily,
 } from './authoringActions';
 import { layoutParent as parentId, orderedSlideBlocks } from './layout';
 import { canContainSlideBlock, validateSlideContent } from './slideDocument';
@@ -990,15 +991,7 @@ function SlideAuthoringEditor({
                 )
             ];
         onChange(
-            { ...data, content: data.content.filter((block) => !removed.has(block.props.id)).map((block) => {
-                if ((block.type === 'Button' || block.type === 'DropdownItem') && block.props.targetId && removed.has(block.props.targetId)) {
-                    return {...block, props: {...block.props, action: 'none' as const, targetId: undefined, targetKey: undefined}};
-                }
-                if ((block.type === 'Accordion' || block.type === 'Tabs' || block.type === 'Carousel') && block.props.defaultActiveKey && !data.content.some((child) => !removed.has(child.props.id) && parentId(child) === block.props.id && 'eventKey' in child.props && child.props.eventKey === block.props.defaultActiveKey)) {
-                    return {...block, props: {...block.props, defaultActiveKey: ''}};
-                }
-                return block;
-            }) },
+            { ...data, content: removeBlockFamily(data.content, id) },
             'Component deleted'
         );
         focusBlock(next?.props.id ?? '');

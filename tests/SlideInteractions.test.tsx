@@ -154,3 +154,19 @@ describe("compound slide content", () => {
         ).toBe("DIV");
     });
 });
+
+it('starts tabs on an enabled panel when the first or preferred tab is disabled', () => {
+    const tabs = createBootstrapBlock('Tabs', 'tabs');
+    const first = createBootstrapBlock('Tab', 'disabled', 'tabs');
+    const second = createBootstrapBlock('Tab', 'enabled', 'tabs');
+    if (tabs.type !== 'Tabs' || first.type !== 'Tab' || second.type !== 'Tab') throw new Error('Unexpected fixture');
+    render(<SlideInteractionProvider blocks={[tabs, first, second]}>
+        <BootstrapBlockRenderer block={{ ...tabs, props: { ...tabs.props, defaultActiveKey: first.props.eventKey } }}>
+            <BootstrapBlockRenderer block={{ ...first, props: { ...first.props, disabled: true, title: 'Unavailable' } }}>Disabled panel</BootstrapBlockRenderer>
+            <BootstrapBlockRenderer block={{ ...second, props: { ...second.props, title: 'Available' } }}>Enabled panel</BootstrapBlockRenderer>
+        </BootstrapBlockRenderer>
+    </SlideInteractionProvider>);
+    expect(screen.getByRole('tab', { name: 'Available' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Enabled panel')).toBeVisible();
+    expect(screen.getByText('Disabled panel')).not.toBeVisible();
+});

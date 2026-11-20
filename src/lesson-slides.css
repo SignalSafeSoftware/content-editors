@@ -1335,3 +1335,12 @@
 @media (prefers-reduced-motion: reduce) {
     .lesson-slides .carousel-fade .carousel-item.active { animation: none; }
 }
+
+/* Native media must shrink with the authored slide instead of clipping its intrinsic size. */
+.lesson-slides .lesson-slide-video {
+    max-width: 100%;
+    height: auto;
+}
+.lesson-slides .lesson-slide-audio {
+    max-width: 100%;
+}
