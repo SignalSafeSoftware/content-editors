@@ -49,8 +49,13 @@ import { EditorActionIcon } from './EditorActionIcon';
 import { LessonMarkdown } from './LessonMarkdown';
 import { slideFields, markdownField, calloutTimingFields, PuckPropertyField } from './puckFields';
 import { createPortal } from 'react-dom';
-import { type Config, type Data, type PuckContext } from '@puckeditor/core';
-import type { LessonSlide } from './contracts/types.gen';
+import { type Config, type Data, type Fields, type PuckContext } from '@puckeditor/core';
+import type {
+    BootstrapProps,
+    LessonSlide,
+    PuckSlideContentInput,
+    SlideSimulatorLayoutInput as SlideSimulatorSettings,
+} from './contracts/types.gen';
 import { TextSimulatorSlide } from './TextSimulatorSlide';
 import {
     forwardRef,
@@ -70,7 +75,6 @@ import {
     zPuckSlideContentInput,
     zSlideSimulatorLayoutInput,
 } from './contracts/zod.gen';
-import type { SlideSimulatorLayoutInput as SlideSimulatorSettings } from './contracts/types.gen';
 function canvasBlockId(node: Element): string | undefined {
     const block = node.closest<HTMLElement>('[data-block-id], [data-puck-component]');
     return block?.dataset.blockId ?? block?.dataset.puckComponent;
@@ -110,8 +114,7 @@ function simulatorSettings(data: PuckSlideData): SlideSimulatorSettings {
     return result.success ? result.data : DEFAULT_SIMULATOR_LAYOUT;
 }
 
-type SlideBlock =
-    import('./contracts/types.gen').PuckSlideContentInput['content'][number];
+type SlideBlock = PuckSlideContentInput['content'][number];
 
 const CanvasInlineContext = createContext<{
     id: string;
@@ -160,7 +163,7 @@ const rowFields = {
         label: 'Vertical alignment',
         options: ['start', 'center', 'end', 'stretch'].map((value) => ({ label: value, value })),
     },
-} satisfies import('@puckeditor/core').Fields<Components['Row']>;
+} satisfies Fields<Components['Row']>;
 const columnFields = {
     smallWidth: { type: 'number', label: 'Small width (out of 12)', min: 1, max: 12 },
     mediumWidth: { type: 'number', label: 'Medium width (out of 12)', min: 1, max: 12 },
@@ -170,7 +173,7 @@ const columnFields = {
     order: { type: 'number', label: 'Column order', min: 0, max: 5 },
     width: { type: 'number', label: 'Desktop width (out of 12)', min: 1, max: 12 },
     mobileWidth: { type: 'number', label: 'Mobile width (out of 12)', min: 1, max: 12 },
-} satisfies import('@puckeditor/core').Fields<Omit<Components['Column'], 'parentId'>>;
+} satisfies Fields<Omit<Components['Column'], 'parentId'>>;
 
 const SimulatorSlot = createContext<ReactNode>(null);
 function SlideRoot({
@@ -210,7 +213,7 @@ const renderInteractiveSlideRoot: RootRenderer = (props) => (
 );
 
 const SPACING_CLASSES = { compact: 'mb-2', normal: 'mb-3', relaxed: 'mb-4' } as const;
-function textAppearance(props: Pick<Components['Paragraph'], 'alignment' | 'spacing'> & Partial<import('./contracts/types.gen').BootstrapProps>): string {
+function textAppearance(props: Pick<Components['Paragraph'], 'alignment' | 'spacing'> & Partial<BootstrapProps>): string {
     return [
         slideAppearance(props),
         props.alignment ? `text-${props.alignment}` : '',
