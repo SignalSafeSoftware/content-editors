@@ -1,6 +1,5 @@
-import type { LessonSlideDocumentInput } from './contracts/types.gen';
+import type { LessonSlide, LessonSlideDocumentInput } from './contracts/types.gen';
 import { orderedSlideBlocks } from './layout';
-import type { LessonSlide } from './contracts/types.gen';
 import type { PuckSlideData } from './slideCanvasTypes';
 import { stripHtmlTags, stripMarkdownLinks } from './authoringText';
 

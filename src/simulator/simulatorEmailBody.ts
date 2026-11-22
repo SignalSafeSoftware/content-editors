@@ -6,7 +6,7 @@ import {
 import { contentObject } from '@signalsafe/simulator-editor-react/SimulatorContentFields';
 
 export function migrateDeviceEmailLinks(device: Record<string, unknown>): Record<string, unknown> {
-    return Object.prototype.hasOwnProperty.call(device, 'email')
+    return Object.hasOwn(device, 'email')
         ? { ...device, email: normalizeEmailContent(device.email) }
         : device;
 }

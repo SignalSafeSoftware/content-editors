@@ -9,7 +9,7 @@ import { parseConversations } from '@signalsafe/simulator-editor-react/parseConv
 const AUTHORING_KEY = 'simulator_conversations';
 export function readConversations(document: Record<string, unknown>): AuthoredConversation[] {
     const metadata = contentObject(document.content_json) ? document.content_json : {};
-    if (Object.prototype.hasOwnProperty.call(metadata, AUTHORING_KEY))
+    if (Object.hasOwn(metadata, AUTHORING_KEY))
         return parseConversations(metadata[AUTHORING_KEY]);
     const device = contentObject(document.simulator_json) ? document.simulator_json : {};
     const sms = contentObject(device.messages) ? device.messages : {};
@@ -63,7 +63,7 @@ export function conversationDevice(
     const metadata = contentObject(document.content_json) ? document.content_json : {};
     if (
         !contentObject(device.messages) &&
-        !Object.prototype.hasOwnProperty.call(metadata, AUTHORING_KEY)
+        !Object.hasOwn(metadata, AUTHORING_KEY)
     )
         return device;
     const conversations = readConversations(document);

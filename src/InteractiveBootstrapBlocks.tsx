@@ -69,7 +69,8 @@ export type InteractiveBlock = Extract<
 export function isInteractiveBlock(
     block: BootstrapBlock,
 ): block is InteractiveBlock {
-    return INTERACTIVE_BLOCK_TYPES.some((type) => type === block.type);
+    const types: readonly BootstrapBlock['type'][] = INTERACTIVE_BLOCK_TYPES;
+    return types.includes(block.type);
 }
 type Item = Readonly<{
     id: string;

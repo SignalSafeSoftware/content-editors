@@ -45,24 +45,26 @@ export function createSlideTemplate(template: SlideTemplateId): PuckSlideContent
             props: { id: authoringUuid(), text, ...(parentId ? { parentId } : {}) },
         });
     if (template === 'title') {
-        content.push({
-            type: 'Heading',
-            props: {
-                id: authoringUuid(),
-                text: 'Your lesson title',
-                level: 1,
-                alignment: 'center',
-                spacing: 'relaxed',
+        content.push(
+            {
+                type: 'Heading',
+                props: {
+                    id: authoringUuid(),
+                    text: 'Your lesson title',
+                    level: 1,
+                    alignment: 'center',
+                    spacing: 'relaxed',
+                },
             },
-        });
-        content.push({
-            type: 'Paragraph',
-            props: {
-                id: authoringUuid(),
-                text: 'A short introduction to what learners will discover.',
-                alignment: 'center',
-            },
-        });
+            {
+                type: 'Paragraph',
+                props: {
+                    id: authoringUuid(),
+                    text: 'A short introduction to what learners will discover.',
+                    alignment: 'center',
+                },
+            }
+        );
     } else if (template === 'summary') {
         heading('What you learned');
         paragraph('- Your first key point\n- Your second key point\n- Your next action');

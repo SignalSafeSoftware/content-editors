@@ -52,7 +52,7 @@ export function CalloutTimeline({
     const duration = durationMs / 1000;
     const start = selected?.props.showAfterSeconds ?? 0;
     const end = selected?.props.hideAfterSeconds ?? duration;
-    const name = `Callout ${callouts.findIndex((block) => block === selected) + 1}`;
+    const name = `Callout ${selected ? callouts.indexOf(selected) + 1 : 0}`;
     const bound = (value: number) => Math.max(0, Math.min(duration, value));
     const fraction = (value: number) => Math.max(0, Math.min(1, value / durationMs));
     const update = (field: 'showAfterSeconds' | 'hideAfterSeconds', value: number) => {

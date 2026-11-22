@@ -59,7 +59,7 @@ export function simulatorPreviewData(document: Record<string, unknown>) {
             body: content?.body ?? body,
             attachments: [],
             read: !(content?.unread ?? row.unread),
-            ...{ sentAt },
+            sentAt,
             createdAt: dated(date),
             updatedAt: dated(date),
         };
