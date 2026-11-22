@@ -32,9 +32,16 @@ describe('strict imported inline markup', () => {
         '<a href="/a" rel="opener">Relationship</a>',
         '<span dir="sideways">Direction</span>',
         'Unescaped < comparison',
+        '<span title="unfinished <b>nested</b>',
+        '<strong>closed</strong>< malformed <em>later</em>',
+        '</strong trailing>',
     ])('rejects malformed or unsupported source: %s', (value) =>
         expect(validInlineMarkup(value)).toBe(false)
     );
+    it('rejects long malformed tag sequences without searching every opening delimiter', () => {
+        expect(validInlineMarkup('<'.repeat(100_000))).toBe(false);
+        expect(validInlineMarkup('<span title="' + '<'.repeat(100_000))).toBe(false);
+    });
     it.each(['https://example.com/path', '/local/path', '#fragment'])(
         'accepts portable URL %s',
         (value) => expect(validSlideUrl(value)).toBe(true)

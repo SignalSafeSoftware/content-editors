@@ -2,6 +2,7 @@ import type { LessonSlideDocumentInput } from './contracts/types.gen';
 import { orderedSlideBlocks } from './layout';
 import type { LessonSlide } from './contracts/types.gen';
 import type { PuckSlideData } from './slideCanvasTypes';
+import { stripHtmlTags, stripMarkdownLinks } from './authoringText';
 
 export interface NarrationSegment {
     id: string;
@@ -114,9 +115,7 @@ export function narrationTimingWarnings(
     let finishMs = 0;
     for (const segment of segments) {
         // Count visible prose rather than Markdown link destinations or markup.
-        const prose = segment.text
-            .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-            .replace(/<[^>]*>/g, '')
+        const prose = stripHtmlTags(stripMarkdownLinks(segment.text))
             .replace(/[#*_~`>|]/g, ' ');
         const words = prose.match(/\S+/g)?.length ?? 0;
         if (!words) continue;

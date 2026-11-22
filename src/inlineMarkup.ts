@@ -75,7 +75,7 @@ function validAttributes(tag: string, source: string): boolean {
                 : []),
     ]);
     const names = new Set<string>();
-    const attributes = /\s+([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/gy;
+    const attributes = /\s+([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/y;
     let offset = 0;
     while (source.slice(offset).trim()) {
         attributes.lastIndex = offset;
@@ -102,19 +102,23 @@ function validAttributes(tag: string, source: string): boolean {
 /** Tokenize authored source before a DOM parser can repair malformed nesting or duplicate attrs. */
 export function validInlineMarkup(value: string): boolean {
     const stack: string[] = [];
-    const tags = /<(?:[^>"']|"[^"]*"|'[^']*')*>/g;
+    const tags = /<(?:[^>"']|"[^"]*"|'[^']*')*>/y;
     let offset = 0;
-    for (const token of value.matchAll(tags)) {
-        if (value.slice(offset, token.index).includes('<')) return false;
-        offset = token.index + token[0].length;
-        const match = /^<(\/)?([a-z][a-z\d]*)([\s\S]*?)>$/i.exec(token[0]);
+    let opening = value.indexOf('<');
+    while (opening !== -1) {
+        tags.lastIndex = opening;
+        const token = tags.exec(value);
+        if (!token) return false;
+        offset = tags.lastIndex;
+        const match = /^<(\/)?([a-z][a-z\d]*)/i.exec(token[0]);
         if (!match) return false;
         const closing = Boolean(match[1]),
             tag = match[2]!.toLowerCase();
-        let attributes = match[3]!;
+        let attributes = token[0].slice(match[0].length, -1);
         if (!INLINE_ELEMENTS.has(tag)) return false;
         if (closing) {
             if (attributes.trim() || stack.pop() !== tag) return false;
+            opening = value.indexOf('<', offset);
             continue;
         }
         const selfClosing = attributes.endsWith('/');
@@ -126,6 +130,7 @@ export function validInlineMarkup(value: string): boolean {
         )
             return false;
         if (!['br', 'wbr'].includes(tag)) stack.push(tag);
+        opening = value.indexOf('<', offset);
     }
-    return stack.length === 0 && !value.slice(offset).includes('<');
+    return stack.length === 0;
 }

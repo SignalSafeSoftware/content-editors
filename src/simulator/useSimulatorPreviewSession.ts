@@ -62,7 +62,7 @@ export function useSimulatorPreviewSession(
         readThreads: new Set<string>(),
         immediateMessageIds: [],
         session: initialActions.reduce(
-            simulatorSessionReducer,
+            (state, action) => simulatorSessionReducer(state, action),
             getInitialSessionState(
                 simulatorDatasourceToPayload(
                     createSimulatorDatasource(conversationDevice(document, selectedId))

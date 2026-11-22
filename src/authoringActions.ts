@@ -1,12 +1,11 @@
 import { authoringUuid } from "./authoringUuid";
 import type { PuckSlideContentInput } from "./contracts/types.gen";
 import { layoutParent } from "./layout";
+import { stripHtmlTags, stripMarkdownLinks } from './authoringText';
 
 type Block = PuckSlideContentInput["content"][number];
 export function blockText(text: string): string {
-    return text
-        .replace(/<[^>]*>/g, "")
-        .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    return stripMarkdownLinks(stripHtmlTags(text))
         .replace(/[#*_`\n]/g, " ")
         .trim();
 }
