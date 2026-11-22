@@ -3,7 +3,7 @@ import { appearanceProperties } from "./slideAppearance";
 import { canContainSlideBlock } from "./slideDocument";
 import type { PuckSlideContentInput } from "./contracts/types.gen";
 
-export const BOOTSTRAP_BLOCK_TYPES = [
+const INTERACTIVE_TYPES = [
     "Group",
     "Ratio",
     "Accordion",
@@ -32,7 +32,8 @@ export const BOOTSTRAP_BLOCK_TYPES = [
     "Video",
     "Audio",
     "Embed",
-
+] as const;
+const CONTENT_TYPES = [
     "Stack",
     "Divider",
     "Alert",
@@ -41,12 +42,9 @@ export const BOOTSTRAP_BLOCK_TYPES = [
     "DescriptionList",
     "DescriptionTerm",
     "DescriptionDetails",
-    "Container",
-    "Text",
-    "Figure",
-    "Blockquote",
-    "Figcaption",
-    "Cite",
+] as const;
+const LAYOUT_TYPES = ["Container", "Text", "Figure", "Blockquote", "Figcaption", "Cite"] as const;
+const TABLE_TYPES = [
     "Table",
     "TableHead",
     "TableBody",
@@ -55,10 +53,9 @@ export const BOOTSTRAP_BLOCK_TYPES = [
     "TableHeader",
     "TableCell",
     "TableCaption",
-    "Indicator",
-    "Badge",
-    "ListGroup",
-    "ListGroupItem",
+] as const;
+const INDICATOR_TYPES = ["Indicator", "Badge", "ListGroup", "ListGroupItem"] as const;
+const CARD_TYPES = [
     "Card",
     "CardHeader",
     "CardBody",
@@ -70,6 +67,14 @@ export const BOOTSTRAP_BLOCK_TYPES = [
     "CardImage",
     "CardImageOverlay",
     "CardGroup",
+] as const;
+export const BOOTSTRAP_BLOCK_TYPES = [
+    ...INTERACTIVE_TYPES,
+    ...CONTENT_TYPES,
+    ...LAYOUT_TYPES,
+    ...TABLE_TYPES,
+    ...INDICATOR_TYPES,
+    ...CARD_TYPES,
 ] as const;
 export type BootstrapBlockType = (typeof BOOTSTRAP_BLOCK_TYPES)[number];
 type SlideBlock = PuckSlideContentInput["content"][number];
@@ -99,93 +104,27 @@ export function isBootstrapBlockType(type: string): type is BootstrapBlockType {
 export const bootstrapBlockGroups = [
     {
         label: "Interactive content",
-        types: [
-            "Group",
-            "Ratio",
-            "Accordion",
-            "AccordionItem",
-            "Tabs",
-            "Tab",
-            "Button",
-            "ButtonGroup",
-            "Reveal",
-            "Tooltip",
-            "Popover",
-            "Carousel",
-            "CarouselItem",
-            "Progress",
-            "Modal",
-            "Offcanvas",
-            "Dropdown",
-            "DropdownItem",
-            "Toast",
-            "PracticeInput",
-            "PracticeSelect",
-            "PracticeCheck",
-            "PracticeRange",
-            "Breadcrumb",
-            "BreadcrumbItem",
-            "Video",
-            "Audio",
-            "Embed",
-        ],
+        types: INTERACTIVE_TYPES,
     },
     {
         label: "Slide content",
-        types: [
-            "Stack",
-            "Divider",
-            "Alert",
-            "ContentList",
-            "ContentListItem",
-            "DescriptionList",
-            "DescriptionTerm",
-            "DescriptionDetails",
-        ],
+        types: CONTENT_TYPES,
     },
     {
         label: "Layout and text",
-        types: [
-            "Container",
-            "Text",
-            "Figure",
-            "Blockquote",
-            "Figcaption",
-            "Cite",
-        ],
+        types: LAYOUT_TYPES,
     },
     {
         label: "Tables",
-        types: [
-            "Table",
-            "TableHead",
-            "TableBody",
-            "TableFoot",
-            "TableRow",
-            "TableHeader",
-            "TableCell",
-            "TableCaption",
-        ],
+        types: TABLE_TYPES,
     },
     {
         label: "Indicators and lists",
-        types: ["Indicator", "Badge", "ListGroup", "ListGroupItem"],
+        types: INDICATOR_TYPES,
     },
     {
         label: "Cards",
-        types: [
-            "Card",
-            "CardHeader",
-            "CardBody",
-            "CardFooter",
-            "CardTitle",
-            "CardSubtitle",
-            "CardText",
-            "CardLink",
-            "CardImage",
-            "CardImageOverlay",
-            "CardGroup",
-        ],
+        types: CARD_TYPES,
     },
 ] as const;
 const LABELS: Record<BootstrapBlockType, string> = {
@@ -265,8 +204,7 @@ export const SLIDE_BLOCK_TYPES: readonly SlideBlock["type"][] = [
     "Column",
     ...BOOTSTRAP_BLOCK_TYPES,
 ];
-const options = (values: readonly string[]) =>
-    values.map((value) => ({ label: value, value }));
+const options = (values: readonly string[]) => values.map((value) => ({ label: value, value }));
 const variants = [
     "primary",
     "secondary",
@@ -277,402 +215,217 @@ const variants = [
     "light",
     "dark",
 ] as const;
+function property(
+    name: string,
+    label: string,
+    kind: BootstrapPropertyDefinition["kind"],
+): BootstrapPropertyDefinition {
+    return { name, label, kind };
+}
+function selectProperty(
+    name: string,
+    label: string,
+    values: readonly string[],
+): BootstrapPropertyDefinition {
+    return { name, label, kind: "select", options: options(values) };
+}
 const common: readonly BootstrapPropertyDefinition[] = [
-    {
-        name: "alignment",
-        label: "Alignment",
-        kind: "select",
-        options: options(["start", "center", "end"]),
-    },
-    {
-        name: "spacing",
-        label: "Spacing",
-        kind: "select",
-        options: options(["compact", "normal", "relaxed"]),
-    },
+    selectProperty("alignment", "Alignment", ["start", "center", "end"]),
+    selectProperty("spacing", "Spacing", ["compact", "normal", "relaxed"]),
 ];
-const inline: readonly BootstrapPropertyDefinition[] = [
-    { name: "text", label: "Text", kind: "richText" },
-];
-function properties(
-    type: BootstrapBlockType,
-): readonly BootstrapPropertyDefinition[] {
+const inline: readonly BootstrapPropertyDefinition[] = [property("text", "Text", "richText")];
+function properties(type: BootstrapBlockType): readonly BootstrapPropertyDefinition[] {
     switch (type) {
         case "Group":
-            return [
-                {
-                    name: "element",
-                    label: "Element",
-                    kind: "select",
-                    options: options(["div", "section", "article", "aside"]),
-                },
-            ];
+            return [selectProperty("element", "Element", ["div", "section", "article", "aside"])];
         case "Ratio":
-            return [
-                {
-                    name: "aspectRatio",
-                    label: "Aspect ratio",
-                    kind: "select",
-                    options: options(["1x1", "4x3", "16x9", "21x9"]),
-                },
-            ];
+            return [selectProperty("aspectRatio", "Aspect ratio", ["1x1", "4x3", "16x9", "21x9"])];
         case "Accordion":
             return [
-                { name: "alwaysOpen", label: "Always open", kind: "boolean" },
-                { name: "flush", label: "Flush", kind: "boolean" },
-                {
-                    name: "defaultActiveKey",
-                    label: "Default active key",
-                    kind: "text",
-                },
+                property("alwaysOpen", "Always open", "boolean"),
+                property("flush", "Flush", "boolean"),
+                property("defaultActiveKey", "Default active key", "text"),
             ];
         case "AccordionItem":
-            return [
-                { name: "eventKey", label: "Event key", kind: "text" },
-                { name: "title", label: "Title", kind: "text" },
-            ];
+            return [property("eventKey", "Event key", "text"), property("title", "Title", "text")];
         case "Tabs":
             return [
-                {
-                    name: "defaultActiveKey",
-                    label: "Default active key",
-                    kind: "text",
-                },
-                {
-                    name: "variant",
-                    label: "Variant",
-                    kind: "select",
-                    options: options(["tabs", "pills", "underline"]),
-                },
-                { name: "fill", label: "Fill", kind: "boolean" },
-                { name: "justify", label: "Justify", kind: "boolean" },
+                property("defaultActiveKey", "Default active key", "text"),
+                selectProperty("variant", "Variant", ["tabs", "pills", "underline"]),
+                property("fill", "Fill", "boolean"),
+                property("justify", "Justify", "boolean"),
             ];
         case "Tab":
             return [
-                { name: "eventKey", label: "Event key", kind: "text" },
-                { name: "title", label: "Title", kind: "text" },
-                { name: "disabled", label: "Disabled", kind: "boolean" },
+                property("eventKey", "Event key", "text"),
+                property("title", "Title", "text"),
+                property("disabled", "Disabled", "boolean"),
             ];
         case "Button":
+        case "DropdownItem":
             return [
-                { name: "text", label: "Text", kind: "text" },
-                {
-                    name: "variant",
-                    label: "Variant",
-                    kind: "select",
-                    options: options([
-                        "primary",
-                        "secondary",
-                        "success",
-                        "danger",
-                        "warning",
-                        "info",
-                        "light",
-                        "dark",
-                    ]),
-                },
-                {
-                    name: "size",
-                    label: "Size",
-                    kind: "select",
-                    options: options(["sm", "lg"]),
-                },
-                { name: "outline", label: "Outline", kind: "boolean" },
-                { name: "disabled", label: "Disabled", kind: "boolean" },
-                {
-                    name: "action",
-                    label: "Action",
-                    kind: "select",
-                    options: options([
-                        "none",
-                        "link",
-                        "toggle",
-                        "show",
-                        "hide",
-                        "select-tab",
-                        "next-slide",
-                        "previous-slide",
-                    ]),
-                },
-                { name: "targetId", label: "Target id", kind: "text" },
-                { name: "targetKey", label: "Target key", kind: "text" },
-                { name: "href", label: "Href", kind: "text" },
-                { name: "newWindow", label: "New window", kind: "boolean" },
+                property("text", "Text", "text"),
+                selectProperty("variant", "Variant", [
+                    "primary",
+                    "secondary",
+                    "success",
+                    "danger",
+                    "warning",
+                    "info",
+                    "light",
+                    "dark",
+                ]),
+                selectProperty("size", "Size", ["sm", "lg"]),
+                property("outline", "Outline", "boolean"),
+                property("disabled", "Disabled", "boolean"),
+                selectProperty("action", "Action", [
+                    "none",
+                    "link",
+                    "toggle",
+                    "show",
+                    "hide",
+                    "select-tab",
+                    "next-slide",
+                    "previous-slide",
+                ]),
+                property("targetId", "Target id", "text"),
+                property("targetKey", "Target key", "text"),
+                property("href", "Href", "text"),
+                property("newWindow", "New window", "boolean"),
             ];
         case "ButtonGroup":
             return [
-                { name: "vertical", label: "Vertical", kind: "boolean" },
-                {
-                    name: "size",
-                    label: "Size",
-                    kind: "select",
-                    options: options(["sm", "lg"]),
-                },
+                property("vertical", "Vertical", "boolean"),
+                selectProperty("size", "Size", ["sm", "lg"]),
             ];
         case "Reveal":
-            return [
-                { name: "defaultOpen", label: "Default open", kind: "boolean" },
-            ];
+            return [property("defaultOpen", "Default open", "boolean")];
         case "Tooltip":
             return [
-                { name: "text", label: "Text", kind: "text" },
-                {
-                    name: "placement",
-                    label: "Placement",
-                    kind: "select",
-                    options: options(["top", "bottom", "start", "end"]),
-                },
+                property("text", "Text", "text"),
+                selectProperty("placement", "Placement", ["top", "bottom", "start", "end"]),
             ];
         case "Popover":
             return [
-                { name: "title", label: "Title", kind: "text" },
-                { name: "text", label: "Text", kind: "text" },
-                {
-                    name: "placement",
-                    label: "Placement",
-                    kind: "select",
-                    options: options(["top", "bottom", "start", "end"]),
-                },
+                property("title", "Title", "text"),
+                property("text", "Text", "text"),
+                selectProperty("placement", "Placement", ["top", "bottom", "start", "end"]),
             ];
         case "Carousel":
             return [
-                { name: "controls", label: "Controls", kind: "boolean" },
-                { name: "indicators", label: "Indicators", kind: "boolean" },
-                { name: "fade", label: "Fade", kind: "boolean" },
-                { name: "interval", label: "Interval", kind: "number" },
-                {
-                    name: "defaultActiveKey",
-                    label: "Default active key",
-                    kind: "text",
-                },
+                property("controls", "Controls", "boolean"),
+                property("indicators", "Indicators", "boolean"),
+                property("fade", "Fade", "boolean"),
+                property("interval", "Interval", "number"),
+                property("defaultActiveKey", "Default active key", "text"),
             ];
         case "CarouselItem":
             return [
-                { name: "eventKey", label: "Event key", kind: "text" },
-                { name: "title", label: "Title", kind: "text" },
-                { name: "caption", label: "Caption", kind: "text" },
+                property("eventKey", "Event key", "text"),
+                property("title", "Title", "text"),
+                property("caption", "Caption", "text"),
             ];
         case "Progress":
             return [
-                { name: "value", label: "Value", kind: "number" },
-                { name: "min", label: "Min", kind: "number" },
-                { name: "max", label: "Max", kind: "number" },
-                { name: "label", label: "Label", kind: "text" },
-                { name: "variant", label: "Variant", kind: "text" },
-                { name: "striped", label: "Striped", kind: "boolean" },
-                { name: "animated", label: "Animated", kind: "boolean" },
+                property("value", "Value", "number"),
+                property("min", "Min", "number"),
+                property("max", "Max", "number"),
+                property("label", "Label", "text"),
+                property("variant", "Variant", "text"),
+                property("striped", "Striped", "boolean"),
+                property("animated", "Animated", "boolean"),
             ];
         case "Modal":
             return [
-                { name: "title", label: "Title", kind: "text" },
-                { name: "defaultOpen", label: "Default open", kind: "boolean" },
-                {
-                    name: "size",
-                    label: "Size",
-                    kind: "select",
-                    options: options(["sm", "lg", "xl", "fullscreen"]),
-                },
-                { name: "centered", label: "Centered", kind: "boolean" },
-                { name: "scrollable", label: "Scrollable", kind: "boolean" },
-                { name: "closeButton", label: "Close button", kind: "boolean" },
+                property("title", "Title", "text"),
+                property("defaultOpen", "Default open", "boolean"),
+                selectProperty("size", "Size", ["sm", "lg", "xl", "fullscreen"]),
+                property("centered", "Centered", "boolean"),
+                property("scrollable", "Scrollable", "boolean"),
+                property("closeButton", "Close button", "boolean"),
             ];
         case "Offcanvas":
             return [
-                { name: "title", label: "Title", kind: "text" },
-                { name: "defaultOpen", label: "Default open", kind: "boolean" },
-                {
-                    name: "placement",
-                    label: "Placement",
-                    kind: "select",
-                    options: options(["start", "end", "top", "bottom"]),
-                },
-                { name: "backdrop", label: "Backdrop", kind: "boolean" },
-                { name: "closeButton", label: "Close button", kind: "boolean" },
+                property("title", "Title", "text"),
+                property("defaultOpen", "Default open", "boolean"),
+                selectProperty("placement", "Placement", ["start", "end", "top", "bottom"]),
+                property("backdrop", "Backdrop", "boolean"),
+                property("closeButton", "Close button", "boolean"),
             ];
         case "Dropdown":
-            return [
-                { name: "text", label: "Text", kind: "text" },
-                { name: "variant", label: "Variant", kind: "text" },
-            ];
-        case "DropdownItem":
-            return [
-                { name: "text", label: "Text", kind: "text" },
-                {
-                    name: "variant",
-                    label: "Variant",
-                    kind: "select",
-                    options: options([
-                        "primary",
-                        "secondary",
-                        "success",
-                        "danger",
-                        "warning",
-                        "info",
-                        "light",
-                        "dark",
-                    ]),
-                },
-                {
-                    name: "size",
-                    label: "Size",
-                    kind: "select",
-                    options: options(["sm", "lg"]),
-                },
-                { name: "outline", label: "Outline", kind: "boolean" },
-                { name: "disabled", label: "Disabled", kind: "boolean" },
-                {
-                    name: "action",
-                    label: "Action",
-                    kind: "select",
-                    options: options([
-                        "none",
-                        "link",
-                        "toggle",
-                        "show",
-                        "hide",
-                        "select-tab",
-                        "next-slide",
-                        "previous-slide",
-                    ]),
-                },
-                { name: "targetId", label: "Target id", kind: "text" },
-                { name: "targetKey", label: "Target key", kind: "text" },
-                { name: "href", label: "Href", kind: "text" },
-                { name: "newWindow", label: "New window", kind: "boolean" },
-            ];
+            return [property("text", "Text", "text"), property("variant", "Variant", "text")];
         case "Toast":
             return [
-                { name: "title", label: "Title", kind: "text" },
-                { name: "defaultOpen", label: "Default open", kind: "boolean" },
-                { name: "autohide", label: "Autohide", kind: "boolean" },
-                { name: "delay", label: "Delay", kind: "number" },
+                property("title", "Title", "text"),
+                property("defaultOpen", "Default open", "boolean"),
+                property("autohide", "Autohide", "boolean"),
+                property("delay", "Delay", "number"),
             ];
         case "PracticeInput":
             return [
-                { name: "label", label: "Label", kind: "text" },
-                {
-                    name: "type",
-                    label: "Type",
-                    kind: "select",
-                    options: options(["text", "email", "number", "textarea"]),
-                },
-                { name: "placeholder", label: "Placeholder", kind: "text" },
-                { name: "defaultValue", label: "Default value", kind: "text" },
-                { name: "required", label: "Required", kind: "boolean" },
-                { name: "disabled", label: "Disabled", kind: "boolean" },
+                property("label", "Label", "text"),
+                selectProperty("type", "Type", ["text", "email", "number", "textarea"]),
+                property("placeholder", "Placeholder", "text"),
+                property("defaultValue", "Default value", "text"),
+                property("required", "Required", "boolean"),
+                property("disabled", "Disabled", "boolean"),
             ];
         case "PracticeSelect":
             return [
-                { name: "label", label: "Label", kind: "text" },
-                { name: "defaultValue", label: "Default value", kind: "text" },
-                { name: "required", label: "Required", kind: "boolean" },
-                { name: "disabled", label: "Disabled", kind: "boolean" },
+                property("label", "Label", "text"),
+                property("defaultValue", "Default value", "text"),
+                property("required", "Required", "boolean"),
+                property("disabled", "Disabled", "boolean"),
             ];
         case "PracticeCheck":
             return [
-                { name: "label", label: "Label", kind: "text" },
-                {
-                    name: "type",
-                    label: "Type",
-                    kind: "select",
-                    options: options(["checkbox", "switch", "radio"]),
-                },
-                {
-                    name: "defaultChecked",
-                    label: "Default checked",
-                    kind: "boolean",
-                },
-                { name: "disabled", label: "Disabled", kind: "boolean" },
-                { name: "name", label: "Name", kind: "text" },
+                property("label", "Label", "text"),
+                selectProperty("type", "Type", ["checkbox", "switch", "radio"]),
+                property("defaultChecked", "Default checked", "boolean"),
+                property("disabled", "Disabled", "boolean"),
+                property("name", "Name", "text"),
             ];
         case "PracticeRange":
             return [
-                { name: "label", label: "Label", kind: "text" },
-                { name: "min", label: "Min", kind: "number" },
-                { name: "max", label: "Max", kind: "number" },
-                { name: "step", label: "Step", kind: "number" },
-                {
-                    name: "defaultValue",
-                    label: "Default value",
-                    kind: "number",
-                },
-                { name: "disabled", label: "Disabled", kind: "boolean" },
+                property("label", "Label", "text"),
+                property("min", "Min", "number"),
+                property("max", "Max", "number"),
+                property("step", "Step", "number"),
+                property("defaultValue", "Default value", "number"),
+                property("disabled", "Disabled", "boolean"),
             ];
         case "Breadcrumb":
             return [];
         case "BreadcrumbItem":
             return [
-                { name: "text", label: "Text", kind: "text" },
-                { name: "href", label: "Href", kind: "text" },
-                { name: "active", label: "Active", kind: "boolean" },
+                property("text", "Text", "text"),
+                property("href", "Href", "text"),
+                property("active", "Active", "boolean"),
             ];
         case "Video":
-            return [
-                {
-                    name: "captionsSrc",
-                    label: "Captions VTT URL",
-                    kind: "text",
-                },
-                {
-                    name: "captionsLanguage",
-                    label: "Captions language",
-                    kind: "text",
-                },
-                {
-                    name: "captionsLabel",
-                    label: "Captions label",
-                    kind: "text",
-                },
-                { name: "src", label: "Src", kind: "text" },
-                { name: "poster", label: "Poster", kind: "text" },
-                { name: "controls", label: "Controls", kind: "boolean" },
-                { name: "autoPlay", label: "Auto play", kind: "boolean" },
-                { name: "muted", label: "Muted", kind: "boolean" },
-                { name: "loop", label: "Loop", kind: "boolean" },
-            ];
         case "Audio":
             return [
-                {
-                    name: "captionsSrc",
-                    label: "Captions VTT URL",
-                    kind: "text",
-                },
-                {
-                    name: "captionsLanguage",
-                    label: "Captions language",
-                    kind: "text",
-                },
-                {
-                    name: "captionsLabel",
-                    label: "Captions label",
-                    kind: "text",
-                },
-                { name: "src", label: "Src", kind: "text" },
-                { name: "controls", label: "Controls", kind: "boolean" },
-                { name: "autoPlay", label: "Auto play", kind: "boolean" },
-                { name: "muted", label: "Muted", kind: "boolean" },
-                { name: "loop", label: "Loop", kind: "boolean" },
+                property("captionsSrc", "Captions VTT URL", "text"),
+                property("captionsLanguage", "Captions language", "text"),
+                property("captionsLabel", "Captions label", "text"),
+                property("src", "Src", "text"),
+                ...(type === "Video" ? [property("poster", "Poster", "text")] : []),
+                property("controls", "Controls", "boolean"),
+                property("autoPlay", "Auto play", "boolean"),
+                property("muted", "Muted", "boolean"),
+                property("loop", "Loop", "boolean"),
             ];
         case "Embed":
             return [
-                { name: "src", label: "Src", kind: "text" },
-                { name: "title", label: "Title", kind: "text" },
-                {
-                    name: "allowFullScreen",
-                    label: "Allow full screen",
-                    kind: "boolean",
-                },
+                property("src", "Src", "text"),
+                property("title", "Title", "text"),
+                property("allowFullScreen", "Allow full screen", "boolean"),
             ];
 
         case "Stack":
             return [
                 ...responsiveStackProperties,
-                {
-                    name: "direction",
-                    label: "Direction",
-                    kind: "select",
-                    options: options(["horizontal", "vertical"]),
-                },
+                selectProperty("direction", "Direction", ["horizontal", "vertical"]),
                 {
                     name: "gap",
                     label: "Gap",
@@ -681,45 +434,23 @@ function properties(
                     max: 5,
                     step: 1,
                 },
-                {
-                    name: "justify",
-                    label: "Horizontal distribution",
-                    kind: "select",
-                    options: options([
-                        "start",
-                        "center",
-                        "end",
-                        "between",
-                        "around",
-                        "evenly",
-                    ]),
-                },
-                {
-                    name: "align",
-                    label: "Item alignment",
-                    kind: "select",
-                    options: options(["start", "center", "end", "stretch"]),
-                },
-                { name: "wrap", label: "Wrap items", kind: "boolean" },
+                selectProperty("justify", "Horizontal distribution", [
+                    "start",
+                    "center",
+                    "end",
+                    "between",
+                    "around",
+                    "evenly",
+                ]),
+                selectProperty("align", "Item alignment", ["start", "center", "end", "stretch"]),
+                property("wrap", "Wrap items", "boolean"),
             ];
         case "Divider":
-            return [
-                {
-                    name: "direction",
-                    label: "Direction",
-                    kind: "select",
-                    options: options(["horizontal", "vertical"]),
-                },
-            ];
+            return [selectProperty("direction", "Direction", ["horizontal", "vertical"])];
         case "Alert":
             return [
-                { name: "dismissible", label: "Dismissible", kind: "boolean" },
-                {
-                    name: "variant",
-                    label: "Variant",
-                    kind: "select",
-                    options: options(variants),
-                },
+                property("dismissible", "Dismissible", "boolean"),
+                selectProperty("variant", "Variant", variants),
             ];
         case "ContentList":
             return ["ordered", "unstyled", "inline"].map((name) => ({
@@ -729,7 +460,7 @@ function properties(
             }));
         case "Container":
             return [
-                { name: "fluid", label: "Full width", kind: "boolean" },
+                property("fluid", "Full width", "boolean"),
                 {
                     name: "padding",
                     label: "Padding",
@@ -742,23 +473,18 @@ function properties(
         case "Text":
             return [
                 ...inline,
-                {
-                    name: "element",
-                    label: "Text element",
-                    kind: "select",
-                    options: options([
-                        "p",
-                        "h1",
-                        "h2",
-                        "h3",
-                        "h4",
-                        "h5",
-                        "h6",
-                        "div",
-                        "span",
-                        "lead",
-                    ]),
-                },
+                selectProperty("element", "Text element", [
+                    "p",
+                    "h1",
+                    "h2",
+                    "h3",
+                    "h4",
+                    "h5",
+                    "h6",
+                    "div",
+                    "span",
+                    "lead",
+                ]),
             ];
         case "Table":
             return [
@@ -771,34 +497,23 @@ function properties(
                     "borderless",
                     "stripedColumns",
                     "captionTop",
-                ].map(
-                    (name): BootstrapPropertyDefinition => ({
-                        name,
-                        label: name[0]?.toUpperCase() + name.slice(1),
-                        kind: "boolean",
-                    }),
-                ),
-                {
-                    name: "variant",
-                    label: "Table variant",
-                    kind: "select",
-                    options: options(variants),
-                },
-                {
-                    name: "responsiveBreakpoint",
-                    label: "Responsive below",
-                    kind: "select",
-                    options: options(["sm", "md", "lg", "xl", "xxl"]),
-                },
+                ].map((name): BootstrapPropertyDefinition => ({
+                    name,
+                    label: name[0]?.toUpperCase() + name.slice(1),
+                    kind: "boolean",
+                })),
+                selectProperty("variant", "Table variant", variants),
+                selectProperty("responsiveBreakpoint", "Responsive below", [
+                    "sm",
+                    "md",
+                    "lg",
+                    "xl",
+                    "xxl",
+                ]),
             ];
         case "TableHeader":
             return [
-                {
-                    name: "scope",
-                    label: "Header scope",
-                    kind: "select",
-                    options: options(["col", "row", "colgroup", "rowgroup"]),
-                },
+                selectProperty("scope", "Header scope", ["col", "row", "colgroup", "rowgroup"]),
                 ...properties("TableCell"),
             ];
         case "TableCell":
@@ -823,95 +538,54 @@ function properties(
         case "Badge":
         case "Indicator":
             return [
-                { name: "text", label: "Text", kind: "text" },
-                {
-                    name: "variant",
-                    label: "Variant",
-                    kind: "select",
-                    options: options(variants),
-                },
-                { name: "pill", label: "Pill shape", kind: "boolean" },
-                {
-                    name: "element",
-                    label: "Element",
-                    kind: "select",
-                    options: options(["span", "div"]),
-                },
+                property("text", "Text", "text"),
+                selectProperty("variant", "Variant", variants),
+                property("pill", "Pill shape", "boolean"),
+                selectProperty("element", "Element", ["span", "div"]),
             ];
         case "ListGroup":
             return [
-                { name: "horizontal", label: "Horizontal", kind: "boolean" },
-                {
-                    name: "horizontalBreakpoint",
-                    label: "Horizontal from breakpoint",
-                    kind: "select",
-                    options: options(["sm", "md", "lg", "xl", "xxl"]),
-                },
-                { name: "numbered", label: "Numbered list", kind: "boolean" },
-                { name: "flush", label: "Flush edges", kind: "boolean" },
+                property("horizontal", "Horizontal", "boolean"),
+                selectProperty("horizontalBreakpoint", "Horizontal from breakpoint", [
+                    "sm",
+                    "md",
+                    "lg",
+                    "xl",
+                    "xxl",
+                ]),
+                property("numbered", "Numbered list", "boolean"),
+                property("flush", "Flush edges", "boolean"),
             ];
         case "ListGroupItem":
             return [
-                {
-                    name: "variant",
-                    label: "Item variant",
-                    kind: "select",
-                    options: options(variants),
-                },
-                { name: "active", label: "Active", kind: "boolean" },
-                { name: "disabled", label: "Disabled", kind: "boolean" },
+                selectProperty("variant", "Item variant", variants),
+                property("active", "Active", "boolean"),
+                property("disabled", "Disabled", "boolean"),
             ];
         case "CardTitle":
         case "CardSubtitle":
             return [
                 ...inline,
-                {
-                    name: "element",
-                    label: "Heading element",
-                    kind: "select",
-                    options: options(["h1", "h2", "h3", "h4", "h5", "h6"]),
-                },
+                selectProperty("element", "Heading element", ["h1", "h2", "h3", "h4", "h5", "h6"]),
             ];
         case "CardText":
             return inline;
         case "CardLink":
-            return [
-                { name: "text", label: "Link text", kind: "text" },
-                { name: "href", label: "Link URL", kind: "text" },
-            ];
+            return [property("text", "Link text", "text"), property("href", "Link URL", "text")];
         case "CardImage":
             return [
-                {
-                    name: "objectFit",
-                    label: "Image fit",
-                    kind: "select",
-                    options: options([
-                        "contain",
-                        "cover",
-                        "fill",
-                        "scale-down",
-                        "none",
-                    ]),
-                },
-                {
-                    name: "aspectRatio",
-                    label: "Aspect ratio",
-                    kind: "select",
-                    options: options(["1x1", "4x3", "16x9", "21x9"]),
-                },
-                {
-                    name: "thumbnail",
-                    label: "Thumbnail border",
-                    kind: "boolean",
-                },
-                { name: "src", label: "Image URL", kind: "text" },
-                { name: "alt", label: "Alternative text", kind: "text" },
-                {
-                    name: "position",
-                    label: "Position",
-                    kind: "select",
-                    options: options(["top", "bottom"]),
-                },
+                selectProperty("objectFit", "Image fit", [
+                    "contain",
+                    "cover",
+                    "fill",
+                    "scale-down",
+                    "none",
+                ]),
+                selectProperty("aspectRatio", "Aspect ratio", ["1x1", "4x3", "16x9", "21x9"]),
+                property("thumbnail", "Thumbnail border", "boolean"),
+                property("src", "Image URL", "text"),
+                property("alt", "Alternative text", "text"),
+                selectProperty("position", "Position", ["top", "bottom"]),
             ];
         default:
             return [];

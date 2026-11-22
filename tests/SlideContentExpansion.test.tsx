@@ -22,8 +22,9 @@ import { zBootstrapBlock, zInteractionBlock } from "@signalsafe/lesson-editor-re
 import { z } from "zod";
 const zPortableBootstrapBlock = z.union([zBootstrapBlock, zInteractionBlock]);
 afterEach(cleanup);
-it("accepts every exposed Bootstrap property through the generated contract", () => {
-    for (const type of BOOTSTRAP_BLOCK_TYPES) {
+it.each(BOOTSTRAP_BLOCK_TYPES)(
+    "accepts every exposed %s property through the generated contract",
+    (type) => {
         const block = createBootstrapBlock(type, "block");
         for (const field of bootstrapBlockDefinition(type).properties) {
             if (["text", "href", "src"].includes(field.name)) continue;
@@ -42,7 +43,9 @@ it("accepts every exposed Bootstrap property through the generated contract", ()
                 `${type}.${field.name}`,
             ).toBe(true);
         }
-    }
+    },
+);
+it("rejects invalid Bootstrap property values through the generated contract", () => {
     const text = createBootstrapBlock("Text", "text");
     for (const patch of [
         { fontSize: true },
