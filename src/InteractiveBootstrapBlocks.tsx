@@ -705,72 +705,39 @@ export function InteractiveBootstrapBlock({
                 </Breadcrumb.Item>
             );
         case "Video":
+        case "Audio": {
+            const MediaElement = block.type === "Video" ? "video" : "audio";
             return (
-                <video
+                <MediaElement
                     key={runtime.revision}
                     {...shared}
-                    className={`${shared.className ?? ''} lesson-slide-video`}
+                    className={`${shared.className ?? ""} lesson-slide-${MediaElement}`}
                     ref={(node) => {
                         media.current = node;
                         shared.ref?.(node);
                     }}
                     src={safeBootstrapUrl(block.props.src ?? "", false)}
-                    poster={safeBootstrapUrl(block.props.poster ?? "", false)}
-                    controls={block.props.controls}
-                    autoPlay={
-                        !runtime.authoring &&
-                        runtime.playbackActive &&
-                        block.props.autoPlay
+                    poster={
+                        block.type === "Video"
+                            ? safeBootstrapUrl(block.props.poster ?? "", false)
+                            : undefined
                     }
+                    controls={block.props.controls}
+                    autoPlay={!runtime.authoring && runtime.playbackActive && block.props.autoPlay}
                     muted={block.props.muted}
                     loop={block.props.loop}
                     preload="metadata"
-                    aria-label={block.props.ariaLabel || "Video"}
+                    aria-label={block.props.ariaLabel || block.type}
                 >
                     <track
                         kind="captions"
-                        src={safeBootstrapUrl(
-                            block.props.captionsSrc ?? "",
-                            false,
-                        )}
+                        src={safeBootstrapUrl(block.props.captionsSrc ?? "", false)}
                         srcLang={block.props.captionsLanguage}
                         label={block.props.captionsLabel}
                     />
-                </video>
+                </MediaElement>
             );
-        case "Audio":
-            return (
-                <audio
-                    key={runtime.revision}
-                    {...shared}
-                    className={`${shared.className ?? ''} lesson-slide-audio`}
-                    ref={(node) => {
-                        media.current = node;
-                        shared.ref?.(node);
-                    }}
-                    src={safeBootstrapUrl(block.props.src ?? "", false)}
-                    controls={block.props.controls}
-                    autoPlay={
-                        !runtime.authoring &&
-                        runtime.playbackActive &&
-                        block.props.autoPlay
-                    }
-                    muted={block.props.muted}
-                    loop={block.props.loop}
-                    preload="metadata"
-                    aria-label={block.props.ariaLabel || "Audio"}
-                >
-                    <track
-                        kind="captions"
-                        src={safeBootstrapUrl(
-                            block.props.captionsSrc ?? "",
-                            false,
-                        )}
-                        srcLang={block.props.captionsLanguage}
-                        label={block.props.captionsLabel}
-                    />
-                </audio>
-            );
+        }
         case "Embed":
             return (
                 <iframe
