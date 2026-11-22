@@ -32,7 +32,10 @@ export function validSlideUrl(value: string, allowContact = false): boolean {
     if (
         !value ||
         /[\s\u0085\\]/u.test(value) ||
-        Array.from(value).some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127) ||
+        Array.from(value).some((char) => {
+            const codePoint = char.codePointAt(0);
+            return codePoint !== undefined && (codePoint < 32 || codePoint === 127);
+        }) ||
         value.startsWith('//')
     )
         return false;

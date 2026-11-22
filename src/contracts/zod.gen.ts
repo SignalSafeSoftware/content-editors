@@ -89,12 +89,7 @@ export const zAccordionItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -103,12 +98,7 @@ export const zAccordionItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -129,12 +119,7 @@ export const zAccordionItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -143,12 +128,7 @@ export const zAccordionItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -162,30 +142,22 @@ export const zAccordionItemProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -203,12 +175,7 @@ export const zAccordionItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -217,12 +184,7 @@ export const zAccordionItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -243,12 +205,7 @@ export const zAccordionItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -257,12 +214,7 @@ export const zAccordionItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -393,12 +345,7 @@ export const zAccordionProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -407,12 +354,7 @@ export const zAccordionProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -433,12 +375,7 @@ export const zAccordionProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -447,12 +384,7 @@ export const zAccordionProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -466,30 +398,22 @@ export const zAccordionProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -507,12 +431,7 @@ export const zAccordionProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -521,12 +440,7 @@ export const zAccordionProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -547,12 +461,7 @@ export const zAccordionProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -561,12 +470,7 @@ export const zAccordionProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -686,12 +590,7 @@ export const zAlertProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -700,12 +599,7 @@ export const zAlertProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -726,12 +620,7 @@ export const zAlertProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -740,12 +629,7 @@ export const zAlertProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -759,30 +643,22 @@ export const zAlertProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -800,12 +676,7 @@ export const zAlertProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -814,12 +685,7 @@ export const zAlertProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -840,12 +706,7 @@ export const zAlertProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -854,12 +715,7 @@ export const zAlertProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -1001,12 +857,7 @@ export const zAudioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -1015,12 +866,7 @@ export const zAudioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -1041,12 +887,7 @@ export const zAudioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -1055,12 +896,7 @@ export const zAudioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -1074,30 +910,22 @@ export const zAudioProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         muted: z.boolean().optional().default(false),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
@@ -1116,12 +944,7 @@ export const zAudioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -1130,12 +953,7 @@ export const zAudioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -1156,12 +974,7 @@ export const zAudioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -1170,12 +983,7 @@ export const zAudioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -1300,12 +1108,7 @@ export const zBadgeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -1314,12 +1117,7 @@ export const zBadgeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -1340,12 +1138,7 @@ export const zBadgeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -1354,12 +1147,7 @@ export const zBadgeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -1373,30 +1161,22 @@ export const zBadgeProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -1414,12 +1194,7 @@ export const zBadgeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -1428,12 +1203,7 @@ export const zBadgeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -1454,12 +1224,7 @@ export const zBadgeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -1468,12 +1233,7 @@ export const zBadgeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -1598,12 +1358,7 @@ export const zBootstrapProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -1612,12 +1367,7 @@ export const zBootstrapProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -1638,12 +1388,7 @@ export const zBootstrapProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -1652,12 +1397,7 @@ export const zBootstrapProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -1671,30 +1411,22 @@ export const zBootstrapProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -1712,12 +1444,7 @@ export const zBootstrapProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -1726,12 +1453,7 @@ export const zBootstrapProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -1752,12 +1474,7 @@ export const zBootstrapProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -1766,12 +1483,7 @@ export const zBootstrapProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -1895,12 +1607,7 @@ export const zBreadcrumbItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -1909,12 +1616,7 @@ export const zBreadcrumbItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -1935,12 +1637,7 @@ export const zBreadcrumbItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -1949,12 +1646,7 @@ export const zBreadcrumbItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -1968,30 +1660,22 @@ export const zBreadcrumbItemProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -2009,12 +1693,7 @@ export const zBreadcrumbItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -2023,12 +1702,7 @@ export const zBreadcrumbItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -2049,12 +1723,7 @@ export const zBreadcrumbItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -2063,12 +1732,7 @@ export const zBreadcrumbItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -2192,12 +1856,7 @@ export const zBreadcrumbProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -2206,12 +1865,7 @@ export const zBreadcrumbProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -2232,12 +1886,7 @@ export const zBreadcrumbProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -2246,12 +1895,7 @@ export const zBreadcrumbProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -2265,30 +1909,22 @@ export const zBreadcrumbProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -2306,12 +1942,7 @@ export const zBreadcrumbProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -2320,12 +1951,7 @@ export const zBreadcrumbProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -2346,12 +1972,7 @@ export const zBreadcrumbProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -2360,12 +1981,7 @@ export const zBreadcrumbProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -2484,12 +2100,7 @@ export const zButtonGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -2498,12 +2109,7 @@ export const zButtonGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -2524,12 +2130,7 @@ export const zButtonGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -2538,12 +2139,7 @@ export const zButtonGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -2557,30 +2153,22 @@ export const zButtonGroupProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -2598,12 +2186,7 @@ export const zButtonGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -2612,12 +2195,7 @@ export const zButtonGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -2638,12 +2216,7 @@ export const zButtonGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -2652,12 +2225,7 @@ export const zButtonGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -2796,12 +2364,7 @@ export const zButtonProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -2810,12 +2373,7 @@ export const zButtonProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -2836,12 +2394,7 @@ export const zButtonProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -2850,12 +2403,7 @@ export const zButtonProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -2869,30 +2417,22 @@ export const zButtonProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         newWindow: z.boolean().optional().default(false),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
@@ -2912,12 +2452,7 @@ export const zButtonProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -2926,12 +2461,7 @@ export const zButtonProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -2952,12 +2482,7 @@ export const zButtonProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -2966,12 +2491,7 @@ export const zButtonProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -3111,12 +2631,7 @@ export const zCardImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -3125,12 +2640,7 @@ export const zCardImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -3151,12 +2661,7 @@ export const zCardImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -3165,12 +2670,7 @@ export const zCardImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -3184,30 +2684,22 @@ export const zCardImageProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectFit: z.enum(['contain', 'cover', 'fill', 'scale-down', 'none']).nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
@@ -3226,12 +2718,7 @@ export const zCardImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -3240,12 +2727,7 @@ export const zCardImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -3266,12 +2748,7 @@ export const zCardImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -3280,12 +2757,7 @@ export const zCardImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -3411,12 +2883,7 @@ export const zCardLinkProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -3425,12 +2892,7 @@ export const zCardLinkProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -3451,12 +2913,7 @@ export const zCardLinkProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -3465,12 +2922,7 @@ export const zCardLinkProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -3484,30 +2936,22 @@ export const zCardLinkProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -3525,12 +2969,7 @@ export const zCardLinkProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -3539,12 +2978,7 @@ export const zCardLinkProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -3565,12 +2999,7 @@ export const zCardLinkProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -3579,12 +3008,7 @@ export const zCardLinkProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -3706,12 +3130,7 @@ export const zCardSubtitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -3720,12 +3139,7 @@ export const zCardSubtitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -3746,12 +3160,7 @@ export const zCardSubtitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -3760,12 +3169,7 @@ export const zCardSubtitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -3779,30 +3183,22 @@ export const zCardSubtitleProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -3820,12 +3216,7 @@ export const zCardSubtitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -3834,12 +3225,7 @@ export const zCardSubtitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -3860,12 +3246,7 @@ export const zCardSubtitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -3874,12 +3255,7 @@ export const zCardSubtitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -4001,12 +3377,7 @@ export const zCardTitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -4015,12 +3386,7 @@ export const zCardTitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -4041,12 +3407,7 @@ export const zCardTitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -4055,12 +3416,7 @@ export const zCardTitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -4074,30 +3430,22 @@ export const zCardTitleProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -4115,12 +3463,7 @@ export const zCardTitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -4129,12 +3472,7 @@ export const zCardTitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -4155,12 +3493,7 @@ export const zCardTitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -4169,12 +3502,7 @@ export const zCardTitleProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -4300,12 +3628,7 @@ export const zCarouselItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -4314,12 +3637,7 @@ export const zCarouselItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -4340,12 +3658,7 @@ export const zCarouselItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -4354,12 +3667,7 @@ export const zCarouselItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -4373,30 +3681,22 @@ export const zCarouselItemProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -4414,12 +3714,7 @@ export const zCarouselItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -4428,12 +3723,7 @@ export const zCarouselItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -4454,12 +3744,7 @@ export const zCarouselItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -4468,12 +3753,7 @@ export const zCarouselItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -4612,12 +3892,7 @@ export const zCarouselProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -4626,12 +3901,7 @@ export const zCarouselProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -4652,12 +3922,7 @@ export const zCarouselProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -4666,12 +3931,7 @@ export const zCarouselProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -4685,30 +3945,22 @@ export const zCarouselProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -4726,12 +3978,7 @@ export const zCarouselProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -4740,12 +3987,7 @@ export const zCarouselProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -4766,12 +4008,7 @@ export const zCarouselProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -4780,12 +4017,7 @@ export const zCarouselProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -4908,12 +4140,7 @@ export const zContainerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -4922,12 +4149,7 @@ export const zContainerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -4948,12 +4170,7 @@ export const zContainerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -4962,12 +4179,7 @@ export const zContainerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -4981,30 +4193,22 @@ export const zContainerProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -5029,12 +4233,7 @@ export const zContainerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -5043,12 +4242,7 @@ export const zContainerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -5069,12 +4263,7 @@ export const zContainerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -5083,12 +4272,7 @@ export const zContainerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -5208,12 +4392,7 @@ export const zContentListProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -5222,12 +4401,7 @@ export const zContentListProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -5248,12 +4422,7 @@ export const zContentListProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -5262,12 +4431,7 @@ export const zContentListProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -5281,30 +4445,22 @@ export const zContentListProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -5323,12 +4479,7 @@ export const zContentListProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -5337,12 +4488,7 @@ export const zContentListProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -5363,12 +4509,7 @@ export const zContentListProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -5377,12 +4518,7 @@ export const zContentListProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -5503,12 +4639,7 @@ export const zDividerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -5517,12 +4648,7 @@ export const zDividerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -5543,12 +4669,7 @@ export const zDividerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -5557,12 +4678,7 @@ export const zDividerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -5576,30 +4692,22 @@ export const zDividerProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -5617,12 +4725,7 @@ export const zDividerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -5631,12 +4734,7 @@ export const zDividerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -5657,12 +4755,7 @@ export const zDividerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -5671,12 +4764,7 @@ export const zDividerProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -5813,12 +4901,7 @@ export const zDropdownItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -5827,12 +4910,7 @@ export const zDropdownItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -5853,12 +4931,7 @@ export const zDropdownItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -5867,12 +4940,7 @@ export const zDropdownItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -5886,30 +4954,22 @@ export const zDropdownItemProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         newWindow: z.boolean().optional().default(false),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
@@ -5929,12 +4989,7 @@ export const zDropdownItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -5943,12 +4998,7 @@ export const zDropdownItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -5969,12 +5019,7 @@ export const zDropdownItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -5983,12 +5028,7 @@ export const zDropdownItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -6126,12 +5166,7 @@ export const zDropdownProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -6140,12 +5175,7 @@ export const zDropdownProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -6166,12 +5196,7 @@ export const zDropdownProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -6180,12 +5205,7 @@ export const zDropdownProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -6199,30 +5219,22 @@ export const zDropdownProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -6240,12 +5252,7 @@ export const zDropdownProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -6254,12 +5261,7 @@ export const zDropdownProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -6280,12 +5282,7 @@ export const zDropdownProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -6294,12 +5291,7 @@ export const zDropdownProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -6428,12 +5420,7 @@ export const zEmbedProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -6442,12 +5429,7 @@ export const zEmbedProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -6468,12 +5450,7 @@ export const zEmbedProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -6482,12 +5459,7 @@ export const zEmbedProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -6501,30 +5473,22 @@ export const zEmbedProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -6542,12 +5506,7 @@ export const zEmbedProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -6556,12 +5515,7 @@ export const zEmbedProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -6582,12 +5536,7 @@ export const zEmbedProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -6596,12 +5545,7 @@ export const zEmbedProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -6731,12 +5675,7 @@ export const zGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -6745,12 +5684,7 @@ export const zGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -6771,12 +5705,7 @@ export const zGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -6785,12 +5714,7 @@ export const zGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -6804,30 +5728,22 @@ export const zGroupProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -6845,12 +5761,7 @@ export const zGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -6859,12 +5770,7 @@ export const zGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -6885,12 +5791,7 @@ export const zGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -6899,12 +5800,7 @@ export const zGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -6956,34 +5852,19 @@ export const zLessonSimulatorStaffDraftSource = z
             .string()
             .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)
             .refine((value) => Array.from(value).length === 36)
-            .regex(
-                new RegExp(
-                    '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])',
-                    'u'
-                )
-            ),
+            .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\s\S])/u),
         kind: z.literal('staff-draft'),
         name: z.string().refine((value) => Array.from(value).length <= 200),
         template_id: z
             .string()
             .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)
             .refine((value) => Array.from(value).length === 36)
-            .regex(
-                new RegExp(
-                    '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])',
-                    'u'
-                )
-            ),
+            .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\s\S])/u),
         updated_at: z.iso
             .datetime({ offset: true, local: true })
             .min(20)
             .max(27)
-            .regex(
-                new RegExp(
-                    '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?Z(?![\\s\\S])',
-                    'u'
-                )
-            ),
+            .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z(?![\s\S])/u),
     })
     .strict();
 
@@ -6992,29 +5873,19 @@ export const zLessonSimulatorStaffReleaseSource = z
         digest: z
             .string()
             .refine((value) => Array.from(value).length === 64)
-            .regex(new RegExp('^[0-9a-f]{64}(?![\\s\\S])', 'u')),
+            .regex(/^[0-9a-f]{64}(?![\s\S])/u),
         kind: z.literal('staff-release'),
         name: z.string().refine((value) => Array.from(value).length <= 200),
         release_id: z
             .string()
             .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)
             .refine((value) => Array.from(value).length === 36)
-            .regex(
-                new RegExp(
-                    '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])',
-                    'u'
-                )
-            ),
+            .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\s\S])/u),
         template_id: z
             .string()
             .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)
             .refine((value) => Array.from(value).length === 36)
-            .regex(
-                new RegExp(
-                    '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])',
-                    'u'
-                )
-            ),
+            .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\s\S])/u),
         version: z
             .number()
             .refine(Number.isInteger, { message: 'Expected integer' })
@@ -7102,12 +5973,7 @@ export const zListGroupItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -7116,12 +5982,7 @@ export const zListGroupItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -7142,12 +6003,7 @@ export const zListGroupItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -7156,12 +6012,7 @@ export const zListGroupItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -7175,30 +6026,22 @@ export const zListGroupItemProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -7216,12 +6059,7 @@ export const zListGroupItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -7230,12 +6068,7 @@ export const zListGroupItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -7256,12 +6089,7 @@ export const zListGroupItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -7270,12 +6098,7 @@ export const zListGroupItemProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -7400,12 +6223,7 @@ export const zListGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -7414,12 +6232,7 @@ export const zListGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -7440,12 +6253,7 @@ export const zListGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -7454,12 +6262,7 @@ export const zListGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -7473,30 +6276,22 @@ export const zListGroupProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         numbered: z.boolean().optional().default(false),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
@@ -7515,12 +6310,7 @@ export const zListGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -7529,12 +6319,7 @@ export const zListGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -7555,12 +6340,7 @@ export const zListGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -7569,12 +6349,7 @@ export const zListGroupProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -7696,12 +6471,7 @@ export const zModalProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -7710,12 +6480,7 @@ export const zModalProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -7736,12 +6501,7 @@ export const zModalProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -7750,12 +6510,7 @@ export const zModalProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -7769,30 +6524,22 @@ export const zModalProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -7810,12 +6557,7 @@ export const zModalProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -7824,12 +6566,7 @@ export const zModalProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -7850,12 +6587,7 @@ export const zModalProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -7864,12 +6596,7 @@ export const zModalProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -7998,12 +6725,7 @@ export const zOffcanvasProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -8012,12 +6734,7 @@ export const zOffcanvasProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -8038,12 +6755,7 @@ export const zOffcanvasProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -8052,12 +6764,7 @@ export const zOffcanvasProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -8071,30 +6778,22 @@ export const zOffcanvasProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -8112,12 +6811,7 @@ export const zOffcanvasProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -8126,12 +6820,7 @@ export const zOffcanvasProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -8152,12 +6841,7 @@ export const zOffcanvasProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -8166,12 +6850,7 @@ export const zOffcanvasProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -8296,12 +6975,7 @@ export const zPopoverProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -8310,12 +6984,7 @@ export const zPopoverProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -8336,12 +7005,7 @@ export const zPopoverProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -8350,12 +7014,7 @@ export const zPopoverProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -8369,30 +7028,22 @@ export const zPopoverProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -8410,12 +7061,7 @@ export const zPopoverProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -8424,12 +7070,7 @@ export const zPopoverProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -8450,12 +7091,7 @@ export const zPopoverProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -8464,12 +7100,7 @@ export const zPopoverProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -8606,12 +7237,7 @@ export const zPracticeCheckProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -8620,12 +7246,7 @@ export const zPracticeCheckProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -8646,12 +7267,7 @@ export const zPracticeCheckProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -8660,12 +7276,7 @@ export const zPracticeCheckProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -8679,30 +7290,22 @@ export const zPracticeCheckProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         name: z
             .string()
@@ -8725,12 +7328,7 @@ export const zPracticeCheckProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -8739,12 +7337,7 @@ export const zPracticeCheckProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -8765,12 +7358,7 @@ export const zPracticeCheckProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -8779,12 +7367,7 @@ export const zPracticeCheckProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -8915,12 +7498,7 @@ export const zPracticeInputProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -8929,12 +7507,7 @@ export const zPracticeInputProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -8955,12 +7528,7 @@ export const zPracticeInputProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -8969,12 +7537,7 @@ export const zPracticeInputProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -8988,30 +7551,22 @@ export const zPracticeInputProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -9029,12 +7584,7 @@ export const zPracticeInputProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -9043,12 +7593,7 @@ export const zPracticeInputProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -9069,12 +7614,7 @@ export const zPracticeInputProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -9083,12 +7623,7 @@ export const zPracticeInputProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -9229,12 +7764,7 @@ export const zPracticeRangeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -9243,12 +7773,7 @@ export const zPracticeRangeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -9269,12 +7794,7 @@ export const zPracticeRangeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -9283,12 +7803,7 @@ export const zPracticeRangeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -9303,31 +7818,23 @@ export const zPracticeRangeProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         min: z.number().optional().default(0),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -9345,12 +7852,7 @@ export const zPracticeRangeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -9359,12 +7861,7 @@ export const zPracticeRangeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -9385,12 +7882,7 @@ export const zPracticeRangeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -9399,12 +7891,7 @@ export const zPracticeRangeProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -9535,12 +8022,7 @@ export const zPracticeSelectProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -9549,12 +8031,7 @@ export const zPracticeSelectProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -9575,12 +8052,7 @@ export const zPracticeSelectProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -9589,12 +8061,7 @@ export const zPracticeSelectProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -9608,30 +8075,22 @@ export const zPracticeSelectProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -9650,12 +8109,7 @@ export const zPracticeSelectProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -9664,12 +8118,7 @@ export const zPracticeSelectProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -9690,12 +8139,7 @@ export const zPracticeSelectProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -9704,12 +8148,7 @@ export const zPracticeSelectProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -9835,12 +8274,7 @@ export const zProgressProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -9849,12 +8283,7 @@ export const zProgressProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -9875,12 +8304,7 @@ export const zProgressProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -9889,12 +8313,7 @@ export const zProgressProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -9909,31 +8328,23 @@ export const zProgressProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         min: z.number().optional().default(0),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -9951,12 +8362,7 @@ export const zProgressProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -9965,12 +8371,7 @@ export const zProgressProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -9991,12 +8392,7 @@ export const zProgressProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -10005,12 +8401,7 @@ export const zProgressProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -10136,12 +8527,7 @@ export const zRatioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -10150,12 +8536,7 @@ export const zRatioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -10176,12 +8557,7 @@ export const zRatioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -10190,12 +8566,7 @@ export const zRatioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -10209,30 +8580,22 @@ export const zRatioProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -10250,12 +8613,7 @@ export const zRatioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -10264,12 +8622,7 @@ export const zRatioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -10290,12 +8643,7 @@ export const zRatioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -10304,12 +8652,7 @@ export const zRatioProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -10429,12 +8772,7 @@ export const zRevealProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -10443,12 +8781,7 @@ export const zRevealProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -10469,12 +8802,7 @@ export const zRevealProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -10483,12 +8811,7 @@ export const zRevealProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -10502,30 +8825,22 @@ export const zRevealProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -10543,12 +8858,7 @@ export const zRevealProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -10557,12 +8867,7 @@ export const zRevealProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -10583,12 +8888,7 @@ export const zRevealProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -10597,12 +8897,7 @@ export const zRevealProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -10722,12 +9017,7 @@ export const zRichTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -10736,12 +9026,7 @@ export const zRichTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -10762,12 +9047,7 @@ export const zRichTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -10776,12 +9056,7 @@ export const zRichTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -10795,30 +9070,22 @@ export const zRichTextProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -10836,12 +9103,7 @@ export const zRichTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -10850,12 +9112,7 @@ export const zRichTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -10876,12 +9133,7 @@ export const zRichTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -10890,12 +9142,7 @@ export const zRichTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -11017,12 +9264,7 @@ export const zSemanticTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -11031,12 +9273,7 @@ export const zSemanticTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -11057,12 +9294,7 @@ export const zSemanticTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -11071,12 +9303,7 @@ export const zSemanticTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -11090,30 +9317,22 @@ export const zSemanticTextProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -11131,12 +9350,7 @@ export const zSemanticTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -11145,12 +9359,7 @@ export const zSemanticTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -11171,12 +9380,7 @@ export const zSemanticTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -11185,12 +9389,7 @@ export const zSemanticTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -11381,12 +9580,7 @@ export const zSlideCalloutProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -11395,12 +9589,7 @@ export const zSlideCalloutProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -11421,12 +9610,7 @@ export const zSlideCalloutProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -11435,12 +9619,7 @@ export const zSlideCalloutProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -11454,30 +9633,22 @@ export const zSlideCalloutProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -11495,12 +9666,7 @@ export const zSlideCalloutProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -11509,12 +9675,7 @@ export const zSlideCalloutProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -11535,12 +9696,7 @@ export const zSlideCalloutProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -11549,12 +9705,7 @@ export const zSlideCalloutProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -11837,12 +9988,7 @@ export const zSlideColumnProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -11851,12 +9997,7 @@ export const zSlideColumnProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -11877,12 +10018,7 @@ export const zSlideColumnProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -11891,12 +10027,7 @@ export const zSlideColumnProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -11910,16 +10041,12 @@ export const zSlideColumnProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         mediumOffset: z
             .number()
@@ -11943,16 +10070,12 @@ export const zSlideColumnProps = z
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         mobileWidth: z
             .number()
@@ -11988,12 +10111,7 @@ export const zSlideColumnProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -12002,12 +10120,7 @@ export const zSlideColumnProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -12028,12 +10141,7 @@ export const zSlideColumnProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -12042,12 +10150,7 @@ export const zSlideColumnProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -12189,7 +10292,7 @@ export const zSlideCursorEvent = z
         color: z
             .string()
             .refine((value) => Array.from(value).length === 7)
-            .regex(new RegExp('^#[0-9a-fA-F]{6}(?![\\s\\S])', 'u')),
+            .regex(/^#[0-9a-fA-F]{6}(?![\s\S])/u),
         command: z.literal('cursor'),
         durationMs: z
             .number()
@@ -12367,12 +10470,7 @@ export const zSlideHeadingProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -12381,12 +10479,7 @@ export const zSlideHeadingProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -12407,12 +10500,7 @@ export const zSlideHeadingProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -12421,12 +10509,7 @@ export const zSlideHeadingProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -12440,30 +10523,22 @@ export const zSlideHeadingProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -12481,12 +10556,7 @@ export const zSlideHeadingProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -12495,12 +10565,7 @@ export const zSlideHeadingProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -12521,12 +10586,7 @@ export const zSlideHeadingProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -12535,12 +10595,7 @@ export const zSlideHeadingProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -12670,12 +10725,7 @@ export const zSlideImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -12684,12 +10734,7 @@ export const zSlideImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -12710,12 +10755,7 @@ export const zSlideImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -12724,12 +10764,7 @@ export const zSlideImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -12743,30 +10778,22 @@ export const zSlideImageProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectFit: z.enum(['contain', 'cover', 'fill', 'scale-down', 'none']).nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
@@ -12785,12 +10812,7 @@ export const zSlideImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -12799,12 +10821,7 @@ export const zSlideImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -12825,12 +10842,7 @@ export const zSlideImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -12839,12 +10851,7 @@ export const zSlideImageProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -13205,12 +11212,7 @@ export const zSlideRowProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -13219,12 +11221,7 @@ export const zSlideRowProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -13245,12 +11242,7 @@ export const zSlideRowProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -13259,12 +11251,7 @@ export const zSlideRowProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -13278,30 +11265,22 @@ export const zSlideRowProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -13319,12 +11298,7 @@ export const zSlideRowProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -13333,12 +11307,7 @@ export const zSlideRowProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -13359,12 +11328,7 @@ export const zSlideRowProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -13373,12 +11337,7 @@ export const zSlideRowProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -13627,12 +11586,7 @@ export const zSlideTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -13641,12 +11595,7 @@ export const zSlideTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -13667,12 +11616,7 @@ export const zSlideTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -13681,12 +11625,7 @@ export const zSlideTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -13700,30 +11639,22 @@ export const zSlideTextProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -13741,12 +11672,7 @@ export const zSlideTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -13755,12 +11681,7 @@ export const zSlideTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -13781,12 +11702,7 @@ export const zSlideTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -13795,12 +11711,7 @@ export const zSlideTextProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -14016,12 +11927,7 @@ export const zStackProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -14030,12 +11936,7 @@ export const zStackProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -14056,12 +11957,7 @@ export const zStackProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -14070,12 +11966,7 @@ export const zStackProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -14089,30 +11980,22 @@ export const zStackProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -14130,12 +12013,7 @@ export const zStackProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -14144,12 +12022,7 @@ export const zStackProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -14170,12 +12043,7 @@ export const zStackProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -14184,12 +12052,7 @@ export const zStackProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -14318,12 +12181,7 @@ export const zTabProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -14332,12 +12190,7 @@ export const zTabProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -14358,12 +12211,7 @@ export const zTabProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -14372,12 +12220,7 @@ export const zTabProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -14391,30 +12234,22 @@ export const zTabProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -14432,12 +12267,7 @@ export const zTabProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -14446,12 +12276,7 @@ export const zTabProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -14472,12 +12297,7 @@ export const zTabProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -14486,12 +12306,7 @@ export const zTabProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -14629,12 +12444,7 @@ export const zTableCellProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -14643,12 +12453,7 @@ export const zTableCellProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -14669,12 +12474,7 @@ export const zTableCellProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -14683,12 +12483,7 @@ export const zTableCellProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -14702,30 +12497,22 @@ export const zTableCellProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -14743,12 +12530,7 @@ export const zTableCellProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -14757,12 +12539,7 @@ export const zTableCellProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -14783,12 +12560,7 @@ export const zTableCellProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -14797,12 +12569,7 @@ export const zTableCellProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -14942,12 +12709,7 @@ export const zTableHeaderProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -14956,12 +12718,7 @@ export const zTableHeaderProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -14982,12 +12739,7 @@ export const zTableHeaderProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -14996,12 +12748,7 @@ export const zTableHeaderProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -15015,30 +12762,22 @@ export const zTableHeaderProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -15056,12 +12795,7 @@ export const zTableHeaderProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -15070,12 +12804,7 @@ export const zTableHeaderProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -15096,12 +12825,7 @@ export const zTableHeaderProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -15110,12 +12834,7 @@ export const zTableHeaderProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -15254,12 +12973,7 @@ export const zTableProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -15268,12 +12982,7 @@ export const zTableProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -15294,12 +13003,7 @@ export const zTableProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -15308,12 +13012,7 @@ export const zTableProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -15327,30 +13026,22 @@ export const zTableProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -15368,12 +13059,7 @@ export const zTableProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -15382,12 +13068,7 @@ export const zTableProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -15408,12 +13089,7 @@ export const zTableProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -15422,12 +13098,7 @@ export const zTableProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -15607,12 +13278,7 @@ export const zTabsProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -15621,12 +13287,7 @@ export const zTabsProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -15647,12 +13308,7 @@ export const zTabsProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -15661,12 +13317,7 @@ export const zTabsProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -15680,30 +13331,22 @@ export const zTabsProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -15721,12 +13364,7 @@ export const zTabsProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -15735,12 +13373,7 @@ export const zTabsProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -15761,12 +13394,7 @@ export const zTabsProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -15775,12 +13403,7 @@ export const zTabsProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -15916,12 +13539,7 @@ export const zToastProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -15930,12 +13548,7 @@ export const zToastProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -15956,12 +13569,7 @@ export const zToastProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -15970,12 +13578,7 @@ export const zToastProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -15989,30 +13592,22 @@ export const zToastProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -16030,12 +13625,7 @@ export const zToastProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -16044,12 +13634,7 @@ export const zToastProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -16070,12 +13655,7 @@ export const zToastProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -16084,12 +13664,7 @@ export const zToastProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -16220,12 +13795,7 @@ export const zTooltipProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -16234,12 +13804,7 @@ export const zTooltipProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -16260,12 +13825,7 @@ export const zTooltipProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -16274,12 +13834,7 @@ export const zTooltipProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -16293,30 +13848,22 @@ export const zTooltipProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
         opacity: z
@@ -16334,12 +13881,7 @@ export const zTooltipProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -16348,12 +13890,7 @@ export const zTooltipProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -16374,12 +13911,7 @@ export const zTooltipProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -16388,12 +13920,7 @@ export const zTooltipProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -16544,12 +14071,7 @@ export const zVideoProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginEnd: z
@@ -16558,12 +14080,7 @@ export const zVideoProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginLg: z
@@ -16584,12 +14101,7 @@ export const zVideoProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginTop: z
@@ -16598,12 +14110,7 @@ export const zVideoProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         marginXl: z
@@ -16617,30 +14124,22 @@ export const zVideoProps = z
         maxHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         maxWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minHeight: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         minWidth: z
             .string()
             .refine((value) => Array.from(value).length <= 32)
-            .regex(
-                new RegExp('^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])', 'u')
-            )
+            .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u)
             .nullish(),
         muted: z.boolean().optional().default(false),
         objectPosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).nullish(),
@@ -16659,12 +14158,7 @@ export const zVideoProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingEnd: z
@@ -16673,12 +14167,7 @@ export const zVideoProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingLg: z
@@ -16699,12 +14188,7 @@ export const zVideoProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingTop: z
@@ -16713,12 +14197,7 @@ export const zVideoProps = z
                 z
                     .string()
                     .refine((value) => Array.from(value).length <= 32)
-                    .regex(
-                        new RegExp(
-                            '^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:px|rem|em|%)(?![\\s\\S])',
-                            'u'
-                        )
-                    ),
+                    .regex(/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/u),
             ])
             .nullish(),
         paddingXl: z
@@ -16811,10 +14290,7 @@ export const zInteractionBlock = z.union([
 export const zWireIntIdOutput = z
     .string()
     .regex(
-        new RegExp(
-            '^(?:[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6]|9223372036854775807)(?![\\s\\S])',
-            'u'
-        )
+        /^(?:[1-9]\d{0,17}|[1-8]\d{18}|9[0-1]\d{17}|92[0-1]\d{16}|922[0-2]\d{15}|9223[0-2]\d{14}|92233[0-6]\d{13}|922337[0-1]\d{12}|92233720[0-2]\d{10}|922337203[0-5]\d{9}|9223372036[0-7]\d{8}|92233720368[0-4]\d{7}|922337203685[0-3]\d{6}|9223372036854[0-6]\d{5}|92233720368547[0-6]\d{4}|922337203685477[0-4]\d{3}|9223372036854775[0-7]\d{2}|922337203685477580[0-6]|9223372036854775807)(?![\s\S])/u
     );
 
 export const zLessonSimulatorWorkspaceTemplateSource = z
@@ -16830,19 +14306,11 @@ export const zLessonSimulatorWorkspaceTemplateSource = z
             .string()
             .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)
             .refine((value) => Array.from(value).length === 36)
-            .regex(
-                new RegExp(
-                    '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])',
-                    'u'
-                )
-            ),
+            .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\s\S])/u),
         updated_on: z.iso
             .datetime({ offset: true, local: true })
             .regex(
-                new RegExp(
-                    '^(?:[1-9][0-9]{3}|0[1-9][0-9]{2}|00[1-9][0-9]|000[1-9])-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?(Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])(?![\\s\\S])',
-                    'u'
-                )
+                /^(?:[1-9]\d{3}|0[1-9]\d{2}|00[1-9]\d|000[1-9])-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(\.\d{1,6})?(Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)(?![\s\S])/u
             ),
     })
     .strict();

@@ -335,7 +335,7 @@ export function LessonSlides({
     const eventsEditor = (
         <details className="editor-panel slide-events" ref={eventsPanel} open>
             <summary aria-label="Timeline events">
-                Timeline events
+                Timeline events{' '}
                 <span className="panel-header-actions">
                     <Button
                         type="button"

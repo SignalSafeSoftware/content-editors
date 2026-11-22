@@ -175,7 +175,7 @@ export function CustomTemplateMenu({
                         }}
                     >
                         <label className="d-block">
-                            Template name
+                            Template name{' '}
                             <input
                                 className="form-control mt-1"
                                 value={name}

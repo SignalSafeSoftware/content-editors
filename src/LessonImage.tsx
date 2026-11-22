@@ -94,7 +94,7 @@ export function ImageFields({
                 onSelect={(url) => onChange('src', url)}
             />
             <label>
-                Image URL
+                Image URL{' '}
                 <input
                     className={`form-control${invalidSource ? ' is-invalid' : ''}`}
                     type="text"
@@ -112,7 +112,7 @@ export function ImageFields({
                 )}
             </label>
             <label>
-                Alt text
+                Alt text{' '}
                 <input
                     className="form-control"
                     value={props.alt}
@@ -124,7 +124,7 @@ export function ImageFields({
                 </small>
             </label>
             <label>
-                Caption
+                Caption{' '}
                 <textarea
                     className="form-control"
                     rows={2}
@@ -134,7 +134,7 @@ export function ImageFields({
                 />
             </label>
             <label>
-                Image size
+                Image size{' '}
                 <select
                     className="form-select"
                     value={props.size}
@@ -147,7 +147,7 @@ export function ImageFields({
                 </select>
             </label>
             <label>
-                Image alignment
+                Image alignment{' '}
                 <select
                     className="form-select"
                     value={props.alignment}

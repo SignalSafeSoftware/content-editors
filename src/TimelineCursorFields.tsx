@@ -105,7 +105,7 @@ export function TimelineCursorFields({
                 onChange={(value) => onChange({ ...event, durationMs: Math.round(value * 1000) })}
             />
             <label>
-                Cursor color
+                Cursor color{' '}
                 <input
                     className="form-control form-control-color"
                     type="color"
@@ -131,6 +131,7 @@ export function TimelineCursorFields({
                     checked={event.click}
                     onChange={(change) => onChange({ ...event, click: change.target.checked })}
                 />
+                {' '}
                 Show a visual click ring on arrival
             </label>
             <small className="text-muted">

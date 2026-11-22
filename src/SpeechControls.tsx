@@ -205,7 +205,7 @@ export function SpeechControls({
                             <span>Narration enabled</span>
                         </label>
                         <label>
-                            Voice
+                            Voice{' '}
                             <select
                                 className="form-select"
                                 aria-label="Narrator voice"

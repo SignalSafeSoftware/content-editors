@@ -26,7 +26,7 @@ export function CopyComponentDialog({
                     identities.
                 </p>
                 <label className="d-block">
-                    Destination slide
+                    Destination slide{' '}
                     <select
                         className="form-select mt-1"
                         value={target}

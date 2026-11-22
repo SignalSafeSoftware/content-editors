@@ -12,7 +12,7 @@ The existing lesson format includes optional simulator snapshots. The `simulator
 
 The `contracts/` modules are generated from the canonical Pydantic-generated lesson schema closure. They contain lesson values only, not application operations. Run `yarn lesson-editor:contracts` in `frontend` after canonical contract generation, and `yarn lesson-editor:check` to detect drift. Never edit generated schemas manually.
 
-From this directory, run `yarn install --frozen-lockfile` to install the package’s own development dependencies, run `npm run build`, `npm run typecheck`, and `npm test`. The build produces ESM with explicit relative extensions and strict declarations. `npm pack --ignore-scripts` creates a standalone artifact; only `dist` and this documentation ship. DeliveryPlus runs `yarn lesson-editor:pack` then installs the local, unpublished tarball from `frontend/vendor/npm`. Publishing requires a separate explicit release request.
+From this directory, run `yarn install --frozen-lockfile` to install the package’s own development dependencies, run `npm run build`, `npm run typecheck`, and `npm test`. The build produces ESM with explicit relative extensions and strict declarations. `npm pack --ignore-scripts` creates a standalone artifact; only `dist` and this documentation ship. DeliveryPlus retains the exact approved archive in `frontend/vendor/npm` for source/build parity checks and installs published versions through its pinned registry dependency. Local candidate packs are validation artifacts; publication uses a separately authorized release after package and consumer checks pass.
 
 The frontend CI setup installs both lockfiles. Editor-owned tests live in this package; host API, authorization, recovery and publication integration tests remain in their applications. The frontend feature runner includes the `lesson-editor` surface by default and retains those related host tests.
 
@@ -25,3 +25,7 @@ restricted embeds and unscored practice controls. Responsive rules follow slide 
 Hidden content remains editable on the canvas; learner interactions reset on navigation
 and seeking without remounting the simulator. Paragraph/callout boundaries stay visible
 while authoring. React callbacks and portal/focus management remain runtime-owned.
+
+## 0.1.6 release preparation
+
+This compatible patch regenerates the lesson model closure with API Philosophy 0.3.1, preserving accepted values and semantic schemas while emitting safe concise Unicode regex literals. It also includes linear text processing and malformed-markup validation fixes, explicit reducer arguments, label/control spacing, and Unicode-aware URL control checks. Equivalent regex diagnostics may display `\d` instead of `[0-9]`. Publication and host adoption are separate from source preparation.

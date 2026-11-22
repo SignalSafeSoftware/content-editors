@@ -129,7 +129,7 @@ export function ImageAssetPicker({
                 </Modal.Header>
                 <Modal.Body>
                     <label className="d-block mb-3">
-                        Upload image
+                        Upload image{' '}
                         <input
                             className="form-control mt-1"
                             type="file"
@@ -153,7 +153,7 @@ export function ImageAssetPicker({
                         </div>
                     )}
                     <label className="d-block mb-3">
-                        Find an image
+                        Find an image{' '}
                         <input
                             className="form-control mt-1"
                             type="search"

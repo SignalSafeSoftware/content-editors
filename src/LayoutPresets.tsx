@@ -19,7 +19,7 @@ export function LayoutPresets({
     if (selected.type === 'Column')
         return (
             <label>
-                Mobile layout
+                Mobile layout{' '}
                 <select
                     className="form-select"
                     value={
@@ -76,7 +76,7 @@ export function LayoutPresets({
     return (
         <>
             <label>
-                Column layout
+                Column layout{' '}
                 <select
                     className="form-select"
                     value={preset < 0 ? '' : String(preset)}
