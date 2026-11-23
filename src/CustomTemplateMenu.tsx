@@ -12,7 +12,7 @@ const MAX_TEMPLATES = 20;
 const MAX_LIBRARY_BYTES = 2_000_000;
 const templateSchema = z
     .object({
-        id: z.string().uuid(),
+        id: z.uuid(),
         name: z.string().trim().min(1).max(80),
         slide: zLessonSlide,
         content: zPuckSlideContentInput,
