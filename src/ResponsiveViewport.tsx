@@ -19,7 +19,7 @@ export function ViewportSelect({
     onChange: (value: LessonViewport) => void;
 }>) {
     return (
-        <label className="small d-flex align-items-center gap-2">
+        <label className="lesson-viewport-select small d-flex flex-wrap align-items-center gap-2">
             {label}
             <select
                 className="form-select form-select-sm w-auto"

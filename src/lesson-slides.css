@@ -53,6 +53,9 @@
 .lesson-slides .slide-row-actions {
     display: flex;
     flex-shrink: 0;
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin-left: auto;
 }
 .lesson-slides .slide-row-actions .btn {
     padding: 0.25rem;
@@ -231,8 +234,22 @@
     .center-playback-footer {
     display: none;
 }
+.lesson-slides .selection-path > .ms-auto,
+.lesson-slides .lesson-viewport-select,
+.lesson-slides .lesson-playback-actions,
+.lesson-slides .lesson-playback-status,
+.lesson-slides .lesson-viewport-select .form-select,
+.lesson-slides .lesson-playback-status .form-select {
+    min-width: 0;
+    max-width: 100%;
+}
+.lesson-slides .lesson-bootstrap-paragraph {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
 .lesson-slides .lesson-slide-volume {
     width: 5rem;
+    max-width: 100%;
     margin: 0;
 }
 .lesson-slides .narration-settings {
@@ -306,6 +323,7 @@
 }
 .lesson-slides .slide-tree-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     padding: 0;
     border-width: 0 0 1px;

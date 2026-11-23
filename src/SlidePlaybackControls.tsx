@@ -39,7 +39,7 @@ export function SlidePlaybackControls({
                 />
             )}
             <div className="d-flex justify-content-between align-items-center gap-2 flex-wrap">
-                <div className="d-flex align-items-center gap-2">
+                <div className="lesson-playback-actions d-flex flex-wrap align-items-center gap-2">
                     <Button
                         type="button"
                         variant="outline-secondary"
@@ -91,7 +91,7 @@ export function SlidePlaybackControls({
                         onChange={(event) => onVolume(Number(event.target.value))}
                     />
                 </div>
-                <div className="ms-auto d-flex align-items-center gap-2 flex-shrink-0">
+                <div className="lesson-playback-status ms-auto d-flex flex-wrap align-items-center gap-2">
                     <output className="text-nowrap">
                         {(playback.timeMs / 1000).toFixed(1)}s / {durationMs / 1000}s
                     </output>

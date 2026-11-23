@@ -79,7 +79,7 @@ export function BootstrapBlockRenderer({
         case "Blockquote":
         case "Figcaption":
         case "Cite":
-            return renderLayoutBlock({ block, children, shared, className });
+            return renderLayoutBlock({ block, children, shared, className, authoring: runtime.authoring });
         case "Table":
         case "TableHead":
         case "TableBody":
@@ -105,10 +105,23 @@ export function BootstrapBlockRenderer({
         case "CardImage":
         case "CardImageOverlay":
         case "CardGroup":
-            return renderCardBlock({ block, children, shared, className });
+            return renderCardBlock({ block, children, shared, className, authoring: runtime.authoring });
     }
 }
 type BlockSurface = HTMLAttributes<HTMLElement> & Readonly<{ ref?: (node: HTMLElement | null) => void }>;
+type TextSurfaceElement = Extract<BootstrapBlock, { type: "Text" }>["props"]["element"];
+function authoringTextSurface(shared: BlockSurface, element: TextSurfaceElement, authoring: boolean): BlockSurface {
+    if (!authoring) return shared;
+    const headingLevel = ["h1", "h2", "h3", "h4", "h5", "h6"].indexOf(element) + 1;
+    let typography = element === "p" || element === "lead" ? "lesson-bootstrap-paragraph" : "";
+    if (headingLevel > 0) typography = element;
+    return {
+        ...shared,
+        className: [shared.className, typography].filter(Boolean).join(" "),
+        role: headingLevel > 0 ? "heading" : shared.role,
+        "aria-level": headingLevel > 0 ? headingLevel : shared["aria-level"],
+    };
+}
 function renderContentBlock({ block, children, shared, className, runtime }: Readonly<{
     block: Extract<BootstrapBlock, { type: "Stack" | "Divider" | "Alert" | "ContentList" | "ContentListItem" | "DescriptionList" | "DescriptionTerm" | "DescriptionDetails" }>;
     children: ReactNode;
@@ -180,11 +193,12 @@ function renderContentBlock({ block, children, shared, className, runtime }: Rea
 
     }
 }
-function renderLayoutBlock({ block, children, shared, className }: Readonly<{
+function renderLayoutBlock({ block, children, shared, className, authoring }: Readonly<{
     block: Extract<BootstrapBlock, { type: "Container" | "Text" | "Figure" | "Blockquote" | "Figcaption" | "Cite" }>;
     children: ReactNode;
     shared: BlockSurface;
     className: string;
+    authoring: boolean;
 }>) {
     switch (block.type) {
         case "Container":
@@ -203,13 +217,15 @@ function renderLayoutBlock({ block, children, shared, className }: Readonly<{
                     {children}
                 </Container>
             );
-        case "Text":
+        case "Text": {
+            const element = block.props.element === "lead" ? "p" : block.props.element;
+            const textShared = authoringTextSurface(shared, block.props.element, authoring);
             return createElement(
-                block.props.element === "lead" ? "p" : block.props.element,
+                authoring ? "div" : element,
                 {
-                    ...shared,
+                    ...textShared,
                     className: [
-                        className,
+                        textShared.className,
                         block.props.element === "lead" ? "lead" : "",
                     ]
                         .filter(Boolean)
@@ -222,6 +238,7 @@ function renderLayoutBlock({ block, children, shared, className }: Readonly<{
                     />
                 ),
             );
+        }
         case "Figure":
             return <Figure {...shared}>{children}</Figure>;
         case "Blockquote":
@@ -368,11 +385,12 @@ function renderIndicatorBlock({ block, children, shared }: Readonly<{
 
     }
 }
-function renderCardBlock({ block, children, shared, className }: Readonly<{
+function renderCardBlock({ block, children, shared, className, authoring }: Readonly<{
     block: Extract<BootstrapBlock, { type: "Card" | "CardHeader" | "CardBody" | "CardFooter" | "CardTitle" | "CardSubtitle" | "CardText" | "CardLink" | "CardImage" | "CardImageOverlay" | "CardGroup" }>;
     children: ReactNode;
     shared: BlockSurface;
     className: string;
+    authoring: boolean;
 }>) {
     switch (block.type) {
         case "Card":
@@ -385,7 +403,7 @@ function renderCardBlock({ block, children, shared, className }: Readonly<{
             return <Card.Footer {...shared}>{children}</Card.Footer>;
         case "CardTitle":
             return (
-                <Card.Title {...shared} as={block.props.element}>
+                <Card.Title {...authoringTextSurface(shared, block.props.element ?? "h5", authoring)} as={authoring ? "div" : block.props.element}>
                     {children ?? (
                         <BootstrapInlineText
                             text={block.props.text}
@@ -396,7 +414,7 @@ function renderCardBlock({ block, children, shared, className }: Readonly<{
             );
         case "CardSubtitle":
             return (
-                <Card.Subtitle {...shared} as={block.props.element}>
+                <Card.Subtitle {...authoringTextSurface(shared, block.props.element ?? "h6", authoring)} as={authoring ? "div" : block.props.element}>
                     {children ?? (
                         <BootstrapInlineText
                             text={block.props.text}
@@ -407,7 +425,7 @@ function renderCardBlock({ block, children, shared, className }: Readonly<{
             );
         case "CardText":
             return (
-                <Card.Text {...shared}>
+                <Card.Text {...shared} as={authoring ? "div" : "p"}>
                     {children ?? (
                         <BootstrapInlineText
                             text={block.props.text}
