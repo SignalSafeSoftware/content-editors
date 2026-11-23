@@ -29,3 +29,7 @@ while authoring. React callbacks and portal/focus management remain runtime-owne
 ## 0.1.6 release preparation
 
 This compatible patch regenerates the lesson model closure with API Philosophy 0.3.1, preserving accepted values and semantic schemas while emitting safe concise Unicode regex literals. It also includes linear text processing and malformed-markup validation fixes, explicit reducer arguments, label/control spacing, and Unicode-aware URL control checks. Equivalent regex diagnostics may display `\d` instead of `[0-9]`. Publication and host adoption are separate from source preparation.
+
+## 0.1.7 release preparation
+
+This compatible patch simplifies authoring value branches, spacing parsing and internal ownership checks while preserving numeric drafts, labels and responsive layout behavior. It batches build file operations deterministically, disables dependency lifecycle scripts in CI, and adopts the reviewed simulator editor 0.1.3 reliability fixes.
