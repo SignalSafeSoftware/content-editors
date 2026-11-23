@@ -16,19 +16,16 @@ export function LayoutPresets({
     data: PuckSlideData;
     onChange: (data: PuckSlideData, label?: string) => void;
 }>) {
-    if (selected.type === 'Column')
+    if (selected.type === 'Column') {
+        let mobileLayout = 'custom';
+        if (selected.props.mobileWidth === 12) mobileLayout = 'stack';
+        else if (selected.props.mobileWidth === selected.props.width) mobileLayout = 'keep';
         return (
             <label>
                 Mobile layout{' '}
                 <select
                     className="form-select"
-                    value={
-                        selected.props.mobileWidth === 12
-                            ? 'stack'
-                            : selected.props.mobileWidth === selected.props.width
-                              ? 'keep'
-                              : 'custom'
-                    }
+                    value={mobileLayout}
                     onChange={(event) => {
                         if (event.target.value === 'custom') return;
                         onChange(
@@ -61,6 +58,7 @@ export function LayoutPresets({
                 </select>
             </label>
         );
+    }
     if (selected.type !== 'Row') return null;
     const columns = data.content.filter(
         (block) => block.type === 'Column' && block.props.parentId === selected.props.id

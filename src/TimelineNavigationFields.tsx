@@ -54,12 +54,10 @@ function destinationChoices(
 
 function unavailableLabel(value: SlideSimulatorDestination): string {
     const target = value.target;
-    const item = target
-        ? 'id' in target
-            ? target.id
-            : (target.folder ?? 'All folders')
-        : undefined;
-    return `Unavailable: ${value.app} · ${value.screen}${item ? ` · ${item}` : ''}`;
+    let item: string | undefined;
+    if (target) item = 'id' in target ? target.id : (target.folder ?? 'All folders');
+    const itemSuffix = item ? ` · ${item}` : '';
+    return `Unavailable: ${value.app} · ${value.screen}${itemSuffix}`;
 }
 
 /** Select an exact destination without modifying the simulator's authored starting page. */

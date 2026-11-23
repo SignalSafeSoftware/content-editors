@@ -25,7 +25,7 @@ export function lessonSimulatorDestinationId(destination: SimulatorEntryPoint): 
         destination.app,
         destination.screen,
         target?.kind ?? null,
-        target ? ('id' in target ? target.id : target.folder) : null,
+        destinationTargetKey(target),
     ]);
 }
 
@@ -144,4 +144,10 @@ export function resolveLessonSimulatorDestination(
                       ? 'This simulator destination has duplicate record IDs.'
                       : 'This simulator page or item is unavailable in the selected simulator.',
           };
+}
+
+function destinationTargetKey(target: SimulatorEntryPoint['target']): string | null | undefined {
+    if (!target) return null;
+    if ('id' in target) return target.id;
+    return target.folder;
 }

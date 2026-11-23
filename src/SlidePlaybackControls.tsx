@@ -23,6 +23,9 @@ export function SlidePlaybackControls({
     }, [volume]);
     const muted = volume === 0;
     const soundAction = muted ? 'Unmute narration' : 'Mute narration';
+    let volumeIcon = 'up';
+    if (muted) volumeIcon = 'mute';
+    else if (volume < 0.5) volumeIcon = 'down';
     return (
         <footer className="center-playback-footer">
             {timeline ?? (
@@ -74,7 +77,7 @@ export function SlidePlaybackControls({
                         }}
                     >
                         <i
-                            className={`bi bi-volume-${muted ? 'mute' : volume < 0.5 ? 'down' : 'up'}-fill`}
+                            className={`bi bi-volume-${volumeIcon}-fill`}
                             aria-hidden="true"
                         />
                     </Button>

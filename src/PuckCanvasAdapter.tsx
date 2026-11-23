@@ -37,7 +37,10 @@ export function toCanvasData(data: PuckSlideData): PuckSlideData {
     for (const block of data.content) {
         if (structural(block)) zones[`${block.props.id}:children`] ??= [];
         const parent = layoutParent(block);
-        if (parent) (zones[`${parent}:children`] ??= []).push(block);
+        if (parent) {
+            const children = zones[`${parent}:children`] ??= [];
+            children.push(block);
+        }
     }
     return { ...data, content: data.content.filter((block) => !layoutParent(block)), zones };
 }
@@ -165,7 +168,7 @@ export function InteractiveSlideCanvas({
             data={projected}
             iframe={{ enabled: false }}
             permissions={{ delete: false, duplicate: false, insert: false }}
-            overrides={{ actionBar: () => <></> }}
+            overrides={{ actionBar: EmptyActionBar }}
             onChange={(next) => {
                 const restored = fromCanvasData(next);
                 // Puck owns movement only; insertion/deletion belong to the authoring document.
@@ -195,4 +198,8 @@ export function InteractiveSlideCanvas({
             <Puck.Preview />
         </Puck>
     );
+}
+
+function EmptyActionBar() {
+    return <></>;
 }

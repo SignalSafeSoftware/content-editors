@@ -60,11 +60,9 @@ export function copyComponent(
             ...(type === "Row" ? { gap: 3, alignment: "stretch" } : {}),
         },
     }));
-    const rootProps = ownerId
-        ? { ...copy.props, parentId: ownerId }
-        : layoutParent(copy)
-          ? detached(copy.props)
-          : copy.props;
+    let rootProps = copy.props;
+    if (ownerId) rootProps = { ...copy.props, parentId: ownerId };
+    else if (layoutParent(copy)) rootProps = detached(copy.props);
     const copiedContent = copies.map((block, index) =>
         index === rootIndex ? { ...block, props: rootProps } : block,
     );

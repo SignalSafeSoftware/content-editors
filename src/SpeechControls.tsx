@@ -30,8 +30,8 @@ export function SpeechControls({
     resolveText?: (segment: NarrationSegment) => string | undefined;
 }>) {
     const supported =
-        typeof window.speechSynthesis !== 'undefined' &&
-        typeof window.SpeechSynthesisUtterance !== 'undefined';
+        window.speechSynthesis !== undefined &&
+        window.SpeechSynthesisUtterance !== undefined;
     const { enabled, voice } = settings;
     const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
     const [status, setStatus] = useState('Ready');

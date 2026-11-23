@@ -61,7 +61,7 @@ export function ColumnResizeHandle({ id }: Readonly<{ id: string }>) {
         if (!element || !owner || !row) return;
         const columns = Array.from(row.children).filter(
             (child): child is HTMLElement =>
-                child instanceof HTMLElement && child.hasAttribute('data-block-id')
+                child instanceof HTMLElement && Object.hasOwn(child.dataset, 'blockId')
         );
         const measure = () => {
             const rowBounds = (row.closest('[data-block-id]') ?? row).getBoundingClientRect();
@@ -127,7 +127,7 @@ export function ColumnResizeHandle({ id }: Readonly<{ id: string }>) {
             }}
             onPointerMove={(event) => {
                 const initial = drag.current;
-                if (!initial || !initial.rowWidth) return;
+                if (!initial?.rowWidth) return;
                 event.stopPropagation();
                 change(
                     Math.max(

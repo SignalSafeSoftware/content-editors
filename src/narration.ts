@@ -57,7 +57,7 @@ export function slideNarration(slide: LessonSlide, puck?: PuckSlideData): Narrat
             id: 'intro',
             atMs: 0,
             text: visibleBlocks
-                .flatMap((block) => {
+                .flatMap<string>((block) => {
                     if (block.type === 'Callout' || block.type === 'Tooltip' || block.type === 'Popover' || !('text' in block.props)) return [];
                     const text = block.props.text ?? '';
                     if (!('format' in block.props) || block.props.format !== 'html') return [text];
