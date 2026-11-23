@@ -13,6 +13,49 @@ import {
     type BootstrapPropertyDefinition,
 } from "./bootstrapRegistry";
 
+function supplementalProperties(
+    block: PuckSlideContentInput["content"][number],
+): BootstrapPropertyDefinition[] {
+    if (block.type === "Image")
+        return [
+            {
+                name: "objectFit",
+                label: "Image fit",
+                kind: "select",
+                options: ["contain", "cover", "fill", "scale-down", "none"].map(
+                    (value) => ({ label: value, value }),
+                ),
+            },
+            {
+                name: "aspectRatio",
+                label: "Aspect ratio",
+                kind: "select",
+                options: ["1x1", "4x3", "16x9", "21x9"].map(
+                    (value) => ({ label: value, value }),
+                ),
+            },
+            { name: "thumbnail", label: "Thumbnail border", kind: "boolean" },
+        ];
+    if (block.type === "Row")
+        return [
+            {
+                name: "justify",
+                label: "Horizontal distribution",
+                kind: "select",
+                options: ["start", "center", "end", "between", "around", "evenly"].map(
+                    (value) => ({ label: value, value }),
+                ),
+            },
+        ];
+    return [];
+}
+
+function containerFluidValue(value: string): boolean | string {
+    if (value === "fluid") return true;
+    if (value === "fixed") return false;
+    return value;
+}
+
 export function BootstrapProperties({
     block,
     onChange,
@@ -35,51 +78,7 @@ export function BootstrapProperties({
         : {
               label: block.type,
               properties: [
-                  ...(block.type === "Image"
-                      ? ([
-                            {
-                                name: "objectFit",
-                                label: "Image fit",
-                                kind: "select",
-                                options: [
-                                    "contain",
-                                    "cover",
-                                    "fill",
-                                    "scale-down",
-                                    "none",
-                                ].map((value) => ({ label: value, value })),
-                            },
-                            {
-                                name: "aspectRatio",
-                                label: "Aspect ratio",
-                                kind: "select",
-                                options: ["1x1", "4x3", "16x9", "21x9"].map(
-                                    (value) => ({ label: value, value }),
-                                ),
-                            },
-                            {
-                                name: "thumbnail",
-                                label: "Thumbnail border",
-                                kind: "boolean",
-                            },
-                        ] satisfies BootstrapPropertyDefinition[])
-                      : block.type === "Row"
-                        ? ([
-                              {
-                                  name: "justify",
-                                  label: "Horizontal distribution",
-                                  kind: "select",
-                                  options: [
-                                      "start",
-                                      "center",
-                                      "end",
-                                      "between",
-                                      "around",
-                                      "evenly",
-                                  ].map((value) => ({ label: value, value })),
-                              },
-                          ] satisfies BootstrapPropertyDefinition[])
-                        : []),
+                  ...supplementalProperties(block),
                   ...appearanceProperties,
               ],
           };
@@ -141,12 +140,7 @@ export function BootstrapProperties({
                                 onChange={(event) =>
                                     change(
                                         "fluid",
-                                        event.currentTarget.value === "fluid"
-                                            ? true
-                                            : event.currentTarget.value ===
-                                                "fixed"
-                                              ? false
-                                              : event.currentTarget.value,
+                                        containerFluidValue(event.currentTarget.value),
                                     )
                                 }
                             >
@@ -199,62 +193,71 @@ export function BootstrapProperties({
                         className="mb-2"
                     >
                         <Form.Label>{field.label}</Form.Label>
-                        {field.kind === "select" ? (
-                            <Form.Select
-                                value={value === null ? "" : String(value)}
-                                onChange={(event) =>
-                                    change(
-                                        field.name,
-                                        event.currentTarget.value || null,
-                                    )
-                                }
-                            >
-                                {acceptsValue(field.name, null) ? <option value="">Default</option> : null}
-                                {field.options?.map((option) => (
-                                    <option
-                                        key={option.value}
-                                        value={option.value}
-                                    >
-                                        {option.label}
-                                    </option>
-                                ))}
-                            </Form.Select>
-                        ) : field.kind === "text" ? (
-                            <DraftTextProperty
-                                key={`${block.props.id}-${field.name}`}
-                                value={typeof value === "string" ? value : ""}
-                                nullable={acceptsValue(field.name, null)}
-                                accepts={(candidate) => acceptsValue(field.name, candidate)}
-                                onCommit={(candidate) => change(field.name, candidate)}
-                            />
-                        ) : (
-                            <Form.Control
-                                type={
-                                    field.kind === "number" ? "number" : "text"
-                                }
-                                value={
-                                    typeof value === "boolean" || value === null
-                                        ? ""
-                                        : value
-                                }
-                                min={field.min}
-                                max={field.max}
-                                step={field.step}
-                                onChange={(event) => {
-                                    const raw = event.currentTarget.value;
-                                    if (field.kind !== "number")
-                                        change(field.name, raw);
-                                    else if (raw === "")
-                                        change(field.name, null);
-                                    else if (Number.isFinite(Number(raw)))
-                                        change(field.name, Number(raw));
-                                }}
-                            />
-                        )}
+                        {renderPropertyInput({
+                            blockId: block.props.id,
+                            field,
+                            value,
+                            accepts: (candidate) => acceptsValue(field.name, candidate),
+                            change: (candidate) => change(field.name, candidate),
+                        })}
                     </Form.Group>
                 );
             })}
         </section>
+    );
+}
+
+function renderPropertyInput({
+    blockId,
+    field,
+    value,
+    accepts,
+    change,
+}: Readonly<{
+    blockId: string;
+    field: BootstrapPropertyDefinition;
+    value: ReturnType<typeof bootstrapPropertyValue>;
+    accepts: (value: BootstrapPropertyValue) => boolean;
+    change: (value: BootstrapPropertyValue) => void;
+}>) {
+    if (field.kind === "select")
+        return (
+            <Form.Select
+                value={value === null ? "" : String(value)}
+                onChange={(event) => change(event.currentTarget.value || null)}
+            >
+                {accepts(null) ? <option value="">Default</option> : null}
+                {field.options?.map((option) => (
+                    <option key={option.value} value={option.value}>
+                        {option.label}
+                    </option>
+                ))}
+            </Form.Select>
+        );
+    if (field.kind === "text")
+        return (
+            <DraftTextProperty
+                key={`${blockId}-${field.name}`}
+                value={typeof value === "string" ? value : ""}
+                nullable={accepts(null)}
+                accepts={accepts}
+                onCommit={change}
+            />
+        );
+    return (
+        <Form.Control
+            type={field.kind === "number" ? "number" : "text"}
+            value={typeof value === "boolean" || value === null ? "" : value}
+            min={field.min}
+            max={field.max}
+            step={field.step}
+            onChange={(event) => {
+                const raw = event.currentTarget.value;
+                if (field.kind !== "number") change(raw);
+                else if (raw === "") change(null);
+                else if (Number.isFinite(Number(raw))) change(Number(raw));
+            }}
+        />
     );
 }
 

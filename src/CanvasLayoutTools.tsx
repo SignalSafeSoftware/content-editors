@@ -31,14 +31,21 @@ export function resizeColumns(
     const next = Math.max(1, Math.min(total - 1, Math.round(width)));
     return {
         ...data,
-        content: data.content.map((block) =>
-            block === left
-                ? { ...left, props: { ...left.props, width: next } }
-                : block === right
-                  ? { ...right, props: { ...right.props, width: total - next } }
-                  : block
-        ),
+        content: data.content.map((block) => {
+            if (block === left) return { ...left, props: { ...left.props, width: next } };
+            if (block === right)
+                return { ...right, props: { ...right.props, width: total - next } };
+            return block;
+        }),
     };
+}
+
+function resizeKeyWidth(key: string, width: number, max: number): number | undefined {
+    if (key === 'ArrowLeft') return width - 1;
+    if (key === 'ArrowRight') return width + 1;
+    if (key === 'Home') return 1;
+    if (key === 'End') return max;
+    return undefined;
 }
 
 /** Resizes one boundary in grid units; the neighboring column absorbs the difference. */
@@ -144,16 +151,7 @@ export function ColumnResizeHandle({ id }: Readonly<{ id: string }>) {
                 drag.current = null;
             }}
             onKeyDown={(event) => {
-                const width =
-                    event.key === 'ArrowLeft'
-                        ? column.props.width - 1
-                        : event.key === 'ArrowRight'
-                          ? column.props.width + 1
-                          : event.key === 'Home'
-                            ? 1
-                            : event.key === 'End'
-                              ? max
-                              : undefined;
+                const width = resizeKeyWidth(event.key, column.props.width, max);
                 if (width === undefined) return;
                 event.preventDefault();
                 event.stopPropagation();

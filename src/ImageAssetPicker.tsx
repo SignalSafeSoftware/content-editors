@@ -146,7 +146,7 @@ export function ImageAssetPicker({
                             be reused in other slides.
                         </small>
                     </label>
-                    {uploading && <p role="status">Uploading image…</p>}
+                    {uploading && <p><output>Uploading image…</output></p>}
                     {error && (
                         <div role="alert" className="alert alert-danger">
                             {error}
@@ -197,8 +197,8 @@ export function ImageAssetPicker({
                         </p>
                     )}
                     {loading && (
-                        <p role="status" className="mt-3">
-                            Loading images…
+                        <p className="mt-3">
+                            <output>Loading images…</output>
                         </p>
                     )}
                     {cursor && (

@@ -33,3 +33,7 @@ This compatible patch regenerates the lesson model closure with API Philosophy 0
 ## 0.1.7 release preparation
 
 This compatible patch simplifies authoring value branches, spacing parsing and internal ownership checks while preserving numeric drafts, labels and responsive layout behavior. It batches build file operations deterministically, disables dependency lifecycle scripts in CI, and adopts the reviewed simulator editor 0.1.3 reliability fixes.
+
+## 0.1.8 release preparation
+
+This compatible patch simplifies block properties, layout keyboard controls, draft status and slide navigation. Image and simulator library feedback uses native status elements while preserving existing messages, asynchronous workflows and layout. Public contracts and styles remain unchanged.

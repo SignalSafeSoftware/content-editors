@@ -68,7 +68,7 @@ export function SlideOverview({
     onReorder: (source: string, target: string, after?: boolean) => void;
 }>) {
     return (
-        <div className="lesson-slide-overview p-2" role="region" aria-label="Slide overview">
+        <section className="lesson-slide-overview p-2" aria-label="Slide overview">
             {slides.map((slide, index) => (
                 <ReorderTarget
                     key={slide.id}
@@ -86,16 +86,7 @@ export function SlideOverview({
                         aria-current={selectedId === slide.id ? 'step' : undefined}
                         onClick={() => onSelect(index)}
                         onKeyDown={(event) => {
-                            const next =
-                                event.key === 'ArrowRight' || event.key === 'ArrowDown'
-                                    ? index + 1
-                                    : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
-                                      ? index - 1
-                                      : event.key === 'Home'
-                                        ? 0
-                                        : event.key === 'End'
-                                          ? slides.length - 1
-                                          : undefined;
+                            const next = overviewKeyIndex(event.key, index, slides.length);
                             if (next === undefined || !slides[next]) return;
                             event.preventDefault();
                             onSelect(next);
@@ -130,6 +121,14 @@ export function SlideOverview({
                     )}
                 </ReorderTarget>
             ))}
-        </div>
+        </section>
     );
+}
+
+function overviewKeyIndex(key: string, index: number, count: number): number | undefined {
+    if (key === 'ArrowRight' || key === 'ArrowDown') return index + 1;
+    if (key === 'ArrowLeft' || key === 'ArrowUp') return index - 1;
+    if (key === 'Home') return 0;
+    if (key === 'End') return count - 1;
+    return undefined;
 }

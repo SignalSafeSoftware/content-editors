@@ -79,53 +79,67 @@ export function PuckPropertyField<Value extends string | number>(
     return (
         <Form.Group controlId={id} className="mb-2">
             <Form.Label>{field.label ?? ''}</Form.Label>
-            {field.type === 'select' || field.type === 'radio' ? (
-                <Form.Select
-                    value={String(value)}
-                    onChange={(event) => {
-                        const option = field.options.find(
-                            (entry) => String(entry.value) === event.target.value
-                        );
-                        if (
-                            option &&
-                            (typeof option.value === 'string' || typeof option.value === 'number')
-                        )
-                            change(String(option.value));
-                    }}
-                >
-                    {field.options.map((option, index) =>
-                        typeof option.value === 'string' || typeof option.value === 'number' ? (
-                            <option key={index} value={String(option.value)}>
-                                {option.label}
-                            </option>
-                        ) : null
-                    )}
-                </Form.Select>
-            ) : field.type === 'number' ? (
-                <Form.Control
-                    type="number"
-                    value={value}
-                    min={field.min}
-                    max={field.max}
-                    step={field.step}
-                    placeholder={field.placeholder}
-                    onChange={(event) => change(event.target.value)}
-                />
-            ) : field.type === 'textarea' ? (
-                <Form.Control
-                    as="textarea"
-                    value={value}
-                    placeholder={field.placeholder}
-                    onChange={(event) => change(event.target.value)}
-                />
-            ) : (
-                <Form.Control
-                    type="text"
-                    value={value}
-                    placeholder={field.type === 'text' ? field.placeholder : undefined}
-                    onChange={(event) => change(event.target.value)}
-                />
-            )}
+            {renderPropertyControl(field, value, change)}
         </Form.Group>
+    );
+}
+
+function renderPropertyControl(
+    field: Field<string> | Field<number>,
+    value: string | number,
+    change: (input: string) => void,
+) {
+    if (field.type === 'select' || field.type === 'radio')
+        return (
+            <Form.Select
+                value={String(value)}
+                onChange={(event) => {
+                    const option = field.options.find(
+                        (entry) => String(entry.value) === event.target.value
+                    );
+                    if (
+                        option &&
+                        (typeof option.value === 'string' || typeof option.value === 'number')
+                    )
+                        change(String(option.value));
+                }}
+            >
+                {field.options.map((option, index) =>
+                    typeof option.value === 'string' || typeof option.value === 'number' ? (
+                        <option key={index} value={String(option.value)}>
+                            {option.label}
+                        </option>
+                    ) : null
+                )}
+            </Form.Select>
+        );
+    if (field.type === 'number')
+        return (
+            <Form.Control
+                type="number"
+                value={value}
+                min={field.min}
+                max={field.max}
+                step={field.step}
+                placeholder={field.placeholder}
+                onChange={(event) => change(event.target.value)}
+            />
+        );
+    if (field.type === 'textarea')
+        return (
+            <Form.Control
+                as="textarea"
+                value={value}
+                placeholder={field.placeholder}
+                onChange={(event) => change(event.target.value)}
+            />
+        );
+    return (
+        <Form.Control
+            type="text"
+            value={value}
+            placeholder={field.type === 'text' ? field.placeholder : undefined}
+            onChange={(event) => change(event.target.value)}
+        />
     );
 }

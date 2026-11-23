@@ -169,9 +169,9 @@ export function LessonSimulatorPicker({
             <p id={`${id}-scope`} className="form-text mb-0">
                 Applies only to this simulator.
             </p>
-            {listing && <p role="status">Loading saved simulators…</p>}
+            {listing && <p><output>Loading saved simulators…</output></p>}
             {!listing && !listError && options.length === 0 && (
-                <p role="status">No saved simulators are available.</p>
+                <p><output>No saved simulators are available.</output></p>
             )}
             {listError && (
                 <>
@@ -197,7 +197,7 @@ export function LessonSimulatorPicker({
             )}
             {pendingId && (
                 <>
-                    <p role="status">Loading simulator…</p>
+                    <p><output>Loading simulator…</output></p>
                     <button className="btn btn-sm btn-secondary" type="button" onClick={cancel}>
                         Cancel simulator selection
                     </button>
