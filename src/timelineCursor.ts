@@ -30,7 +30,6 @@ export function timelineCursorAt(events: readonly SlideTimelineEvent[], timeMs: 
     // Invalid overlapping drafts have no ambiguous cursor. Valid documents prohibit overlap.
     if (active.length !== 1) return undefined;
     const event = active[0];
-    if (!event) return undefined;
     const elapsed = timeMs - event.atMs;
     return {
         event,

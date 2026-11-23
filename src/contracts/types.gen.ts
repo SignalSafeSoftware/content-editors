@@ -7585,7 +7585,7 @@ export type LessonSimulatorWorkspaceTemplateSource = {
      * Name
      */
     name: string;
-    template_id: WireIntIdOutput;
+    template_id: string;
     /**
      * Tenant Id
      */
@@ -18112,5 +18112,3 @@ export type VideoProps = {
      */
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
-
-export type WireIntIdOutput = string;

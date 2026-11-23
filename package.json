@@ -1,6 +1,6 @@
 {
     "name": "@signalsafe/lesson-editor-react",
-    "version": "0.1.8",
+    "version": "0.2.0",
     "type": "module",
     "description": "Portable Bootstrap lesson authoring, Puck canvas, playback, and draft workflow.",
     "license": "UNLICENSED",
@@ -25,12 +25,13 @@
         "build": "node scripts/build.mjs",
         "typecheck": "tsc --noEmit",
         "test": "vitest run --maxWorkers=2",
-        "lint": "eslint . --max-warnings 0"
+        "lint": "eslint . --max-warnings 0",
+        "test:coverage": "vitest run --coverage --maxWorkers=1"
     },
     "dependencies": {
         "@mdxeditor/editor": "4.5.0",
         "@puckeditor/core": "0.24.1",
-        "@signalsafe/api-philosophy": "0.3.1",
+        "@signalsafe/api-philosophy": "0.3.2",
         "@signalsafe/learning-react": "0.2.0",
         "@signalsafe/simulator-core": "0.7.3",
         "@signalsafe/simulator-device": "0.22.0",

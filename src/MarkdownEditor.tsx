@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useCallback, type ReactNode } from 'react';
 import {
     MDXEditor,
     type MDXEditorMethods,
@@ -22,6 +22,17 @@ import {
 import '@mdxeditor/editor/style.css';
 import '@signalsafe/learning-react/styles.css';
 
+function MarkdownToolbar({ toolbarEnd }: Readonly<{ toolbarEnd?: ReactNode }>) {
+    return <>
+        <UndoRedo />
+        <BlockTypeSelect />
+        <BoldItalicUnderlineToggles />
+        <ListsToggle />
+        <CreateLink />
+        {toolbarEnd}
+    </>;
+}
+
 export function MarkdownEditor({
     label,
     markdown,
@@ -41,6 +52,7 @@ export function MarkdownEditor({
     onChange: (markdown: string) => void;
     onHtmlChange?: (html: string) => void;
 }>) {
+    const toolbarContents = useCallback(() => <MarkdownToolbar toolbarEnd={toolbarEnd} />, [toolbarEnd]);
     const labelId = useId();
     const editor = useRef<MDXEditorMethods>(null);
     useEffect(() => {
@@ -104,16 +116,7 @@ export function MarkdownEditor({
                     markdownShortcutPlugin(),
                     toolbarPlugin({
                         toolbarClassName: 'lesson-metadata-toolbar',
-                        toolbarContents: () => (
-                            <>
-                                <UndoRedo />
-                                <BlockTypeSelect />
-                                <BoldItalicUnderlineToggles />
-                                <ListsToggle />
-                                <CreateLink />
-                                {toolbarEnd}
-                            </>
-                        ),
+                        toolbarContents,
                     }),
                 ]}
             />

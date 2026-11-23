@@ -14,14 +14,15 @@ type ColumnPrefix = typeof SLIDE_BREAKPOINTS[number]['column'];
 type OptionalValue<T> = T | null | undefined;
 type ResponsiveProps<Key extends string, Value> = Partial<Record<`${Key}${BreakpointSuffix}`, OptionalValue<Value>>>;
 export type LayoutStyle = CSSProperties & Record<`--lesson-${string}`, string | number | undefined>;
-export type RowLayoutProps = ResponsiveProps<'columns' | 'gutterX' | 'gutterY', number> & {
-    gap?: OptionalValue<number>; horizontalGap?: OptionalValue<number>; verticalGap?: OptionalValue<number>;
-    alignment?: OptionalValue<string>; justify?: OptionalValue<string>; wrap?: OptionalValue<boolean>;
-};
+export type RowLayoutProps = ResponsiveProps<'columns' | 'gutterX' | 'gutterY', number>
+    & Partial<Record<'gap' | 'horizontalGap' | 'verticalGap', OptionalValue<number>>>
+    & Partial<Record<'alignment' | 'justify', OptionalValue<string>>>
+    & Partial<Record<'wrap', OptionalValue<boolean>>>;
 export type ColumnLayoutProps = Partial<Record<`${ColumnPrefix}Width`, OptionalValue<number>>>
     & Partial<Record<`${ColumnPrefix}WidthMode` | 'widthMode', OptionalValue<'fixed' | 'equal' | 'auto'>>>
     & Partial<Record<`${ColumnPrefix}Offset` | `${ColumnPrefix}Order`, OptionalValue<number>>>
-    & { width?: OptionalValue<number>; offset?: OptionalValue<number>; order?: OptionalValue<number>; alignSelf?: OptionalValue<string> };
+    & Partial<Record<'width' | 'offset' | 'order', OptionalValue<number>>>
+    & Partial<Record<'alignSelf', OptionalValue<string>>>;
 export type StackLayoutProps = ResponsiveProps<'direction', 'horizontal' | 'vertical'> & ResponsiveProps<'gap', number>;
 const SPACING_REM = [0, 0.25, 0.5, 1, 1.5, 3] as const;
 export function bootstrapSpacing(value: number): string {
@@ -72,12 +73,13 @@ export function columnLayoutStyle(props: ColumnLayoutProps): LayoutStyle {
     let offset = 0;
     let order = 0;
     for (const { css, column } of SLIDE_BREAKPOINTS) {
-        const definedWidth = props[`${column}Width`] ?? (css === 'md' ? props.width : undefined);
-        const definedMode = props[`${column}WidthMode`] ?? (css === 'md' ? props.widthMode : undefined);
+        const legacy = css === 'md' ? props : undefined;
+        const definedWidth = props[`${column}Width`] ?? legacy?.width;
+        const definedMode = props[`${column}WidthMode`] ?? legacy?.widthMode;
         if (definedWidth != null) width = definedWidth;
         mode = definedMode ?? (definedWidth != null ? 'fixed' : mode);
-        offset = props[`${column}Offset`] ?? (css === 'md' ? props.offset : undefined) ?? offset;
-        order = props[`${column}Order`] ?? (css === 'md' ? props.order : undefined) ?? order;
+        offset = props[`${column}Offset`] ?? legacy?.offset ?? offset;
+        order = props[`${column}Order`] ?? legacy?.order ?? order;
         let columnWidth = '0';
         if (mode === 'fixed') columnWidth = `${width / 12 * 100}%`;
         else if (mode === 'auto') columnWidth = 'auto';

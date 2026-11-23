@@ -17,6 +17,28 @@ function eventLabel(event: SlideTimelineEvent, index: number): string {
             : event.command;
     return `Event ${index + 1} · ${action} · ${event.atMs / 1000}s`;
 }
+type PositionedEvent = { event: SlideTimelineEvent; index: number };
+type EventGroup = [PositionedEvent, ...PositionedEvent[]];
+
+function updateCalloutData(
+    data: PuckSlideContentInput,
+    selected: Extract<PuckSlideContentInput['content'][number], { type: 'Callout' }>,
+    field: 'showAfterSeconds' | 'hideAfterSeconds',
+    value: number,
+    duration: number
+): PuckSlideContentInput {
+    const start = selected.props.showAfterSeconds;
+    const end = selected.props.hideAfterSeconds;
+    const next = field === 'showAfterSeconds'
+        ? Math.max(0, Math.min(value, end - STEP_SECONDS, duration - STEP_SECONDS))
+        : Math.max(Math.max(0, Math.min(duration, start)) + STEP_SECONDS, Math.min(duration, value));
+    return {
+        ...data,
+        content: data.content.map((block) => block === selected
+            ? { ...selected, props: { ...selected.props, [field]: Math.round(next * 10) / 10 } }
+            : block),
+    };
+}
 /** One ruler projects callout fields, exact navigation and cursor segments onto the slide clock. */
 export function CalloutTimeline({
     data,
@@ -43,11 +65,11 @@ export function CalloutTimeline({
     const [selectedId, setSelectedId] = useState('');
     const selected = callouts.find((block) => block.props.id === selectedId) ?? callouts[0];
     if (!selected && !events.length) return null;
-    const eventGroups = new Map<number, { event: SlideTimelineEvent; index: number }[]>();
+    const eventGroups = new Map<number, EventGroup>();
     events.forEach((event, index) => {
-        const group = eventGroups.get(event.atMs) ?? [];
-        group.push({ event, index });
-        eventGroups.set(event.atMs, group);
+        const group = eventGroups.get(event.atMs);
+        if (group) group.push({ event, index });
+        else eventGroups.set(event.atMs, [{ event, index }]);
     });
     const duration = durationMs / 1000;
     const start = selected?.props.showAfterSeconds ?? 0;
@@ -55,24 +77,6 @@ export function CalloutTimeline({
     const name = `Callout ${selected ? callouts.indexOf(selected) + 1 : 0}`;
     const bound = (value: number) => Math.max(0, Math.min(duration, value));
     const fraction = (value: number) => Math.max(0, Math.min(1, value / durationMs));
-    const update = (field: 'showAfterSeconds' | 'hideAfterSeconds', value: number) => {
-        if (!selected) return;
-        const next =
-            field === 'showAfterSeconds'
-                ? Math.max(0, Math.min(value, end - STEP_SECONDS, duration - STEP_SECONDS))
-                : Math.max(bound(start) + STEP_SECONDS, Math.min(duration, value));
-        onChange({
-            ...data,
-            content: data.content.map((block) =>
-                block === selected
-                    ? {
-                          ...selected,
-                          props: { ...selected.props, [field]: Math.round(next * 10) / 10 },
-                      }
-                    : block
-            ),
-        });
-    };
     return (
         <section className="lesson-callout-timeline mb-2" aria-label="Callout timeline">
             {callouts.length > 1 && (
@@ -155,7 +159,7 @@ export function CalloutTimeline({
                                 aria-label={`${name} show time`}
                                 aria-valuetext={`${start} seconds`}
                                 onChange={(event) =>
-                                    update('showAfterSeconds', Number(event.target.value))
+                                    onChange(updateCalloutData(data, selected, 'showAfterSeconds', Number(event.target.value), duration))
                                 }
                             />
                             <input
@@ -168,7 +172,7 @@ export function CalloutTimeline({
                                 aria-label={`${name} hide time`}
                                 aria-valuetext={`${end} seconds`}
                                 onChange={(event) =>
-                                    update('hideAfterSeconds', Number(event.target.value))
+                                    onChange(updateCalloutData(data, selected, 'hideAfterSeconds', Number(event.target.value), duration))
                                 }
                             />
                         </>
@@ -192,7 +196,6 @@ export function CalloutTimeline({
                     )}
                     {Array.from(eventGroups, ([atMs, group]) => {
                         const first = group[0];
-                        if (!first) return null;
                         if (group.length === 1)
                             return (
                                 <button

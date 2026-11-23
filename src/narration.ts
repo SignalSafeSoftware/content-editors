@@ -64,7 +64,8 @@ export function slideNarration(slide: LessonSlide, puck?: PuckSlideData): Narrat
                     // Rich text is validated inline HTML; narrate its visible prose and decoded entities.
                     const document = new DOMParser().parseFromString(text, 'text/html');
                     document.querySelectorAll('br').forEach((node) => node.replaceWith(' '));
-                    return [document.body.textContent ?? ''];
+                    // HTML body nodes have a string textContent; only Document/doctype nodes return null.
+                    return [document.body.textContent as string];
                 })
                 .join('\n\n'),
         },

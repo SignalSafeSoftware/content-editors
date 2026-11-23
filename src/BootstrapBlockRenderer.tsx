@@ -65,6 +65,59 @@ export function BootstrapBlockRenderer({
         );
     switch (block.type) {
         case "Stack":
+        case "Divider":
+        case "Alert":
+        case "ContentList":
+        case "ContentListItem":
+        case "DescriptionList":
+        case "DescriptionTerm":
+        case "DescriptionDetails":
+            return renderContentBlock({ block, children, shared, className, runtime });
+        case "Container":
+        case "Text":
+        case "Figure":
+        case "Blockquote":
+        case "Figcaption":
+        case "Cite":
+            return renderLayoutBlock({ block, children, shared, className });
+        case "Table":
+        case "TableHead":
+        case "TableBody":
+        case "TableFoot":
+        case "TableRow":
+        case "TableHeader":
+        case "TableCell":
+        case "TableCaption":
+            return renderTableBlock({ block, children, shared, className });
+        case "Indicator":
+        case "Badge":
+        case "ListGroup":
+        case "ListGroupItem":
+            return renderIndicatorBlock({ block, children, shared, className });
+        case "Card":
+        case "CardHeader":
+        case "CardBody":
+        case "CardFooter":
+        case "CardTitle":
+        case "CardSubtitle":
+        case "CardText":
+        case "CardLink":
+        case "CardImage":
+        case "CardImageOverlay":
+        case "CardGroup":
+            return renderCardBlock({ block, children, shared, className });
+    }
+}
+type BlockSurface = HTMLAttributes<HTMLElement> & Readonly<{ ref?: (node: HTMLElement | null) => void }>;
+function renderContentBlock({ block, children, shared, className, runtime }: Readonly<{
+    block: Extract<BootstrapBlock, { type: "Stack" | "Divider" | "Alert" | "ContentList" | "ContentListItem" | "DescriptionList" | "DescriptionTerm" | "DescriptionDetails" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    className: string;
+    runtime: ReturnType<typeof useSlideInteractions>;
+}>) {
+    switch (block.type) {
+        case "Stack":
             return (
                 <Stack
                     {...shared}
@@ -81,10 +134,10 @@ export function BootstrapBlockRenderer({
             );
         case "Divider":
             return block.props.direction === "vertical" ? (
-                <div
+                <hr
                     {...shared}
                     className={`${className} vr`}
-                    role="separator"
+                    style={{ border: 0, margin: 0, ...shared.style }}
                     aria-orientation="vertical"
                 />
             ) : (
@@ -124,6 +177,16 @@ export function BootstrapBlockRenderer({
             return <dt {...shared}>{children}</dt>;
         case "DescriptionDetails":
             return <dd {...shared}>{children}</dd>;
+
+    }
+}
+function renderLayoutBlock({ block, children, shared, className }: Readonly<{
+    block: Extract<BootstrapBlock, { type: "Container" | "Text" | "Figure" | "Blockquote" | "Figcaption" | "Cite" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    className: string;
+}>) {
+    switch (block.type) {
         case "Container":
             return (
                 <Container
@@ -176,6 +239,16 @@ export function BootstrapBlockRenderer({
             return <Figure.Caption {...shared}>{children}</Figure.Caption>;
         case "Cite":
             return <cite {...shared}>{children}</cite>;
+
+    }
+}
+function renderTableBlock({ block, children, shared, className }: Readonly<{
+    block: Extract<BootstrapBlock, { type: "Table" | "TableHead" | "TableBody" | "TableFoot" | "TableRow" | "TableHeader" | "TableCell" | "TableCaption" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    className: string;
+}>) {
+    switch (block.type) {
         case "Table":
             return (
                 <Table
@@ -231,6 +304,16 @@ export function BootstrapBlockRenderer({
             );
         case "TableCaption":
             return <caption {...shared}>{children}</caption>;
+
+    }
+}
+function renderIndicatorBlock({ block, children, shared }: Readonly<{
+    block: Extract<BootstrapBlock, { type: "Indicator" | "Badge" | "ListGroup" | "ListGroupItem" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    className: string;
+}>) {
+    switch (block.type) {
         case "Indicator":
             return (
                 <Badge
@@ -282,6 +365,16 @@ export function BootstrapBlockRenderer({
                     {children}
                 </ListGroup.Item>
             );
+
+    }
+}
+function renderCardBlock({ block, children, shared, className }: Readonly<{
+    block: Extract<BootstrapBlock, { type: "Card" | "CardHeader" | "CardBody" | "CardFooter" | "CardTitle" | "CardSubtitle" | "CardText" | "CardLink" | "CardImage" | "CardImageOverlay" | "CardGroup" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    className: string;
+}>) {
+    switch (block.type) {
         case "Card":
             return <Card {...shared}>{children}</Card>;
         case "CardHeader":
@@ -342,7 +435,7 @@ export function BootstrapBlockRenderer({
                             : safeBootstrapUrl(block.props.src, false)
                     }
                     alt={block.props.alt}
-                    className={`${className} ${block.props.thumbnail ? "img-thumbnail" : ""} ${block.props.objectFit ? `object-fit-${block.props.objectFit}` : ""}`}
+                    className={`${className} ${block.props.thumbnail ? "img-thumbnail" : ""} ${imageFitClass(block.props.objectFit)}`}
                     style={
                         block.props.aspectRatio
                             ? {
@@ -363,4 +456,8 @@ export function BootstrapBlockRenderer({
         case "CardGroup":
             return <CardGroup {...shared}>{children}</CardGroup>;
     }
+}
+
+function imageFitClass(fit: Extract<BootstrapBlock, { type: "CardImage" }>['props']['objectFit']): string {
+    return fit ? `object-fit-${fit}` : "";
 }

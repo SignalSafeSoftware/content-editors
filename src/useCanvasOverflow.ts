@@ -2,7 +2,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 
 /** Measure authored leaf content, not the intentionally scrollable viewport or device shell. */
 export function useCanvasOverflow(
-    canvas: RefObject<HTMLDivElement | null>,
+    canvas: RefObject<HTMLElement | null>,
     blocks: readonly { type: string; props: { id: string } }[],
     enabled: boolean,
     width: string,
@@ -22,22 +22,7 @@ export function useCanvasOverflow(
             frame = requestAnimationFrame(() => {
                 const ids = blocks
                     .filter((block) => !['Row', 'Column'].includes(block.type))
-                    .flatMap((block) => {
-                        const node = Array.from(
-                            element.querySelectorAll<HTMLElement>('[data-block-id]')
-                        ).find((item) => item.dataset.blockId === block.props.id);
-                        if (!node || node.querySelector('.lesson-inline-editor')) return [];
-                        const children = Array.from(node.children).filter(
-                            (item) => !item.classList.contains('lesson-canvas-tools')
-                        );
-                        return children.some(
-                            (item) =>
-                                item.clientWidth > 0 &&
-                                item.scrollWidth > Math.min(item.clientWidth, node.clientWidth) + 2
-                        )
-                            ? [block.props.id]
-                            : [];
-                    });
+                    .flatMap((block) => blockOverflows(element, block.props.id) ? [block.props.id] : []);
                 callback.current?.(ids);
             });
         };
@@ -60,4 +45,16 @@ export function useCanvasOverflow(
             element.removeEventListener('load', measure, true);
         };
     }, [canvas, blocks, enabled, width]);
+}
+
+function blockOverflows(element: HTMLElement, id: string): boolean {
+    const node = Array.from(element.querySelectorAll<HTMLElement>('[data-block-id]'))
+        .find((item) => item.dataset.blockId === id);
+    if (!node || node.querySelector('.lesson-inline-editor')) return false;
+    const children = Array.from(node.children)
+        .filter((item) => !item.classList.contains('lesson-canvas-tools'));
+    return children.some((item) =>
+        item.clientWidth > 0 &&
+        item.scrollWidth > Math.min(item.clientWidth, node.clientWidth) + 2
+    );
 }

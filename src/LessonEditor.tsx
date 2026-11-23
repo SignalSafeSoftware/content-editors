@@ -13,6 +13,11 @@ type EditorHistory = Readonly<{
     redo: () => void;
 }>;
 
+function draftSaveLabel(saving: boolean, failed: boolean): string {
+    if (saving) return 'Saving…';
+    if (failed) return 'Retry save';
+    return 'Save draft';
+}
 /** One authoring surface; hosts own commands, draft persistence and metadata policies. */
 export function LessonEditor({
     title,
@@ -99,11 +104,7 @@ export function LessonEditor({
                         disabled={disabled || draftState.saving}
                         onClick={workflow.saveDraft}
                     >
-                        {draftState.saving
-                            ? 'Saving…'
-                            : draftState.failed
-                              ? 'Retry save'
-                              : 'Save draft'}
+                        {draftSaveLabel(draftState.saving, draftState.failed)}
                     </button>
                     <button
                         type="button"
@@ -122,7 +123,7 @@ export function LessonEditor({
             </div>
             <LessonDraftStatus state={draftState} />
             {history.label?.endsWith('deleted') && (
-                <div role="status" className="alert alert-info py-2">
+                <output  className="alert alert-info py-2 d-block">
                     {history.label}.{' '}
                     <button
                         type="button"
@@ -132,7 +133,7 @@ export function LessonEditor({
                     >
                         Undo deletion
                     </button>
-                </div>
+                </output>
             )}
             <LessonDocumentEditor
                 text={text}

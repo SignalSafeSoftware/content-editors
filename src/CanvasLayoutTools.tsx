@@ -83,15 +83,16 @@ export function ColumnResizeHandle({ id }: Readonly<{ id: string }>) {
     const column = tools.data.content.find((block) => block.props.id === id);
     if (column?.type !== 'Column') return null;
     const columns = tools.data.content.filter(
-        (block) => block.type === 'Column' && block.props.parentId === column.props.parentId
+        (block): block is Extract<PuckSlideData['content'][number], { type: 'Column' }> =>
+            block.type === 'Column' && block.props.parentId === column.props.parentId
     );
     const index = columns.indexOf(column);
     const next = columns[index + 1];
     const totalWidth = columns.reduce(
-        (sum, block) => sum + (block.type === 'Column' ? block.props.width : 0),
+        (sum, block) => sum + block.props.width,
         0
     );
-    if (next?.type !== 'Column' || totalWidth > GRID_UNITS) return null;
+    if (!next || totalWidth > GRID_UNITS) return null;
     const max = column.props.width + next.props.width - 1;
     const change = (width: number) =>
         tools.change(resizeColumns(tools.data, id, next.props.id, width), 'Columns resized');

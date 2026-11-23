@@ -121,15 +121,14 @@ export function LessonSimulatorPicker({
             }
         }
     };
-    const more = async () => {
-        if (nextPage === undefined || listing) return;
+    const more = async (pageNumber: number) => {
         listRequest.current?.abort();
         const request = new AbortController();
         listRequest.current = request;
         setListing(true);
         setListError('');
         try {
-            const page = await library.list(nextPage, request.signal);
+            const page = await library.list(pageNumber, request.signal);
             if (request.signal.aborted) return;
             setOptions((current) => [
                 ...current,
@@ -169,9 +168,15 @@ export function LessonSimulatorPicker({
             <p id={`${id}-scope`} className="form-text mb-0">
                 Applies only to this simulator.
             </p>
-            {listing && <p><output>Loading saved simulators…</output></p>}
+            {listing && (
+                <p>
+                    <output>Loading saved simulators…</output>
+                </p>
+            )}
             {!listing && !listError && options.length === 0 && (
-                <p><output>No saved simulators are available.</output></p>
+                <p>
+                    <output>No saved simulators are available.</output>
+                </p>
             )}
             {listError && (
                 <>
@@ -190,14 +195,16 @@ export function LessonSimulatorPicker({
                     className="btn btn-sm btn-secondary"
                     type="button"
                     disabled={listing}
-                    onClick={() => void more()}
+                    onClick={() => void more(nextPage)}
                 >
                     Load more simulators
                 </button>
             )}
             {pendingId && (
                 <>
-                    <p><output>Loading simulator…</output></p>
+                    <p>
+                        <output>Loading simulator…</output>
+                    </p>
                     <button className="btn btn-sm btn-secondary" type="button" onClick={cancel}>
                         Cancel simulator selection
                     </button>

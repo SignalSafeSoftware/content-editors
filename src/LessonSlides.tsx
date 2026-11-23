@@ -1,3 +1,4 @@
+import { validationIssueRows } from './validationIssueRows';
 import { ViewportSelect, type LessonViewport } from './ResponsiveViewport';
 import { SlideOverview } from './SlideOverview';
 import {
@@ -6,7 +7,7 @@ import {
     type CustomSlideTemplate,
 } from './CustomTemplateMenu';
 import { CopyComponentDialog } from './CopyComponentDialog';
-import { copyComponent } from './reusableContent';
+import { copyComponentToSlide } from './reusableContent';
 import { lessonQualityIssues } from './qualityIssues';
 import { ReorderTarget } from './ReorderTarget';
 import { CalloutTimeline } from './CalloutTimeline';
@@ -46,6 +47,119 @@ import { validateDeviceJson } from '@signalsafe/simulator-core/validateDeviceJso
 import { createSlideTemplate, SLIDE_TEMPLATES, type SlideTemplateId } from './slideTemplates';
 import './lesson-slides.css';
 
+type SlideAction = 'up' | 'down' | 'add' | 'delete';
+const SLIDE_ACTION_LABELS: Readonly<Record<SlideAction, string>> = {
+    up: 'Move up',
+    down: 'Move down',
+    add: 'Add component',
+    delete: 'Remove slide',
+};
+function slideActionDisabled(action: SlideAction, index: number, count: number): boolean {
+    if (action === 'up') return index === 0;
+    if (action === 'down') return index === count - 1;
+    return action === 'delete' && count === 1;
+}
+function slideTreeKeyIndex(key: string, position: number, count: number): number | undefined {
+    switch (key) {
+        case 'ArrowDown':
+            return position + 1;
+        case 'ArrowUp':
+            return position - 1;
+        case 'Home':
+            return 0;
+        case 'End':
+            return count - 1;
+        default:
+            return undefined;
+    }
+}
+function timelineCommandLabel(command: SlideTimelineEvent['command']): string {
+    return command === 'navigate' ? 'Navigate simulator' : 'Move cursor';
+}
+function timelineCommandChoices(
+    event: SlideTimelineEvent,
+    slide: LessonSlide,
+    data: LessonSlideDocumentInput['content'][string],
+): ReadonlyMap<string, SlideTimelineEvent> {
+    const choices = new Map<string, SlideTimelineEvent>();
+    for (const command of commandNames) {
+        const next = timelineEventForCommand(command, event, slide, data);
+        if (next) choices.set(command, next);
+    }
+    return choices;
+}
+function publicationSlideId(
+    issue: ZodIssue,
+    document: LessonSlideDocumentInput,
+): string | undefined {
+    if (issue.path[0] === 'content') return String(issue.path[1]);
+    if (
+        issue.path[0] === 'lesson' &&
+        issue.path[1] === 'slides' &&
+        typeof issue.path[2] === 'number'
+    )
+        return document.lesson.slides[issue.path[2]]?.id;
+    return undefined;
+}
+function publicationLabel(issue: ZodIssue, document: LessonSlideDocumentInput): string {
+    if (issue.path[0] === 'content')
+        return `Slide ${document.lesson.slides.findIndex((slide) => slide.id === issue.path[1]) + 1}`;
+    if (issue.path[0] === 'lesson' && typeof issue.path[2] === 'number')
+        return `Slide ${issue.path[2] + 1}`;
+    return 'Lesson';
+}
+function publicationField(issue: ZodIssue): string | undefined {
+    switch (issue.path.at(-1)) {
+        case 'hideAfterSeconds':
+            return 'Hide at (seconds)';
+        case 'showAfterSeconds':
+            return 'Show at (seconds)';
+        default:
+            return undefined;
+    }
+}
+
+function contentOverflowIssues(
+    overflow: Readonly<{ slideId: string; ids: string[] }>,
+    slide: LessonSlide,
+    data: LessonSlideDocumentInput['content'][string],
+) {
+    if (overflow.slideId !== slide.id) return [];
+    return overflow.ids.map((id) => ({
+        slideId: slide.id,
+        blockId: id,
+        field:
+            data.content.find((block) => block.props.id === id)?.type === 'Image'
+                ? 'Image size'
+                : 'Text',
+        title: 'Content overflow',
+        message:
+            'This content extends outside its container at the current canvas width. Adjust its content or appearance.',
+    }));
+}
+
+function editorPresentation(
+    editing: boolean,
+    preview: boolean,
+    previewWidth: LessonViewport,
+    overview: boolean,
+) {
+    return {
+        previewLabel: preview ? 'Back to editing' : 'Preview',
+        lessonClass: editing ? 'lesson-slides' : 'lesson-slides lesson-slides-read-only',
+        columnsClass: preview
+            ? `lesson-slides-columns lesson-preview-${previewWidth}`
+            : 'lesson-slides-columns',
+        outlineTitle: overview ? 'Show outline' : 'Show slide thumbnails',
+        outlineIcon: overview ? 'bi bi-list-ul' : 'bi bi-grid-3x2-gap',
+    };
+}
+
+/** Host replacements retain the requested slide only while that indexed slide still exists. */
+function effectiveSlideIndex(slides: readonly LessonSlide[], requestedIndex: number): number {
+    return slides[requestedIndex] ? requestedIndex : 0;
+}
+
 export function LessonSlides({
     properties,
     controlsTarget,
@@ -63,15 +177,19 @@ export function LessonSlides({
     validationIssues?: readonly ZodIssue[];
     readOnly?: boolean;
 }>) {
-    const [index, setIndex] = useState(0);
+    const [requestedIndex, setIndex] = useState(0);
+    // Host updates may remove the selected slide. Every command uses the displayed fallback.
+    const index = effectiveSlideIndex(document.lesson.slides, requestedIndex);
     const root = useRef<HTMLElement>(null);
-    const focusSlide = useRef<string | null>(null);
+    const focusSlide = useRef<string | undefined>(undefined);
     useEffect(() => {
         if (!focusSlide.current) return;
-        Array.from(root.current?.querySelectorAll<HTMLButtonElement>('[data-outline-slide]') ?? [])
+        // React attaches this owner before passive effects; host unmount cancels the effect.
+        const mountedRoot = root.current as HTMLElement;
+        Array.from(mountedRoot.querySelectorAll<HTMLButtonElement>('[data-outline-slide]'))
             .find((button) => button.dataset.outlineSlide === focusSlide.current)
             ?.focus();
-        focusSlide.current = null;
+        focusSlide.current = undefined;
     }, [document.lesson.slides, index]);
     const [moveAnnouncement, setMoveAnnouncement] = useState('');
     const [addOpen, setAddOpen] = useState(false);
@@ -101,10 +219,10 @@ export function LessonSlides({
     const [selectedEventId, setSelectedEventId] = useState('');
     const [cursorIssue, setCursorIssue] = useState('');
     const [volume, setVolume] = useState(1);
-    const slide = document.lesson.slides[index] ?? document.lesson.slides[0];
+    const slide = document.lesson.slides[index];
     if (!slide) throw new Error('A lesson must contain a slide.');
     const playback = usePlayback(slide.durationMs, slide.id, busy, () => {
-        if (!continuous) return;
+        // Playback starts only in continuous mode; every exit pauses before completion can run.
         if (index < document.lesson.slides.length - 1) setIndex(index + 1);
         else setContinuous(false);
     });
@@ -119,20 +237,7 @@ export function LessonSlides({
     if (!data) throw new Error('Missing slide content.');
     const narration = useMemo(() => slideNarration(slide, data), [slide, data]);
     const qualityIssues = useMemo(() => lessonQualityIssues(document), [document]);
-    const overflowIssues =
-        overflow.slideId === slide.id
-            ? overflow.ids.map((id) => ({
-                  slideId: slide.id,
-                  blockId: id,
-                  field:
-                      data.content.find((block) => block.props.id === id)?.type === 'Image'
-                          ? 'Image size'
-                          : 'Text',
-                  title: 'Content overflow',
-                  message:
-                      'This content extends outside its container at the current canvas width. Adjust its content or appearance.',
-              }))
-            : [];
+    const overflowIssues = contentOverflowIssues(overflow, slide, data);
     const advisoryIssues = [...qualityIssues, ...overflowIssues];
     const narrationWarnings = useMemo(() => lessonNarrationWarnings(document), [document]);
     const updateSlides = (slides: LessonSlide[], content = document.content, label?: string) => {
@@ -145,7 +250,7 @@ export function LessonSlides({
                 },
                 content,
             },
-            label
+            label,
         );
     };
     const replaceEvent = (event: SlideTimelineEvent) =>
@@ -153,8 +258,8 @@ export function LessonSlides({
     const update = (patch: Partial<LessonSlide>) =>
         updateSlides(
             document.lesson.slides.map((item) =>
-                item.id === slide.id ? { ...item, ...patch } : item
-            )
+                item.id === slide.id ? { ...item, ...patch } : item,
+            ),
         );
     const select = (position: number) => {
         setContinuous(false);
@@ -194,7 +299,7 @@ export function LessonSlides({
                     },
                 }),
             },
-            'Slide added'
+            'Slide added',
         );
         select(document.lesson.slides.length);
     };
@@ -216,7 +321,7 @@ export function LessonSlides({
                 ...document.content,
                 [id]: duplicateSlideContent(data, title, identities),
             },
-            'Slide duplicated'
+            'Slide duplicated',
         );
         select(index + 1);
     };
@@ -228,7 +333,7 @@ export function LessonSlides({
                 ...document.lesson.slides,
                 {
                     id,
-                    title: content.root.props.title ?? 'Slide',
+                    title: content.root.props.title,
                     body: '',
                     note: '',
                     durationMs: 16000,
@@ -237,7 +342,7 @@ export function LessonSlides({
                 },
             ],
             { ...document.content, [id]: content },
-            'Template added'
+            'Template added',
         );
         select(document.lesson.slides.length);
     };
@@ -247,88 +352,61 @@ export function LessonSlides({
         updateSlides(
             document.lesson.slides.filter((item) => item.id !== slide.id),
             content,
-            'Slide deleted'
+            'Slide deleted',
         );
         const next = document.lesson.slides.filter((item) => item.id !== slide.id)[
             Math.max(0, index - 1)
         ];
-        focusSlide.current = next?.id ?? null;
+        focusSlide.current = next?.id;
         select(Math.max(0, index - 1));
     };
     const move = (offset: number) => {
         const target = index + offset;
-        if (target < 0 || target >= document.lesson.slides.length) return;
+        // The sole up/down controls are disabled at their respective lesson boundaries.
         const slides = [...document.lesson.slides];
         slides.splice(index, 1);
         slides.splice(target, 0, slide);
         updateSlides(slides, document.content, 'Slide moved');
         select(target);
     };
+    const runSlideAction = (action: SlideAction) => {
+        if (action === 'delete') remove();
+        else if (action === 'add') openComponentPicker();
+        else move(action === 'up' ? -1 : 1);
+    };
     const reorderSlide = (sourceId: string, targetId: string, after = false) => {
         const source = document.lesson.slides.find((item) => item.id === sourceId);
         if (!source || sourceId === targetId) return;
         const slides = document.lesson.slides.filter((item) => item !== source);
         const target = slides.findIndex((item) => item.id === targetId);
-        if (target < 0) return;
+        // Targets come from a current outline row or a checked keyboard neighbor.
         slides.splice(target + (after ? 1 : 0), 0, source);
         updateSlides(slides, document.content, 'Slide moved');
         select(slides.findIndex((item) => item.id === slide.id));
         setMoveAnnouncement(
-            `Slide order updated. ${source.title} is now slide ${slides.indexOf(source) + 1}.`
+            `Slide order updated. ${source.title} is now slide ${slides.indexOf(source) + 1}.`,
         );
     };
     const insertCustom = (template: CustomSlideTemplate) => {
-        if (document.lesson.slides.length >= 100) return;
+        // CustomTemplateMenu disables its sole insertion controls at the slide limit.
         const next = instantiateCustomTemplate(template);
         updateSlides(
             [...document.lesson.slides, next.slide],
             { ...document.content, [next.slide.id]: next.content },
-            'Custom template added'
+            'Custom template added',
         );
         select(document.lesson.slides.length);
     };
     const copyToSlide = (targetId: string): string | undefined => {
-        if (!targetId && document.lesson.slides.length >= 100)
-            return 'This lesson already has 100 slides.';
-        const destination = document.lesson.slides.find((item) => item.id === targetId);
-        if (targetId && !destination) return 'The destination slide is unavailable.';
-        const id = destination?.id ?? authoringUuid();
-        const target = destination
-            ? document.content[id]
-            : {
-                  ...data,
-                  content: [],
-                  root: {
-                      props: {
-                          ...data.root.props,
-                          title: 'Copied content',
-                          simulator: {
-                              visible: false,
-                              size: 'medium' as const,
-                              position: 'right' as const,
-                          },
-                      },
-                  },
-              };
-        if (!target) return 'The destination slide is unavailable.';
-        const next = copyComponent(data, target, copyId);
-        if (!next)
-            return 'The copy would exceed the destination’s 100-component limit, or the source is unavailable.';
-        const slides = destination
-            ? document.lesson.slides
-            : [
-                  ...document.lesson.slides,
-                  { ...slide, id, title: 'Copied content', body: '', note: '', events: [] },
-              ];
-        updateSlides(slides, { ...document.content, [id]: next }, 'Component copied to slide');
-        select(slides.findIndex((item) => item.id === id));
+        const result = copyComponentToSlide(document, slide, data, copyId, targetId);
+        if (typeof result === 'string') return result;
+        updateSlides(result.slides, result.content, 'Component copied to slide');
+        select(result.index);
         setOverview(false);
-        const copied = next.content[target.content.length];
-        if (copied)
-            setIssueTarget((current) => ({
-                id: copied.props.id,
-                revision: (current?.revision ?? 0) + 1,
-            }));
+        setIssueTarget((current) => ({
+            id: result.copiedId,
+            revision: (current?.revision ?? 0) + 1,
+        }));
         setMoveAnnouncement('Component copied. The original is unchanged.');
         return undefined;
     };
@@ -348,7 +426,9 @@ export function LessonSlides({
                         onClick={(event) => {
                             event.preventDefault();
                             event.stopPropagation();
-                            if (eventsPanel.current) eventsPanel.current.open = true;
+                            // This button belongs to the mounted details; external callbacks run below.
+                            const mountedPanel = eventsPanel.current as HTMLDetailsElement;
+                            mountedPanel.open = true;
                             update({
                                 events: [
                                     ...slide.events,
@@ -368,117 +448,107 @@ export function LessonSlides({
             </summary>
             <div className="editor-panel-fields">
                 <ListGroup variant="flush">
-                    {slide.events.map((event, position) => (
-                        <ListGroup.Item
-                            key={event.id}
-                            className="slide-event-fields"
-                            data-event-id={event.id}
-                            data-selected={selectedEventId === event.id}
-                            onFocus={() => setSelectedEventId(event.id)}
-                        >
-                            <div>
-                                <AuthoringNumberField
-                                    label={`Event ${position + 1} time`}
-                                    path={['lesson', 'slides', index, 'events', position, 'atMs']}
-                                    value={event.atMs / 1000}
-                                    min={0}
-                                    max={slide.durationMs / 1000}
-                                    scale={1000}
-                                    step={0.1}
-                                    onChange={(time) =>
-                                        update({
-                                            events: slide.events.map((item) =>
-                                                item.id === event.id
-                                                    ? { ...item, atMs: Math.round(time * 1000) }
-                                                    : item
-                                            ),
-                                        })
-                                    }
-                                />
-                            </div>
-                            <Form.Label>
-                                Action
-                                <Form.Select
-                                    aria-label={`Event ${position + 1} action`}
-                                    value={event.command}
-                                    onChange={(change) => {
-                                        const command = commandNames.find(
-                                            (item) => item === change.target.value
-                                        );
-                                        if (command) {
-                                            const next = timelineEventForCommand(
-                                                command,
-                                                event,
-                                                slide,
-                                                data
-                                            );
-                                            if (next) replaceEvent(next);
-                                        }
-                                    }}
-                                >
-                                    {commandNames.map((command) => (
-                                        <option
-                                            key={command}
-                                            value={command}
-                                            disabled={Boolean(
-                                                command === 'cursor' &&
-                                                !timelineEventForCommand(
-                                                    command,
-                                                    event,
-                                                    slide,
-                                                    data
-                                                )
-                                            )}
-                                        >
-                                            {command === 'navigate'
-                                                ? 'Navigate simulator'
-                                                : command === 'cursor'
-                                                  ? 'Move cursor'
-                                                  : command}
-                                        </option>
-                                    ))}
-                                </Form.Select>
-                            </Form.Label>
-                            <Button
-                                type="button"
-                                variant="link"
-                                className="text-danger p-0"
-                                aria-label={`Remove event ${position + 1}`}
-                                onClick={() =>
-                                    update({
-                                        events: slide.events.filter((item) => item.id !== event.id),
-                                    })
-                                }
+                    {slide.events.map((event, position) => {
+                        const choices = timelineCommandChoices(event, slide, data);
+                        return (
+                            <ListGroup.Item
+                                key={event.id}
+                                className="slide-event-fields"
+                                data-event-id={event.id}
+                                data-selected={selectedEventId === event.id}
+                                onFocus={() => setSelectedEventId(event.id)}
                             >
-                                <EditorActionIcon action="delete" />
-                            </Button>
-                            {event.command === 'navigate' && (
-                                <div className="slide-timeline-options">
-                                    <TimelineNavigationFields
-                                        value={event.destination}
-                                        device={device}
-                                        content={effectiveSimulator.simulator_content}
-                                        prefix={`Event ${position + 1}`}
-                                        onChange={(destination) =>
-                                            replaceEvent({ ...event, destination })
+                                <div>
+                                    <AuthoringNumberField
+                                        label={`Event ${position + 1} time`}
+                                        path={[
+                                            'lesson',
+                                            'slides',
+                                            index,
+                                            'events',
+                                            position,
+                                            'atMs',
+                                        ]}
+                                        value={event.atMs / 1000}
+                                        min={0}
+                                        max={slide.durationMs / 1000}
+                                        scale={1000}
+                                        step={0.1}
+                                        onChange={(time) =>
+                                            update({
+                                                events: slide.events.map((item) =>
+                                                    item.id === event.id
+                                                        ? { ...item, atMs: Math.round(time * 1000) }
+                                                        : item,
+                                                ),
+                                            })
                                         }
                                     />
                                 </div>
-                            )}
-                            {event.command === 'cursor' && (
-                                <TimelineCursorFields
-                                    event={event}
-                                    data={data}
-                                    device={device}
-                                    content={effectiveSimulator.simulator_content}
-                                    prefix={`Event ${position + 1}`}
-                                    path={['lesson', 'slides', index, 'events', position]}
-                                    durationMs={slide.durationMs}
-                                    onChange={replaceEvent}
-                                />
-                            )}
-                        </ListGroup.Item>
-                    ))}
+                                <Form.Label>
+                                    Action
+                                    <Form.Select
+                                        aria-label={`Event ${position + 1} action`}
+                                        value={event.command}
+                                        onChange={(change) => {
+                                            const next = choices.get(change.target.value);
+                                            if (next) replaceEvent(next);
+                                        }}
+                                    >
+                                        {commandNames.map((command) => (
+                                            <option
+                                                key={command}
+                                                value={command}
+                                                disabled={!choices.has(command)}
+                                            >
+                                                {timelineCommandLabel(command)}
+                                            </option>
+                                        ))}
+                                    </Form.Select>
+                                </Form.Label>
+                                <Button
+                                    type="button"
+                                    variant="link"
+                                    className="text-danger p-0"
+                                    aria-label={`Remove event ${position + 1}`}
+                                    onClick={() =>
+                                        update({
+                                            events: slide.events.filter(
+                                                (item) => item.id !== event.id,
+                                            ),
+                                        })
+                                    }
+                                >
+                                    <EditorActionIcon action="delete" />
+                                </Button>
+                                {event.command === 'navigate' && (
+                                    <div className="slide-timeline-options">
+                                        <TimelineNavigationFields
+                                            value={event.destination}
+                                            device={device}
+                                            content={effectiveSimulator.simulator_content}
+                                            prefix={`Event ${position + 1}`}
+                                            onChange={(destination) =>
+                                                replaceEvent({ ...event, destination })
+                                            }
+                                        />
+                                    </div>
+                                )}
+                                {event.command === 'cursor' && (
+                                    <TimelineCursorFields
+                                        event={event}
+                                        data={data}
+                                        device={device}
+                                        content={effectiveSimulator.simulator_content}
+                                        prefix={`Event ${position + 1}`}
+                                        path={['lesson', 'slides', index, 'events', position]}
+                                        durationMs={slide.durationMs}
+                                        onChange={replaceEvent}
+                                    />
+                                )}
+                            </ListGroup.Item>
+                        );
+                    })}
                 </ListGroup>
                 {cursorTimingIssues(slide).map((issue) => (
                     <p key={issue.eventId} className="text-danger small mt-2" role="alert">
@@ -486,9 +556,9 @@ export function LessonSlides({
                     </p>
                 ))}
                 {cursorIssue && (
-                    <p className="text-warning-emphasis small mt-2" role="status">
+                    <output className="text-warning-emphasis small mt-2 d-block mb-3">
                         {cursorIssue}
-                    </p>
+                    </output>
                 )}
             </div>
         </details>
@@ -499,16 +569,8 @@ export function LessonSlides({
                 field={slideFields.transition}
                 value={slide.transition}
                 onChange={(value) => {
-                    const transition = ['none', 'fade', 'slide', 'zoom'].find(
-                        (item) => item === value
-                    );
-                    if (
-                        transition === 'none' ||
-                        transition === 'fade' ||
-                        transition === 'slide' ||
-                        transition === 'zoom'
-                    )
-                        update({ transition });
+                    // PuckPropertyField emits only members of slideFields.transition.options.
+                    update({ transition: value as LessonSlide['transition'] });
                 }}
             />
             <AuthoringNumberField
@@ -520,7 +582,6 @@ export function LessonSlides({
                 scale={1000}
                 value={slide.durationMs / 1000}
                 onChange={(value) => {
-                    if (!Number.isFinite(value)) return;
                     const durationMs = Math.max(1000, Math.min(120000, Math.round(value * 1000)));
                     update({
                         durationMs,
@@ -533,6 +594,8 @@ export function LessonSlides({
             />
         </div>
     );
+    const presentation = editorPresentation(editing, preview, previewWidth, overview);
+    const authoringTargets = editing ? { inspector, tree } : { inspector: null, tree: null };
     const workspaceTools = (
         <div className="lesson-workspace-tools d-flex flex-wrap align-items-center gap-2">
             <Button
@@ -547,7 +610,7 @@ export function LessonSlides({
                     setPreview(!preview);
                 }}
             >
-                {preview ? 'Back to editing' : 'Preview'}
+                {presentation.previewLabel}
             </Button>
             {preview && (
                 <ViewportSelect
@@ -586,11 +649,7 @@ export function LessonSlides({
         </div>
     );
     return (
-        <section
-            ref={root}
-            className={`lesson-slides${!editing ? ' lesson-slides-read-only' : ''}`}
-            aria-label="Lesson slides"
-        >
+        <section ref={root} className={presentation.lessonClass} aria-label="Lesson slides">
             {editing && copyId && (
                 <CopyComponentDialog
                     slides={document.lesson.slides}
@@ -601,13 +660,9 @@ export function LessonSlides({
             )}
             {!readOnly &&
                 (controlsTarget ? createPortal(workspaceTools, controlsTarget) : workspaceTools)}
-            <div
-                className={`lesson-slides-columns${preview ? ` lesson-preview-${previewWidth}` : ''}`}
-            >
+            <div className={presentation.columnsClass}>
                 <aside aria-label="Slides tree">
-                    <span role="status" className="visually-hidden">
-                        {moveAnnouncement}
-                    </span>
+                    <output className="visually-hidden">{moveAnnouncement}</output>
                     <Card as="details" open className="slide-tree-panel">
                         <Card.Header
                             as="summary"
@@ -621,7 +676,7 @@ export function LessonSlides({
                                     type="button"
                                     className="ms-auto me-2"
                                     aria-label="Slide overview"
-                                    title={overview ? 'Show outline' : 'Show slide thumbnails'}
+                                    title={presentation.outlineTitle}
                                     aria-pressed={overview}
                                     onClick={(event) => {
                                         event.preventDefault();
@@ -629,10 +684,7 @@ export function LessonSlides({
                                         setOverview(!overview);
                                     }}
                                 >
-                                    <i
-                                        className={`bi ${overview ? 'bi-list-ul' : 'bi-grid-3x2-gap'}`}
-                                        aria-hidden="true"
-                                    />
+                                    <i className={presentation.outlineIcon} aria-hidden="true" />
                                 </Button>
                             )}
                             {editing && (
@@ -690,7 +742,7 @@ export function LessonSlides({
                                                             reorderSlide(
                                                                 item.id,
                                                                 target.id,
-                                                                offset === 1
+                                                                offset === 1,
                                                             );
                                                     }}
                                                 />
@@ -718,25 +770,17 @@ export function LessonSlides({
                                                 className="slide-tree-select text-truncate"
                                                 data-outline-slide={item.id}
                                                 onKeyDown={(event) => {
-                                                    const next =
-                                                        event.key === 'ArrowDown'
-                                                            ? position + 1
-                                                            : event.key === 'ArrowUp'
-                                                              ? position - 1
-                                                              : event.key === 'Home'
-                                                                ? 0
-                                                                : event.key === 'End'
-                                                                  ? document.lesson.slides.length -
-                                                                    1
-                                                                  : undefined;
-                                                    const target =
-                                                        next === undefined
-                                                            ? undefined
-                                                            : document.lesson.slides[next];
+                                                    const next = slideTreeKeyIndex(
+                                                        event.key,
+                                                        position,
+                                                        document.lesson.slides.length,
+                                                    );
+                                                    if (next === undefined) return;
+                                                    const target = document.lesson.slides[next];
                                                     if (target) {
                                                         event.preventDefault();
                                                         focusSlide.current = target.id;
-                                                        select(next ?? 0);
+                                                        select(next);
                                                     }
                                                 }}
                                                 aria-current={
@@ -777,39 +821,20 @@ export function LessonSlides({
                                                                 variant="link"
                                                                 className="editor-icon-action"
                                                                 aria-label={
-                                                                    action === 'delete'
-                                                                        ? 'Remove slide'
-                                                                        : action === 'add'
-                                                                          ? 'Add component'
-                                                                          : `Move ${action}`
+                                                                    SLIDE_ACTION_LABELS[action]
                                                                 }
-                                                                disabled={
-                                                                    action === 'up'
-                                                                        ? index === 0
-                                                                        : action === 'down'
-                                                                          ? index ===
-                                                                            document.lesson.slides
-                                                                                .length -
-                                                                                1
-                                                                          : action === 'delete' &&
-                                                                            document.lesson.slides
-                                                                                .length === 1
-                                                                }
+                                                                disabled={slideActionDisabled(
+                                                                    action,
+                                                                    index,
+                                                                    document.lesson.slides.length,
+                                                                )}
                                                                 onClick={() =>
-                                                                    action === 'delete'
-                                                                        ? remove()
-                                                                        : action === 'add'
-                                                                          ? openComponentPicker()
-                                                                          : move(
-                                                                                action === 'up'
-                                                                                    ? -1
-                                                                                    : 1
-                                                                            )
+                                                                    runSlideAction(action)
                                                                 }
                                                             >
                                                                 <EditorActionIcon action={action} />
                                                             </Button>
-                                                        )
+                                                        ),
                                                     )}
                                                 </div>
                                             )}
@@ -835,29 +860,28 @@ export function LessonSlides({
                                     advisoryIssues.length}
                                 )
                             </Card.Header>
-                            <ListGroup variant="flush" role="list" aria-live="polite">
-                                {validationIssues.map((issue, issueIndex) => (
-                                    <div key={issueIndex} role="listitem">
+                            <ListGroup
+                                variant="flush"
+                                as="ul"
+                                className="list-unstyled"
+                                aria-live="polite"
+                            >
+                                {validationIssueRows(validationIssues).map(({ issue, key }) => (
+                                    <li key={key}>
                                         <ListGroup.Item
                                             as="button"
                                             action
                                             type="button"
                                             variant="danger"
                                             onClick={() => {
-                                                const slideId =
-                                                    issue.path[0] === 'content'
-                                                        ? String(issue.path[1])
-                                                        : issue.path[0] === 'lesson' &&
-                                                            issue.path[1] === 'slides' &&
-                                                            typeof issue.path[2] === 'number'
-                                                          ? document.lesson.slides[issue.path[2]]
-                                                                ?.id
-                                                          : undefined;
-                                                const target = document.lesson.slides.findIndex(
-                                                    (item) => item.id === slideId
+                                                const slideId = publicationSlideId(issue, document);
+                                                const targetSlide = document.lesson.slides.find(
+                                                    (item) => item.id === slideId,
                                                 );
-                                                if (target >= 0) {
-                                                    select(target);
+                                                if (targetSlide) {
+                                                    select(
+                                                        document.lesson.slides.indexOf(targetSlide),
+                                                    );
                                                     const blockIndex =
                                                         issue.path[2] === 'content' &&
                                                         typeof issue.path[3] === 'number'
@@ -866,7 +890,7 @@ export function LessonSlides({
                                                     const block =
                                                         blockIndex === undefined
                                                             ? undefined
-                                                            : document.content[slideId ?? '']
+                                                            : document.content[targetSlide.id]
                                                                   ?.content[blockIndex];
                                                     setIssueTarget((current) => ({
                                                         id:
@@ -875,35 +899,21 @@ export function LessonSlides({
                                                                 ? '__simulator__'
                                                                 : ''),
                                                         revision: (current?.revision ?? 0) + 1,
-                                                        field:
-                                                            issue.path.at(-1) === 'hideAfterSeconds'
-                                                                ? 'Hide at (seconds)'
-                                                                : issue.path.at(-1) ===
-                                                                    'showAfterSeconds'
-                                                                  ? 'Show at (seconds)'
-                                                                  : undefined,
+                                                        field: publicationField(issue),
                                                     }));
                                                 }
                                             }}
                                         >
                                             <strong className="d-block">
-                                                {issue.path[0] === 'content'
-                                                    ? `Slide ${document.lesson.slides.findIndex((slide) => slide.id === issue.path[1]) + 1}`
-                                                    : issue.path[0] === 'lesson' &&
-                                                        typeof issue.path[2] === 'number'
-                                                      ? `Slide ${issue.path[2] + 1}`
-                                                      : 'Lesson'}{' '}
-                                                · Publication error
+                                                {publicationLabel(issue, document)} · Publication
+                                                error
                                             </strong>
                                             {issue.message}
                                         </ListGroup.Item>
-                                    </div>
+                                    </li>
                                 ))}
                                 {advisoryIssues.map((issue) => (
-                                    <div
-                                        key={`${issue.slideId}:${issue.blockId}:${issue.title}`}
-                                        role="listitem"
-                                    >
+                                    <li key={`${issue.slideId}:${issue.blockId}:${issue.title}`}>
                                         <ListGroup.Item
                                             as="button"
                                             action
@@ -911,9 +921,9 @@ export function LessonSlides({
                                             variant="warning"
                                             onClick={() => {
                                                 const position = document.lesson.slides.findIndex(
-                                                    (item) => item.id === issue.slideId
+                                                    (item) => item.id === issue.slideId,
                                                 );
-                                                if (position < 0) return;
+                                                // Owned quality/overflow producers stamp IDs from this document.
                                                 setOverview(false);
                                                 select(position);
                                                 setIssueTarget((current) => ({
@@ -926,36 +936,34 @@ export function LessonSlides({
                                             <strong className="d-block">
                                                 Slide{' '}
                                                 {document.lesson.slides.findIndex(
-                                                    (item) => item.id === issue.slideId
+                                                    (item) => item.id === issue.slideId,
                                                 ) + 1}{' '}
                                                 · {issue.title}
                                             </strong>
                                             {issue.message}
                                         </ListGroup.Item>
-                                    </div>
+                                    </li>
                                 ))}
-                                {narrationWarnings.length ? (
-                                    narrationWarnings.map((warning) => (
-                                        <div
-                                            key={`${warning.slideId}:${warning.message}`}
-                                            role="listitem"
+                                {narrationWarnings.map((warning) => (
+                                    <li key={`${warning.slideId}:${warning.message}`}>
+                                        <ListGroup.Item
+                                            as="button"
+                                            action
+                                            type="button"
+                                            variant="warning"
+                                            onClick={() => select(warning.position)}
                                         >
-                                            <ListGroup.Item
-                                                as="button"
-                                                action
-                                                type="button"
-                                                variant="warning"
-                                                onClick={() => select(warning.position)}
-                                            >
-                                                <strong className="d-block">
-                                                    Slide {warning.position + 1} · Narration timing
-                                                </strong>
-                                                {warning.message}
-                                            </ListGroup.Item>
-                                        </div>
-                                    ))
-                                ) : validationIssues.length === 0 && advisoryIssues.length === 0 ? (
-                                    <ListGroup.Item role="listitem">
+                                            <strong className="d-block">
+                                                Slide {warning.position + 1} · Narration timing
+                                            </strong>
+                                            {warning.message}
+                                        </ListGroup.Item>
+                                    </li>
+                                ))}
+                                {narrationWarnings.length === 0 &&
+                                validationIssues.length === 0 &&
+                                advisoryIssues.length === 0 ? (
+                                    <ListGroup.Item as="li">
                                         <em className="text-muted">No issues</em>
                                     </ListGroup.Item>
                                 ) : null}
@@ -967,8 +975,21 @@ export function LessonSlides({
                     <PuckSlideEditor
                         playbackActive={playback.playing}
                         interactionResetKey={`${slide.id}:${playback.revision}`}
-                        canNavigate={{previous: index > 0, next: index < document.lesson.slides.length - 1}}
-                        onNavigate={(direction) => select(Math.max(0, Math.min(document.lesson.slides.length - 1, index + (direction === 'next' ? 1 : -1))))}
+                        canNavigate={{
+                            previous: index > 0,
+                            next: index < document.lesson.slides.length - 1,
+                        }}
+                        onNavigate={(direction) =>
+                            select(
+                                Math.max(
+                                    0,
+                                    Math.min(
+                                        document.lesson.slides.length - 1,
+                                        index + (direction === 'next' ? 1 : -1),
+                                    ),
+                                ),
+                            )
+                        }
                         previewViewport={previewWidth}
                         onCopyBlock={editing ? setCopyId : undefined}
                         onOverflowChange={(ids) =>
@@ -976,7 +997,7 @@ export function LessonSlides({
                                 current.slideId === slide.id &&
                                 JSON.stringify(current.ids) === JSON.stringify(ids)
                                     ? current
-                                    : { slideId: slide.id, ids }
+                                    : { slideId: slide.id, ids },
                             )
                         }
                         addOpen={addOpen}
@@ -984,31 +1005,27 @@ export function LessonSlides({
                         data={data}
                         slideId={slide.id}
                         onChange={(next, label) => {
+                            // The sole SlideAuthoringEditor producer calls only after validateSlideContent succeeds.
+                            const validated = next as LessonSlideDocumentInput['content'][string];
                             const content = {
                                 ...document.content,
                                 [slide.id]: {
-                                    ...next,
+                                    ...validated,
                                     root: {
                                         props: {
-                                            ...next.root.props,
-                                            title: next.root.props?.title ?? slide.title,
-                                            simulator: next.root.props?.simulator ?? {
-                                                visible: false,
-                                                size: 'medium' as const,
-                                                position: 'right' as const,
-                                            },
+                                            ...validated.root.props,
                                         },
                                     },
                                 },
                             };
                             updateSlides(
                                 document.lesson.slides.map((item) =>
-                                    item.id === slide.id && next.root.props?.title?.trim()
-                                        ? { ...item, title: next.root.props.title }
-                                        : item
+                                    item.id === slide.id && validated.root.props.title.trim()
+                                        ? { ...item, title: validated.root.props.title }
+                                        : item,
                                 ),
                                 content,
-                                label
+                                label,
                             );
                         }}
                         properties={properties}
@@ -1016,8 +1033,8 @@ export function LessonSlides({
                         editing={editing}
                         timeMs={playback.timeMs}
                         transition={slide.transition}
-                        inspectorTarget={editing ? inspector : null}
-                        treeTarget={editing ? tree : null}
+                        inspectorTarget={authoringTargets.inspector}
+                        treeTarget={authoringTargets.tree}
                         settings={settings}
                         narrationSettingsRef={setNarrationTarget}
                         simulatorEventsRef={setEventsTarget}
@@ -1051,7 +1068,7 @@ export function LessonSlides({
                                 device={device}
                                 content={effectiveSimulator.simulator_content ?? undefined}
                                 events={activeEvents(slide, playback.timeMs).filter(
-                                    (event) => event.command !== 'cursor'
+                                    (event) => event.command !== 'cursor',
                                 )}
                                 revision={playback.revision}
                                 timeMs={playback.timeMs}
@@ -1070,7 +1087,7 @@ export function LessonSlides({
                                     onSelectEvent={(id) => {
                                         setSelectedEventId(id);
                                         const position = slide.events.findIndex(
-                                            (event) => event.id === id
+                                            (event) => event.id === id,
                                         );
                                         setIssueTarget((current) => ({
                                             id: '__simulator__',
@@ -1095,7 +1112,7 @@ export function LessonSlides({
                                                 ...document,
                                                 content: { ...document.content, [slide.id]: next },
                                             },
-                                            'Callout timing changed'
+                                            'Callout timing changed',
                                         )
                                     }
                                 />

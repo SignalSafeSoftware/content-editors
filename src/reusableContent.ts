@@ -1,5 +1,5 @@
 import { authoringUuid } from "./authoringUuid";
-import type { PuckSlideContentInput } from "./contracts/types.gen";
+import type { LessonSlideDocumentInput, LessonSlide, PuckSlideContentInput } from "./contracts/types.gen";
 import { zPuckSlideContentInput } from "./contracts/zod.gen";
 import { blockFamily, duplicateBlocks } from "./authoringActions";
 import { layoutParent } from "./layout";
@@ -48,7 +48,6 @@ export function copyComponent(
     const copies = duplicateBlocks(family, undefined, true);
     const rootIndex = family.indexOf(original);
     const copy = copies[rootIndex];
-    if (!copy) return null;
     const owners = OWNERS[copy.type] ?? [];
     const ownerIds = owners.map(() => authoringUuid());
     const ownerId = ownerIds.at(-1);
@@ -72,4 +71,61 @@ export function copyComponent(
               ...target,
               content: [...target.content, ...wrappers, ...copiedContent],
           });
+}
+
+/** Copy into an existing slide or append a new one, preserving the source and authored order. */
+export function copyComponentToSlide(
+    document: LessonSlideDocumentInput,
+    slide: LessonSlide,
+    data: PuckSlideContentInput,
+    componentId: string,
+    targetId: string,
+):
+    | string
+    | {
+          slides: LessonSlide[];
+          content: LessonSlideDocumentInput['content'];
+          index: number;
+          copiedId: string;
+      } {
+    if (!targetId && document.lesson.slides.length >= 100)
+        return 'This lesson already has 100 slides.';
+    const destination = document.lesson.slides.find((item) => item.id === targetId);
+    if (targetId && !destination) return 'The destination slide is unavailable.';
+    const id = destination?.id ?? authoringUuid();
+    const target = destination
+        ? document.content[id]
+        : {
+              ...data,
+              content: [],
+              root: {
+                  props: {
+                      ...data.root.props,
+                      title: 'Copied content',
+                      simulator: {
+                          visible: false,
+                          size: 'medium' as const,
+                          position: 'right' as const,
+                      },
+                  },
+              },
+          };
+    if (!target) return 'The destination slide is unavailable.';
+    const next = copyComponent(data, target, componentId);
+    if (!next)
+        return 'The copy would exceed the destination’s 100-component limit, or the source is unavailable.';
+    const slides = destination
+        ? document.lesson.slides
+        : [
+              ...document.lesson.slides,
+              { ...slide, id, title: 'Copied content', body: '', note: '', events: [] },
+          ];
+    // A successful copy always appends its nonempty family, optionally preceded by required owners.
+    const copied = next.content[target.content.length] as PuckSlideContentInput['content'][number];
+    return {
+        slides,
+        content: { ...document.content, [id]: next },
+        index: slides.findIndex((item) => item.id === id),
+        copiedId: copied.props.id,
+    };
 }

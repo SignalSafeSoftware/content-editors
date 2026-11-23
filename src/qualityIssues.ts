@@ -41,13 +41,10 @@ export function lessonQualityIssues(document: LessonSlideDocumentInput): LessonQ
                         );
                 }
                 if (block.type === 'Row') {
-                    const columns = blocks.filter(
-                        (item) => item.type === 'Column' && item.props.parentId === block.props.id
-                    );
-                    const units = columns.reduce(
-                        (sum, item) => sum + (item.type === 'Column' ? item.props.width : 0),
-                        0
-                    );
+                    const units = blocks.reduce((sum, item) => {
+                        if (item.type !== 'Column' || item.props.parentId !== block.props.id) return sum;
+                        return sum + item.props.width;
+                    }, 0);
                     if (units > 12)
                         return issue(
                             'Column layout',
@@ -87,7 +84,7 @@ export function focusIssueField(root: HTMLElement, label?: string): HTMLElement 
                         node instanceof HTMLSelectElement ||
                         node instanceof HTMLTextAreaElement) &&
                         Array.from(node.labels ?? []).some((item) =>
-                            item.textContent?.trim().startsWith(label)
+                            (item.textContent || '').trim().startsWith(label)
                         )))
         ) ??
         controls.find((node) => node.getAttribute('aria-invalid') === 'true') ??

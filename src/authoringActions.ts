@@ -39,6 +39,9 @@ export function duplicateBlocks(
             identities?.get(block.props.id) ?? authoringUuid(),
         ]),
     );
+    // Every lookup here belongs to the same dense source list used to construct ids.
+    // Duplicate source identities deliberately share the last generated identity.
+    const sourceIdentity = (id: string): string => ids.get(id) as string;
     function clone<BlockType extends Block>(block: BlockType): BlockType {
         const parent = layoutParent(block);
         const props = block.props;
@@ -49,7 +52,7 @@ export function duplicateBlocks(
                     "eventKey" in candidate.props &&
                     candidate.props.eventKey === key,
             );
-            return child ? (ids.get(child.props.id) ?? key) : key;
+            return child ? sourceIdentity(child.props.id) : key;
         };
         const target =
             "targetId" in props && typeof props.targetId === "string"
@@ -62,10 +65,10 @@ export function duplicateBlocks(
             ...structuredClone(block),
             props: {
                 ...structuredClone(block.props),
-                id: ids.get(block.props.id) ?? authoringUuid(),
+                id: sourceIdentity(block.props.id),
                 ...(parent ? { parentId: ids.get(parent) ?? parent } : {}),
                 ...("eventKey" in props
-                    ? { eventKey: ids.get(props.id) ?? props.id }
+                    ? { eventKey: sourceIdentity(props.id) }
                     : {}),
                 ...("defaultActiveKey" in props && props.defaultActiveKey
                     ? {

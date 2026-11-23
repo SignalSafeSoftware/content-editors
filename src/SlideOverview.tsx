@@ -3,35 +3,13 @@ import type { LessonSlide, PuckSlideContentInput } from './contracts/types.gen';
 import { LessonSlidePreview } from './PuckSlideEditor';
 import { ReorderHandle, SLIDE_DRAG_TYPE } from './ReorderHandle';
 import { ReorderTarget } from './ReorderTarget';
+import { observeSlideThumbnail } from './thumbnailObservers';
 
 function SlideThumbnail({ content }: Readonly<{ content?: PuckSlideContentInput }>) {
     const ref = useRef<HTMLDivElement>(null);
     const [width, setWidth] = useState(160);
     const [visible, setVisible] = useState(typeof IntersectionObserver === 'undefined');
-    useEffect(() => {
-        const element = ref.current;
-        if (!element) return;
-        element.setAttribute('inert', '');
-        const resize =
-            typeof ResizeObserver === 'undefined'
-                ? null
-                : new ResizeObserver(() => setWidth(element.clientWidth || 160));
-        resize?.observe(element);
-        const intersection =
-            typeof IntersectionObserver === 'undefined'
-                ? null
-                : new IntersectionObserver((entries) => {
-                      if (entries.some((entry) => entry.isIntersecting)) {
-                          setVisible(true);
-                          intersection?.disconnect();
-                      }
-                  });
-        intersection?.observe(element);
-        return () => {
-            resize?.disconnect();
-            intersection?.disconnect();
-        };
-    }, []);
+    useEffect(() => observeSlideThumbnail(ref.current, setWidth, () => setVisible(true)), []);
     return (
         <div ref={ref} className="lesson-thumbnail" data-slide-thumbnail aria-hidden="true">
             {visible && content && (

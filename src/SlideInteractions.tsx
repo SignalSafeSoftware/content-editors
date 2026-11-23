@@ -5,6 +5,8 @@ import {
     useEffect,
     useRef,
     useId,
+    useMemo,
+    useCallback,
     type ReactNode,
 } from "react";
 
@@ -120,12 +122,12 @@ function InteractionSession({
             ),
         );
     }, [resetKey, blocks]);
-    const update = (id: string, patch: InteractionState) =>
+    const update = useCallback((id: string, patch: InteractionState) =>
         setState((current) => ({
             ...current,
             [id]: { ...current[id], ...patch },
-        }));
-    const execute = (action: SlideAction) => {
+        })), []);
+    const execute = useCallback((action: SlideAction) => {
         if (authoring) return;
         if (
             action.action === "next-slide" ||
@@ -154,20 +156,21 @@ function InteractionSession({
                 },
             }));
         }
-    };
+    }, [authoring, onNavigate, update]);
+    const blockOrder = useMemo(() => (blocks ?? []).map((block) => block.props.id), [blocks]);
+    const value = useMemo(() => ({
+        authoring,
+        playbackActive,
+        canNavigate,
+        scopeId,
+        revision: resetKey,
+        blockOrder,
+        state,
+        update,
+        execute,
+    }), [authoring, playbackActive, canNavigate, scopeId, resetKey, blockOrder, state, update, execute]);
     return (
-        <SlideInteractions.Provider
-            value={{
-                authoring,
-                playbackActive,
-                canNavigate,
-                scopeId,
-                revision: resetKey,
-                blockOrder: (blocks ?? []).map((block) => block.props.id),
-                state,
-                update,
-                execute,
-            }}
+        <SlideInteractions.Provider value={value}
         >
             {children}
         </SlideInteractions.Provider>

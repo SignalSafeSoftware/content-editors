@@ -3,7 +3,7 @@ import { safeBootstrapUrl } from "./BootstrapInlineText";
 import { SpacingEditor } from "./SpacingEditor";
 import { appearanceProperties } from "./slideAppearance";
 import type { PuckSlideContentInput } from "./contracts/types.gen";
-import { useId, useState, useEffect } from "react";
+import { useId, useState, useEffect, useRef, useCallback } from "react";
 import { Form } from "react-bootstrap";
 import {
     bootstrapBlockDefinition,
@@ -89,17 +89,10 @@ export function BootstrapProperties({
                 <PracticeOptionsEditor
                     key={`${block.props.id}-options`}
                     options={block.props.options ?? []}
-                    onChange={(options) =>
-                        onChange({
-                            options,
-                            defaultValue: options.some(
-                                (option) =>
-                                    option.value === block.props.defaultValue,
-                            )
-                                ? (block.props.defaultValue ?? "")
-                                : "",
-                        })
-                    }
+                    onChange={(options) => {
+                        const selected = options.find((option) => option.value === block.props.defaultValue);
+                        onChange({ options, defaultValue: selected?.value ?? "" });
+                    }}
                 />
             ) : null}
             {block.type === "Button" || block.type === "DropdownItem" ? (
@@ -195,7 +188,7 @@ export function BootstrapProperties({
                         <Form.Label>{field.label}</Form.Label>
                         {renderPropertyInput({
                             blockId: block.props.id,
-                            field,
+                            field: { ...field, kind: field.kind },
                             value,
                             accepts: (candidate) => acceptsValue(field.name, candidate),
                             change: (candidate) => change(field.name, candidate),
@@ -215,7 +208,7 @@ function renderPropertyInput({
     change,
 }: Readonly<{
     blockId: string;
-    field: BootstrapPropertyDefinition;
+    field: BootstrapPropertyDefinition & Readonly<{ kind: 'select' | 'text' | 'number' }>;
     value: ReturnType<typeof bootstrapPropertyValue>;
     accepts: (value: BootstrapPropertyValue) => boolean;
     change: (value: BootstrapPropertyValue) => void;
@@ -246,16 +239,15 @@ function renderPropertyInput({
         );
     return (
         <Form.Control
-            type={field.kind === "number" ? "number" : "text"}
+            type="number"
             value={typeof value === "boolean" || value === null ? "" : value}
             min={field.min}
             max={field.max}
             step={field.step}
             onChange={(event) => {
                 const raw = event.currentTarget.value;
-                if (field.kind !== "number") change(raw);
-                else if (raw === "") change(null);
-                else if (Number.isFinite(Number(raw))) change(Number(raw));
+                if (raw === "") change(null);
+                else change(Number(raw));
             }}
         />
     );
@@ -298,6 +290,41 @@ type PracticeOption = Readonly<{
     label: string;
     disabled?: boolean;
 }>;
+type PracticeOptionRow = Readonly<{ key: string; option: PracticeOption }>;
+
+/** Keep client row identities out of saved choices, including incomplete duplicate values. */
+function reconcileOptionRows(
+    previous: readonly PracticeOptionRow[],
+    options: readonly PracticeOption[],
+    create: (option: PracticeOption) => PracticeOptionRow,
+): PracticeOptionRow[] {
+    const available = [...previous];
+    const matches = options.map((option) => takeMatchingOptionRow(available, option));
+    return options.map((option, index) => {
+        let reusable = matches[index];
+        const positional = previous[index];
+        if (!reusable && positional && available.includes(positional)) {
+            reusable = positional;
+            available.splice(available.indexOf(positional), 1);
+        }
+        if (!reusable) return create(option);
+        return { key: reusable.key, option };
+    });
+}
+
+function takeMatchingOptionRow(
+    available: PracticeOptionRow[], option: PracticeOption,
+): PracticeOptionRow | undefined {
+    let index = available.findIndex((row) => row.option === option);
+    if (index < 0)
+        index = available.findIndex((row) =>
+            row.option.value === option.value && row.option.label === option.label &&
+            row.option.disabled === option.disabled
+        );
+    if (index < 0) return undefined;
+    return available.splice(index, 1)[0];
+}
+
 function PracticeOptionsEditor({
     options,
     onChange,
@@ -306,17 +333,26 @@ function PracticeOptionsEditor({
     onChange: (options: PracticeOption[]) => void;
 }>) {
     const id = useId();
-    const [draft, setDraft] = useState(options);
-    useEffect(() => setDraft(options), [options]);
+    const nextRowId = useRef(0);
+    const createRow = useCallback((option: PracticeOption): PracticeOptionRow => ({
+        key: `${id}-choice-${nextRowId.current++}`,
+        option,
+    }), [id]);
+    const [rows, setRows] = useState(() => options.map(createRow));
+    useEffect(() => {
+        setRows((previous) => reconcileOptionRows(previous, options, createRow));
+    }, [options, createRow]);
+    const draft = rows.map((row) => row.option);
     const valid =
         draft.length <= 50 &&
         new Set(draft.map((option) => option.value)).size === draft.length;
-    const changeOptions = (next: readonly PracticeOption[]) => setDraft(next);
+    const changeOptions = (next: readonly PracticeOption[]) =>
+        setRows((previous) => reconcileOptionRows(previous, next, createRow));
     return (
         <fieldset className="mb-3">
             <legend className="h6">Choices</legend>
-            {draft.map((option, index) => (
-                <div key={index} className="border rounded p-2 mb-2">
+            {rows.map(({ option, key }, index) => (
+                <div key={key} className="border rounded p-2 mb-2">
                     <Form.Group controlId={`${id}-${index}-label`}>
                         <Form.Label>Choice {index + 1} label</Form.Label>
                         <Form.Control
@@ -455,12 +491,9 @@ function ActionEditor({
                   candidate.type,
               ),
     );
-    const tabs = blocks.filter(
-        (candidate) =>
-            candidate.type === "Tab" &&
-            candidate.props.parentId === targetId &&
-            !candidate.props.disabled,
-    );
+    const tabs = blocks
+        .filter((candidate) => candidate.type === "Tab")
+        .filter((candidate) => candidate.props.parentId === targetId && !candidate.props.disabled);
     const needsTarget = ["toggle", "show", "hide", "select-tab"].includes(
         action,
     );
@@ -555,16 +588,11 @@ function ActionEditor({
                         }
                     >
                         <option value="">Choose a tab</option>
-                        {tabs.map((candidate) =>
-                            candidate.type === "Tab" ? (
-                                <option
-                                    key={candidate.props.id}
-                                    value={candidate.props.eventKey}
-                                >
-                                    {candidate.props.title}
-                                </option>
-                            ) : null,
-                        )}
+                        {tabs.map((candidate) => (
+                            <option key={candidate.props.id} value={candidate.props.eventKey}>
+                                {candidate.props.title}
+                            </option>
+                        ))}
                     </Form.Select>
                 </Form.Group>
             ) : null}
@@ -578,9 +606,7 @@ function ActionEditor({
                         )) ||
                     (action === "select-tab" &&
                         !tabs.some(
-                            (tab) =>
-                                tab.type === "Tab" &&
-                                tab.props.eventKey === targetKey,
+                            (tab) => tab.props.eventKey === targetKey,
                         )) ||
                     (action === "link" && !safeBootstrapUrl(href))
                 }

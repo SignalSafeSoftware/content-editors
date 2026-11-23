@@ -60,15 +60,14 @@ export function LayoutPresets({
         );
     }
     if (selected.type !== 'Row') return null;
-    const columns = data.content.filter(
-        (block) => block.type === 'Column' && block.props.parentId === selected.props.id
-    );
+    const columns = data.content.filter((block) => block.type === 'Column')
+        .filter((block) => block.props.parentId === selected.props.id);
     const preset = COLUMN_LAYOUTS.findIndex(
         (layout) =>
             layout.widths.length === columns.length &&
             columns.every(
                 (column, index) =>
-                    column.type === 'Column' && column.props.width === layout.widths[index]
+                    column.props.width === layout.widths[index]
             )
     );
     return (
@@ -86,9 +85,10 @@ export function LayoutPresets({
                             {
                                 ...data,
                                 content: data.content.map((block) => {
+                                    if (block.type !== 'Column') return block;
                                     const index = columns.indexOf(block);
                                     const width = layout.widths[index];
-                                    return block.type === 'Column' && width !== undefined
+                                    return width !== undefined
                                         ? { ...block, props: { ...block.props, width } }
                                         : block;
                                 }),
@@ -134,7 +134,7 @@ export function LayoutPresets({
             </button>
             <small className="text-muted">
                 {columns.length
-                    ? `${columns.length} columns · ${columns.reduce((total, column) => total + (column.type === 'Column' ? column.props.width : 0), 0)} of 12 desktop units. Columns exceeding 12 wrap to the next line.`
+                    ? `${columns.length} columns · ${columns.reduce((total, column) => total + column.props.width, 0)} of 12 desktop units. Columns exceeding 12 wrap to the next line.`
                     : 'Add columns to this row to arrange content side by side.'}
             </small>
         </>

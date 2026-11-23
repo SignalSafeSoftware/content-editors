@@ -43,7 +43,6 @@ function identity(value: unknown): unknown {
     return value.id ?? (record(value.props) ? value.props.id : undefined);
 }
 function remapPath(source: unknown, target: unknown, path: Path): Path | null {
-    if (!path.length) return [];
     const [key, ...rest] = path;
     if (key === undefined) return [];
     let mapped = key;
