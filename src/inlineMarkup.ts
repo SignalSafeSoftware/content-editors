@@ -36,8 +36,9 @@ export function validSlideUrl(value: string, allowContact = false): boolean {
         !value ||
         invalidUrlCharacters(value) ||
         Array.from(value).some((char) => {
-            const codeUnit = char.charCodeAt(0);
-            return codeUnit < 32 || codeUnit === 127;
+            // String iteration yields a nonempty code-point substring at every position.
+            const codePoint = char.codePointAt(0) as number;
+            return codePoint < 32 || codePoint === 127;
         }) ||
         value.startsWith('//')
     )

@@ -9,6 +9,8 @@ type ResponsiveAppearance = Partial<Record<`display${typeof SLIDE_BREAKPOINTS[nu
     & Partial<Record<`${'margin' | 'padding'}${Exclude<typeof SLIDE_BREAKPOINTS[number]['suffix'], ''>}`, string | null>>
     & Partial<{ [Key in 'overflow' | 'overflowX' | 'overflowY' | 'textDecoration']: CSSProperties[Key] | null }>
     & { objectPosition?: string | null; opacity?: number | null; minWidth?: string | null; maxWidth?: string | null; minHeight?: string | null; maxHeight?: string | null; flexGrow?: boolean | null; flexShrink?: boolean | null; alignSelf?: string | null; ariaLabel?: string | null };
+type AppearanceStyleValue = string | number | undefined;
+
 type AppearanceProps = Partial<Omit<BootstrapProps, 'alignment'>> & ResponsiveAppearance;
 
 const choices = (values: readonly string[]) =>
@@ -227,7 +229,7 @@ export function slideAppearance(
     return classes.join(" ");
 }
 
-function applySideSpacing(props: AppearanceProps, style: CSSProperties & Record<`--lesson-${string}`, string | number | undefined>): void {
+function applySideSpacing(props: AppearanceProps, style: CSSProperties & Record<`--lesson-${string}`, AppearanceStyleValue>): void {
     for (const kind of ["margin", "padding"] as const) {
         for (const [side, cssSide] of [
             ["Top", "Top"],
@@ -243,7 +245,7 @@ function applySideSpacing(props: AppearanceProps, style: CSSProperties & Record<
         }
     }
 }
-function applyBaseAppearance(props: AppearanceProps, style: CSSProperties & Record<`--lesson-${string}`, string | number | undefined>): void {
+function applyBaseAppearance(props: AppearanceProps, style: CSSProperties & Record<`--lesson-${string}`, AppearanceStyleValue>): void {
     for (const key of ['overflow', 'overflowX', 'overflowY', 'minWidth', 'maxWidth', 'minHeight', 'maxHeight', 'textDecoration', 'objectPosition'] as const) {
         const value = props[key];
         if (value != null) Object.assign(style, { [key]: value });
@@ -255,9 +257,9 @@ function applyBaseAppearance(props: AppearanceProps, style: CSSProperties & Reco
 }
 export function spacingStyles(
     props: AppearanceProps,
-): CSSProperties & Record<`--lesson-${string}`, string | number | undefined> {
+): CSSProperties & Record<`--lesson-${string}`, AppearanceStyleValue> {
     const style: CSSProperties &
-        Record<`--lesson-${string}`, string | number | undefined> = { "--lesson-authoring-layout": "block" };
+        Record<`--lesson-${string}`, AppearanceStyleValue> = { "--lesson-authoring-layout": "block" };
     applySideSpacing(props, style);
     applyBaseAppearance(props, style);
     for (const { suffix, css } of SLIDE_BREAKPOINTS) {
@@ -275,7 +277,7 @@ function responsiveSpacingStyles(
     props: AppearanceProps,
     suffix: typeof SLIDE_BREAKPOINTS[number]['suffix'],
     css: typeof SLIDE_BREAKPOINTS[number]['css'],
-    style: CSSProperties & Record<`--lesson-${string}`, string | number | undefined>,
+    style: CSSProperties & Record<`--lesson-${string}`, AppearanceStyleValue>,
 ): void {
         if (!suffix) return;
         for (const kind of ['margin', 'padding'] as const) {

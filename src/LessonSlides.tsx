@@ -177,7 +177,7 @@ export function LessonSlides({
     validationIssues?: readonly ZodIssue[];
     readOnly?: boolean;
 }>) {
-    const [requestedIndex, setIndex] = useState(0);
+    const [requestedIndex, setRequestedIndex] = useState(0);
     // Host updates may remove the selected slide. Every command uses the displayed fallback.
     const index = effectiveSlideIndex(document.lesson.slides, requestedIndex);
     const root = useRef<HTMLElement>(null);
@@ -223,7 +223,7 @@ export function LessonSlides({
     if (!slide) throw new Error('A lesson must contain a slide.');
     const playback = usePlayback(slide.durationMs, slide.id, busy, () => {
         // Playback starts only in continuous mode; every exit pauses before completion can run.
-        if (index < document.lesson.slides.length - 1) setIndex(index + 1);
+        if (index < document.lesson.slides.length - 1) setRequestedIndex(index + 1);
         else setContinuous(false);
     });
     const play = playback.play;
@@ -265,7 +265,7 @@ export function LessonSlides({
         setContinuous(false);
         playback.pause();
         playback.seek(0);
-        setIndex(position);
+        setRequestedIndex(position);
         setExpanded(true);
         setSelection((value) => value + 1);
     };
@@ -1128,7 +1128,7 @@ export function LessonSlides({
                                 if (!readOnly) setPreview(true);
                                 if (continuous) playback.play();
                                 else {
-                                    setIndex(0);
+                                    setRequestedIndex(0);
                                     playback.seek(0);
                                     setContinuous(true);
                                 }

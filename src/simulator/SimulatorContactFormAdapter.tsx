@@ -242,7 +242,7 @@ export function useSimulatorContactEdits(
     const apply = useCallback(
         (rows: readonly SimulatorSessionContact[]) =>
             [...rows, ...created.filter((contact) => !rows.some((row) => row.id === contact.id))]
-                .map(resolve)
+                .map((contact) => resolve(contact))
                 .filter((contact) => deleted[contact.id] !== JSON.stringify(contact)),
         [created, resolve, deleted]
     );

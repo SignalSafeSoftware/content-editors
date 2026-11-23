@@ -776,8 +776,10 @@ function transitionFrames(transition: LessonSlide['transition']): Keyframe[] {
         ];
     return [{ opacity: 0 }, { opacity: 1 }];
 }
+type PendingFocusTarget = 'outline' | 'tools' | 'inspector';
+
 function pendingFocusTarget(
-    pending: Readonly<{ id: string; target: 'outline' | 'tools' | 'inspector' }>,
+    pending: Readonly<{ id: string; target: PendingFocusTarget }>,
     canvas: HTMLElement | null,
     inspector: HTMLElement | null,
     tree: HTMLElement | null,
@@ -1094,11 +1096,11 @@ function SlideAuthoringEditor({
         });
     };
     const [moveAnnouncement, setMoveAnnouncement] = useState('');
-    const pendingFocus = useRef<{ id: string; target: 'outline' | 'tools' | 'inspector' } | null>(
+    const pendingFocus = useRef<{ id: string; target: PendingFocusTarget } | null>(
         null,
     );
     const [focusRevision, setFocusRevision] = useState(0);
-    const requestFocus = useCallback((id: string, target: 'outline' | 'tools' | 'inspector') => {
+    const requestFocus = useCallback((id: string, target: PendingFocusTarget) => {
         pendingFocus.current = { id, target };
         setFocusRevision((value) => value + 1);
     }, []);

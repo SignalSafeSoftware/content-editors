@@ -338,7 +338,7 @@ function PracticeOptionsEditor({
         key: `${id}-choice-${nextRowId.current++}`,
         option,
     }), [id]);
-    const [rows, setRows] = useState(() => options.map(createRow));
+    const [rows, setRows] = useState(() => options.map((option) => createRow(option)));
     useEffect(() => {
         setRows((previous) => reconcileOptionRows(previous, options, createRow));
     }, [options, createRow]);
