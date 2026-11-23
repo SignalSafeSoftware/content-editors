@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { PuckSlideEditor } from '../src/PuckSlideEditor';
 import { createBootstrapBlock } from '../src/bootstrapRegistry';
@@ -59,3 +59,31 @@ it.each(['remove', 'convert'] as const)(
         expect(changes).not.toHaveBeenCalled();
     },
 );
+
+it('selects an interleaved nested component without rewriting the saved flat document', async () => {
+    const data: PuckSlideData = {
+        root: {
+            props: {
+                title: 'Interleaved',
+                simulator: { visible: false, position: 'right', size: 'medium' },
+            },
+        },
+        content: [
+            { type: 'Row', props: { id: 'row', gap: 3, alignment: 'start' } },
+            { type: 'Column', props: { id: 'left', parentId: 'row', width: 6, mobileWidth: 12 } },
+            { type: 'Column', props: { id: 'right', parentId: 'row', width: 6, mobileWidth: 12 } },
+            { type: 'Heading', props: { id: 'left-heading', parentId: 'left', text: 'Left heading' } },
+            { type: 'Heading', props: { id: 'right-heading', parentId: 'right', text: 'Right heading' } },
+        ],
+    };
+    const before = structuredClone(data);
+    const changes = vi.fn();
+    render(editor(data, changes));
+    fireEvent.click(screen.getByRole('heading', { name: 'Right heading' }));
+    await waitFor(() =>
+        expect(screen.getByRole('heading', { name: 'Right heading' }).closest('[data-block-id]'))
+            .toHaveAttribute('data-selected', 'true'),
+    );
+    expect(changes).not.toHaveBeenCalled();
+    expect(data).toEqual(before);
+});

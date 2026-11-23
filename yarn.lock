@@ -2050,10 +2050,10 @@
   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.68.8.tgz#e9e7864c78e992f533d468bbbbeaaa1b711f4347"
   integrity sha512-/W1LBsMeQAdiCuH3Z2gkRspl3mlxL+butknhq4vXjmxO45vuT08BqhehxDoE4YS+m6s9lhpq6M9/PjTEAg8PYw==
 
-"@signalsafe/api-philosophy@0.3.2":
-  version "0.3.2"
-  resolved "https://registry.npmjs.org/@signalsafe/api-philosophy/-/api-philosophy-0.3.2.tgz#c674a3517f460a69cf4664e124bc9aa7d97be877"
-  integrity sha512-wXasq5LGejD6ntOICDCfayLYNqmoY9+Td10kr0OmEkzCGW5knQnK+x1KtbFXgI6MyZWTT94DWPPzmfTQzgam6w==
+"@signalsafe/api-philosophy@0.3.3":
+  version "0.3.3"
+  resolved "https://registry.npmjs.org/@signalsafe/api-philosophy/-/api-philosophy-0.3.3.tgz#7c3b7193c94b4a44b0f171099586655ea4f13c9d"
+  integrity sha512-9mJQnVkRSCElUbrthy/THMWKVYEbCR7eI+Rzgb3YbMIpXSkYiJ1VJm5Fh37mgtN9/6fOT/33/Ws3FdEhjU/YeA==
 
 "@signalsafe/learning-react@0.2.0":
   version "0.2.0"

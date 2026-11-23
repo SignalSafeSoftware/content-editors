@@ -66,6 +66,19 @@ and focus restoration when an editor or canvas target disappears. Existing docum
 validation, component limits, callback ordering and read-only protections remain
 covered by the native editor tests.
 
+The interactive canvas uses Puck slot fields instead of the deprecated DropZone
+API. `toCanvasData` returns `PuckSlideSlotData`, with root blocks in `slideBlocks`
+and nested structural blocks in `childBlocks`; `fromCanvasData` consumes that
+editing projection. `InteractiveSlideCanvas` configurations use
+`SlideCanvasSlotComponents` and `SlideCanvasSlotRootProps`. Call these adapters
+instead of assembling legacy `zones` manually. `PuckSlideData`, persisted lesson JSON and its flat `parentId` relations
+remain unchanged. Engine callbacks still reject invalid moves and restore the
+last accepted document. The editor reserves `slideBlocks` on root metadata and
+rejects a collision before overwriting it; other additive host metadata is retained.
+Hosts using `LessonEditor` need no saved-data migration. Selecting a component
+retains the original flat array without emitting an incidental normalization edit;
+actual moves still use the validated document-change callback.
+
 CI requires 100% statements, branches, functions and lines across authored runtime
 source and the build script. It imports the resulting LCOV report into the existing
 Sonar project and waits for its quality gate; coverage exclusions and thresholds are

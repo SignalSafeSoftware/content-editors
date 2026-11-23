@@ -1,14 +1,18 @@
 import { fireEvent, render, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { Config } from '@puckeditor/core';
-import { InteractiveSlideCanvas, toCanvasData } from '@signalsafe/lesson-editor-react/PuckCanvasAdapter';
+import {
+    InteractiveSlideCanvas,
+    toCanvasData,
+} from '@signalsafe/lesson-editor-react/PuckCanvasAdapter';
 import type {
     PuckSlideData,
-    SlideCanvasComponents,
-    SlideCanvasRootProps,
+    PuckSlideSlotData,
+    SlideCanvasSlotComponents,
+    SlideCanvasSlotRootProps,
 } from '@signalsafe/lesson-editor-react/slideCanvasTypes';
 
-const state = vi.hoisted(() => ({ dispatch: vi.fn(), invalid: {} }));
+const state = vi.hoisted((): { dispatch: ReturnType<typeof vi.fn>; invalid?: PuckSlideSlotData } => ({ dispatch: vi.fn() }));
 vi.mock('@puckeditor/core', () => {
     const api = {
         dispatch: state.dispatch,
@@ -25,7 +29,9 @@ vi.mock('@puckeditor/core', () => {
     }) {
         return (
             <>
-                <button onClick={() => onChange(state.invalid)}>Invalid movement</button>
+                <button onClick={() => onChange(state.invalid)}>
+                    Invalid movement
+                </button>
                 {children}
             </>
         );
@@ -33,7 +39,8 @@ vi.mock('@puckeditor/core', () => {
     Puck.Preview = () => null;
     return {
         Puck,
-        createUsePuck: () => (selector: (value: typeof api) => unknown) => selector(api),
+        createUsePuck: () => (selector: (value: typeof api) => unknown) =>
+            selector(api),
     };
 });
 
@@ -43,7 +50,11 @@ describe('Puck invalid movement rollback', () => {
             root: {
                 props: {
                     title: 'Table',
-                    simulator: { visible: false, size: 'medium', position: 'right' },
+                    simulator: {
+                        visible: false,
+                        size: 'medium',
+                        position: 'right',
+                    },
                 },
             },
             content: [
@@ -53,24 +64,26 @@ describe('Puck invalid movement rollback', () => {
             ],
         };
         const projected = toCanvasData(data);
-        state.invalid = {
-            ...projected,
-            zones: {
-                ...projected.zones,
-                'table:children': [...(projected.zones?.['table:children'] ?? [])].reverse(),
-            },
-        };
+        state.invalid = structuredClone(projected);
+        const table = state.invalid.root.props
+            ?.slideBlocks?.[0];
+        if (!table?.props.childBlocks)
+            throw new Error('Missing table sections');
+        table.props.childBlocks.reverse();
         const onChange = vi.fn();
         // The mocked engine does not render component configuration.
-        const config = { components: {} } as Config<SlideCanvasComponents, SlideCanvasRootProps>;
+        const config = { components: {} } as Config<
+            SlideCanvasSlotComponents,
+            SlideCanvasSlotRootProps
+        >;
         const view = render(
             <InteractiveSlideCanvas
                 data={data}
-                                config={config}
+                config={config}
                 selectedId=""
                 onSelect={vi.fn()}
                 onChange={onChange}
-            />
+            />,
         );
         fireEvent.click(view.getByRole('button', { name: 'Invalid movement' }));
         await waitFor(() =>
@@ -78,7 +91,7 @@ describe('Puck invalid movement rollback', () => {
                 type: 'setData',
                 data: projected,
                 recordHistory: false,
-            })
+            }),
         );
         expect(onChange).not.toHaveBeenCalled();
     });

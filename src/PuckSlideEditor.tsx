@@ -1,4 +1,4 @@
-import type { ZodError, ZodIssue } from 'zod';
+import type { ZodError } from 'zod';
 import { SlideInteractionProvider } from './SlideInteractions';
 import {
     rowLayoutClassName,
@@ -12,6 +12,8 @@ import { InteractiveSlideCanvas } from './PuckCanvasAdapter';
 import type {
     PuckSlideData,
     SlideCanvasComponents as Components,
+    SlideCanvasSlotComponents,
+    SlideCanvasSlotRootProps,
     SlideCanvasRootProps as SlideRootProps,
 } from './slideCanvasTypes';
 import { headingMarkdown } from './headingMarkdown';
@@ -44,6 +46,7 @@ import {
     bootstrapBlockDefinition,
     createBootstrapBlock,
     isBootstrapBlock,
+    isBootstrapBlockType,
     type BootstrapBlock,
     type BootstrapBlockType,
     type BootstrapPropertyValue,
@@ -55,7 +58,7 @@ import { EditorActionIcon } from './EditorActionIcon';
 import { LessonMarkdown } from './LessonMarkdown';
 import { slideFields, markdownField, calloutTimingFields, PuckPropertyField } from './puckFields';
 import { createPortal } from 'react-dom';
-import { type Config, type Data, type Fields, type PuckContext } from '@puckeditor/core';
+import { type Config, type Data, type Fields, type PuckContext, type SlotComponent } from '@puckeditor/core';
 import type {
     BootstrapProps,
     LessonSlide,
@@ -198,13 +201,12 @@ function SlideRoot({
         </Container>
     );
 }
-type RootRenderer = NonNullable<Config<Components, SlideRootProps>['root']>['render'];
+type RootRenderer = NonNullable<Config<SlideCanvasSlotComponents, SlideCanvasSlotRootProps>['root']>['render'];
+// SlotComponent is a pure render prop. Calling it retains the returned element's
+// identity when Puck regenerates the slot function after an external data change.
 const renderInteractiveSlideRoot: RootRenderer = (props) => (
     <SlideRoot {...props}>
-        <props.puck.renderDropZone
-            zone="default-zone"
-            allow={SLIDE_BLOCK_TYPES.filter((type) => canContainSlideBlock(undefined, type))}
-        />
+        {props.slideBlocks()}
     </SlideRoot>
 );
 
@@ -297,35 +299,33 @@ const BootstrapSurface = forwardRef<HTMLElement, BootstrapSurfaceProps>(function
         </BootstrapBlockRenderer>
     );
 });
-function BootstrapCanvasBlock({ id, puck }: Readonly<{ id: string; puck: PuckContext }>) {
+function BootstrapCanvasBlock({ id, puck, childBlocks: renderChildren }: Readonly<{ id: string; puck: PuckContext; childBlocks?: SlotComponent }>) {
     const layout = useSlideLayoutData();
     const tools = useContext(CanvasToolsContext);
     const block = layout.data.content.find((item) => item.props.id === id);
     if (!block || !isBootstrapBlock(block)) return <></>;
-    const definition = bootstrapBlockDefinition(block.type);
     const appearance = {
         'data-block-id': id,
         'data-narration-segment': 'text' in block.props ? 'intro' : undefined,
         'data-selected': tools?.selectedId === id ? true : undefined,
     };
-    if (layout.editing && definition.allowedChildren.length)
-        return (
-            <puck.renderDropZone
-                zone="children"
-                as={BootstrapSurface}
-                block={block}
-                canvasDragRef={puck.dragRef}
-                allow={[...definition.allowedChildren]}
-                {...appearance}
-            />
-        );
+    if (layout.editing && renderChildren)
+        return <>{renderChildren({
+            as: BootstrapSurface,
+            block,
+            canvasDragRef: puck.dragRef,
+            ...appearance,
+        })}</>;
     return <BootstrapSurface block={block} ref={puck.dragRef} {...appearance} />;
 }
 
-function authoringConfig(selectedId: string): Config<Components, SlideRootProps> {
-    return {
+function authoringConfig(selectedId: string): Config<SlideCanvasSlotComponents, SlideCanvasSlotRootProps> {
+    const config: Config<SlideCanvasSlotComponents, SlideCanvasSlotRootProps> = {
         root: {
-            fields: slideFields,
+            fields: {
+                ...slideFields,
+                slideBlocks: { type: 'slot', allow: SLIDE_BLOCK_TYPES.filter((type) => canContainSlideBlock(undefined, type)) },
+            },
             render: renderInteractiveSlideRoot,
         },
         components: {
@@ -396,9 +396,9 @@ function authoringConfig(selectedId: string): Config<Components, SlideRootProps>
             CardImageOverlay: { inline: true, render: BootstrapCanvasBlock },
             CardGroup: { inline: true, render: BootstrapCanvasBlock },
             Row: {
-                fields: rowFields,
-                defaultProps: { gap: 3, alignment: 'stretch' },
-                render: ({ id, gap, alignment, puck, ...appearance }) => (
+                fields: { ...rowFields, childBlocks: { type: 'slot', allow: ['Column'] } },
+                defaultProps: { gap: 3, alignment: 'stretch', childBlocks: [] },
+                render: ({ id, gap, alignment, puck, childBlocks: renderChildren, ...appearance }) => (
                     <div
                         ref={puck.dragRef}
                         className="lesson-layout-row"
@@ -406,24 +406,22 @@ function authoringConfig(selectedId: string): Config<Components, SlideRootProps>
                         data-block-id={id}
                         data-selected={id === selectedId ? true : undefined}
                     >
-                        <puck.renderDropZone
-                            zone="children"
-                            as={Row}
-                            allow={['Column']}
-                            style={{
+                        {renderChildren({
+                            as: Row,
+                            style: {
                                 ...spacingStyles(appearance),
                                 ...rowLayoutStyle({ ...appearance, gap, alignment }),
-                            }}
-                            className={`${rowLayoutClassName({ ...appearance, alignment })} ${slideAppearance(appearance)}`}
-                        />
+                            },
+                            className: `${rowLayoutClassName({ ...appearance, alignment })} ${slideAppearance(appearance)}`,
+                        })}
                     </div>
                 ),
             },
             Column: {
                 inline: true,
-                fields: { ...columnFields, parentId: { type: 'text', label: 'Row' } },
-                defaultProps: { parentId: '', width: 6, mobileWidth: 12 },
-                render: ({ id, width, mobileWidth, puck, ...appearance }) => (
+                fields: { ...columnFields, parentId: { type: 'text', label: 'Row' }, childBlocks: { type: 'slot', allow: SLIDE_BLOCK_TYPES.filter((type) => canContainSlideBlock('Column', type)) } },
+                defaultProps: { parentId: '', width: 6, mobileWidth: 12, childBlocks: [] },
+                render: ({ id, width, mobileWidth, puck, childBlocks: renderChildren, ...appearance }) => (
                     <Col
                         ref={puck.dragRef}
                         data-block-id={id}
@@ -435,12 +433,7 @@ function authoringConfig(selectedId: string): Config<Components, SlideRootProps>
                             ...columnLayoutStyle({ ...appearance, mobileWidth, width }),
                         }}
                     >
-                        <puck.renderDropZone
-                            zone="children"
-                            allow={SLIDE_BLOCK_TYPES.filter((type) =>
-                                canContainSlideBlock('Column', type),
-                            )}
-                        />
+                        {renderChildren()}
                         <ColumnResizeHandle id={id} />
                     </Col>
                 ),
@@ -532,6 +525,15 @@ function authoringConfig(selectedId: string): Config<Components, SlideRootProps>
             },
         },
     };
+    for (const type of SLIDE_BLOCK_TYPES) {
+        if (!isBootstrapBlockType(type)) continue;
+        const allowedChildren = bootstrapBlockDefinition(type).allowedChildren;
+        if (allowedChildren.length) config.components[type].fields = {
+            ...config.components[type].fields,
+            childBlocks: { type: 'slot', allow: [...allowedChildren] },
+        };
+    }
+    return config;
 }
 
 function ReadOnlyBlock({ block }: Readonly<{ block: SlideBlock }>) {
@@ -759,7 +761,7 @@ export function PuckSlideEditor({
 
 /** Called only for an unsuccessful safeParse, whose producer has emitted an issue. */
 function parseFailureMessage(error: ZodError): string {
-    const firstIssue = error.issues[0] as ZodIssue;
+    const firstIssue = error.issues[0];
     return firstIssue.message;
 }
 
@@ -1177,7 +1179,7 @@ function SlideAuthoringEditor({
         }
     }, [issueTarget]);
     useEffect(() => {
-        if (!issueTarget || selectedId !== issueTarget.id || !inspectorTarget) return;
+        if (selectedId !== issueTarget?.id || !inspectorTarget) return;
         const focus = () => {
             if (issueTarget.field === 'Text') {
                 canvas.current

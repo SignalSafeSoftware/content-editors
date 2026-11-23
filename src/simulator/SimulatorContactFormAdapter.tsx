@@ -115,7 +115,7 @@ export const SimulatorContactCreationContext = createContext<
 >(null);
 
 /** Stable device route; the host supplies data persistence through context. */
-export function SimulatorAddContact({ onBack }: SimulatorScreenOverrideProps) {
+export function SimulatorAddContact({ onBack }: Readonly<SimulatorScreenOverrideProps>) {
     const save = useContext(SimulatorContactCreationContext);
     const [contact] = useState<SimulatorSessionContact>(() => ({
         id: createSimulatorId(),

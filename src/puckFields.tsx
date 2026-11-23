@@ -99,28 +99,26 @@ function renderPropertyControl(
     value: string | number,
     change: (input: string) => void,
 ) {
-    if (field.type === 'select' || field.type === 'radio')
+    if (field.type === 'select' || field.type === 'radio') {
+        const options = propertyOptionRows(field.options);
         return (
             <Form.Select
                 value={String(value)}
                 onChange={(event) => {
-                    const option = field.options.find(
+                    const option = options.find(
                         (entry) => String(entry.value) === event.target.value
                     );
-                    if (
-                        option &&
-                        (typeof option.value === 'string' || typeof option.value === 'number')
-                    )
-                        change(String(option.value));
+                    if (option) change(String(option.value));
                 }}
             >
-                {propertyOptionRows(field.options).map((option) => (
+                {options.map((option) => (
                     <option key={option.key} value={String(option.value)}>
                         {option.label}
                     </option>
                 ))}
             </Form.Select>
         );
+    }
     if (field.type === 'number')
         return (
             <Form.Control

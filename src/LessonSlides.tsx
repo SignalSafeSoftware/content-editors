@@ -13,7 +13,7 @@ import { ReorderTarget } from './ReorderTarget';
 import { CalloutTimeline } from './CalloutTimeline';
 import { ReorderHandle, SLIDE_DRAG_TYPE } from './ReorderHandle';
 import { AuthoringNumberField } from './authoringNumbers';
-import type { ZodIssue } from 'zod';
+import type { $ZodIssue } from 'zod/v4/core';
 import { slideFields, PuckPropertyField } from './puckFields';
 import { authoringUuid } from './authoringUuid';
 import { useEffect, useMemo, useState, useRef, type ReactNode } from 'react';
@@ -89,7 +89,7 @@ function timelineCommandChoices(
     return choices;
 }
 function publicationSlideId(
-    issue: ZodIssue,
+    issue: $ZodIssue,
     document: LessonSlideDocumentInput,
 ): string | undefined {
     if (issue.path[0] === 'content') return String(issue.path[1]);
@@ -101,14 +101,14 @@ function publicationSlideId(
         return document.lesson.slides[issue.path[2]]?.id;
     return undefined;
 }
-function publicationLabel(issue: ZodIssue, document: LessonSlideDocumentInput): string {
+function publicationLabel(issue: $ZodIssue, document: LessonSlideDocumentInput): string {
     if (issue.path[0] === 'content')
         return `Slide ${document.lesson.slides.findIndex((slide) => slide.id === issue.path[1]) + 1}`;
     if (issue.path[0] === 'lesson' && typeof issue.path[2] === 'number')
         return `Slide ${issue.path[2] + 1}`;
     return 'Lesson';
 }
-function publicationField(issue: ZodIssue): string | undefined {
+function publicationField(issue: $ZodIssue): string | undefined {
     switch (issue.path.at(-1)) {
         case 'hideAfterSeconds':
             return 'Hide at (seconds)';
@@ -174,7 +174,7 @@ export function LessonSlides({
     jsonEditor?: ReactNode;
     document: LessonSlideDocumentInput;
     onChange?: (document: LessonSlideDocumentInput, label?: string) => void;
-    validationIssues?: readonly ZodIssue[];
+    validationIssues?: readonly $ZodIssue[];
     readOnly?: boolean;
 }>) {
     const [requestedIndex, setRequestedIndex] = useState(0);

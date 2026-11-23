@@ -1,4 +1,4 @@
-import type { Data } from '@puckeditor/core';
+import type { Data, Slot } from '@puckeditor/core';
 import type {
     LessonSlide,
     PuckSlideContentInput,
@@ -19,3 +19,16 @@ export type SlideCanvasRootProps = {
     durationSeconds?: number;
 };
 export type PuckSlideData = Data<SlideCanvasComponents, SlideCanvasRootProps>;
+
+/** Editor-only recursive slots; persisted slide props remain flat and unchanged. */
+export type SlideCanvasSlotComponents = {
+    [Type in keyof SlideCanvasComponents]: SlideCanvasComponents[Type] &
+        (Type extends 'Row' | 'Column' ? { childBlocks: Slot } : { childBlocks?: Slot });
+};
+export type SlideCanvasSlotRootProps = SlideCanvasRootProps & {
+    slideBlocks: Slot;
+};
+export type PuckSlideSlotData = Data<
+    SlideCanvasSlotComponents,
+    SlideCanvasSlotRootProps
+>;

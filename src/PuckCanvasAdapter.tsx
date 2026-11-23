@@ -1,24 +1,29 @@
 import { Puck, createUsePuck, type Config } from '@puckeditor/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { bootstrapBlockDefinition, isBootstrapBlock } from './bootstrapRegistry';
+import {
+    bootstrapBlockDefinition,
+    isBootstrapBlock,
+} from './bootstrapRegistry';
 import { layoutParent } from './layout';
 import { canContainSlideBlock, validateSlideContent } from './slideDocument';
 import { zPuckSlideContentInput } from './contracts/zod.gen';
 import type {
     PuckSlideData,
-    SlideCanvasComponents,
-    SlideCanvasRootProps,
+    SlideCanvasSlotComponents,
+    SlideCanvasSlotRootProps,
+    PuckSlideSlotData,
 } from './slideCanvasTypes';
 
 function structural(block: PuckSlideData['content'][number]): boolean {
     return (
         block.type === 'Row' ||
         block.type === 'Column' ||
-        (isBootstrapBlock(block) && bootstrapBlockDefinition(block.type).allowedChildren.length > 0)
+        (isBootstrapBlock(block) &&
+            bootstrapBlockDefinition(block.type).allowedChildren.length > 0)
     );
 }
 
-function persistedRoot(data: PuckSlideData) {
+function persistedRoot(data: Pick<PuckSlideData, 'root'>) {
     const container = data.root.props?.container;
     return {
         props: {
@@ -29,30 +34,60 @@ function persistedRoot(data: PuckSlideData) {
     };
 }
 
-/** Puck zones are an editing projection; persisted documents retain flat identities. */
-export function toCanvasData(data: PuckSlideData): PuckSlideData {
-    if (!validateSlideContent({ root: persistedRoot(data), content: data.content }).success)
+/** Slots are an editing projection; persisted documents retain flat identities. */
+export function toCanvasData(data: PuckSlideData): PuckSlideSlotData {
+    if (Object.hasOwn(data.root.props ?? {}, 'slideBlocks'))
+        throw new Error(
+            'Cannot project persisted root metadata using the reserved slideBlocks slot.',
+        );
+    if (
+        !validateSlideContent({
+            root: persistedRoot(data),
+            content: data.content,
+        }).success
+    )
         throw new Error('Cannot project an invalid slide tree.');
-    const zones: NonNullable<PuckSlideData['zones']> = {};
-    for (const block of data.content) {
-        if (structural(block)) zones[`${block.props.id}:children`] ??= [];
-        const parent = layoutParent(block);
-        if (parent) {
-            const children = zones[`${parent}:children`] ??= [];
-            children.push(block);
-        }
+    // A generic clone retains the block discriminant/props relationship while
+    // preserving property reads before recursive child projection.
+    function withChildBlocks<Block extends PuckSlideData['content'][number]>(block: Block) {
+        return { ...block, props: { ...block.props, childBlocks: project(block.props.id) } };
     }
-    return { ...data, content: data.content.filter((block) => !layoutParent(block)), zones };
+    function project(parent?: string): PuckSlideSlotData['content'] {
+        return data.content
+            .filter((block) =>
+                parent ? layoutParent(block) === parent : !layoutParent(block),
+            )
+            .map((block) => {
+                if (block.type === 'Row' || block.type === 'Column') {
+                    // Both layout kinds always declare a child slot in the owning config.
+                    return withChildBlocks(block);
+                }
+                const projected: PuckSlideSlotData['content'][number] = { ...block };
+                projected.props = { ...block.props };
+                if (structural(block))
+                    projected.props.childBlocks = project(block.props.id);
+                return projected;
+            });
+    }
+    return {
+        root: {
+            ...data.root,
+            props: { ...data.root.props, slideBlocks: project() },
+        },
+        content: [],
+    };
 }
 
-export function fromCanvasData(data: PuckSlideData): PuckSlideData | null {
+export function fromCanvasData(data: PuckSlideSlotData): PuckSlideData | null {
+    // Legacy zones or implicit-root blocks must never be silently discarded.
+    if (data.content.length || Object.keys(data.zones ?? {}).length)
+        return null;
     const content: unknown[] = [];
     const seen = new Set<string>();
-    const knownZones = new Set<string>();
     function visit(
-        blocks: PuckSlideData['content'],
-        parent?: PuckSlideData['content'][number],
-        depth = 1
+        blocks: PuckSlideSlotData['content'],
+        parent?: PuckSlideSlotData['content'][number],
+        depth = 1,
     ): boolean {
         if (blocks.length === 0) return true;
         if (depth > 12 || content.length + blocks.length > 100) return false;
@@ -64,39 +99,53 @@ export function fromCanvasData(data: PuckSlideData): PuckSlideData | null {
             )
                 return false;
             seen.add(block.props.id);
-            const props = { ...block.props };
+            const { childBlocks, ...props } = block.props;
             if ('parentId' in props) delete props.parentId;
             content.push({
                 type: block.type,
-                props: { ...props, ...(parent ? { parentId: parent.props.id } : {}) },
+                props: {
+                    ...props,
+                    ...(parent ? { parentId: parent.props.id } : {}),
+                },
             });
-            const zone = `${block.props.id}:children`;
-            if (structural(block)) knownZones.add(zone);
-            if (!visit(data.zones?.[zone] ?? [], block, depth + 1)) return false;
+            if (
+                Object.hasOwn(block.props, 'childBlocks') &&
+                (!structural(block) || !Array.isArray(childBlocks))
+            )
+                return false;
+            if (!visit(childBlocks ?? [], block, depth + 1)) return false;
         }
         return true;
     }
-    if (!visit(data.content) || Object.keys(data.zones ?? {}).some((zone) => !knownZones.has(zone)))
-        return null;
+    const projectedRootProps = data.root.props;
+    if (!projectedRootProps) return null;
+    const roots = projectedRootProps.slideBlocks;
+    if (!Array.isArray(roots) || !visit(roots)) return null;
+    const { slideBlocks: _slideBlocks, ...rootProps } = projectedRootProps;
+    const persisted = { root: { ...data.root, props: rootProps }, content };
     const parsed = zPuckSlideContentInput.safeParse({
-        root: persistedRoot(data),
+        root: persistedRoot(persisted),
         content,
     });
-    if (!parsed.success || !validateSlideContent(parsed.data).success) return null;
+    if (!parsed.success || !validateSlideContent(parsed.data).success)
+        return null;
     return {
         ...parsed.data,
-        root: { ...data.root, props: { ...data.root.props, ...parsed.data.root.props } },
+        root: {
+            ...data.root,
+            props: { ...rootProps, ...parsed.data.root.props },
+        },
     };
 }
 
-const useSlidePuck = createUsePuck<Config<SlideCanvasComponents, SlideCanvasRootProps>>();
+const useSlidePuck = createUsePuck<Config<SlideCanvasSlotComponents, SlideCanvasSlotRootProps>>();
 function CanvasStateBridge({
     data,
     selectedId,
     onSelect,
     rejectionRevision,
 }: Readonly<{
-    data: PuckSlideData;
+    data: PuckSlideSlotData;
     selectedId: string;
     onSelect: (id: string) => void;
     rejectionRevision: number;
@@ -154,7 +203,7 @@ export function InteractiveSlideCanvas({
     onChange,
     config,
 }: Readonly<{
-    config: Config<SlideCanvasComponents, SlideCanvasRootProps>;
+    config: Config<SlideCanvasSlotComponents, SlideCanvasSlotRootProps>;
     data: PuckSlideData;
     selectedId: string;
     onSelect: (id: string) => void;
@@ -175,15 +224,13 @@ export function InteractiveSlideCanvas({
                 // Ignore stale callbacks that would resurrect externally deleted blocks.
                 const identities = new Set(data.content.map((block) => block.props.id));
                 if (
-                    restored &&
-                    restored.content.length === data.content.length &&
+                    restored?.content.length === data.content.length &&
                     restored.content.every((block) => identities.has(block.props.id)) &&
                     JSON.stringify(restored) !== JSON.stringify(data)
                 )
                     onChange(restored, 'Component moved');
                 else if (
-                    !restored ||
-                    restored.content.length !== data.content.length ||
+                    restored?.content.length !== data.content.length ||
                     restored.content.some((block) => !identities.has(block.props.id))
                 )
                     setRejectionRevision((revision) => revision + 1);

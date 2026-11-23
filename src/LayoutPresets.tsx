@@ -80,7 +80,7 @@ export function LayoutPresets({
                     disabled={columns.length < 2}
                     onChange={(event) => {
                         const layout = COLUMN_LAYOUTS[Number(event.target.value)];
-                        if (!layout || layout.widths.length !== columns.length) return;
+                        if (layout?.widths.length !== columns.length) return;
                         onChange(
                             {
                                 ...data,

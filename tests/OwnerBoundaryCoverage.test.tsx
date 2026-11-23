@@ -4,7 +4,7 @@ import { CanvasToolsContext, ColumnResizeHandle } from '../src/CanvasLayoutTools
 import { fromCanvasData } from '../src/PuckCanvasAdapter';
 import { IMAGE_DEFAULT_PROPS } from '../src/LessonImage';
 import { SlideTimelineOverlay, visibleAnchorPoint } from '../src/SlideTimelineOverlay';
-import type { PuckSlideData } from '../src/slideCanvasTypes';
+import type { PuckSlideSlotData } from '../src/slideCanvasTypes';
 import type { PuckSlideContentInput, SlideCursorEvent } from '../src/contracts/types.gen';
 
 afterEach(() => {
@@ -54,38 +54,68 @@ it('measures a resize boundary inside an unlabelled row wrapper', () => {
     expect(screen.getByRole('slider')).toHaveStyle({ top: '-30px', height: '200px' });
 });
 
-it('accepts flat Puck content without optional editing zones', () => {
-    const data: PuckSlideData = {
-        root,
-        content: [{ type: 'Heading', props: { id: 'heading', text: 'Heading' } }],
+it('accepts a root slot without legacy editing zones', () => {
+    const data: PuckSlideSlotData = {
+        root: {
+            ...root,
+            props: {
+                ...root.props,
+                slideBlocks: [
+                    {
+                        type: 'Heading',
+                        props: { id: 'heading', text: 'Heading' },
+                    },
+                ],
+            },
+        },
+        content: [],
     };
-    expect(fromCanvasData(data)?.content).toEqual(data.content);
+    expect(fromCanvasData(data)?.content).toEqual(data.root.props?.slideBlocks);
 });
 
 it('accepts the exact flat canvas budget and rejects a 101st authored component', () => {
-    const content: PuckSlideData['content'] = Array.from({ length: 101 }, (_, index) => ({
-        type: 'Paragraph',
-        props: { id: `paragraph-${index}`, text: 'Authored content' },
-    }));
-    expect(fromCanvasData({ root, content: content.slice(0, 100) })?.content).toHaveLength(100);
-    expect(fromCanvasData({ root, content })).toBeNull();
+    const content: PuckSlideSlotData['content'] = Array.from(
+        { length: 101 },
+        (_, index) => ({
+            type: 'Paragraph',
+            props: { id: `paragraph-${index}`, text: 'Authored content' },
+        }),
+    );
+    expect(
+        fromCanvasData({
+            root: {
+                ...root,
+                props: { ...root.props, slideBlocks: content.slice(0, 100) },
+            },
+            content: [],
+        })?.content,
+    ).toHaveLength(100);
+    expect(
+        fromCanvasData({
+            root: { ...root, props: { ...root.props, slideBlocks: content } },
+            content: [],
+        }),
+    ).toBeNull();
 });
 
 it('accepts twelve nested nonempty canvas levels and rejects a thirteenth', () => {
-    const chain = (count: number): PuckSlideData => {
-        const blocks: PuckSlideData['content'] = Array.from({ length: count }, (_, index) => ({
-            type: 'Container',
-            props: { id: `container-${index}`, fluid: false, padding: 0 },
-        }));
+    const chain = (count: number): PuckSlideSlotData => {
+        const blocks: PuckSlideSlotData['content'] = Array.from(
+            { length: count },
+            (_, index) => ({
+                type: 'Container',
+                props: { id: `container-${index}`, fluid: false, padding: 0 },
+            }),
+        );
+        for (const [index, block] of blocks.entries()) {
+            block.props.childBlocks = blocks.slice(index + 1, index + 2);
+        }
         return {
-            root,
-            content: blocks.slice(0, 1),
-            zones: Object.fromEntries(
-                blocks.map((block, index) => [
-                    `${block.props.id}:children`,
-                    blocks.slice(index + 1, index + 2),
-                ]),
-            ),
+            root: {
+                ...root,
+                props: { ...root.props, slideBlocks: blocks.slice(0, 1) },
+            },
+            content: [],
         };
     };
     expect(fromCanvasData(chain(12))?.content).toHaveLength(12);
@@ -93,18 +123,38 @@ it('accepts twelve nested nonempty canvas levels and rejects a thirteenth', () =
 });
 
 it('rejects a nested Puck move that exhausts the document budget before a following sibling', () => {
-    const data: PuckSlideData = {
-        root,
-        content: [
-            { type: 'Container', props: { id: 'owner', fluid: false, padding: 0 } },
-            { type: 'Heading', props: { id: 'following', text: 'Following sibling' } },
-        ],
-        zones: {
-            'owner:children': Array.from({ length: 99 }, (_, index) => ({
-                type: 'Paragraph' as const,
-                props: { id: `child-${index}`, text: 'Child' },
-            })),
+    const data: PuckSlideSlotData = {
+        root: {
+            ...root,
+            props: {
+                ...root.props,
+                slideBlocks: [
+                    {
+                        type: 'Container',
+                        props: {
+                            id: 'owner',
+                            fluid: false,
+                            padding: 0,
+                            childBlocks: Array.from(
+                                { length: 99 },
+                                (_, index) => ({
+                                    type: 'Paragraph' as const,
+                                    props: {
+                                        id: `child-${index}`,
+                                        text: 'Child',
+                                    },
+                                }),
+                            ),
+                        },
+                    },
+                    {
+                        type: 'Heading',
+                        props: { id: 'following', text: 'Following sibling' },
+                    },
+                ],
+            },
         },
+        content: [],
     };
     const before = structuredClone(data);
     expect(fromCanvasData(data)).toBeNull();

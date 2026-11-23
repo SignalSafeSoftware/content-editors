@@ -31,7 +31,7 @@
     "dependencies": {
         "@mdxeditor/editor": "4.5.0",
         "@puckeditor/core": "0.24.1",
-        "@signalsafe/api-philosophy": "0.3.2",
+        "@signalsafe/api-philosophy": "0.3.3",
         "@signalsafe/learning-react": "0.2.0",
         "@signalsafe/simulator-core": "0.7.3",
         "@signalsafe/simulator-device": "0.22.0",
