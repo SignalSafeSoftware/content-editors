@@ -16,7 +16,7 @@ export function renderedNarrationText(segment: NarrationSegment): string | undef
                         : node.dataset.narrationSegment === 'timed' &&
                           (!node.dataset.narrationId || node.dataset.narrationId === segment.id))
             )
-            .map((node) => node.textContent?.trim() ?? '')
+            .map((node) => (node.textContent || '').trim())
             .filter(Boolean)
     );
     return text.length ? text.join('\n\n') : undefined;

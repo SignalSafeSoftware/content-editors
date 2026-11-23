@@ -25,3 +25,18 @@ export function orderedSlideBlocks<Block extends { props: { id: string } }>(
     }
     return ordered;
 }
+
+/** Parent identities in traversal order, including detached owners and stopping safely at cycles. */
+export function layoutAncestorIds<Block extends { props: { id: string } }>(
+    block: Block,
+    blocks: readonly Block[]
+): string[] {
+    const ancestors = new Set<string>();
+    let parent = layoutParent(block);
+    while (parent && !ancestors.has(parent)) {
+        ancestors.add(parent);
+        const owner = blocks.find((item) => item.props.id === parent);
+        parent = owner ? layoutParent(owner) : undefined;
+    }
+    return [...ancestors];
+}

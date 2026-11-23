@@ -16,19 +16,16 @@ export function LayoutPresets({
     data: PuckSlideData;
     onChange: (data: PuckSlideData, label?: string) => void;
 }>) {
-    if (selected.type === 'Column')
+    if (selected.type === 'Column') {
+        let mobileLayout = 'custom';
+        if (selected.props.mobileWidth === 12) mobileLayout = 'stack';
+        else if (selected.props.mobileWidth === selected.props.width) mobileLayout = 'keep';
         return (
             <label>
                 Mobile layout{' '}
                 <select
                     className="form-select"
-                    value={
-                        selected.props.mobileWidth === 12
-                            ? 'stack'
-                            : selected.props.mobileWidth === selected.props.width
-                              ? 'keep'
-                              : 'custom'
-                    }
+                    value={mobileLayout}
                     onChange={(event) => {
                         if (event.target.value === 'custom') return;
                         onChange(
@@ -61,16 +58,16 @@ export function LayoutPresets({
                 </select>
             </label>
         );
+    }
     if (selected.type !== 'Row') return null;
-    const columns = data.content.filter(
-        (block) => block.type === 'Column' && block.props.parentId === selected.props.id
-    );
+    const columns = data.content.filter((block) => block.type === 'Column')
+        .filter((block) => block.props.parentId === selected.props.id);
     const preset = COLUMN_LAYOUTS.findIndex(
         (layout) =>
             layout.widths.length === columns.length &&
             columns.every(
                 (column, index) =>
-                    column.type === 'Column' && column.props.width === layout.widths[index]
+                    column.props.width === layout.widths[index]
             )
     );
     return (
@@ -83,14 +80,15 @@ export function LayoutPresets({
                     disabled={columns.length < 2}
                     onChange={(event) => {
                         const layout = COLUMN_LAYOUTS[Number(event.target.value)];
-                        if (!layout || layout.widths.length !== columns.length) return;
+                        if (layout?.widths.length !== columns.length) return;
                         onChange(
                             {
                                 ...data,
                                 content: data.content.map((block) => {
+                                    if (block.type !== 'Column') return block;
                                     const index = columns.indexOf(block);
                                     const width = layout.widths[index];
-                                    return block.type === 'Column' && width !== undefined
+                                    return width !== undefined
                                         ? { ...block, props: { ...block.props, width } }
                                         : block;
                                 }),
@@ -136,7 +134,7 @@ export function LayoutPresets({
             </button>
             <small className="text-muted">
                 {columns.length
-                    ? `${columns.length} columns · ${columns.reduce((total, column) => total + (column.type === 'Column' ? column.props.width : 0), 0)} of 12 desktop units. Columns exceeding 12 wrap to the next line.`
+                    ? `${columns.length} columns · ${columns.reduce((total, column) => total + column.props.width, 0)} of 12 desktop units. Columns exceeding 12 wrap to the next line.`
                     : 'Add columns to this row to arrange content side by side.'}
             </small>
         </>

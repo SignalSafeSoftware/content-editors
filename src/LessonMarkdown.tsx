@@ -5,7 +5,7 @@ import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 
 const lessonSchema = {
     ...defaultSchema,
-    tagNames: [...(defaultSchema.tagNames ?? []), 'u'],
+    tagNames: [...new Set(defaultSchema.tagNames).add('u')],
 };
 
 /** Match the rich-text editor's Markdown while sanitizing all embedded HTML. */

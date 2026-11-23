@@ -6,7 +6,7 @@ export function usePlayback(
     narrationBusy = false,
     onComplete?: () => void
 ) {
-    const [timeMs, setTime] = useState(0);
+    const [timeMs, setTimeMs] = useState(0);
     const [playing, setPlaying] = useState(false);
     const [speed, setSpeed] = useState(1);
     const [revision, setRevision] = useState(0);
@@ -20,7 +20,7 @@ export function usePlayback(
     const seek = useCallback(
         (next: number) => {
             setPlaying(false);
-            setTime(Math.max(0, Math.min(durationMs, next)));
+            setTimeMs(Math.max(0, Math.min(durationMs, next)));
             setRevision((current) => current + 1);
             anchor.current = null;
         },
@@ -42,7 +42,7 @@ export function usePlayback(
         const tick = (now: number) => {
             const delta = anchor.current === null ? 0 : now - anchor.current;
             anchor.current = now;
-            setTime((current) => Math.min(durationMs, current + delta * speed));
+            setTimeMs((current) => Math.min(durationMs, current + delta * speed));
             frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);

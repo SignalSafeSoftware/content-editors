@@ -2,12 +2,15 @@ import type { CSSProperties } from "react";
 import { SLIDE_BREAKPOINTS, bootstrapSpacing } from "./responsiveLayout";
 import { parseSpacing } from "./spacingShorthand";
 import type { BootstrapProps } from "./contracts/types.gen";
-import type { BootstrapPropertyDefinition } from "./bootstrapRegistry";
+import type { BootstrapPropertyDefinition, BootstrapPropertyValue } from "./bootstrapRegistry";
 
 
 type ResponsiveAppearance = Partial<Record<`display${typeof SLIDE_BREAKPOINTS[number]['suffix']}`, string | null>>
     & Partial<Record<`${'margin' | 'padding'}${Exclude<typeof SLIDE_BREAKPOINTS[number]['suffix'], ''>}`, string | null>>
-    & { overflow?: CSSProperties['overflow'] | null; overflowX?: CSSProperties['overflowX'] | null; overflowY?: CSSProperties['overflowY'] | null; opacity?: number | null; minWidth?: string | null; maxWidth?: string | null; minHeight?: string | null; maxHeight?: string | null; textDecoration?: CSSProperties['textDecoration'] | null; objectPosition?: string | null; flexGrow?: boolean | null; flexShrink?: boolean | null; alignSelf?: string | null; ariaLabel?: string | null };
+    & Partial<{ [Key in 'overflow' | 'overflowX' | 'overflowY' | 'textDecoration']: CSSProperties[Key] | null }>
+    & { objectPosition?: string | null; opacity?: number | null; minWidth?: string | null; maxWidth?: string | null; minHeight?: string | null; maxHeight?: string | null; flexGrow?: boolean | null; flexShrink?: boolean | null; alignSelf?: string | null; ariaLabel?: string | null };
+type AppearanceStyleValue = string | number | undefined;
+
 type AppearanceProps = Partial<Omit<BootstrapProps, 'alignment'>> & ResponsiveAppearance;
 
 const choices = (values: readonly string[]) =>
@@ -148,10 +151,22 @@ export const appearanceProperties: readonly BootstrapPropertyDefinition[] = [
         "bottom",
     ]),
 ];
-export function slideAppearance(
-    props: AppearanceProps,
-): string {
-    const classes: string[] = [];
+function borderClass(border: NonNullable<AppearanceProps['border']>): string {
+    if (border === 'all') return 'border';
+    if (border === 'none') return 'border-0';
+    return `border-${border}`;
+}
+function flexAlignment(value: string): string {
+    if (value === 'start') return 'flex-start';
+    if (value === 'end') return 'flex-end';
+    return value;
+}
+function spacingValue(value: BootstrapPropertyValue): string | undefined {
+    if (typeof value === 'number') return bootstrapSpacing(value);
+    if (typeof value === 'string') return value;
+    return undefined;
+}
+function appendSideClasses(props: AppearanceProps, classes: string[]): void {
     for (const [prefix, short] of [
         ["margin", "m"],
         ["padding", "p"],
@@ -169,6 +184,21 @@ export function slideAppearance(
                 classes.push(`lesson-custom-${short}${suffix}`);
         }
     }
+}
+function appendResponsiveClasses(props: AppearanceProps, classes: string[]): void {
+    for (const { suffix, css } of SLIDE_BREAKPOINTS) {
+        if (props[`display${suffix}`] != null) classes.push(`lesson-display-${css}`);
+        if (props[`display${suffix}`] === "none") classes.push(`lesson-hidden-${css}`);
+        if (suffix) for (const kind of ['margin', 'padding'] as const) {
+            if (props[`${kind}${suffix}`]) classes.push(`lesson-${kind}-${css}`);
+        }
+    }
+}
+export function slideAppearance(
+    props: AppearanceProps,
+): string {
+    const classes: string[] = [];
+    appendSideClasses(props, classes);
     for (const [key, prefix] of [
         ["background", "bg"],
         ["textColor", "text"],
@@ -189,31 +219,17 @@ export function slideAppearance(
     }
     if (props.border)
         classes.push(
-            props.border === "all"
-                ? "border"
-                : props.border === "none"
-                  ? "border-0"
-                  : `border-${props.border}`,
+            borderClass(props.border),
         );
     if (props.shadow)
         classes.push(
             props.shadow === "normal" ? "shadow" : `shadow-${props.shadow}`,
         );
-    for (const { suffix, css } of SLIDE_BREAKPOINTS) {
-        if (props[`display${suffix}`] != null) classes.push(`lesson-display-${css}`);
-        if (props[`display${suffix}`] === "none") classes.push(`lesson-hidden-${css}`);
-        if (suffix) for (const kind of ['margin', 'padding'] as const) {
-            if (props[`${kind}${suffix}`]) classes.push(`lesson-${kind}-${css}`);
-        }
-    }
+    appendResponsiveClasses(props, classes);
     return classes.join(" ");
 }
 
-export function spacingStyles(
-    props: AppearanceProps,
-): CSSProperties & Record<`--lesson-${string}`, string | number | undefined> {
-    const style: CSSProperties &
-        Record<`--lesson-${string}`, string | number | undefined> = { "--lesson-authoring-layout": "block" };
+function applySideSpacing(props: AppearanceProps, style: CSSProperties & Record<`--lesson-${string}`, AppearanceStyleValue>): void {
     for (const kind of ["margin", "padding"] as const) {
         for (const [side, cssSide] of [
             ["Top", "Top"],
@@ -228,6 +244,8 @@ export function spacingStyles(
             }
         }
     }
+}
+function applyBaseAppearance(props: AppearanceProps, style: CSSProperties & Record<`--lesson-${string}`, AppearanceStyleValue>): void {
     for (const key of ['overflow', 'overflowX', 'overflowY', 'minWidth', 'maxWidth', 'minHeight', 'maxHeight', 'textDecoration', 'objectPosition'] as const) {
         const value = props[key];
         if (value != null) Object.assign(style, { [key]: value });
@@ -235,14 +253,33 @@ export function spacingStyles(
     if (props.opacity != null) style.opacity = props.opacity / 100;
     if (props.flexGrow != null) style.flexGrow = props.flexGrow ? 1 : 0;
     if (props.flexShrink != null) style.flexShrink = props.flexShrink ? 1 : 0;
-    if (props.alignSelf != null) style.alignSelf = props.alignSelf === 'start' ? 'flex-start' : props.alignSelf === 'end' ? 'flex-end' : props.alignSelf;
+    if (props.alignSelf != null) style.alignSelf = flexAlignment(props.alignSelf);
+}
+export function spacingStyles(
+    props: AppearanceProps,
+): CSSProperties & Record<`--lesson-${string}`, AppearanceStyleValue> {
+    const style: CSSProperties &
+        Record<`--lesson-${string}`, AppearanceStyleValue> = { "--lesson-authoring-layout": "block" };
+    applySideSpacing(props, style);
+    applyBaseAppearance(props, style);
     for (const { suffix, css } of SLIDE_BREAKPOINTS) {
         const display = props[`display${suffix}`];
         style[`--lesson-display-${css}`] = display ?? undefined;
         style[`--lesson-authoring-display-${css}`] = display === 'none' ? 'var(--lesson-authoring-layout, block)' : display ?? undefined;
         style[`--lesson-authoring-outline-${css}`] = display === 'none' ? '1px dashed var(--bs-secondary-color, #6c757d)' : 'none';
         style[`--lesson-authoring-background-${css}`] = display === 'none' ? 'repeating-linear-gradient(135deg, transparent 0 8px, rgba(var(--bs-secondary-rgb, 108, 117, 125), 0.06) 8px 16px)' : 'none';
-        if (!suffix) continue;
+        responsiveSpacingStyles(props, suffix, css, style);
+    }
+    return style;
+}
+
+function responsiveSpacingStyles(
+    props: AppearanceProps,
+    suffix: typeof SLIDE_BREAKPOINTS[number]['suffix'],
+    css: typeof SLIDE_BREAKPOINTS[number]['css'],
+    style: CSSProperties & Record<`--lesson-${string}`, AppearanceStyleValue>,
+): void {
+        if (!suffix) return;
         for (const kind of ['margin', 'padding'] as const) {
             const input = props[`${kind}${suffix}`];
             if (!input) continue;
@@ -250,11 +287,10 @@ export function spacingStyles(
             if (!parsed.success) continue;
             for (const [side, physical] of [['Top', 'top'], ['End', 'right'], ['Bottom', 'bottom'], ['Start', 'left']] as const) {
                 const value = parsed.patch[`${kind}${side}`];
-                style[`--lesson-${kind}-${physical}-${css}`] = typeof value === 'number' ? bootstrapSpacing(value) : typeof value === 'string' ? value : undefined;
+                style[`--lesson-${kind}-${physical}-${css}`] = spacingValue(value);
             }
         }
-    }
-    return style;
+
 }
 
 export function headingAppearance(

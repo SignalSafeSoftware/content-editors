@@ -17,6 +17,13 @@ const OMIT_ELEMENTS = new Set([
 export function safeBootstrapUrl(value: string, allowContact = true): string | undefined {
     return validSlideUrl(value, allowContact) ? value : undefined;
 }
+function linkAttributes(node: Element, props: Record<string, string>): void {
+    const href = safeBootstrapUrl(node.getAttribute('href') ?? '');
+    if (href && href.length <= 2048) props.href = href;
+    const target = node.getAttribute('target');
+    if (target === '_self' || target === '_blank') props.target = target;
+    if (target === '_blank') props.rel = 'noopener noreferrer';
+}
 function inlineAttributes(node: Element, tag: string): Record<string, string> {
     const props: Record<string, string> = {};
     for (const attribute of ['title', 'lang']) {
@@ -25,13 +32,7 @@ function inlineAttributes(node: Element, tag: string): Record<string, string> {
     }
     const dir = node.getAttribute('dir');
     if (dir === 'ltr' || dir === 'rtl' || dir === 'auto') props.dir = dir;
-    if (tag === 'a') {
-        const href = safeBootstrapUrl(node.getAttribute('href') ?? '');
-        if (href && href.length <= 2048) props.href = href;
-        const target = node.getAttribute('target');
-        if (target === '_self' || target === '_blank') props.target = target;
-        if (target === '_blank') props.rel = 'noopener noreferrer';
-    }
+    if (tag === 'a') linkAttributes(node, props);
     if (tag === 'q') {
         const cite = safeBootstrapUrl(node.getAttribute('cite') ?? '', false);
         if (cite && cite.length <= 2048) props.cite = cite;
@@ -72,7 +73,7 @@ export function BootstrapInlineText({
 }
 
 function sanitizedNodes(node: Node, document: Document): Node[] {
-    if (node.nodeType === Node.TEXT_NODE) return [document.createTextNode(node.textContent ?? '')];
+    if (node.nodeType === Node.TEXT_NODE) return [node.cloneNode(false)];
     if (!(node instanceof Element)) return [];
     const tag = node.tagName.toLowerCase();
     if (OMIT_ELEMENTS.has(tag)) return [];

@@ -37,7 +37,9 @@ export function LayoutPropertyFields({ block, onChange }: Readonly<{
                 const text = event.currentTarget.value;
                 if (!text.trim()) { onChange(field.name, null); return; }
                 const number = Number(text);
-                if (Number.isFinite(number) && Number.isInteger(number) && number >= (field.min ?? -Infinity) && number <= (field.max ?? Infinity)) onChange(field.name, number);
+                // The closed row/column inventories create every numeric field with both bounds.
+                const bounds = field as BootstrapPropertyDefinition & Readonly<{ min: number; max: number }>;
+                if (Number.isInteger(number) && number >= bounds.min && number <= bounds.max) onChange(field.name, number);
             }} />}
         </Form.Group>;
     });

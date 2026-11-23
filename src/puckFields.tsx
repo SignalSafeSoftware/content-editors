@@ -58,8 +58,8 @@ export function PuckPropertyField<Value extends string | number>(
             if (Number.isFinite(number)) props.onChange(number);
         }
     }
-    if (field.type === 'custom') {
-        if (stringProperty(props) && props.field.type === 'custom')
+    if (props.field.type === 'custom') {
+        if (stringProperty(props))
             return props.field.render({
                 field: props.field,
                 id,
@@ -67,8 +67,7 @@ export function PuckPropertyField<Value extends string | number>(
                 value: props.value,
                 onChange: props.onChange,
             });
-        if (!stringProperty(props) && props.field.type === 'custom')
-            return props.field.render({
+        return props.field.render({
                 field: props.field,
                 id,
                 name: id,
@@ -84,35 +83,42 @@ export function PuckPropertyField<Value extends string | number>(
     );
 }
 
+function propertyOptionRows(options: ReadonlyArray<Readonly<{ label: string; value: unknown }>>) {
+    const occurrences = new Map<string, number>();
+    return options.flatMap((option) => {
+        if (typeof option.value !== 'string' && typeof option.value !== 'number') return [];
+        const identity = JSON.stringify([typeof option.value, option.value, option.label]);
+        const occurrence = occurrences.get(identity) ?? 0;
+        occurrences.set(identity, occurrence + 1);
+        return [{ ...option, value: option.value, key: `${identity}:${occurrence}` }];
+    });
+}
+
 function renderPropertyControl(
     field: Field<string> | Field<number>,
     value: string | number,
     change: (input: string) => void,
 ) {
-    if (field.type === 'select' || field.type === 'radio')
+    if (field.type === 'select' || field.type === 'radio') {
+        const options = propertyOptionRows(field.options);
         return (
             <Form.Select
                 value={String(value)}
                 onChange={(event) => {
-                    const option = field.options.find(
+                    const option = options.find(
                         (entry) => String(entry.value) === event.target.value
                     );
-                    if (
-                        option &&
-                        (typeof option.value === 'string' || typeof option.value === 'number')
-                    )
-                        change(String(option.value));
+                    if (option) change(String(option.value));
                 }}
             >
-                {field.options.map((option, index) =>
-                    typeof option.value === 'string' || typeof option.value === 'number' ? (
-                        <option key={index} value={String(option.value)}>
-                            {option.label}
-                        </option>
-                    ) : null
-                )}
+                {options.map((option) => (
+                    <option key={option.key} value={String(option.value)}>
+                        {option.label}
+                    </option>
+                ))}
             </Form.Select>
         );
+    }
     if (field.type === 'number')
         return (
             <Form.Control

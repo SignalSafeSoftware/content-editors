@@ -1,7 +1,117 @@
 import { createPortal } from 'react-dom';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { narrationStart, type NarrationSegment } from './narration';
 
+function narrationStatus(supported: boolean, enabled: boolean, status: string): string {
+    if (!supported) return 'Text-to-speech unavailable; playback will run silently.';
+    if (!enabled) return 'Narration off';
+    return status;
+}
+type NarrationSession = Readonly<{
+    current: MutableRefObject<Readonly<{ utterance: SpeechSynthesisUtterance; segment: NarrationSegment }> | null>;
+    speechPaused: MutableRefObject<boolean>;
+    processed: MutableRefObject<number>;
+}>;
+function invalidateChangedNarration(
+    session: NarrationSession,
+    synth: SpeechSynthesis,
+    resolveText: ((segment: NarrationSegment) => string | undefined) | undefined,
+    setSpokenText: (text: string) => void,
+    onBusyChange: (busy: boolean) => void
+): void {
+    const { current, speechPaused, processed } = session;
+    const active = current.current;
+    const updatedText = active && resolveText?.(active.segment);
+    if (!active || updatedText == null || updatedText === active.utterance.text) return;
+    current.current = null;
+    speechPaused.current = false;
+    processed.current -= 1;
+    synth.cancel();
+    setSpokenText('');
+    onBusyChange(false);
+}
+function pauseOrResumeNarration(
+    session: NarrationSession,
+    synth: SpeechSynthesis,
+    playing: boolean,
+    setStatus: (status: string) => void
+): boolean {
+    const { current, speechPaused } = session;
+    if (!playing) {
+        if (current.current && !speechPaused.current) {
+            synth.pause();
+            speechPaused.current = true;
+            setStatus('Narration paused');
+        }
+        return true;
+    }
+    if (!current.current) return false;
+    if (speechPaused.current) {
+        synth.resume();
+        speechPaused.current = false;
+        setStatus('Reading slide');
+    }
+    return true;
+}
+function nextNarrationSegment(segments: readonly NarrationSegment[], processed: MutableRefObject<number>, timeMs: number) {
+    let nextIndex = processed.current + 1;
+    let segment = segments[nextIndex];
+    while (segment && segment.atMs <= timeMs && segment.untilMs !== undefined && timeMs >= segment.untilMs) {
+        processed.current = nextIndex;
+        nextIndex++;
+        segment = segments[nextIndex];
+    }
+    return { segment, nextIndex };
+}
+function beginNarration(
+    session: NarrationSession,
+    synth: SpeechSynthesis,
+    next: SpeechSynthesisUtterance,
+    renderedText: string,
+    segment: NarrationSegment,
+    nextIndex: number,
+    callbacks: Readonly<{
+        setSpokenText: (text: string) => void;
+        setTurn: (next: (value: number) => number) => void;
+        onBusyChange: (busy: boolean) => void;
+        setStatus: (status: string) => void;
+        setError: (error: string) => void;
+        onError: () => void;
+    }>
+): void {
+    const { current, processed } = session;
+    const { setSpokenText, setTurn, onBusyChange, setStatus, setError, onError } = callbacks;
+    current.current = { utterance: next, segment };
+    setSpokenText(renderedText);
+    processed.current = nextIndex;
+    const fail = (message: string) => {
+        if (current.current?.utterance !== next) return;
+        current.current = null;
+        setSpokenText('');
+        processed.current = nextIndex - 1;
+        onBusyChange(false);
+        const explanation = `Narration could not play: ${message}. Disable Narration to continue silently.`;
+        setStatus(explanation);
+        setError(explanation);
+        onError();
+    };
+    next.onend = () => {
+        if (current.current?.utterance === next) {
+            current.current = null;
+            setSpokenText('');
+            setTurn((value) => value + 1);
+        }
+    };
+    next.onerror = (event) => fail(event.error);
+    onBusyChange(true);
+    setError('');
+    setStatus('Reading slide');
+    try {
+        synth.speak(next);
+    } catch {
+        fail('browser speech failed');
+    }
+}
 export function SpeechControls({
     settings,
     onSettingsChange,
@@ -30,16 +140,15 @@ export function SpeechControls({
     resolveText?: (segment: NarrationSegment) => string | undefined;
 }>) {
     const supported =
-        typeof window.speechSynthesis !== 'undefined' &&
-        typeof window.SpeechSynthesisUtterance !== 'undefined';
+        window.speechSynthesis !== undefined &&
+        window.SpeechSynthesisUtterance !== undefined;
     const { enabled, voice } = settings;
     const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
     const [status, setStatus] = useState('Ready');
     const [error, setError] = useState('');
     const [spokenText, setSpokenText] = useState('');
     const [turn, setTurn] = useState(0);
-    const current = useRef<SpeechSynthesisUtterance | null>(null);
-    const activeSegment = useRef<NarrationSegment | null>(null);
+    const current = useRef<Readonly<{ utterance: SpeechSynthesisUtterance; segment: NarrationSegment }> | null>(null);
     const speechPaused = useRef(false);
     const processed = useRef(-1);
     const latestTime = useRef(timeMs);
@@ -55,7 +164,6 @@ export function SpeechControls({
     }, [supported]);
     useEffect(() => {
         current.current = null;
-        activeSegment.current = null;
         setSpokenText('');
         speechPaused.current = false;
         processed.current = narrationStart(segments, latestTime.current) - 1;
@@ -65,7 +173,6 @@ export function SpeechControls({
         setError('');
         return () => {
             current.current = null;
-            activeSegment.current = null;
             if (supported) window.speechSynthesis.cancel();
             onBusyChange(false);
         };
@@ -76,52 +183,11 @@ export function SpeechControls({
             return;
         }
         const synth = window.speechSynthesis;
-        // A block's visibility window controls when narration can start, not
-        // when an utterance must stop. Keep reading after the block disappears.
-        const updatedText = activeSegment.current && resolveText?.(activeSegment.current);
-        if (
-            current.current &&
-            activeSegment.current &&
-            updatedText !== undefined &&
-            updatedText !== null &&
-            updatedText !== current.current.text
-        ) {
-            current.current = null;
-            activeSegment.current = null;
-            speechPaused.current = false;
-            processed.current -= 1;
-            synth.cancel();
-            setSpokenText('');
-            onBusyChange(false);
-        }
-        if (!playing) {
-            if (current.current && !speechPaused.current) {
-                synth.pause();
-                speechPaused.current = true;
-                setStatus('Narration paused');
-            }
-            return;
-        }
-        if (current.current) {
-            if (speechPaused.current) {
-                synth.resume();
-                speechPaused.current = false;
-                setStatus('Reading slide');
-            }
-            return;
-        }
-        let nextIndex = processed.current + 1;
-        let segment = segments[nextIndex];
-        while (
-            segment &&
-            segment.atMs <= timeMs &&
-            segment.untilMs !== undefined &&
-            timeMs >= segment.untilMs
-        ) {
-            processed.current = nextIndex;
-            nextIndex++;
-            segment = segments[nextIndex];
-        }
+        // Visibility windows control when narration starts, not when active speech stops.
+        const session = { current, speechPaused, processed };
+        invalidateChangedNarration(session, synth, resolveText, setSpokenText, onBusyChange);
+        if (pauseOrResumeNarration(session, synth, playing, setStatus)) return;
+        const { segment, nextIndex } = nextNarrationSegment(segments, processed, timeMs);
         if (!segment || segment.atMs > timeMs) {
             onBusyChange(false);
             setStatus(segment ? 'Waiting for the next text segment' : 'Narration finished');
@@ -137,39 +203,9 @@ export function SpeechControls({
         next.voice = voices.find((item) => item.voiceURI === voice) ?? null;
         next.volume = Math.min(1, Math.max(0, volume));
         next.rate = Math.min(10, Math.max(0.1, speed));
-        current.current = next;
-        activeSegment.current = segment;
-        setSpokenText(renderedText);
-        processed.current = nextIndex;
-        const fail = (message: string) => {
-            if (current.current !== next) return;
-            current.current = null;
-            activeSegment.current = null;
-            setSpokenText('');
-            processed.current = nextIndex - 1;
-            onBusyChange(false);
-            const explanation = `Narration could not play: ${message}. Disable Narration to continue silently.`;
-            setStatus(explanation);
-            setError(explanation);
-            onError();
-        };
-        next.onend = () => {
-            if (current.current === next) {
-                current.current = null;
-                activeSegment.current = null;
-                setSpokenText('');
-                setTurn((value) => value + 1);
-            }
-        };
-        next.onerror = (event) => fail(event.error);
-        onBusyChange(true);
-        setError('');
-        setStatus('Reading slide');
-        try {
-            synth.speak(next);
-        } catch {
-            fail('browser speech failed');
-        }
+        beginNarration(session, synth, next, renderedText, segment, nextIndex, {
+            setSpokenText, setTurn, onBusyChange, setStatus, setError, onError,
+        });
     }, [
         playing,
         timeMs,
@@ -237,11 +273,7 @@ export function SpeechControls({
                 </div>
             )}
             <output hidden data-testid="narration-status">
-                {!supported
-                    ? 'Text-to-speech unavailable; playback will run silently.'
-                    : !enabled
-                      ? 'Narration off'
-                      : status}
+                {narrationStatus(supported, enabled, status)}
             </output>
             <div hidden aria-label="Current narration">
                 {spokenText || 'No narration playing.'}

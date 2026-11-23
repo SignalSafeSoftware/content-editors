@@ -9,7 +9,7 @@ export function BootstrapInlineCanvasEditor({ text, format, onChange, onClose }:
     onChange: (text: string) => void;
     onClose: () => void;
 }>) {
-    const source = format === 'html' ? sanitizeBootstrapHtml(text) : text.replace(/[\\`*_[\]<>]/g, '\\$&');
+    const source = format === 'html' ? sanitizeBootstrapHtml(text) : text.replace(/[\\`*_[\]<>]/g, String.raw`\$&`);
     const [markdown, setMarkdown] = useState(source);
     const emitted = useRef(text);
     useEffect(() => {

@@ -1,13 +1,19 @@
+import { validationIssueRows } from './validationIssueRows';
 import {
     LessonSimulatorLibraryContext,
     type LessonSimulatorLibrary,
 } from './LessonSimulatorLibrary';
 import { LessonImageLibraryContext, type LessonImageLibrary } from './ImageAssetPicker';
 import { AuthoringNumbers, projectAuthoringNumbers, replacePath } from './authoringNumbers';
-import type { ReactNode } from 'react';
+import { useMemo, useCallback, type ReactNode } from 'react';
 import JsonTextEditor from './JsonTextEditor';
 import { LessonSlides } from './LessonSlides';
 import { slideDocumentSchema, slideDocumentStructureSchema } from './slideDocument';
+
+function parseDocument(text: string): unknown {
+    try { return JSON.parse(text); }
+    catch { return null; }
+}
 
 export function LessonDocumentEditor({
     text,
@@ -26,14 +32,12 @@ export function LessonDocumentEditor({
     imageAssets?: LessonImageLibrary;
     simulatorLibrary?: LessonSimulatorLibrary;
 }>) {
-    let value: unknown;
-    try {
-        value = JSON.parse(text);
-    } catch {
-        value = null;
-    }
+    const value = useMemo(() => parseDocument(text), [text]);
     // Structural safety is distinct from cross-field publication validity.
-    const numeric = projectAuthoringNumbers(value);
+    const numeric = useMemo(() => projectAuthoringNumbers(value), [value]);
+    const changeNumber = useCallback((path: readonly (string | number)[], raw: string | number) =>
+        onChange(JSON.stringify(replacePath(value, path, raw), null, 2)), [value, onChange]);
+    const numberContext = useMemo(() => ({ value, change: changeNumber }), [value, changeNumber]);
     const renderable = slideDocumentStructureSchema.safeParse(numeric.projected);
     const strict = slideDocumentSchema.safeParse(value);
     const canRender = renderable.success;
@@ -56,8 +60,8 @@ export function LessonDocumentEditor({
                             Correct it to resume Canvas editing.
                             {!strict.success && (
                                 <ul>
-                                    {strict.error.issues.map((issue, index) => (
-                                        <li key={index}>
+                                    {validationIssueRows(strict.error.issues).map(({ issue, key }) => (
+                                        <li key={key}>
                                             {issue.path.join(' → ')}: {issue.message}
                                         </li>
                                     ))}
@@ -69,13 +73,7 @@ export function LessonDocumentEditor({
                         ? jsonEditor
                         : document && (
                               <AuthoringNumbers.Provider
-                                  value={{
-                                      value,
-                                      change: (path, raw) =>
-                                          onChange(
-                                              JSON.stringify(replacePath(value, path, raw), null, 2)
-                                          ),
-                                  }}
+                                  value={numberContext}
                               >
                                   <LessonSlides
                                       controlsTarget={controlsTarget}

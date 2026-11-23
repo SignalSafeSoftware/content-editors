@@ -1,6 +1,6 @@
 import { ContactDetailPanel } from '@signalsafe/simulator-react/views/contacts/ContactDetailPanel';
 import ContactDetailActions from '@signalsafe/simulator-react/views/contacts/ContactDetailActions';
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState, useCallback, useMemo } from 'react';
 import type { SimulatorScreenOverrideProps } from '@signalsafe/simulator-react/contract/screenOverrides';
 import ContactEditorForm from '@signalsafe/simulator-react/views/contacts/ContactEditorForm';
 import ContactEditorScreen from '@signalsafe/simulator-react/views/contacts/ContactEditorScreen';
@@ -101,7 +101,6 @@ export function SimulatorContactFormAdapter({
                 notice={unavailable ? <output>{unavailable}</output> : undefined}
                 onSubmit={(event) => {
                     event.preventDefault();
-                    if (unavailable) return;
                     const result = contactFormValues(new FormData(event.currentTarget));
                     if (!result.name || !result.details) return;
                     onSave(updatedContact(contact, result.name, result.details), result.details);
@@ -116,7 +115,7 @@ export const SimulatorContactCreationContext = createContext<
 >(null);
 
 /** Stable device route; the host supplies data persistence through context. */
-export function SimulatorAddContact({ onBack }: SimulatorScreenOverrideProps) {
+export function SimulatorAddContact({ onBack }: Readonly<SimulatorScreenOverrideProps>) {
     const save = useContext(SimulatorContactCreationContext);
     const [contact] = useState<SimulatorSessionContact>(() => ({
         id: createSimulatorId(),
@@ -174,65 +173,81 @@ export function SimulatorContactDetailsAdapter({
         />
     );
 }
+const EMPTY_CONTACT_DETAILS: Readonly<Record<string, ContactFormDetails>> = {};
 /** Preview/session edits never write the administration authoring document. */
 export function useSimulatorContactEdits(
-    authoredDetails: Readonly<Record<string, ContactFormDetails>> = {}
+    authoredDetails: Readonly<Record<string, ContactFormDetails>> = EMPTY_CONTACT_DETAILS
 ) {
     const [edits, setEdits] = useState<Record<string, EditedContact>>({});
     const [created, setCreated] = useState<SimulatorSessionContact[]>([]);
     const [deleted, setDeleted] = useState<Record<string, string>>({});
-    const edited = (contact: SimulatorSessionContact) => {
-        const entry = edits[contact.id];
-        const source = JSON.stringify(contact);
-        return entry && (entry.source === source || JSON.stringify(entry.contact) === source)
-            ? entry
-            : undefined;
-    };
-    const resolve = (contact: SimulatorSessionContact) => {
-        const details = authoredDetails[contact.id];
-        const source = details ? updatedContact(contact, contact.displayName, details) : contact;
-        return edited(source)?.contact ?? source;
-    };
-    const save = (
-        original: SimulatorSessionContact,
-        next: SimulatorSessionContact,
-        details: ContactFormDetails
-    ) => {
-        setEdits((previous) => ({
-            ...previous,
-            [original.id]: {
-                source: edited(original)?.source ?? JSON.stringify(original),
-                contact: next,
-                details,
-            },
-        }));
-    };
-    return {
-        save,
-        add: (contact: SimulatorSessionContact, details: ContactFormDetails) => {
-            setCreated((previous) => [
-                ...previous.filter((item) => item.id !== contact.id),
-                contact,
-            ]);
+    const edited = useCallback(
+        (contact: SimulatorSessionContact) => {
+            const entry = edits[contact.id];
+            const source = JSON.stringify(contact);
+            return entry && (entry.source === source || JSON.stringify(entry.contact) === source)
+                ? entry
+                : undefined;
+        },
+        [edits]
+    );
+    const resolve = useCallback(
+        (contact: SimulatorSessionContact) => {
+            const details = authoredDetails[contact.id];
+            const source = details
+                ? updatedContact(contact, contact.displayName, details)
+                : contact;
+            return edited(source)?.contact ?? source;
+        },
+        [authoredDetails, edited]
+    );
+    const save = useCallback(
+        (
+            original: SimulatorSessionContact,
+            next: SimulatorSessionContact,
+            details: ContactFormDetails
+        ) => {
             setEdits((previous) => ({
                 ...previous,
-                [contact.id]: {
-                    source: JSON.stringify(contact),
-                    contact,
+                [original.id]: {
+                    source: edited(original)?.source ?? JSON.stringify(original),
+                    contact: next,
                     details,
                 },
             }));
         },
-        detailsFor: (contact: SimulatorSessionContact) =>
+        [edited]
+    );
+    const add = useCallback((contact: SimulatorSessionContact, details: ContactFormDetails) => {
+        setCreated((previous) => [...previous.filter((item) => item.id !== contact.id), contact]);
+        setEdits((previous) => ({
+            ...previous,
+            [contact.id]: {
+                source: JSON.stringify(contact),
+                contact,
+                details,
+            },
+        }));
+    }, []);
+    const detailsFor = useCallback(
+        (contact: SimulatorSessionContact) =>
             edited(contact)?.details ?? authoredDetails[contact.id],
-        remove: (contact: SimulatorSessionContact) =>
+        [edited, authoredDetails]
+    );
+    const remove = useCallback(
+        (contact: SimulatorSessionContact) =>
             setDeleted((previous) => ({ ...previous, [contact.id]: JSON.stringify(contact) })),
-        apply: (rows: readonly SimulatorSessionContact[]) =>
+        []
+    );
+    const apply = useCallback(
+        (rows: readonly SimulatorSessionContact[]) =>
             [...rows, ...created.filter((contact) => !rows.some((row) => row.id === contact.id))]
-                .map(resolve)
+                .map((contact) => resolve(contact))
                 .filter((contact) => deleted[contact.id] !== JSON.stringify(contact)),
-        resolve,
-        render: (
+        [created, resolve, deleted]
+    );
+    const render = useCallback(
+        (
             contact: SimulatorSessionContact,
             onBack: () => void,
             onCommit?: (contact: SimulatorSessionContact) => void,
@@ -257,5 +272,10 @@ export function useSimulatorContactEdits(
                 }}
             />
         ),
-    };
+        [edited, authoredDetails, save]
+    );
+    return useMemo(
+        () => ({ save, add, detailsFor, remove, apply, resolve, render }),
+        [save, add, detailsFor, remove, apply, resolve, render]
+    );
 }

@@ -57,14 +57,15 @@ export function slideNarration(slide: LessonSlide, puck?: PuckSlideData): Narrat
             id: 'intro',
             atMs: 0,
             text: visibleBlocks
-                .flatMap((block) => {
+                .flatMap<string>((block) => {
                     if (block.type === 'Callout' || block.type === 'Tooltip' || block.type === 'Popover' || !('text' in block.props)) return [];
                     const text = block.props.text ?? '';
                     if (!('format' in block.props) || block.props.format !== 'html') return [text];
                     // Rich text is validated inline HTML; narrate its visible prose and decoded entities.
                     const document = new DOMParser().parseFromString(text, 'text/html');
                     document.querySelectorAll('br').forEach((node) => node.replaceWith(' '));
-                    return [document.body.textContent ?? ''];
+                    // HTML body nodes have a string textContent; only Document/doctype nodes return null.
+                    return [document.body.textContent as string];
                 })
                 .join('\n\n'),
         },

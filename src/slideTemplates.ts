@@ -30,6 +30,46 @@ export const SLIDE_TEMPLATES = [
 ] as const;
 export type SlideTemplateId = (typeof SLIDE_TEMPLATES)[number]['id'];
 
+type TemplateContent = PuckSlideContentInput['content'];
+type AppendText = (text: string, parentId?: string) => number;
+function appendImageColumns(template: 'image-left' | 'image-right', content: TemplateContent, heading: AppendText, paragraph: AppendText): void {
+    const row = authoringUuid();
+    content.push({ type: 'Row', props: { id: row, gap: 3, alignment: 'center' } });
+    for (const imageColumn of template === 'image-left' ? [true, false] : [false, true]) {
+        const column = authoringUuid();
+        content.push({
+            type: 'Column',
+            props: { id: column, parentId: row, width: 6, mobileWidth: 12 },
+        });
+        if (imageColumn)
+            content.push({
+                type: 'Image',
+                props: { id: authoringUuid(), parentId: column, ...IMAGE_DEFAULT_PROPS },
+            });
+        else {
+            heading('Explain the image', column);
+            paragraph('Add context and explain what learners should notice.', column);
+        }
+    }
+}
+function appendTextColumns(template: 'two-column' | 'comparison', content: TemplateContent, heading: AppendText, paragraph: AppendText): void {
+    const row = authoringUuid();
+    if (template === 'comparison') heading('Compare your options');
+    content.push({ type: 'Row', props: { id: row, gap: 3, alignment: 'start' } });
+    for (const [index, title] of ['Main idea', 'Supporting explanation'].entries()) {
+        const column = authoringUuid();
+        content.push({
+            type: 'Column',
+            props: { id: column, parentId: row, width: 6, mobileWidth: 12 },
+        });
+        if (template === 'comparison') {
+            heading(index === 0 ? 'Option A' : 'Option B', column);
+            paragraph('Describe the benefits and tradeoffs.', column);
+        } else if (index === 0) heading(title, column);
+        else paragraph(title, column);
+    }
+}
+
 /** Templates create a new slide; they never replace authored content. */
 export function createSlideTemplate(template: SlideTemplateId): PuckSlideContentInput {
     const definition = SLIDE_TEMPLATES.find((item) => item.id === template);
@@ -79,40 +119,9 @@ export function createSlideTemplate(template: SlideTemplateId): PuckSlideContent
             },
         });
     } else if (template === 'image-left' || template === 'image-right') {
-        const row = authoringUuid();
-        content.push({ type: 'Row', props: { id: row, gap: 3, alignment: 'center' } });
-        for (const imageColumn of template === 'image-left' ? [true, false] : [false, true]) {
-            const column = authoringUuid();
-            content.push({
-                type: 'Column',
-                props: { id: column, parentId: row, width: 6, mobileWidth: 12 },
-            });
-            if (imageColumn)
-                content.push({
-                    type: 'Image',
-                    props: { id: authoringUuid(), parentId: column, ...IMAGE_DEFAULT_PROPS },
-                });
-            else {
-                heading('Explain the image', column);
-                paragraph('Add context and explain what learners should notice.', column);
-            }
-        }
+        appendImageColumns(template, content, heading, paragraph);
     } else if (template === 'two-column' || template === 'comparison') {
-        const row = authoringUuid();
-        if (template === 'comparison') heading('Compare your options');
-        content.push({ type: 'Row', props: { id: row, gap: 3, alignment: 'start' } });
-        for (const [index, title] of ['Main idea', 'Supporting explanation'].entries()) {
-            const column = authoringUuid();
-            content.push({
-                type: 'Column',
-                props: { id: column, parentId: row, width: 6, mobileWidth: 12 },
-            });
-            if (template === 'comparison') {
-                heading(index === 0 ? 'Option A' : 'Option B', column);
-                paragraph('Describe the benefits and tradeoffs.', column);
-            } else if (index === 0) heading(title, column);
-            else paragraph(title, column);
-        }
+        appendTextColumns(template, content, heading, paragraph);
     } else {
         heading(template === 'introduction' ? 'Introduce the lesson' : 'Remember this');
         paragraph(

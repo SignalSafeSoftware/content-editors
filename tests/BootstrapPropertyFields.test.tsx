@@ -81,3 +81,35 @@ it('lets authors complete an embed URL before committing', async () => {
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(change).toHaveBeenLastCalledWith({ src: 'https://www.youtube-nocookie.com/embed/lesson' });
 });
+
+it.each(['select', 'radio'] as const)(
+    'selects supported %s choices without coercing hidden object options',
+    (type) => {
+        const change = vi.fn();
+        const unsafeString = vi.fn(() => {
+            throw new Error('Object choices must never be converted to text');
+        });
+        render(
+            <PuckPropertyField<string>
+                field={{
+                    type,
+                    label: 'Supported choice',
+                    options: [
+                        { label: 'Unsafe object', value: { toString: unsafeString } },
+                        { label: 'Object collision', value: {} },
+                        { label: 'Initial', value: 'initial' },
+                        { label: 'Literal object text', value: '[object Object]' },
+                    ],
+                }}
+                value="initial"
+                onChange={change}
+            />,
+        );
+        expect(screen.getAllByRole('option')).toHaveLength(2);
+        fireEvent.change(screen.getByRole('combobox', { name: 'Supported choice' }), {
+            target: { value: '[object Object]' },
+        });
+        expect(change).toHaveBeenCalledExactlyOnceWith('[object Object]');
+        expect(unsafeString).not.toHaveBeenCalled();
+    },
+);

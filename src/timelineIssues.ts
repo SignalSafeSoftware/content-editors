@@ -39,7 +39,6 @@ export function lessonTimelineIssues(document: LessonSlideDocumentInput): Lesson
                     ...(!result.ok ? [issue(result.reason, `Event ${index + 1} destination`)] : []),
                 ];
             }
-            if (event.command !== 'cursor') return [];
             const issues = timing
                 .filter((item) => item.eventId === event.id)
                 .map((item) => issue(item.message));

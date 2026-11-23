@@ -37,3 +37,49 @@ This compatible patch simplifies authoring value branches, spacing parsing and i
 ## 0.1.8 release preparation
 
 This compatible patch simplifies block properties, layout keyboard controls, draft status and slide navigation. Image and simulator library feedback uses native status elements while preserving existing messages, asynchronous workflows and layout. Public contracts and styles remain unchanged.
+
+## 0.2.0 contract migration
+
+This release removes the redundant `WireIntIdOutput` TypeScript export from
+`@signalsafe/lesson-editor-react/contracts/types.gen`. Use the owning model member
+`LessonSimulatorWorkspaceTemplateSource['template_id']` when a caller needs that
+field's type, or `string` for an ordinary serialized identifier. The member remains
+a string. Its runtime validator `zWireIntIdOutput` and the HTTP wire representation
+remain unchanged. Do not add a compatibility alias; regenerate the lesson closure
+through DeliveryPlus's `yarn lesson-editor:contracts` after canonical API generation.
+The extractor now inlines selected primitive aliases and retains meaningful model
+and union declarations.
+
+`formatSpacing` in `@signalsafe/lesson-editor-react/spacingShorthand` now accepts
+`readonly SpacingValue[]`, where `SpacingValue` is `string | number | null`.
+Callers with broader form values must narrow them with `isSpacingValue` before
+formatting. Booleans and choice arrays are no longer converted to display text;
+untyped callers receive a `TypeError`. Existing string/number formatting, null
+as the default side, sparse arrays and `parseSpacing` rules remain unchanged.
+The editor reports unsupported saved spacing through the field's accessible error
+without rewriting the saved value. Entering valid spacing explicitly replaces it
+through the normal change callback.
+
+This release also fixes column insertion into a selected nested row, slide commands
+after a host removes the selected slide, rejected Advanced JSON losing its error,
+and focus restoration when an editor or canvas target disappears. Existing document
+validation, component limits, callback ordering and read-only protections remain
+covered by the native editor tests.
+
+The interactive canvas uses Puck slot fields instead of the deprecated DropZone
+API. `toCanvasData` returns `PuckSlideSlotData`, with root blocks in `slideBlocks`
+and nested structural blocks in `childBlocks`; `fromCanvasData` consumes that
+editing projection. `InteractiveSlideCanvas` configurations use
+`SlideCanvasSlotComponents` and `SlideCanvasSlotRootProps`. Call these adapters
+instead of assembling legacy `zones` manually. `PuckSlideData`, persisted lesson JSON and its flat `parentId` relations
+remain unchanged. Engine callbacks still reject invalid moves and restore the
+last accepted document. The editor reserves `slideBlocks` on root metadata and
+rejects a collision before overwriting it; other additive host metadata is retained.
+Hosts using `LessonEditor` need no saved-data migration. Selecting a component
+retains the original flat array without emitting an incidental normalization edit;
+actual moves still use the validated document-change callback.
+
+CI requires 100% statements, branches, functions and lines across authored runtime
+source and the build script. It imports the resulting LCOV report into the existing
+Sonar project and waits for its quality gate; coverage exclusions and thresholds are
+not relaxed.

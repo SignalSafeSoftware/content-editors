@@ -18,17 +18,16 @@ export function LessonReviewActions({
     edit: () => void;
     cancel: () => void;
 }>) {
+    let publishLabel = 'Publish lesson';
+    if (busy) publishLabel = 'Publishing…';
+    else if (attempted) publishLabel = 'Retry same publication';
     return (
         <div className="mt-3">
             <form aria-label="Confirm lesson publication" onSubmit={publish}>
                 <fieldset disabled={busy || blocked}>
                     <legend className="text-break">Publish this exact lesson?</legend>
                     <button className="btn btn-primary" type="submit">
-                        {busy
-                            ? 'Publishing…'
-                            : attempted
-                              ? 'Retry same publication'
-                              : 'Publish lesson'}
+                        {publishLabel}
                     </button>
                 </fieldset>
             </form>

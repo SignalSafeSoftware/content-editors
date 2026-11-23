@@ -8,9 +8,9 @@ export function TextSimulatorSlide({
     simulator: ReactNode;
 }>) {
     return (
-        <div role="region" className="text-simulator-slide" aria-label="Text and simulator slide">
+        <section className="text-simulator-slide" aria-label="Text and simulator slide">
             <div className="slide-text-column">{children}</div>
             <div className="slide-device-column">{simulator}</div>
-        </div>
+        </section>
     );
 }

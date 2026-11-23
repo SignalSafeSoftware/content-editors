@@ -2,6 +2,8 @@ import {
     createContext,
     createElement,
     useContext,
+    useCallback,
+    useMemo,
     useEffect,
     useId,
     useRef,
@@ -100,24 +102,17 @@ function useItem(
     );
     return parent;
 }
-function CompoundBlock({
-    block,
-    children,
-    shared,
-}: Readonly<{
-    block: Extract<InteractiveBlock, { type: "Tabs" | "Carousel" }>;
-    children: ReactNode;
-    shared: BlockSurface;
-}>) {
-    const runtime = useSlideInteractions();
-    const [registeredItems, setItems] = useState<readonly Item[]>([]);
-    const items = [...registeredItems].sort(
-        (left, right) =>
-            runtime.blockOrder.indexOf(left.id) -
-            runtime.blockOrder.indexOf(right.id),
-    );
-    const [paused, setPaused] = useState(false);
-    useEffect(() => setPaused(false), [runtime.revision]);
+function appendUniqueItem(items: readonly Item[], item: Item): readonly Item[] {
+    return items.some((existing) => existing.key === item.key) ? items : [...items, item];
+}
+function selectedItemKey(items: readonly Item[], requestedKey: string | undefined): string {
+    const requested = items.find((item) => item.key === requestedKey);
+    return requested?.key ?? items[0]?.key ?? "";
+}
+function carouselClassName(fade: boolean | undefined): string {
+    return fade ? "carousel carousel-fade" : "carousel ";
+}
+function useReducedMotion(): boolean {
     const [reducedMotion, setReducedMotion] = useState(
         () =>
             typeof matchMedia === "function" &&
@@ -130,28 +125,42 @@ function CompoundBlock({
         query.addEventListener("change", update);
         return () => query.removeEventListener("change", update);
     }, []);
-    const [register] = useState(() => (item: Item) => {
-        setItems((current) =>
-            current.some((existing) => existing.key === item.key)
-                ? current
-                : [...current, item],
-        );
-        return () =>
-            setItems((current) =>
-                current.filter((existing) => existing.key !== item.key),
-            );
-    });
+    return reducedMotion;
+}
+function CompoundBlock({
+    block,
+    children,
+    shared,
+}: Readonly<{
+    block: Extract<InteractiveBlock, { type: "Tabs" | "Carousel" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+}>) {
+    const runtime = useSlideInteractions();
+    const [registeredItems, setRegisteredItems] = useState<readonly Item[]>([]);
+    const items = useMemo(() => [...registeredItems].sort(
+        (left, right) =>
+            runtime.blockOrder.indexOf(left.id) -
+            runtime.blockOrder.indexOf(right.id),
+    ), [registeredItems, runtime.blockOrder]);
+    const [paused, setPaused] = useState(false);
+    useEffect(() => setPaused(false), [runtime.revision]);
+    const reducedMotion = useReducedMotion();
+    const register = useCallback((item: Item) => {
+        setRegisteredItems((current) => appendUniqueItem(current, item));
+        return () => setRegisteredItems((current) => current.filter((existing) => existing.key !== item.key));
+    }, []);
     const availableItems = block.type === "Tabs" ? items.filter((item) => !item.disabled) : items;
     const requestedKey = runtime.state[block.props.id]?.selected ?? block.props.defaultActiveKey;
-    const selected = availableItems.some((item) => item.key === requestedKey)
-        ? requestedKey ?? ""
-        : availableItems[0]?.key ?? "";
+    const selected = selectedItemKey(availableItems, requestedKey);
+    const compound = useMemo(() => ({ selected, register }), [selected, register]);
     const select = (key: string) =>
         runtime.update(block.props.id, { selected: key });
     const move = (offset: number) => {
         const index = items.findIndex((item) => item.key === selected);
         const next = items[(index + offset + items.length) % items.length];
-        if (next) select(next.key);
+        // Enabled controls require two items; registration produces a dense array.
+        select(next.key);
     };
     useEffect(() => {
         if (
@@ -167,12 +176,13 @@ function CompoundBlock({
         const timer = setInterval(() => {
             const index = items.findIndex((item) => item.key === selected);
             const next = items[(index + 1) % items.length];
-            if (next) runtime.update(block.props.id, { selected: next.key });
+            // The timer captures the dense array only after its two-item guard.
+            runtime.update(block.props.id, { selected: next.key });
         }, block.props.interval);
         return () => clearInterval(timer);
     }, [block, items, runtime, selected, paused, reducedMotion]);
     return (
-        <CompoundContext.Provider value={{ selected, register }}>
+        <CompoundContext.Provider value={compound}>
             <div {...shared}>
                 {block.type === "Tabs" ? (
                     <Nav
@@ -209,14 +219,13 @@ function CompoundBlock({
                 <div
                     className={
                         block.type === "Carousel"
-                            ? `carousel ${block.props.fade ? "carousel-fade" : ""}`
+                            ? carouselClassName(block.props.fade)
                             : "tab-content"
                     }
                 >
                     {children}
                 </div>
                 {block.type === "Carousel" && !runtime.authoring ? (
-                    <>
                         <ButtonGroup aria-label="Carousel navigation">
                             {(block.props.interval ?? 0) > 0 ? (
                                 <Button
@@ -259,7 +268,6 @@ function CompoundBlock({
                                   ))
                                 : null}
                         </ButtonGroup>
-                    </>
                 ) : null}
             </div>
         </CompoundContext.Provider>
@@ -282,30 +290,25 @@ function CompoundItem({
     );
     const runtime = useSlideInteractions();
     const active = parent.selected === block.props.eventKey;
-    return (
-        <div
-            {...shared}
-            id={`${runtime.scopeId}-${block.props.parentId}-${block.props.eventKey}`}
-            role={block.type === "Tab" ? "tabpanel" : "group"}
-            tabIndex={block.type === "Tab" ? 0 : undefined}
-            aria-labelledby={
-                block.type === "Tab"
-                    ? `${runtime.scopeId}-${block.props.parentId}-${block.props.eventKey}-tab`
-                    : undefined
-            }
-            hidden={!runtime.authoring && !active}
-            aria-label={block.props.title}
-            className={`${shared.className ?? ""} ${block.type === "Tab" ? "tab-pane" : "carousel-item"} ${active || runtime.authoring ? "active show" : ""}`}
-        >
-            {runtime.authoring && block.props.title ? (
-                <h3 className="h6">{block.props.title}</h3>
-            ) : null}
-            {children}
-            {block.type === "CarouselItem" && block.props.caption ? (
-                <p>{block.props.caption}</p>
-            ) : null}
-        </div>
-    );
+    const attributes: BlockSurface = {
+        ...shared,
+        id: `${runtime.scopeId}-${block.props.parentId}-${block.props.eventKey}`,
+        hidden: !runtime.authoring && !active,
+        'aria-label': block.props.title,
+        className: `${shared.className ?? ""} ${block.type === "Tab" ? "tab-pane" : "carousel-item"} ${active || runtime.authoring ? "active show" : ""}`,
+    };
+    const content = <>
+        {runtime.authoring && block.props.title ? <h3 className="h6">{block.props.title}</h3> : null}
+        {children}
+        {block.type === "CarouselItem" && block.props.caption ? <p>{block.props.caption}</p> : null}
+    </>;
+    if (block.type === "Tab") return <div
+        {...attributes}
+        role="tabpanel"
+        tabIndex={0}
+        aria-labelledby={`${runtime.scopeId}-${block.props.parentId}-${block.props.eventKey}-tab`}
+    >{content}</div>;
+    return <fieldset {...attributes}>{content}</fieldset>;
 }
 export function InteractiveBootstrapBlock({
     block,
@@ -331,6 +334,51 @@ export function InteractiveBootstrapBlock({
         runtime.state[data.id]?.open ??
         ("defaultOpen" in data ? data.defaultOpen : false);
     const close = () => runtime.update(data.id, { open: false });
+    switch (block.type) {
+        case "Group":
+        case "Ratio":
+        case "Accordion":
+        case "AccordionItem":
+        case "Tabs":
+        case "Carousel":
+        case "Tab":
+        case "CarouselItem":
+            return renderStructureBlock({ block, children, shared, runtime });
+        case "Button":
+        case "DropdownItem":
+        case "ButtonGroup":
+        case "Reveal":
+            return renderActionBlock({ block, children, shared, runtime, open });
+        case "Tooltip":
+        case "Popover":
+        case "Progress":
+            return renderHintBlock({ block, children, shared, runtime, controlId });
+        case "Modal":
+        case "Offcanvas":
+        case "Dropdown":
+        case "Toast":
+            return renderOverlayBlock({ block, children, shared, runtime, controlId, open, close });
+        case "PracticeInput":
+        case "PracticeSelect":
+        case "PracticeCheck":
+        case "PracticeRange":
+            return renderPracticeBlock({ block, children, shared, runtime, controlId });
+        case "Breadcrumb":
+        case "BreadcrumbItem":
+        case "Video":
+        case "Audio":
+        case "Embed":
+            return renderContentBlock({ block, children, shared, runtime, media });
+    }
+}
+
+type InteractiveRuntime = ReturnType<typeof useSlideInteractions>;
+function renderStructureBlock({ block, children, shared, runtime }: Readonly<{
+    block: Extract<InteractiveBlock, { type: "Group" | "Ratio" | "Accordion" | "AccordionItem" | "Tabs" | "Carousel" | "Tab" | "CarouselItem" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    runtime: InteractiveRuntime;
+}>) {
     switch (block.type) {
         case "Group":
             return createElement(
@@ -387,33 +435,51 @@ export function InteractiveBootstrapBlock({
                     {children}
                 </CompoundItem>
             );
+
+    }
+}
+function blockActionProps(
+    props: Extract<InteractiveBlock, { type: "Button" | "DropdownItem" }>['props'],
+    runtime: InteractiveRuntime,
+) {
+    const href =
+        props.action === "link"
+            ? safeBootstrapUrl(props.href ?? "")
+            : undefined;
+    return {
+        disabled:
+            props.disabled ||
+            (props.action === "next-slide" &&
+                runtime.canNavigate?.next === false) ||
+            (props.action === "previous-slide" &&
+                runtime.canNavigate?.previous === false),
+        onClick: () => runtime.execute(props),
+        "aria-controls": props.targetId
+            ? `${runtime.scopeId}-${props.targetId}`
+            : undefined,
+        "aria-expanded":
+            props.targetId &&
+            ["toggle", "show", "hide"].includes(props.action ?? "none")
+                ? (runtime.state[props.targetId]?.open ?? false)
+                : undefined,
+        href: runtime.authoring ? undefined : href,
+        target: props.newWindow ? "_blank" : undefined,
+        rel: props.newWindow ? "noopener noreferrer" : undefined,
+    };
+
+}
+function renderActionBlock({ block, children, shared, runtime, open }: Readonly<{
+    block: Extract<InteractiveBlock, { type: "Button" | "DropdownItem" | "ButtonGroup" | "Reveal" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    runtime: InteractiveRuntime;
+    open: boolean | undefined;
+}>) {
+    switch (block.type) {
         case "Button":
         case "DropdownItem": {
             const props = block.props;
-            const href =
-                props.action === "link"
-                    ? safeBootstrapUrl(props.href ?? "")
-                    : undefined;
-            const actionProps = {
-                disabled:
-                    props.disabled ||
-                    (props.action === "next-slide" &&
-                        runtime.canNavigate?.next === false) ||
-                    (props.action === "previous-slide" &&
-                        runtime.canNavigate?.previous === false),
-                onClick: () => runtime.execute(props),
-                "aria-controls": props.targetId
-                    ? `${runtime.scopeId}-${props.targetId}`
-                    : undefined,
-                "aria-expanded":
-                    props.targetId &&
-                    ["toggle", "show", "hide"].includes(props.action ?? "none")
-                        ? (runtime.state[props.targetId]?.open ?? false)
-                        : undefined,
-                href: runtime.authoring ? undefined : href,
-                target: props.newWindow ? "_blank" : undefined,
-                rel: props.newWindow ? "noopener noreferrer" : undefined,
-            };
+            const actionProps = blockActionProps(props, runtime);
             return block.type === "DropdownItem" ? (
                 <Dropdown.Item {...shared} {...actionProps}>
                     {props.text}
@@ -446,14 +512,20 @@ export function InteractiveBootstrapBlock({
                     {children}
                 </div>
             );
+
+    }
+}
+function renderHintBlock({ block, children, shared, runtime, controlId }: Readonly<{
+    block: Extract<InteractiveBlock, { type: "Tooltip" | "Popover" | "Progress" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    runtime: InteractiveRuntime;
+    controlId: string;
+}>) {
+    switch (block.type) {
         case "Tooltip":
         case "Popover": {
-            const placement =
-                block.props.placement === "start"
-                    ? "left"
-                    : block.props.placement === "end"
-                      ? "right"
-                      : block.props.placement;
+            const placement = overlayPlacement(block.props.placement);
             const overlay =
                 block.type === "Tooltip" ? (
                     <Tooltip id={`${controlId}-hint`}>
@@ -507,6 +579,19 @@ export function InteractiveBootstrapBlock({
                     animated={block.props.animated}
                 />
             );
+
+    }
+}
+function renderOverlayBlock({ block, children, shared, runtime, controlId, open, close }: Readonly<{
+    block: Extract<InteractiveBlock, { type: "Modal" | "Offcanvas" | "Dropdown" | "Toast" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    runtime: InteractiveRuntime;
+    controlId: string;
+    open: boolean | undefined;
+    close: () => void;
+}>) {
+    switch (block.type) {
         case "Modal":
             return runtime.authoring ? (
                 <section {...shared} aria-label={block.props.title}>
@@ -608,6 +693,17 @@ export function InteractiveBootstrapBlock({
                     <Toast.Body>{children}</Toast.Body>
                 </Toast>
             );
+
+    }
+}
+function renderPracticeBlock({ block, shared, runtime, controlId }: Readonly<{
+    block: Extract<InteractiveBlock, { type: "PracticeInput" | "PracticeSelect" | "PracticeCheck" | "PracticeRange" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    runtime: InteractiveRuntime;
+    controlId: string;
+}>) {
+    switch (block.type) {
         case "PracticeInput":
             return (
                 <Form.Group
@@ -689,6 +785,17 @@ export function InteractiveBootstrapBlock({
                     />
                 </Form.Group>
             );
+
+    }
+}
+function renderContentBlock({ block, children, shared, runtime, media }: Readonly<{
+    block: Extract<InteractiveBlock, { type: "Breadcrumb" | "BreadcrumbItem" | "Video" | "Audio" | "Embed" }>;
+    children: ReactNode;
+    shared: BlockSurface;
+    runtime: InteractiveRuntime;
+    media: { current: HTMLMediaElement | null };
+}>) {
+    switch (block.type) {
         case "Breadcrumb":
             return <Breadcrumb {...shared}>{children}</Breadcrumb>;
         case "BreadcrumbItem":
@@ -754,6 +861,11 @@ export function InteractiveBootstrapBlock({
     }
 }
 
+function overlayPlacement(placement: "top" | "bottom" | "start" | "end" | undefined) {
+    if (placement === "start") return "left";
+    if (placement === "end") return "right";
+    return placement;
+}
 function safeEmbedUrl(value: string): string | undefined {
     try {
         const url = new URL(value);

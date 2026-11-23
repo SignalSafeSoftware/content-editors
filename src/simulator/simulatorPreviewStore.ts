@@ -8,6 +8,7 @@ import type {
 import {
     mailSchema,
     type Photo,
+    type Mail,
     type SimulatorStore,
 } from '@signalsafe/simulator-core/apps/contracts';
 
@@ -19,10 +20,13 @@ const photoTime = ({ metadata, createdAt }: Photo): number => {
     const captured = Date.parse(metadata.capturedAt);
     return Number.isFinite(captured) ? captured : Date.parse(createdAt);
 };
-const newestFirst = (a: DeviceRecords[DeviceCollection], b: DeviceRecords[DeviceCollection]) =>
-    'metadata' in a && 'metadata' in b
-        ? photoTime(b) - photoTime(a) || a.id.localeCompare(b.id)
-        : 0;
+const newestFirst = (a: Photo, b: Photo) => photoTime(b) - photoTime(a) || a.id.localeCompare(b.id);
+const collectionOrder: {
+    [K in DeviceCollection]?: (a: DeviceRecords[K], b: DeviceRecords[K]) => number;
+} = {
+    photos: newestFirst,
+    mail: (a: Mail, b: Mail) => Date.parse(b.createdAt) - Date.parse(a.createdAt),
+};
 
 /** Preview-only host adapter. The packages neither choose nor own persistence. */
 export function createSimulatorPreviewStore(
@@ -33,8 +37,17 @@ export function createSimulatorPreviewStore(
         saved: (secret: SimulatorStore['secrets'][number]) => void;
         removed: (id: string) => void;
     },
-    photoMutations?: { saved: (photo: Photo) => void; removed: (id: string) => void }
+    photoMutations?: {
+        saved: (photo: Photo) => void;
+        removed: (id: string) => void;
+    }
 ): DeviceStore & { updateAuthored: (next: SimulatorStore) => void } {
+    const mutations: {
+        [K in DeviceCollection]?: {
+            saved: (record: DeviceRecords[K]) => void;
+            removed: (id: string) => void;
+        };
+    } = { secrets: vaultSecrets, photos: photoMutations };
     let state = structuredClone(initial);
     let authoredHome = JSON.stringify([
         initial.secrets,
@@ -97,7 +110,10 @@ export function createSimulatorPreviewStore(
                             JSON.stringify(value) !== JSON.stringify(Reflect.get(baseline, key))
                     )
                 );
-                const updated = mailSchema.parse({ ...(state.mail[index] ?? mail), ...patch });
+                const updated = mailSchema.parse({
+                    ...(state.mail[index] ?? mail),
+                    ...patch,
+                });
                 if (index < 0) state.mail.push(updated);
                 else state.mail[index] = updated;
             }
@@ -120,13 +136,8 @@ export function createSimulatorPreviewStore(
         page: (collection, query) =>
             settle(() => {
                 const matches = filtered(collection, query);
-                if (collection === 'photos') matches.sort(newestFirst);
-                if (collection === 'mail')
-                    matches.sort((a, b) =>
-                        'createdAt' in a && 'createdAt' in b
-                            ? Date.parse(b.createdAt) - Date.parse(a.createdAt)
-                            : 0
-                    );
+                const order = collectionOrder[collection];
+                if (order) matches.sort(order);
                 const offset = query.offset ?? 0;
                 return {
                     records: structuredClone(matches.slice(offset, offset + (query.limit ?? 20))),
@@ -138,16 +149,10 @@ export function createSimulatorPreviewStore(
             settle(() => {
                 const items = records(collection);
                 const index = items.findIndex((item) => item.id === record.id);
-                if (index < 0) items.push(structuredClone(record));
-                else items.splice(index, 1, structuredClone(record));
-                if (collection === 'secrets') {
-                    const secret = state.secrets.find((item) => item.id === record.id);
-                    if (secret) vaultSecrets?.saved(structuredClone(secret));
-                }
-                if (collection === 'photos') {
-                    const photo = state.photos.find((item) => item.id === record.id);
-                    if (photo) photoMutations?.saved(structuredClone(photo));
-                }
+                const saved = structuredClone(record);
+                if (index < 0) items.push(saved);
+                else items.splice(index, 1, saved);
+                mutations[collection]?.saved(structuredClone(saved));
                 return commit();
             }),
         remove: (collection, id) =>
@@ -155,8 +160,7 @@ export function createSimulatorPreviewStore(
                 const items = records(collection);
                 const index = items.findIndex((item) => item.id === id);
                 if (index >= 0) items.splice(index, 1);
-                if (collection === 'secrets') vaultSecrets?.removed(id);
-                if (collection === 'photos') photoMutations?.removed(id);
+                mutations[collection]?.removed(id);
                 return commit();
             }),
         save: (metadata) =>

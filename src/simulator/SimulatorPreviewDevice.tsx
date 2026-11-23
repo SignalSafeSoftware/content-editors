@@ -55,6 +55,11 @@ import {
     useSimulatorContactEdits,
 } from './SimulatorContactFormAdapter';
 
+function targetHomePage(target: SimulatorEntryPoint['target']): 'vault' | 'photos' | null {
+    if (target?.kind === 'vault-folder' || target?.kind === 'vault-entry') return 'vault';
+    if (target?.kind === 'photo') return 'photos';
+    return null;
+}
 interface ContactRoute {
     contact?: SimulatorSessionContact;
     details?: ContactFormDetails;
@@ -63,13 +68,13 @@ interface ContactRoute {
 }
 const ContactRouteContext = createContext<ContactRoute | null>(null);
 function PreviewContactRoute() {
-    const route = useContext(ContactRouteContext);
+    // This private screen override is mounted only beneath the owning route provider below.
+    const route = useContext(ContactRouteContext) as ContactRoute;
     const [blank] = useState<SimulatorSessionContact>(() => ({
         id: createSimulatorId(),
         displayName: '',
         number: '',
     }));
-    if (!route) throw new Error('The preview contact route requires its data provider.');
     return (
         <SimulatorContactFormAdapter
             key={route.contact?.id ?? 'new'}
@@ -141,9 +146,10 @@ export function SimulatorPreviewDevice({
     const [contactId, setContactId] = useState<string>();
     const [emailId, setEmailId] = useState<string>();
     const [photoId, setPhotoId] = useState<string>();
-    const [vaultSelection, setVaultSelection] = useState<{ id?: string; folder?: string | null }>(
-        {}
-    );
+    const [vaultSelection, setVaultSelection] = useState<{
+        id?: string;
+        folder?: string | null;
+    }>({});
     const followVaultFolder = useCallback(
         (folder: string | null) => {
             setVaultSelection({ folder });
@@ -173,12 +179,7 @@ export function SimulatorPreviewDevice({
         [onEmailSelect]
     );
     const target = state.payload.entryPoint?.target;
-    const startingPage =
-        target?.kind === 'vault-folder' || target?.kind === 'vault-entry'
-            ? 'vault'
-            : target?.kind === 'photo'
-              ? 'photos'
-              : null;
+    const startingPage = targetHomePage(target);
     const requestedHomePage =
         homePageForSection(navigationSection) ??
         (navigationSection === undefined || navigationSection === 'entry_point'
@@ -220,7 +221,10 @@ export function SimulatorPreviewDevice({
             return;
         consumedVaultNavigation.current = vaultNavigation.revision;
         setHomePage('vault');
-        dispatch({ type: SimulatorDispatchActionType.SwitchApp, app: SimulatorApp.Home });
+        dispatch({
+            type: SimulatorDispatchActionType.SwitchApp,
+            app: SimulatorApp.Home,
+        });
         dispatch({
             type: SimulatorDispatchActionType.NavLocal,
             app: SimulatorApp.Home,
@@ -233,7 +237,10 @@ export function SimulatorPreviewDevice({
             return;
         consumedPhotoNavigation.current = photoNavigation.revision;
         setHomePage('photos');
-        dispatch({ type: SimulatorDispatchActionType.SwitchApp, app: SimulatorApp.Home });
+        dispatch({
+            type: SimulatorDispatchActionType.SwitchApp,
+            app: SimulatorApp.Home,
+        });
         dispatch({
             type: SimulatorDispatchActionType.NavLocal,
             app: SimulatorApp.Home,
@@ -242,7 +249,10 @@ export function SimulatorPreviewDevice({
     }, [photoNavigation, dispatch]);
     const contacts = useSimulatorContactEdits(contactDetails);
     const [editingId, setEditingId] = useState<string | null>(null);
-    const records = contacts.apply(state.payload.contacts ?? []);
+    const records = useMemo(
+        () => contacts.apply(state.payload.contacts ?? []),
+        [contacts, state.payload.contacts]
+    );
     const editing = records.find((item) => item.id === editingId);
     const onContactRoute =
         state.view.activeApp === SimulatorApp.Phone &&
@@ -268,10 +278,20 @@ export function SimulatorPreviewDevice({
     const [locked, setLocked] = useState(Boolean(store.data?.lock));
     const lock = store.data?.lock;
     useEffect(() => setLocked(Boolean(lock)), [lock]);
-    const closeContact = () => {
+    const closeContact = useCallback(() => {
         setEditingId(null);
         dispatch({ type: SimulatorDispatchActionType.BackToPrimary });
-    };
+    }, [dispatch]);
+    const contactRoute = useMemo<ContactRoute>(
+        () => ({
+            contact: editing,
+            details: editing ? contacts.detailsFor(editing) : undefined,
+            save: (next, details) =>
+                editing ? contacts.save(editing, next, details) : contacts.add(next, details),
+            close: closeContact,
+        }),
+        [editing, contacts, closeContact]
+    );
     return (
         <div className="simulator-root simulator-host-device" style={appearanceStyle(appearance)}>
             <SimulatorLocaleProvider locale={regionalLocale(regional)} timeZone={regional.timeZone}>
@@ -332,17 +352,7 @@ export function SimulatorPreviewDevice({
                             ),
                         }}
                     >
-                        <ContactRouteContext.Provider
-                            value={{
-                                contact: editing,
-                                details: editing ? contacts.detailsFor(editing) : undefined,
-                                save: (next, details) =>
-                                    editing
-                                        ? contacts.save(editing, next, details)
-                                        : contacts.add(next, details),
-                                close: closeContact,
-                            }}
-                        >
+                        <ContactRouteContext.Provider value={contactRoute}>
                             <SimulatorPhoneDevice
                                 scriptedConversationClock={scriptedConversationClock}
                                 onSelectedContactChange={setContactId}
@@ -389,7 +399,7 @@ export function SimulatorPreviewDevice({
                                 }}
                                 screenOverrides={screenOverrides}
                                 contactDetail={{
-                                    renderActions: ({ contact, onBack }) => (
+                                    renderActions: ({ contact, onBack, context }) => (
                                         <ContactDetailActions
                                             onEdit={() => {
                                                 setEditingId(contact.id);
@@ -400,10 +410,7 @@ export function SimulatorPreviewDevice({
                                                 });
                                             }}
                                             onDelete={() => {
-                                                const source = records.find(
-                                                    (item) => item.id === contact.id
-                                                );
-                                                if (source) contacts.remove(source);
+                                                contacts.remove(context.originalContact);
                                                 onBack();
                                             }}
                                         />

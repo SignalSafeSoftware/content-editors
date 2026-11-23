@@ -19,7 +19,13 @@ import {
     type SimulatorDispatchAction,
 } from '@signalsafe/simulator-react/state/simulatorDispatchActions';
 import { SimulatorActionType } from '@signalsafe/simulator-react/utils/telemetry/simulatorActionTaxonomy';
-import { MessageSender, SmsMode } from '@signalsafe/simulator-react/types/session';
+import {
+    MessageSender,
+    SmsMode,
+    type SimulatorTemplatePayload,
+    type SimulatorSmsPayload,
+    type SimulatorThreadListRow,
+} from '@signalsafe/simulator-react/types/session';
 import type {
     MessageComposeDraft,
     MessageComposeOptions,
@@ -31,8 +37,19 @@ import {
     writeConversations,
 } from './simulatorConversationsAdapter';
 
-const emptyDraft = (): MessageComposeDraft => ({ phoneNumber: '', messageBody: '' });
+const emptyDraft = (): MessageComposeDraft => ({
+    phoneNumber: '',
+    messageBody: '',
+});
 const recipientKey = (value: string) => phoneDigitsOnly(value) || value.trim();
+
+/** The validated full-device adapter always supplies these slices and authored row timestamps. */
+type PreviewProjection = Omit<SimulatorTemplatePayload, 'phone' | 'sms'> & {
+    phone: NonNullable<SimulatorTemplatePayload['phone']>;
+    sms: Omit<SimulatorSmsPayload, 'threads'> & {
+        threads: (SimulatorThreadListRow & { timestamp: string })[];
+    };
+};
 
 interface PreviewModel {
     navigation?: SimulatorPreviewNavigation;
@@ -78,13 +95,13 @@ export function useSimulatorPreviewSession(
             )
                 return previous;
             const conversations = readConversations(document);
-            const requested =
-                selectedId !== previous.authoredSelectedId
-                    ? selectedId
-                    : startingConversationId(document) !==
-                        startingConversationId(previous.authoredDocument)
-                      ? startingConversationId(document)
-                      : previous.selectedId;
+            let requested = previous.selectedId;
+            if (selectedId !== previous.authoredSelectedId) requested = selectedId;
+            else if (
+                startingConversationId(document) !==
+                startingConversationId(previous.authoredDocument)
+            )
+                requested = startingConversationId(document);
             const nextId = conversations.some((item) => item.id === requested)
                 ? requested
                 : conversations[0]?.id;
@@ -141,40 +158,35 @@ export function useSimulatorPreviewSession(
     }, [navigation]);
     const projected = simulatorDatasourceToPayload(
         createSimulatorDatasource(conversationDevice(model.document, model.selectedId))
-    );
+    ) as PreviewProjection;
     const session =
         navigation && model.navigation !== navigation
             ? navigateSimulatorPreview(model.session, navigation.section, navigation.itemId)
             : model.session;
     const state = updateSimulatorPayload(session, {
         ...projected,
-        phone: projected.phone ?? { content: null, chosenIndex: null, callHistory: [] },
-        sms: projected.sms
-            ? {
-                  ...projected.sms,
-                  mode: options.scriptedConversationTiming
-                      ? (projected.sms.mode ?? SmsMode.Scenario)
-                      : SmsMode.History,
-                  readOnly: false,
-                  thread: {
-                      ...projected.sms.thread,
-                      unread:
-                          model.selectedId && model.readThreads.has(model.selectedId)
-                              ? false
-                              : projected.sms.thread.unread,
-                  },
-                  threads: projected.sms.threads
-                      ?.map((row) => ({
-                          ...row,
-                          unread: model.readThreads.has(row.id) ? false : row.unread,
-                      }))
-                      .sort(
-                          (left, right) =>
-                              (Date.parse(right.timestamp ?? '') || 0) -
-                              (Date.parse(left.timestamp ?? '') || 0)
-                      ),
-              }
-            : null,
+        phone: projected.phone,
+        sms: {
+            ...projected.sms,
+            mode: options.scriptedConversationTiming ? SmsMode.Scenario : SmsMode.History,
+            readOnly: false,
+            thread: {
+                ...projected.sms.thread,
+                unread:
+                    model.selectedId && model.readThreads.has(model.selectedId)
+                        ? false
+                        : projected.sms.thread.unread,
+            },
+            threads: projected.sms.threads
+                .map((row) => ({
+                    ...row,
+                    unread: model.readThreads.has(row.id) ? false : row.unread,
+                }))
+                .sort(
+                    (left, right) =>
+                        (Date.parse(right.timestamp) || 0) - (Date.parse(left.timestamp) || 0)
+                ),
+        },
     });
     function dispatch(action: SimulatorDispatchAction) {
         const replyText =

@@ -385,242 +385,218 @@ const fields = {
 } as const;
 const common: readonly BootstrapPropertyDefinition[] = [fields.alignment, fields.spacing];
 const inline: readonly BootstrapPropertyDefinition[] = [fields.richText];
+const BLOCK_PROPERTIES: Partial<Record<BootstrapBlockType, () => readonly BootstrapPropertyDefinition[]>> = {
+    "Group": () => [fields.groupElement],
+    "Ratio": () => [fields.aspectRatio],
+    "Accordion": () => [fields.alwaysOpen, fields.flush, fields.defaultActiveKey],
+    "AccordionItem": () => [fields.eventKey, fields.title],
+    "Tabs": () => [fields.defaultActiveKey, fields.tabsVariant, fields.fill, fields.justify],
+    "Tab": () => [fields.eventKey, fields.title, fields.disabled],
+    "Button": () => [
+        fields.text,
+        fields.buttonVariant,
+        fields.size,
+        fields.outline,
+        fields.disabled,
+        fields.action,
+        fields.targetId,
+        fields.targetKey,
+        fields.href,
+        fields.newWindow,
+    ],
+    "DropdownItem": () => [
+        fields.text,
+        fields.buttonVariant,
+        fields.size,
+        fields.outline,
+        fields.disabled,
+        fields.action,
+        fields.targetId,
+        fields.targetKey,
+        fields.href,
+        fields.newWindow,
+    ],
+    "ButtonGroup": () => [fields.vertical, fields.size],
+    "Reveal": () => [fields.defaultOpen],
+    "Tooltip": () => [fields.text, fields.overlayPlacement],
+    "Popover": () => [fields.title, fields.text, fields.overlayPlacement],
+    "Carousel": () => [
+        fields.controls,
+        fields.indicators,
+        fields.fade,
+        fields.interval,
+        fields.defaultActiveKey,
+    ],
+    "CarouselItem": () => [fields.eventKey, fields.title, fields.caption],
+    "Progress": () => [
+        fields.value,
+        fields.min,
+        fields.max,
+        fields.label,
+        fields.variantText,
+        fields.striped,
+        fields.animated,
+    ],
+    "Modal": () => [
+        fields.title,
+        fields.defaultOpen,
+        fields.modalSize,
+        fields.centered,
+        fields.scrollable,
+        fields.closeButton,
+    ],
+    "Offcanvas": () => [
+        fields.title,
+        fields.defaultOpen,
+        fields.offcanvasPlacement,
+        fields.backdrop,
+        fields.closeButton,
+    ],
+    "Dropdown": () => [fields.text, fields.variantText],
+    "Toast": () => [fields.title, fields.defaultOpen, fields.autohide, fields.delay],
+    "PracticeInput": () => [
+        fields.label,
+        fields.inputType,
+        fields.placeholder,
+        fields.defaultText,
+        fields.required,
+        fields.disabled,
+    ],
+    "PracticeSelect": () => [fields.label, fields.defaultText, fields.required, fields.disabled],
+    "PracticeCheck": () => [
+        fields.label,
+        fields.checkType,
+        fields.defaultChecked,
+        fields.disabled,
+        fields.name,
+    ],
+    "PracticeRange": () => [
+        fields.label,
+        fields.min,
+        fields.max,
+        fields.step,
+        fields.defaultNumber,
+        fields.disabled,
+    ],
+    "Breadcrumb": () => [],
+    "BreadcrumbItem": () => [fields.text, fields.href, fields.active],
+    "Video": () => [
+        fields.captionsSrc,
+        fields.captionsLanguage,
+        fields.captionsLabel,
+        fields.src,
+        fields.poster,
+        fields.controls,
+        fields.autoPlay,
+        fields.muted,
+        fields.loop,
+    ],
+    "Audio": () => [
+        fields.captionsSrc,
+        fields.captionsLanguage,
+        fields.captionsLabel,
+        fields.src,
+        fields.controls,
+        fields.autoPlay,
+        fields.muted,
+        fields.loop,
+    ],
+    "Embed": () => [fields.src, fields.title, fields.allowFullScreen],
+    "Stack": () => [
+        ...responsiveStackProperties,
+        fields.direction,
+        {
+            name: "gap",
+            label: "Gap",
+            kind: "number",
+            min: 0,
+            max: 5,
+            step: 1,
+        },
+        fields.distribution,
+        fields.align,
+        fields.wrap,
+    ],
+    "Divider": () => [fields.direction],
+    "Alert": () => [fields.dismissible, fields.variant],
+    "ContentList": () => ["ordered", "unstyled", "inline"].map((name) => ({
+        name,
+        label: name[0]?.toUpperCase() + name.slice(1),
+        kind: "boolean",
+    })),
+    "Container": () => [
+        fields.fluid,
+        {
+            name: "padding",
+            label: "Padding",
+            kind: "number",
+            min: 0,
+            max: 5,
+            step: 1,
+        },
+    ],
+    "Text": () => [...inline, fields.textElement],
+    "Table": () => [
+        ...[
+            "striped",
+            "bordered",
+            "hover",
+            "responsive",
+            "compact",
+            "borderless",
+            "stripedColumns",
+            "captionTop",
+        ].map((name): BootstrapPropertyDefinition => ({
+            name,
+            label: name[0]?.toUpperCase() + name.slice(1),
+            kind: "boolean",
+        })),
+        fields.tableVariant,
+        fields.responsiveBreakpoint,
+    ],
+    "TableHeader": () => [fields.scope, ...properties("TableCell")],
+    "TableCell": () => [
+        {
+            name: "colSpan",
+            label: "Column span",
+            kind: "number",
+            min: 1,
+            max: 12,
+            step: 1,
+        },
+        {
+            name: "rowSpan",
+            label: "Row span",
+            kind: "number",
+            min: 1,
+            max: 100,
+            step: 1,
+        },
+    ],
+    "Badge": () => [fields.text, fields.variant, fields.pill, fields.inlineElement],
+    "Indicator": () => [fields.text, fields.variant, fields.pill, fields.inlineElement],
+    "ListGroup": () => [
+        fields.horizontal,
+        fields.horizontalBreakpoint,
+        fields.numbered,
+        fields.flushEdges,
+    ],
+    "ListGroupItem": () => [fields.itemVariant, fields.active, fields.disabled],
+    "CardTitle": () => [...inline, fields.headingElement],
+    "CardSubtitle": () => [...inline, fields.headingElement],
+    "CardText": () => inline,
+    "CardLink": () => [fields.linkText, fields.linkUrl],
+    "CardImage": () => [
+        fields.objectFit,
+        fields.aspectRatio,
+        fields.thumbnail,
+        fields.imageUrl,
+        fields.alt,
+        fields.position,
+    ]
+};
 function properties(type: BootstrapBlockType): readonly BootstrapPropertyDefinition[] {
-    switch (type) {
-        case "Group":
-            return [fields.groupElement];
-        case "Ratio":
-            return [fields.aspectRatio];
-        case "Accordion":
-            return [fields.alwaysOpen, fields.flush, fields.defaultActiveKey];
-        case "AccordionItem":
-            return [fields.eventKey, fields.title];
-        case "Tabs":
-            return [fields.defaultActiveKey, fields.tabsVariant, fields.fill, fields.justify];
-        case "Tab":
-            return [fields.eventKey, fields.title, fields.disabled];
-        case "Button":
-        case "DropdownItem":
-            return [
-                fields.text,
-                fields.buttonVariant,
-                fields.size,
-                fields.outline,
-                fields.disabled,
-                fields.action,
-                fields.targetId,
-                fields.targetKey,
-                fields.href,
-                fields.newWindow,
-            ];
-        case "ButtonGroup":
-            return [fields.vertical, fields.size];
-        case "Reveal":
-            return [fields.defaultOpen];
-        case "Tooltip":
-            return [fields.text, fields.overlayPlacement];
-        case "Popover":
-            return [fields.title, fields.text, fields.overlayPlacement];
-        case "Carousel":
-            return [
-                fields.controls,
-                fields.indicators,
-                fields.fade,
-                fields.interval,
-                fields.defaultActiveKey,
-            ];
-        case "CarouselItem":
-            return [fields.eventKey, fields.title, fields.caption];
-        case "Progress":
-            return [
-                fields.value,
-                fields.min,
-                fields.max,
-                fields.label,
-                fields.variantText,
-                fields.striped,
-                fields.animated,
-            ];
-        case "Modal":
-            return [
-                fields.title,
-                fields.defaultOpen,
-                fields.modalSize,
-                fields.centered,
-                fields.scrollable,
-                fields.closeButton,
-            ];
-        case "Offcanvas":
-            return [
-                fields.title,
-                fields.defaultOpen,
-                fields.offcanvasPlacement,
-                fields.backdrop,
-                fields.closeButton,
-            ];
-        case "Dropdown":
-            return [fields.text, fields.variantText];
-        case "Toast":
-            return [fields.title, fields.defaultOpen, fields.autohide, fields.delay];
-        case "PracticeInput":
-            return [
-                fields.label,
-                fields.inputType,
-                fields.placeholder,
-                fields.defaultText,
-                fields.required,
-                fields.disabled,
-            ];
-        case "PracticeSelect":
-            return [fields.label, fields.defaultText, fields.required, fields.disabled];
-        case "PracticeCheck":
-            return [
-                fields.label,
-                fields.checkType,
-                fields.defaultChecked,
-                fields.disabled,
-                fields.name,
-            ];
-        case "PracticeRange":
-            return [
-                fields.label,
-                fields.min,
-                fields.max,
-                fields.step,
-                fields.defaultNumber,
-                fields.disabled,
-            ];
-        case "Breadcrumb":
-            return [];
-        case "BreadcrumbItem":
-            return [fields.text, fields.href, fields.active];
-        case "Video":
-        case "Audio":
-            return [
-                fields.captionsSrc,
-                fields.captionsLanguage,
-                fields.captionsLabel,
-                fields.src,
-                ...(type === "Video" ? [fields.poster] : []),
-                fields.controls,
-                fields.autoPlay,
-                fields.muted,
-                fields.loop,
-            ];
-        case "Embed":
-            return [fields.src, fields.title, fields.allowFullScreen];
-
-        case "Stack":
-            return [
-                ...responsiveStackProperties,
-                fields.direction,
-                {
-                    name: "gap",
-                    label: "Gap",
-                    kind: "number",
-                    min: 0,
-                    max: 5,
-                    step: 1,
-                },
-                fields.distribution,
-                fields.align,
-                fields.wrap,
-            ];
-        case "Divider":
-            return [fields.direction];
-        case "Alert":
-            return [fields.dismissible, fields.variant];
-        case "ContentList":
-            return ["ordered", "unstyled", "inline"].map((name) => ({
-                name,
-                label: name[0]?.toUpperCase() + name.slice(1),
-                kind: "boolean",
-            }));
-        case "Container":
-            return [
-                fields.fluid,
-                {
-                    name: "padding",
-                    label: "Padding",
-                    kind: "number",
-                    min: 0,
-                    max: 5,
-                    step: 1,
-                },
-            ];
-        case "Text":
-            return [...inline, fields.textElement];
-        case "Table":
-            return [
-                ...[
-                    "striped",
-                    "bordered",
-                    "hover",
-                    "responsive",
-                    "compact",
-                    "borderless",
-                    "stripedColumns",
-                    "captionTop",
-                ].map((name): BootstrapPropertyDefinition => ({
-                    name,
-                    label: name[0]?.toUpperCase() + name.slice(1),
-                    kind: "boolean",
-                })),
-                fields.tableVariant,
-                fields.responsiveBreakpoint,
-            ];
-        case "TableHeader":
-            return [fields.scope, ...properties("TableCell")];
-        case "TableCell":
-            return [
-                {
-                    name: "colSpan",
-                    label: "Column span",
-                    kind: "number",
-                    min: 1,
-                    max: 12,
-                    step: 1,
-                },
-                {
-                    name: "rowSpan",
-                    label: "Row span",
-                    kind: "number",
-                    min: 1,
-                    max: 100,
-                    step: 1,
-                },
-            ];
-        case "Badge":
-        case "Indicator":
-            return [fields.text, fields.variant, fields.pill, fields.inlineElement];
-        case "ListGroup":
-            return [
-                fields.horizontal,
-                fields.horizontalBreakpoint,
-                fields.numbered,
-                fields.flushEdges,
-            ];
-        case "ListGroupItem":
-            return [fields.itemVariant, fields.active, fields.disabled];
-        case "CardTitle":
-        case "CardSubtitle":
-            return [...inline, fields.headingElement];
-        case "CardText":
-            return inline;
-        case "CardLink":
-            return [fields.linkText, fields.linkUrl];
-        case "CardImage":
-            return [
-                fields.objectFit,
-                fields.aspectRatio,
-                fields.thumbnail,
-                fields.imageUrl,
-                fields.alt,
-                fields.position,
-            ];
-        default:
-            return [];
-    }
+    return BLOCK_PROPERTIES[type]?.() ?? [];
 }
 export function bootstrapBlockDefinition(type: BootstrapBlockType) {
     return {
@@ -639,391 +615,376 @@ export function bootstrapPropertyValue(
         ? value
         : null;
 }
-export function createBootstrapBlock(
-    type: BootstrapBlockType,
+type BlockIdentity = Readonly<{ id: string; parentId?: string }>;
+type BootstrapBlocksByType = { [Type in BootstrapBlockType]: Extract<BootstrapBlock, { type: Type }> };
+type BlockFactories = { [Type in BootstrapBlockType]: (props: BlockIdentity, id: string) => BootstrapBlocksByType[Type] };
+const BLOCK_FACTORIES: Readonly<BlockFactories> = {
+    "Group": (props, _id) => ({ type: "Group", props: { ...props, element: "div" } }),
+    "Ratio": (props, _id) => ({ type: "Ratio", props: { ...props, aspectRatio: "16x9" } }),
+    "Accordion": (props, _id) => ({
+        type: "Accordion",
+        props: {
+            ...props,
+            alwaysOpen: false,
+            flush: false,
+            defaultActiveKey: "",
+        },
+    }),
+    "AccordionItem": (props, _id) => ({
+        type: "AccordionItem",
+        props: { ...props, eventKey: _id, title: "Section" },
+    }),
+    "Tabs": (props, _id) => ({
+        type: "Tabs",
+        props: {
+            ...props,
+            defaultActiveKey: "",
+            variant: "tabs",
+            fill: false,
+            justify: false,
+        },
+    }),
+    "Tab": (props, _id) => ({
+        type: "Tab",
+        props: {
+            ...props,
+            eventKey: _id,
+            title: "Tab",
+            disabled: false,
+        },
+    }),
+    "Button": (props, _id) => ({
+        type: "Button",
+        props: {
+            ...props,
+            text: "Button",
+            variant: "primary",
+            outline: false,
+            disabled: false,
+            action: "none",
+            newWindow: false,
+        },
+    }),
+    "ButtonGroup": (props, _id) => ({
+        type: "ButtonGroup",
+        props: { ...props, vertical: false, ariaLabel: "Button group" },
+    }),
+    "Reveal": (props, _id) => ({ type: "Reveal", props: { ...props, defaultOpen: false } }),
+    "Tooltip": (props, _id) => ({
+        type: "Tooltip",
+        props: { ...props, text: "More information", placement: "top" },
+    }),
+    "Popover": (props, _id) => ({
+        type: "Popover",
+        props: {
+            ...props,
+            title: "More information",
+            text: "Details",
+            placement: "end",
+        },
+    }),
+    "Carousel": (props, _id) => ({
+        type: "Carousel",
+        props: {
+            ...props,
+            controls: true,
+            indicators: true,
+            fade: false,
+            interval: 0,
+            defaultActiveKey: "",
+        },
+    }),
+    "CarouselItem": (props, _id) => ({
+        type: "CarouselItem",
+        props: { ...props, eventKey: _id, title: "", caption: "" },
+    }),
+    "Progress": (props, _id) => ({
+        type: "Progress",
+        props: {
+            ...props,
+            value: 0,
+            min: 0,
+            max: 100,
+            label: "",
+            variant: "primary",
+            striped: false,
+            animated: false,
+        },
+    }),
+    "Modal": (props, _id) => ({
+        type: "Modal",
+        props: {
+            ...props,
+            title: "Dialog",
+            defaultOpen: false,
+            size: "lg",
+            centered: true,
+            scrollable: true,
+            closeButton: true,
+        },
+    }),
+    "Offcanvas": (props, _id) => ({
+        type: "Offcanvas",
+        props: {
+            ...props,
+            title: "Details",
+            defaultOpen: false,
+            placement: "end",
+            backdrop: true,
+            closeButton: true,
+        },
+    }),
+    "Dropdown": (props, _id) => ({
+        type: "Dropdown",
+        props: { ...props, text: "Options", variant: "secondary" },
+    }),
+    "DropdownItem": (props, _id) => ({
+        type: "DropdownItem",
+        props: {
+            ...props,
+            text: "Option",
+            variant: "primary",
+            outline: false,
+            disabled: false,
+            action: "none",
+            newWindow: false,
+        },
+    }),
+    "Toast": (props, _id) => ({
+        type: "Toast",
+        props: {
+            ...props,
+            title: "Notification",
+            defaultOpen: true,
+            autohide: false,
+            delay: 5000,
+        },
+    }),
+    "PracticeInput": (props, _id) => ({
+        type: "PracticeInput",
+        props: {
+            ...props,
+            label: "Your response",
+            type: "text",
+            placeholder: "",
+            defaultValue: "",
+            required: false,
+            disabled: false,
+        },
+    }),
+    "PracticeSelect": (props, _id) => ({
+        type: "PracticeSelect",
+        props: {
+            ...props,
+            label: "Choose an answer",
+            options: [],
+            defaultValue: "",
+            required: false,
+            disabled: false,
+        },
+    }),
+    "PracticeCheck": (props, _id) => ({
+        type: "PracticeCheck",
+        props: {
+            ...props,
+            label: "Your choice",
+            type: "checkbox",
+            defaultChecked: false,
+            disabled: false,
+            name: "",
+        },
+    }),
+    "PracticeRange": (props, _id) => ({
+        type: "PracticeRange",
+        props: {
+            ...props,
+            label: "Your rating",
+            min: 0,
+            max: 100,
+            step: 1,
+            defaultValue: 50,
+            disabled: false,
+        },
+    }),
+    "Breadcrumb": (props, _id) => ({ type: "Breadcrumb", props: { ...props } }),
+    "BreadcrumbItem": (props, _id) => ({
+        type: "BreadcrumbItem",
+        props: { ...props, text: "Location", active: false },
+    }),
+    "Video": (props, _id) => ({
+        type: "Video",
+        props: {
+            ...props,
+            src: "",
+            poster: "",
+            captionsSrc: "",
+            captionsLanguage: "en",
+            captionsLabel: "Captions",
+            controls: true,
+            autoPlay: false,
+            muted: false,
+            loop: false,
+        },
+    }),
+    "Audio": (props, _id) => ({
+        type: "Audio",
+        props: {
+            ...props,
+            captionsSrc: "",
+            captionsLanguage: "en",
+            captionsLabel: "Captions",
+            src: "",
+            controls: true,
+            autoPlay: false,
+            muted: false,
+            loop: false,
+        },
+    }),
+    "Embed": (props, _id) => ({
+        type: "Embed",
+        props: {
+            ...props,
+            src: "",
+            title: "Embedded content",
+            allowFullScreen: true,
+        },
+    }),
+    "Container": (props, _id) => ({ type: "Container", props: { ...props, fluid: false, padding: 3 } }),
+    "Text": (props, _id) => ({
+        type: "Text",
+        props: {
+            ...props,
+            text: "Text",
+            element: "p",
+            format: "plain",
+        },
+    }),
+    "Table": (props, _id) => ({
+        type: "Table",
+        props: {
+            ...props,
+            striped: false,
+            bordered: false,
+            hover: false,
+            responsive: true,
+        },
+    }),
+    "Stack": (props, _id) => ({
+        type: "Stack",
+        props: {
+            ...props,
+            direction: "vertical",
+            gap: 3,
+            justify: "start",
+            align: "stretch",
+            wrap: true,
+        },
+    }),
+    "Divider": (props, _id) => ({ type: "Divider", props: { ...props, direction: "horizontal" } }),
+    "Alert": (props, _id) => ({ type: "Alert", props: { ...props, variant: "info" } }),
+    "ContentList": (props, _id) => ({
+        type: "ContentList",
+        props: {
+            ...props,
+            ordered: false,
+            unstyled: false,
+            inline: false,
+        },
+    }),
+    "TableCell": (props, _id) => ({ type: "TableCell", props: { ...props, colSpan: 1, rowSpan: 1 } }),
+    "TableHeader": (props, _id) => ({
+        type: "TableHeader",
+        props: { ...props, colSpan: 1, rowSpan: 1, scope: "col" },
+    }),
+    "Badge": (props, _id) => ({
+        type: "Badge",
+        props: {
+            ...props,
+            text: "Label",
+            variant: "primary",
+            pill: false,
+            element: "span",
+        },
+    }),
+    "Indicator": (props, _id) => ({
+        type: "Indicator",
+        props: {
+            ...props,
+            text: "Label",
+            variant: "primary",
+            pill: false,
+            element: "span",
+        },
+    }),
+    "ListGroup": (props, _id) => ({
+        type: "ListGroup",
+        props: {
+            ...props,
+            horizontal: false,
+            flush: false,
+            numbered: false,
+        },
+    }),
+    "ListGroupItem": (props, _id) => ({
+        type: "ListGroupItem",
+        props: { ...props, active: false, disabled: false },
+    }),
+    "CardTitle": (props, _id) => ({
+        type: "CardTitle",
+        props: {
+            ...props,
+            text: "Card title",
+            element: "h5",
+            format: "plain",
+        },
+    }),
+    "CardSubtitle": (props, _id) => ({
+        type: "CardSubtitle",
+        props: {
+            ...props,
+            text: "Card subtitle",
+            element: "h6",
+            format: "plain",
+        },
+    }),
+    "CardText": (props, _id) => ({
+        type: "CardText",
+        props: { ...props, text: "Card text", format: "plain" },
+    }),
+    "CardLink": (props, _id) => ({
+        type: "CardLink",
+        props: { ...props, text: "Link", href: "https://example.com" },
+    }),
+    "CardImage": (props, _id) => ({
+        type: "CardImage",
+        props: { ...props, src: "", alt: "", position: "top" },
+    }),
+    "ContentListItem": (props, _id) => ({ type: "ContentListItem", props }),
+    "DescriptionList": (props, _id) => ({ type: "DescriptionList", props }),
+    "DescriptionTerm": (props, _id) => ({ type: "DescriptionTerm", props }),
+    "DescriptionDetails": (props, _id) => ({ type: "DescriptionDetails", props }),
+    "Figure": (props, _id) => ({ type: "Figure", props }),
+    "Blockquote": (props, _id) => ({ type: "Blockquote", props }),
+    "Figcaption": (props, _id) => ({ type: "Figcaption", props }),
+    "Cite": (props, _id) => ({ type: "Cite", props }),
+    "TableHead": (props, _id) => ({ type: "TableHead", props }),
+    "TableBody": (props, _id) => ({ type: "TableBody", props }),
+    "TableFoot": (props, _id) => ({ type: "TableFoot", props }),
+    "TableRow": (props, _id) => ({ type: "TableRow", props }),
+    "TableCaption": (props, _id) => ({ type: "TableCaption", props }),
+    "Card": (props, _id) => ({ type: "Card", props }),
+    "CardHeader": (props, _id) => ({ type: "CardHeader", props }),
+    "CardBody": (props, _id) => ({ type: "CardBody", props }),
+    "CardFooter": (props, _id) => ({ type: "CardFooter", props }),
+    "CardImageOverlay": (props, _id) => ({ type: "CardImageOverlay", props }),
+    "CardGroup": (props, _id) => ({ type: "CardGroup", props }),
+};
+export function createBootstrapBlock<Type extends BootstrapBlockType>(
+    type: Type,
     id: string,
     parentId?: string,
-): BootstrapBlock {
+): BootstrapBlocksByType[Type] {
+    if (!isBootstrapBlockType(type)) throw new TypeError(`Unsupported Bootstrap block type "${String(type)}". Choose a supported BootstrapBlockType.`);
     const props = { id, ...(parentId ? { parentId } : {}) };
-    switch (type) {
-        case "Group":
-            return { type, props: { ...props, element: "div" } };
-        case "Ratio":
-            return { type, props: { ...props, aspectRatio: "16x9" } };
-        case "Accordion":
-            return {
-                type,
-                props: {
-                    ...props,
-                    alwaysOpen: false,
-                    flush: false,
-                    defaultActiveKey: "",
-                },
-            };
-        case "AccordionItem":
-            return {
-                type,
-                props: { ...props, eventKey: id, title: "Section" },
-            };
-        case "Tabs":
-            return {
-                type,
-                props: {
-                    ...props,
-                    defaultActiveKey: "",
-                    variant: "tabs",
-                    fill: false,
-                    justify: false,
-                },
-            };
-        case "Tab":
-            return {
-                type,
-                props: {
-                    ...props,
-                    eventKey: id,
-                    title: "Tab",
-                    disabled: false,
-                },
-            };
-        case "Button":
-            return {
-                type,
-                props: {
-                    ...props,
-                    text: "Button",
-                    variant: "primary",
-                    outline: false,
-                    disabled: false,
-                    action: "none",
-                    newWindow: false,
-                },
-            };
-        case "ButtonGroup":
-            return {
-                type,
-                props: { ...props, vertical: false, ariaLabel: "Button group" },
-            };
-        case "Reveal":
-            return { type, props: { ...props, defaultOpen: false } };
-        case "Tooltip":
-            return {
-                type,
-                props: { ...props, text: "More information", placement: "top" },
-            };
-        case "Popover":
-            return {
-                type,
-                props: {
-                    ...props,
-                    title: "More information",
-                    text: "Details",
-                    placement: "end",
-                },
-            };
-        case "Carousel":
-            return {
-                type,
-                props: {
-                    ...props,
-                    controls: true,
-                    indicators: true,
-                    fade: false,
-                    interval: 0,
-                    defaultActiveKey: "",
-                },
-            };
-        case "CarouselItem":
-            return {
-                type,
-                props: { ...props, eventKey: id, title: "", caption: "" },
-            };
-        case "Progress":
-            return {
-                type,
-                props: {
-                    ...props,
-                    value: 0,
-                    min: 0,
-                    max: 100,
-                    label: "",
-                    variant: "primary",
-                    striped: false,
-                    animated: false,
-                },
-            };
-        case "Modal":
-            return {
-                type,
-                props: {
-                    ...props,
-                    title: "Dialog",
-                    defaultOpen: false,
-                    size: "lg",
-                    centered: true,
-                    scrollable: true,
-                    closeButton: true,
-                },
-            };
-        case "Offcanvas":
-            return {
-                type,
-                props: {
-                    ...props,
-                    title: "Details",
-                    defaultOpen: false,
-                    placement: "end",
-                    backdrop: true,
-                    closeButton: true,
-                },
-            };
-        case "Dropdown":
-            return {
-                type,
-                props: { ...props, text: "Options", variant: "secondary" },
-            };
-        case "DropdownItem":
-            return {
-                type,
-                props: {
-                    ...props,
-                    text: "Option",
-                    variant: "primary",
-                    outline: false,
-                    disabled: false,
-                    action: "none",
-                    newWindow: false,
-                },
-            };
-        case "Toast":
-            return {
-                type,
-                props: {
-                    ...props,
-                    title: "Notification",
-                    defaultOpen: true,
-                    autohide: false,
-                    delay: 5000,
-                },
-            };
-        case "PracticeInput":
-            return {
-                type,
-                props: {
-                    ...props,
-                    label: "Your response",
-                    type: "text",
-                    placeholder: "",
-                    defaultValue: "",
-                    required: false,
-                    disabled: false,
-                },
-            };
-        case "PracticeSelect":
-            return {
-                type,
-                props: {
-                    ...props,
-                    label: "Choose an answer",
-                    options: [],
-                    defaultValue: "",
-                    required: false,
-                    disabled: false,
-                },
-            };
-        case "PracticeCheck":
-            return {
-                type,
-                props: {
-                    ...props,
-                    label: "Your choice",
-                    type: "checkbox",
-                    defaultChecked: false,
-                    disabled: false,
-                    name: "",
-                },
-            };
-        case "PracticeRange":
-            return {
-                type,
-                props: {
-                    ...props,
-                    label: "Your rating",
-                    min: 0,
-                    max: 100,
-                    step: 1,
-                    defaultValue: 50,
-                    disabled: false,
-                },
-            };
-        case "Breadcrumb":
-            return { type, props: { ...props } };
-        case "BreadcrumbItem":
-            return {
-                type,
-                props: { ...props, text: "Location", active: false },
-            };
-        case "Video":
-            return {
-                type,
-                props: {
-                    ...props,
-                    src: "",
-                    poster: "",
-                    captionsSrc: "",
-                    captionsLanguage: "en",
-                    captionsLabel: "Captions",
-                    controls: true,
-                    autoPlay: false,
-                    muted: false,
-                    loop: false,
-                },
-            };
-        case "Audio":
-            return {
-                type,
-                props: {
-                    ...props,
-                    captionsSrc: "",
-                    captionsLanguage: "en",
-                    captionsLabel: "Captions",
-                    src: "",
-                    controls: true,
-                    autoPlay: false,
-                    muted: false,
-                    loop: false,
-                },
-            };
-        case "Embed":
-            return {
-                type,
-                props: {
-                    ...props,
-                    src: "",
-                    title: "Embedded content",
-                    allowFullScreen: true,
-                },
-            };
-
-        case "Container":
-            return { type, props: { ...props, fluid: false, padding: 3 } };
-        case "Text":
-            return {
-                type,
-                props: {
-                    ...props,
-                    text: "Text",
-                    element: "p",
-                    format: "plain",
-                },
-            };
-        case "Table":
-            return {
-                type,
-                props: {
-                    ...props,
-                    striped: false,
-                    bordered: false,
-                    hover: false,
-                    responsive: true,
-                },
-            };
-        case "Stack":
-            return {
-                type,
-                props: {
-                    ...props,
-                    direction: "vertical",
-                    gap: 3,
-                    justify: "start",
-                    align: "stretch",
-                    wrap: true,
-                },
-            };
-        case "Divider":
-            return { type, props: { ...props, direction: "horizontal" } };
-        case "Alert":
-            return { type, props: { ...props, variant: "info" } };
-        case "ContentList":
-            return {
-                type,
-                props: {
-                    ...props,
-                    ordered: false,
-                    unstyled: false,
-                    inline: false,
-                },
-            };
-        case "TableCell":
-            return { type, props: { ...props, colSpan: 1, rowSpan: 1 } };
-        case "TableHeader":
-            return {
-                type,
-                props: { ...props, colSpan: 1, rowSpan: 1, scope: "col" },
-            };
-        case "Badge":
-        case "Indicator":
-            return {
-                type,
-                props: {
-                    ...props,
-                    text: "Label",
-                    variant: "primary",
-                    pill: false,
-                    element: "span",
-                },
-            };
-        case "ListGroup":
-            return {
-                type,
-                props: {
-                    ...props,
-                    horizontal: false,
-                    flush: false,
-                    numbered: false,
-                },
-            };
-        case "ListGroupItem":
-            return {
-                type,
-                props: { ...props, active: false, disabled: false },
-            };
-        case "CardTitle":
-            return {
-                type,
-                props: {
-                    ...props,
-                    text: "Card title",
-                    element: "h5",
-                    format: "plain",
-                },
-            };
-        case "CardSubtitle":
-            return {
-                type,
-                props: {
-                    ...props,
-                    text: "Card subtitle",
-                    element: "h6",
-                    format: "plain",
-                },
-            };
-        case "CardText":
-            return {
-                type,
-                props: { ...props, text: "Card text", format: "plain" },
-            };
-        case "CardLink":
-            return {
-                type,
-                props: { ...props, text: "Link", href: "https://example.com" },
-            };
-        case "CardImage":
-            return {
-                type,
-                props: { ...props, src: "", alt: "", position: "top" },
-            };
-        default:
-            return { type, props };
-    }
+    return BLOCK_FACTORIES[type](props, id);
 }

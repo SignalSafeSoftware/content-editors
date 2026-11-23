@@ -65,11 +65,9 @@ export function lessonSimulatorSourceId(source: LessonSimulatorSource): string {
     return `${source.kind}:${source.kind === 'staff-release' ? source.release_id : source.draft_id}`;
 }
 export function lessonSimulatorSourceLabel(source: LessonSimulatorSource): string {
-    return source.kind === 'staff-release'
-        ? `${source.name} · v${source.version}`
-        : source.kind === 'staff-draft'
-          ? `${source.name} · Draft`
-          : source.name;
+    if (source.kind === 'staff-release') return `${source.name} · v${source.version}`;
+    if (source.kind === 'staff-draft') return `${source.name} · Draft`;
+    return source.name;
 }
 
 /** Untouched slides retain their published lesson-wide snapshot without rewriting it. */

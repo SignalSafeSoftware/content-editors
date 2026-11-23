@@ -12,6 +12,18 @@ interface StartingSelection {
     vaultFolder?: string | null;
     photoId?: string;
 }
+function phoneStartingTarget(state: SimulatorSessionState, selection: StartingSelection, screen: string): SimulatorEntryPoint['target'] {
+    if (screen === 'contacts' && selection.contactId) return { kind: 'contact', id: selection.contactId };
+    if (screen === 'history' && state.view.phone.selectedHistoryEntryId) return { kind: 'call', id: state.view.phone.selectedHistoryEntryId };
+    return undefined;
+}
+function homeStartingTarget(selection: StartingSelection): SimulatorEntryPoint['target'] {
+    if (selection.homePage === 'vault') return selection.vaultId
+        ? { kind: 'vault-entry', id: selection.vaultId }
+        : { kind: 'vault-folder', folder: selection.vaultFolder ?? null };
+    if (selection.homePage === 'photos' && selection.photoId) return { kind: 'photo', id: selection.photoId };
+    return undefined;
+}
 /** Capture navigation only, never preview mutations or unsaved field values. */
 export function simulatorStartingPosition(
     state: SimulatorSessionState,
@@ -20,30 +32,27 @@ export function simulatorStartingPosition(
     const app = state.view.activeApp;
     const screen = getCurrentScreenForApp(state.view);
     const result: SimulatorEntryPoint = { app, screen };
-    if (app === SimulatorApp.Home && screen === 'home') {
-        if (selection.homePage === 'vault')
-            result.target = selection.vaultId
-                ? { kind: 'vault-entry', id: selection.vaultId }
-                : { kind: 'vault-folder', folder: selection.vaultFolder ?? null };
-        if (selection.homePage === 'photos' && selection.photoId)
-            result.target = { kind: 'photo', id: selection.photoId };
-    } else if (app === SimulatorApp.Phone && screen === 'contacts' && selection.contactId) {
-        result.target = { kind: 'contact', id: selection.contactId };
-    } else if (
-        app === SimulatorApp.Phone &&
-        screen === 'history' &&
-        state.view.phone.selectedHistoryEntryId
-    ) {
-        result.target = { kind: 'call', id: state.view.phone.selectedHistoryEntryId };
-    } else if (
-        app === SimulatorApp.Messages &&
-        screen === 'thread_detail' &&
-        selection.conversationId
-    ) {
-        result.target = { kind: 'conversation', id: selection.conversationId };
-    } else if (app === SimulatorApp.Email && selection.emailId) {
-        result.screen = 'detail';
-        result.target = { kind: 'email', id: selection.emailId };
+    switch (app) {
+        case SimulatorApp.Home:
+            if (screen === 'home') {
+                const target = homeStartingTarget(selection);
+                if (target) result.target = target;
+            }
+            break;
+        case SimulatorApp.Phone: {
+            const target = phoneStartingTarget(state, selection, screen);
+            if (target) result.target = target;
+            break;
+        }
+        case SimulatorApp.Messages:
+            if (screen === 'thread_detail' && selection.conversationId) result.target = { kind: 'conversation', id: selection.conversationId };
+            break;
+        case SimulatorApp.Email:
+            if (selection.emailId) {
+                result.screen = 'detail';
+                result.target = { kind: 'email', id: selection.emailId };
+            }
+            break;
     }
     return result;
 }

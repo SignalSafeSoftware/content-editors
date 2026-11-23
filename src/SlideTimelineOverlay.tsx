@@ -70,9 +70,10 @@ export function SlideTimelineOverlay({
     const key = JSON.stringify([contextKey, event?.id, event?.from, event?.to]);
     useLayoutEffect(() => {
         const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-        const change = () => setReducedMotion(media?.matches ?? false);
-        media?.addEventListener?.('change', change);
-        return () => media?.removeEventListener?.('change', change);
+        if (!media) return;
+        const change = () => setReducedMotion(media.matches);
+        media.addEventListener?.('change', change);
+        return () => media.removeEventListener?.('change', change);
     }, []);
     useLayoutEffect(() => {
         const canvas = overlay.current?.parentElement;

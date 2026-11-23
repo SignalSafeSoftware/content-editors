@@ -27,6 +27,15 @@ export function imageSource(value: string): string | null {
     }
 }
 
+function imageFitClass(objectFit: SlideImageProps['objectFit']): string {
+    return objectFit ? `object-fit-${objectFit}` : '';
+}
+function imagePlaceholder(src: string, source: string | null): string {
+    if (!src) return 'Choose an image';
+    if (source) return 'Image could not be loaded';
+    return 'Enter an HTTP(S) URL or site-relative path';
+}
+
 /** Canvas and learner playback deliberately share this exact presentation. */
 export function LessonImage({
     src,
@@ -51,7 +60,7 @@ export function LessonImage({
             {source && failedSource !== src ? (
                 <img
                     key={src}
-                    className={`figure-img img-fluid w-100 ${thumbnail ? 'img-thumbnail' : ''} ${objectFit ? `object-fit-${objectFit}` : ''}`}
+                    className={`figure-img img-fluid w-100 ${thumbnail ? 'img-thumbnail' : ''} ${imageFitClass(objectFit)}`}
                     style={{ objectPosition: objectPosition ?? undefined, ...(aspectRatio ? { aspectRatio: aspectRatio.replace('x', ' / '), objectFit: objectFit ?? 'cover' } : {}) }}
                     src={source}
                     alt={alt}
@@ -67,11 +76,7 @@ export function LessonImage({
                 >
                     <i className="bi bi-image d-block fs-2 mb-2" aria-hidden="true" />
                     <span>
-                        {!src
-                            ? 'Choose an image'
-                            : source
-                              ? 'Image could not be loaded'
-                              : 'Enter an HTTP(S) URL or site-relative path'}
+                        {imagePlaceholder(src, source)}
                     </span>
                 </div>
             )}

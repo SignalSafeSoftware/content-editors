@@ -207,9 +207,7 @@ function SavedSimulatorSession({
     const [appliedSignature, setAppliedSignature] = useState(signature);
     useEffect(() => {
         const next = events.map((event) => JSON.stringify(event));
-        const prefix = applied.current.every((event, index) => event === next[index]);
-        // The parent reconstructs this session for a seek/restart or any non-prefix schedule edit.
-        if (!prefix) return;
+        // The owning parent remounts this private session before any non-prefix edit commits.
         const pending = events.slice(applied.current.length);
         applied.current = next;
         for (const event of pending) {

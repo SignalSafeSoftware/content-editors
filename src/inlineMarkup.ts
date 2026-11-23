@@ -28,13 +28,17 @@ export const INLINE_ELEMENTS: ReadonlySet<string> = new Set([
     'var',
     'wbr',
 ]);
+function invalidUrlCharacters(value: string): boolean {
+    return /\s/u.test(value) || value.includes('\u0085') || value.includes('\\');
+}
 export function validSlideUrl(value: string, allowContact = false): boolean {
     if (
         !value ||
-        /[\s\u0085\\]/u.test(value) ||
+        invalidUrlCharacters(value) ||
         Array.from(value).some((char) => {
-            const codePoint = char.codePointAt(0);
-            return codePoint !== undefined && (codePoint < 32 || codePoint === 127);
+            // String iteration yields a nonempty code-point substring at every position.
+            const codePoint = char.codePointAt(0) as number;
+            return codePoint < 32 || codePoint === 127;
         }) ||
         value.startsWith('//')
     )
@@ -64,42 +68,70 @@ function decoded(value: string): string {
     textarea.innerHTML = value;
     return textarea.value;
 }
+const TAG_ATTRIBUTES = new Map<string, readonly string[]>([
+    ['a', ['href', 'target', 'rel']],
+    ['q', ['cite']],
+    ['time', ['datetime']],
+]);
+function attributeToken(source: string, offset: number) {
+    const names = /\s+([^\s=/>]+)/y;
+    names.lastIndex = offset;
+    const name = names.exec(source)?.[1];
+    if (!name) return undefined;
+    const assignment = /\s*=\s*/y;
+    assignment.lastIndex = names.lastIndex;
+    if (!assignment.exec(source)) return undefined;
+    const values = /"([^"]*)"|'([^']*)'|[^\s>]+/y;
+    values.lastIndex = assignment.lastIndex;
+    const match = values.exec(source);
+    if (!match) return undefined;
+    return { name: name.toLowerCase(), raw: match[1] ?? match[2] ?? match[0], end: values.lastIndex };
+}
+function validAttributeValue(name: string, value: string): boolean {
+    if (Array.from(value).length > 2048) return false;
+    if (name === 'href') return validSlideUrl(value, true);
+    if (name === 'cite') return validSlideUrl(value);
+    if (name === 'dir') return ['ltr', 'rtl', 'auto'].includes(value);
+    if (name === 'target') return ['_self', '_blank'].includes(value);
+    if (name === 'rel') return value === 'noopener noreferrer';
+    return true;
+}
 function validAttributes(tag: string, source: string): boolean {
-    const allowed = new Set([
-        'title',
-        'lang',
-        'dir',
-        ...(tag === 'a'
-            ? ['href', 'target', 'rel']
-            : tag === 'q'
-              ? ['cite']
-              : tag === 'time'
-                ? ['datetime']
-                : []),
-    ]);
+    const allowed = new Set(['title', 'lang', 'dir', ...(TAG_ATTRIBUTES.get(tag) ?? [])]);
     const names = new Set<string>();
-    const attributes = /\s+([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/y;
     let offset = 0;
     while (source.slice(offset).trim()) {
-        attributes.lastIndex = offset;
-        const match = attributes.exec(source);
-        if (!match) return false;
-        offset = attributes.lastIndex;
-        const name = match[1]!.toLowerCase();
-        const raw = match[2] ?? match[3] ?? match[4];
-        if (!allowed.has(name) || names.has(name) || raw === undefined) return false;
+        const attribute = attributeToken(source, offset);
+        if (!attribute) return false;
+        offset = attribute.end;
+        const { name, raw } = attribute;
+        if (!allowed.has(name) || names.has(name)) return false;
         names.add(name);
         const value = decoded(raw);
+        if (!validAttributeValue(name, value)) return false;
+    }
+    return true;
+}
+function acceptInlineTag(token: string, stack: string[]): boolean {
+        const match = /^<(\/)?([a-z][a-z\d]*)/i.exec(token);
+        if (!match) return false;
+        const closing = Boolean(match[1]),
+            tag = match[2]!.toLowerCase();
+        let attributes = token.slice(match[0].length, -1);
+        if (!INLINE_ELEMENTS.has(tag)) return false;
+        if (closing) {
+            if (attributes.trim() || stack.pop() !== tag) return false;
+            return true;
+        }
+        const selfClosing = attributes.endsWith('/');
+        if (selfClosing) attributes = attributes.slice(0, -1);
         if (
-            Array.from(value).length > 2048 ||
-            (name === 'href' && !validSlideUrl(value, true)) ||
-            (name === 'cite' && !validSlideUrl(value)) ||
-            (name === 'dir' && !['ltr', 'rtl', 'auto'].includes(value)) ||
-            (name === 'target' && !['_self', '_blank'].includes(value)) ||
-            (name === 'rel' && value !== 'noopener noreferrer')
+            (selfClosing && !['br', 'wbr'].includes(tag)) ||
+            !validAttributes(tag, attributes) ||
+            (tag === 'a' && stack.includes('a'))
         )
             return false;
-    }
+        if (!['br', 'wbr'].includes(tag)) stack.push(tag);
     return true;
 }
 /** Tokenize authored source before a DOM parser can repair malformed nesting or duplicate attrs. */
@@ -113,26 +145,7 @@ export function validInlineMarkup(value: string): boolean {
         const token = tags.exec(value);
         if (!token) return false;
         offset = tags.lastIndex;
-        const match = /^<(\/)?([a-z][a-z\d]*)/i.exec(token[0]);
-        if (!match) return false;
-        const closing = Boolean(match[1]),
-            tag = match[2]!.toLowerCase();
-        let attributes = token[0].slice(match[0].length, -1);
-        if (!INLINE_ELEMENTS.has(tag)) return false;
-        if (closing) {
-            if (attributes.trim() || stack.pop() !== tag) return false;
-            opening = value.indexOf('<', offset);
-            continue;
-        }
-        const selfClosing = attributes.endsWith('/');
-        if (selfClosing) attributes = attributes.slice(0, -1);
-        if (
-            (selfClosing && !['br', 'wbr'].includes(tag)) ||
-            !validAttributes(tag, attributes) ||
-            (tag === 'a' && stack.includes('a'))
-        )
-            return false;
-        if (!['br', 'wbr'].includes(tag)) stack.push(tag);
+        if (!acceptInlineTag(token[0], stack)) return false;
         opening = value.indexOf('<', offset);
     }
     return stack.length === 0;

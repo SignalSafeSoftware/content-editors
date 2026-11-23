@@ -1,0 +1,116 @@
+import { createHash } from 'node:crypto';
+import { access, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+import { expect, it } from 'vitest';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const source = path.join(root, 'src');
+const output = path.join(root, 'dist');
+const portable = (filename) => filename.split(path.sep).join('/');
+
+async function filesIn(directory) {
+    const entries = await readdir(directory, { recursive: true, withFileTypes: true });
+    return entries
+        .filter((entry) => entry.isFile())
+        .map((entry) =>
+            portable(path.relative(directory, path.join(entry.parentPath, entry.name))),
+        );
+}
+
+function relativeModules(filename, text) {
+    const references = [];
+    const tree = ts.createSourceFile(filename, text, ts.ScriptTarget.Latest, true);
+    const visit = (node) => {
+        if (
+            (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+            node.moduleSpecifier &&
+            ts.isStringLiteral(node.moduleSpecifier)
+        ) {
+            references.push(node.moduleSpecifier.text);
+        } else if (
+            ts.isImportTypeNode(node) &&
+            ts.isLiteralTypeNode(node.argument) &&
+            ts.isStringLiteral(node.argument.literal)
+        ) {
+            references.push(node.argument.literal.text);
+        } else if (
+            ts.isCallExpression(node) &&
+            node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+            node.arguments[0] &&
+            ts.isStringLiteral(node.arguments[0])
+        ) {
+            references.push(node.arguments[0].text);
+        }
+        ts.forEachChild(node, visit);
+    };
+    visit(tree);
+    return references.filter((reference) => reference.startsWith('.'));
+}
+
+it('builds the complete portable package, removes obsolete output and fingerprints its actual authorities', async () => {
+    const obsolete = path.join(output, '__obsolete_build_test__.js');
+    await mkdir(output, { recursive: true });
+    await writeFile(obsolete, 'This stale artifact must not survive a clean build.');
+    try {
+        // Exercise the actual owning build under Vitest V8, including the real strict compiler.
+        await import('../scripts/build.mjs');
+        await expect(access(obsolete)).rejects.toMatchObject({ code: 'ENOENT' });
+        const sources = await filesIn(source);
+        const emitted = await filesIn(output);
+        const expected = sources.flatMap((filename) =>
+            /\.tsx?$/.test(filename)
+                ? [filename.replace(/\.tsx?$/, '.js'), filename.replace(/\.tsx?$/, '.d.ts')]
+                : [filename],
+        );
+        expect(new Set(emitted)).toEqual(new Set([...expected, 'source-manifest.json']));
+        await Promise.all(
+            sources
+                .filter((filename) => !/\.tsx?$/.test(filename))
+                .map(async (filename) => {
+                    expect(await readFile(path.join(output, filename))).toEqual(
+                        await readFile(path.join(source, filename)),
+                    );
+                }),
+        );
+        const manifest = JSON.parse(
+            await readFile(path.join(output, 'source-manifest.json'), 'utf8'),
+        );
+        const authorities = [
+            ...sources.map((filename) => `src/${filename}`),
+            'package.json',
+            'tsconfig.json',
+            'scripts/build.mjs',
+        ];
+        expect(new Set(Object.keys(manifest))).toEqual(new Set(authorities));
+        await Promise.all(
+            authorities.map(async (filename) => {
+                const actual = createHash('sha256')
+                    .update(await readFile(path.join(root, filename)))
+                    .digest('hex');
+                expect(manifest[filename], filename).toBe(actual);
+            }),
+        );
+        await Promise.all(
+            emitted
+                .filter((filename) => /\.(?:js|ts)$/.test(filename))
+                .map(async (filename) => {
+                    const target = path.join(output, filename);
+                    const references = relativeModules(filename, await readFile(target, 'utf8'));
+                    await Promise.all(
+                        references.map(async (reference) => {
+                            expect(['.js', '.css', '.json'], `${filename}: ${reference}`).toContain(
+                                path.extname(reference),
+                            );
+                            await expect(
+                                access(path.resolve(path.dirname(target), reference)),
+                            ).resolves.toBeUndefined();
+                        }),
+                    );
+                }),
+        );
+    } finally {
+        await rm(obsolete, { force: true });
+    }
+}, 60000);

@@ -16,12 +16,10 @@ export function readConversations(document: Record<string, unknown>): AuthoredCo
     const detail = contentObject(sms.thread_detail) ? sms.thread_detail : {};
     const rows: unknown[] = Array.isArray(sms.threads) ? sms.threads : [];
     const current = readSimulatorConversation(sms);
-    const detailId =
-        typeof detail.id === 'string' && detail.id
-            ? detail.id
-            : rows.length === 1 && contentObject(rows[0]) && typeof rows[0].id === 'string'
-              ? rows[0].id
-              : 'conversation-1';
+    let detailId = 'conversation-1';
+    if (typeof detail.id === 'string' && detail.id) detailId = detail.id;
+    else if (rows.length === 1 && contentObject(rows[0]) && typeof rows[0].id === 'string')
+        detailId = rows[0].id;
     const result = rows.flatMap((row) => {
         if (!contentObject(row) || typeof row.id !== 'string') return [];
         return [

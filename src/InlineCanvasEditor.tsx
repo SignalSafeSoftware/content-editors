@@ -15,8 +15,8 @@ export function InlineCanvasEditor({
     onClose: () => void;
 }>) {
     return (
-        <div
-            role="group"
+        <fieldset
+
             aria-label="Inline text editor"
             tabIndex={-1}
             className="lesson-inline-editor"
@@ -50,6 +50,6 @@ export function InlineCanvasEditor({
                 markdown={text}
                 onChange={onChange}
             />
-        </div>
+        </fieldset>
     );
 }
