@@ -10,12 +10,9 @@ export function blockText(text: string): string {
         .trim();
 }
 export function blockLabel(block: Block): string {
-    const text =
-        "text" in block.props
-            ? blockText(block.props.text ?? "")
-            : block.type === "Image"
-              ? block.props.alt || block.props.caption
-              : "";
+    let text = "";
+    if ("text" in block.props) text = blockText(block.props.text ?? "");
+    else if (block.type === "Image") text = block.props.alt || block.props.caption;
     return text ? `${block.type} · ${text.slice(0, 48)}` : block.type;
 }
 export function blockFamily(blocks: readonly Block[], id: string): Block[] {

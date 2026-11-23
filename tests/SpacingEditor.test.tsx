@@ -2,7 +2,7 @@ import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import { SpacingEditor } from "@signalsafe/lesson-editor-react/SpacingEditor";
-import { parseSpacing } from "@signalsafe/lesson-editor-react/spacingShorthand";
+import { formatSpacing, parseSpacing } from "@signalsafe/lesson-editor-react/spacingShorthand";
 import type { BootstrapPropertyValue } from "@signalsafe/lesson-editor-react/bootstrapRegistry";
 afterEach(cleanup);
 it.each([
@@ -13,6 +13,7 @@ it.each([
     ["1 2 3", [1, 2, 3, 2]],
     ["", [null, null, null, null]],
     ["1, default, 1, default", [1, null, 1, null]],
+    [".5rem 02px 0% 3em", [".5rem", "02px", "0%", "3em"]],
 ])("expands shorthand %s without changing Bootstrap levels", (text, values) => {
     expect(parseSpacing(text, "padding")).toEqual({
         success: true,
@@ -33,8 +34,17 @@ it.each([
     "url(x)",
     "1px;display:none",
     "calc(1rem + 1px)",
+    "١px",
+    "１rem",
+    "1px\u0000",
+    "1px\ntrailing",
 ])("rejects invalid shorthand %s", (text) => {
     expect(parseSpacing(text, "margin").success).toBe(false);
+});
+it("formats default and mixed shorthand without changing authored unit strings", () => {
+    expect(formatSpacing([null, null, null, null])).toBe("");
+    expect(formatSpacing([0, null, 0, null])).toBe("0, default");
+    expect(formatSpacing([".5rem", "02px", "3em", "02px"])).toBe(".5rem, 02px, 3em");
 });
 it("commits valid input, keeps invalid drafts out of saved content, and clears to defaults", () => {
     let current: Record<string, BootstrapPropertyValue> = {

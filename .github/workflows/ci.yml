@@ -10,7 +10,7 @@ jobs:
           node-version: 24
       - run: corepack enable
       - run: corepack prepare yarn@1.22.22 --activate
-      - run: yarn install --frozen-lockfile
+      - run: yarn install --frozen-lockfile --ignore-scripts
       - run: yarn typecheck
       - run: yarn lint
       - run: yarn test

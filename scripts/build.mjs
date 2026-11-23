@@ -8,6 +8,7 @@ import ts from "typescript";
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist");
+const FILE_CONCURRENCY = 8;
 await rm(output, { recursive: true, force: true });
 execFileSync(
     process.execPath,
@@ -26,14 +27,39 @@ const extension = (text) =>
                 ? match
                 : `${prefix}${specifier}.js${suffix}`,
     );
-async function compile(dir, relative = "") {
-    for (const entry of await readdir(dir, { withFileTypes: true })) {
-        const input = path.join(dir, entry.name);
-        const destination = path.join(output, relative, entry.name);
-        if (entry.isDirectory()) {
-            await mkdir(destination, { recursive: true });
-            await compile(input, path.join(relative, entry.name));
-        } else if (/\.tsx?$/.test(entry.name)) {
+async function mapFiles(files, operation) {
+    const results = [];
+    async function processBatch(offset) {
+        const batch = files.slice(offset, offset + FILE_CONCURRENCY);
+        if (batch.length === 0) return;
+        results.push(...(await Promise.all(batch.map(operation))));
+        await processBatch(offset + FILE_CONCURRENCY);
+    }
+    await processBatch(0);
+    return results;
+}
+async function sourceEntries(directory, prefix = "") {
+    const entries = await readdir(directory, { withFileTypes: true });
+    const groups = await mapFiles(entries, async (entry) => {
+        const file = {
+            input: path.join(directory, entry.name),
+            relative: path.posix.join(prefix, entry.name),
+            directory: entry.isDirectory(),
+        };
+        return file.directory
+            ? [file, ...(await sourceEntries(file.input, file.relative))]
+            : [file];
+    });
+    return groups.flat();
+}
+const entries = await sourceEntries(path.join(root, "src"));
+await mapFiles(entries, async ({ input, relative, directory }) => {
+    const destination = path.join(output, relative);
+    if (directory) {
+        await mkdir(destination, { recursive: true });
+    } else {
+        await mkdir(path.dirname(destination), { recursive: true });
+        if (/\.tsx?$/.test(relative)) {
             const source = await readFile(input, "utf8");
             const result = ts.transpileModule(source, {
                 fileName: input,
@@ -55,25 +81,25 @@ async function compile(dir, relative = "") {
             );
         } else await cp(input, destination);
     }
-}
-await compile(path.join(root, "src"));
-const fingerprints = {};
-async function fingerprint(directory, prefix) {
-    for (const entry of await readdir(directory, { withFileTypes: true })) {
-        const relative = path.posix.join(prefix, entry.name);
-        if (entry.isDirectory())
-            await fingerprint(path.join(directory, entry.name), relative);
-        else
-            fingerprints[relative] = createHash("sha256")
-                .update(await readFile(path.join(directory, entry.name)))
-                .digest("hex");
-    }
-}
-await fingerprint(path.join(root, "src"), "src");
-for (const file of ["package.json", "tsconfig.json", "scripts/build.mjs"])
-    fingerprints[file] = createHash("sha256")
-        .update(await readFile(path.join(root, file)))
-        .digest("hex");
+});
+const fingerprintFiles = [
+    ...entries
+        .filter((entry) => !entry.directory)
+        .map(({ input, relative }) => ({
+            input,
+            relative: path.posix.join("src", relative),
+        })),
+    ...["package.json", "tsconfig.json", "scripts/build.mjs"].map((relative) => ({
+        input: path.join(root, relative),
+        relative,
+    })),
+];
+const fingerprints = Object.fromEntries(
+    await mapFiles(fingerprintFiles, async ({ input, relative }) => [
+        relative,
+        createHash("sha256").update(await readFile(input)).digest("hex"),
+    ]),
+);
 await writeFile(
     path.join(output, "source-manifest.json"),
     JSON.stringify(fingerprints, null, 2) + "\n",

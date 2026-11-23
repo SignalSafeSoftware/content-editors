@@ -1,18 +1,19 @@
 import type { BootstrapPropertyValue } from "./bootstrapRegistry";
 export type SpacingKind = "margin" | "padding";
 const SIDES = ["Top", "End", "Bottom", "Start"] as const;
-const LENGTH = /^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:px|rem|em|%)(?![\s\S])/;
+const LENGTH = /^(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|%)(?![\s\S])/;
 export function parseSpacing(
     text: string,
     kind: SpacingKind,
 ):
     | { success: true; patch: Readonly<Record<string, BootstrapPropertyValue>> }
     | { success: false; error: string } {
-    const tokens = text.trim()
-        ? text.includes(",")
+    let tokens = ["default"];
+    if (text.trim()) {
+        tokens = text.includes(",")
             ? text.split(",").map((part) => part.trim())
-            : text.trim().split(/\s+/)
-        : ["default"];
+            : text.trim().split(/\s+/);
+    }
     if (
         tokens.length > 4 ||
         tokens.some(
@@ -33,14 +34,10 @@ export function parseSpacing(
         patch: Object.fromEntries(
             SIDES.map((side, index) => {
                 const value = values[index] ?? "default";
-                return [
-                    `${kind}${side}`,
-                    value === "default"
-                        ? null
-                        : /^[0-5]$/.test(value)
-                          ? Number(value)
-                          : value,
-                ];
+                let spacing: BootstrapPropertyValue = value;
+                if (value === "default") spacing = null;
+                else if (/^[0-5]$/.test(value)) spacing = Number(value);
+                return [`${kind}${side}`, spacing];
             }),
         ),
     };

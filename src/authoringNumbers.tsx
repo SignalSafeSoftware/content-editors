@@ -20,12 +20,11 @@ function record(value: unknown): value is Record<string, unknown> {
 }
 export function atPath(value: unknown, path: Path): unknown {
     return path.reduce<unknown>(
-        (node, key) =>
-            Array.isArray(node) && typeof key === 'number'
-                ? node[key]
-                : record(node)
-                  ? node[key]
-                  : undefined,
+        (node, key) => {
+            if (Array.isArray(node) && typeof key === 'number') return node[key];
+            if (record(node)) return node[key];
+            return undefined;
+        },
         value
     );
 }
@@ -40,9 +39,8 @@ export function replacePath(value: unknown, path: Path, replacement: unknown): u
     return value;
 }
 function identity(value: unknown): unknown {
-    return record(value)
-        ? (value.id ?? (record(value.props) ? value.props.id : undefined))
-        : undefined;
+    if (!record(value)) return undefined;
+    return value.id ?? (record(value.props) ? value.props.id : undefined);
 }
 function remapPath(source: unknown, target: unknown, path: Path): Path | null {
     if (!path.length) return [];
@@ -138,8 +136,9 @@ export function AuthoringNumberField({
     const context = useContext(AuthoringNumbers);
     const id = useId();
     const raw = context ? atPath(context.value, path) : value * scale;
-    const displayed =
-        typeof raw === 'number' ? String(raw / scale) : typeof raw === 'string' ? raw : '';
+    let displayed = '';
+    if (typeof raw === 'number') displayed = String(raw / scale);
+    else if (typeof raw === 'string') displayed = raw;
     const number = Number(displayed);
     const invalid =
         !displayed.trim() ||

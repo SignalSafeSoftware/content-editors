@@ -12,6 +12,22 @@ const snapshot = {
     },
 };
 
+it('distinguishes numeric array paths from string-key record paths', () => {
+    expect(atPath([{ value: 0 }], [0, 'value'])).toBe(0);
+    expect(atPath([{ value: 0 }], ['0', 'value'])).toBeUndefined();
+    expect(atPath({ 0: { value: false } }, [0, 'value'])).toBe(false);
+    expect(atPath(null, ['value'])).toBeUndefined();
+});
+
+it('remaps invalid drafts using top-level identity before props identity after reordering', () => {
+    const first = { id: 0, props: { id: 'shared' }, durationMs: '' };
+    const second = { id: 'second', props: { id: 'shared' }, durationMs: '-' };
+    const draft = { lesson: { slides: [first, second] } };
+    const projection = projectAuthoringNumbers(draft);
+    const reordered = { lesson: { slides: [{ ...second, durationMs: 16000 }, { ...first, durationMs: 16000 }] } };
+    expect(projection.preserve(reordered)).toEqual({ lesson: { slides: [second, first] } });
+});
+
 it('keeps nested simulator snapshots opaque to canvas numeric draft projection', () => {
     const document = createSlideDocument();
     const slide = document.lesson.slides[0];

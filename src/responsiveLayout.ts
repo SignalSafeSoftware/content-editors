@@ -46,7 +46,8 @@ export const responsiveStackProperties: readonly BootstrapPropertyDefinition[] =
     field(`gap${suffix}`, `Stack gap (${css})`, 0, 5),
 ]);
 export function rowLayoutClassName(props: RowLayoutProps): string {
-    return `row lesson-responsive-row align-items-${props.alignment ?? 'stretch'}${props.justify ? ` justify-content-${props.justify}` : ''}`;
+    const justifyClass = props.justify ? ` justify-content-${props.justify}` : '';
+    return `row lesson-responsive-row align-items-${props.alignment ?? 'stretch'}${justifyClass}`;
 }
 export function rowLayoutStyle(props: RowLayoutProps): LayoutStyle {
     const style: LayoutStyle = { '--lesson-authoring-layout': 'flex', flexWrap: props.wrap === false ? 'nowrap' : 'wrap' };
@@ -77,7 +78,10 @@ export function columnLayoutStyle(props: ColumnLayoutProps): LayoutStyle {
         mode = definedMode ?? (definedWidth != null ? 'fixed' : mode);
         offset = props[`${column}Offset`] ?? (css === 'md' ? props.offset : undefined) ?? offset;
         order = props[`${column}Order`] ?? (css === 'md' ? props.order : undefined) ?? order;
-        style[`--lesson-column-width-${css}`] = mode === 'fixed' ? `${width / 12 * 100}%` : mode === 'auto' ? 'auto' : '0';
+        let columnWidth = '0';
+        if (mode === 'fixed') columnWidth = `${width / 12 * 100}%`;
+        else if (mode === 'auto') columnWidth = 'auto';
+        style[`--lesson-column-width-${css}`] = columnWidth;
         style[`--lesson-column-flex-${css}`] = mode === 'equal' ? '1 0 0%' : '0 0 auto';
         style[`--lesson-column-offset-${css}`] = `${offset / 12 * 100}%`;
         style[`--lesson-column-order-${css}`] = order;
@@ -98,5 +102,8 @@ export function stackLayoutStyle(props: StackLayoutProps): LayoutStyle {
 }
 
 export function responsiveContainerClassName(fluid?: boolean | 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | null): string {
-    return `lesson-responsive-container lesson-container-${fluid === true ? 'fluid' : typeof fluid === 'string' ? fluid : 'fixed'}`;
+    let container = 'fixed';
+    if (fluid === true) container = 'fluid';
+    else if (typeof fluid === 'string') container = fluid;
+    return `lesson-responsive-container lesson-container-${container}`;
 }

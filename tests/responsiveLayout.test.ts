@@ -1,8 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { columnLayoutStyle, rowLayoutStyle, stackLayoutStyle, bootstrapSpacing } from '../src/responsiveLayout';
+import { columnLayoutStyle, rowLayoutClassName, rowLayoutStyle, stackLayoutStyle, bootstrapSpacing, responsiveContainerClassName } from '../src/responsiveLayout';
 import { slideAppearance, spacingStyles } from '../src/slideAppearance';
 
 describe('responsive slide layout', () => {
+    it('preserves row class spacing and distinguishes empty alignment from a missing value', () => {
+        expect(rowLayoutClassName({})).toBe('row lesson-responsive-row align-items-stretch');
+        expect(rowLayoutClassName({ alignment: '', justify: '' })).toBe('row lesson-responsive-row align-items-');
+        expect(rowLayoutClassName({ alignment: 'center', justify: 'between' })).toBe('row lesson-responsive-row align-items-center justify-content-between');
+    });
+    it.each([
+        [true, 'fluid'], [false, 'fixed'], [null, 'fixed'], [undefined, 'fixed'],
+        ['sm', 'sm'], ['md', 'md'], ['lg', 'lg'], ['xl', 'xl'], ['xxl', 'xxl'],
+    ] as const)('keeps container mode %s as %s', (fluid, expected) => {
+        expect(responsiveContainerClassName(fluid)).toBe(`lesson-responsive-container lesson-container-${expected}`);
+    });
     it('preserves a mobile span until an explicitly defined breakpoint', () => {
         const style = columnLayoutStyle({ mobileWidth: 4, width: 8 });
         expect(style['--lesson-column-width-xs']).toBe(`${4 / 12 * 100}%`);
