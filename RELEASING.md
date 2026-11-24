@@ -9,7 +9,7 @@ Publishing jobs use GitHub-hosted runners, Node 24, npm 11.21.2 and scoped
 `id-token: write` permission. Reusable workflow callers also grant this permission.
 No `NPM_TOKEN` publishing secret or `npm whoami` precheck is required.
 
-For this migration, release `0.2.2` with immutable tag `v0.2.2`
+For this migration, release `0.2.3` with immutable tag `v0.2.3`
 after the migration PR and all required checks pass. Publish only through the
 workflow after merging the reviewed commit; do not move an existing release tag.
 Existing quality gates, package smoke checks and approved-archive checks remain
@@ -22,3 +22,9 @@ connection must publish within npm's two-day validation window. Retain existing
 token access until OIDC publishing is verified; disabling token publishing and
 removing unused secrets is a separate follow-up. Never log credentials or OIDC tokens.
 
+
+## Initial migration attempt
+
+The immutable `v0.2.2` workflow passed verification but failed before npm publication
+because its archive path omitted the explicit `./` prefix. Version 0.2.3 corrects
+that workflow path; the failed tag is retained and is not moved or reused.
