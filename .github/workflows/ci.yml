@@ -25,3 +25,39 @@ jobs:
                   args: -Dsonar.qualitygate.wait=true
               env:
                   SONAR_TOKEN: ${{ secrets.PACKAGES_SONAR_TOKEN }}
+            - name: Upload verified release archive
+              if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+              uses: actions/upload-artifact@v7
+              with:
+                  name: npm-release
+                  path: signalsafe-lesson-editor-react-*.tgz
+                  if-no-files-found: error
+    publish:
+        needs: verify
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            id-token: write
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+            - name: Install npm with trusted publishing support
+              run: npm install --global npm@11.21.2 --ignore-scripts
+            - uses: actions/download-artifact@v8
+              with:
+                  name: npm-release
+                  path: release
+            - name: Verify release tag matches package version
+              run: |
+                  node --input-type=module <<'NODE'
+                  import assert from 'node:assert/strict';
+                  import { readFileSync, readdirSync } from 'node:fs';
+                  const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+                  assert.equal(process.env.GITHUB_REF_NAME, `v${version}`);
+                  assert.deepEqual(readdirSync('release'), [`signalsafe-lesson-editor-react-${version}.tgz`]);
+                  NODE
+            - name: Publish verified archive
+              run: npm publish release/*.tgz --access public --ignore-scripts

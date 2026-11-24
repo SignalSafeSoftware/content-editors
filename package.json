@@ -1,6 +1,10 @@
 {
     "name": "@signalsafe/lesson-editor-react",
-    "version": "0.2.1",
+    "version": "0.2.2",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/SignalSafeSoftware/lesson-editor-react.git"
+    },
     "type": "module",
     "description": "Portable Bootstrap lesson authoring, Puck canvas, playback, and draft workflow.",
     "license": "UNLICENSED",
