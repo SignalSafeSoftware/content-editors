@@ -1,5 +1,9 @@
 # @signalsafe/lesson-editor-react
 
+[![Build](https://github.com/SignalSafeSoftware/lesson-editor-react/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/SignalSafeSoftware/lesson-editor-react/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@signalsafe/lesson-editor-react?logo=npm)](https://www.npmjs.com/package/@signalsafe/lesson-editor-react)
+[![npm downloads per month](https://img.shields.io/npm/dm/@signalsafe/lesson-editor-react?label=downloads%2Fmonth)](https://www.npmjs.com/package/@signalsafe/lesson-editor-react)
+
 Canonical ecosystem source: https://github.com/SignalSafeSoftware/lesson-editor-react. DeliveryPlus retains a reviewed source snapshot for contract generation and CI; the pinned archive contains the same build.
 
 Controlled React lesson authoring and playback using the Puck canvas and React Bootstrap content. Both DeliveryPlus sites consume the same compiled package. No application URLs, API clients, authentication, database access, or permissions live here.
