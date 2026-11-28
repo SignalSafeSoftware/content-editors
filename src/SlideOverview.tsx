@@ -1,8 +1,9 @@
+import { collectionKeyIndex } from '@signalsafe/content-editor-react/collectionNavigation';
 import { useEffect, useRef, useState } from 'react';
 import type { LessonSlide, PuckSlideContentInput } from './contracts/types.gen';
 import { LessonSlidePreview } from './PuckSlideEditor';
-import { ReorderHandle, SLIDE_DRAG_TYPE } from './ReorderHandle';
-import { ReorderTarget } from './ReorderTarget';
+import { ReorderHandle, SLIDE_DRAG_TYPE } from '@signalsafe/content-editor-react/ReorderHandle';
+import { ReorderTarget } from '@signalsafe/content-editor-react/ReorderTarget';
 import { observeSlideThumbnail } from './thumbnailObservers';
 
 function SlideThumbnail({ content }: Readonly<{ content?: PuckSlideContentInput }>) {
@@ -64,7 +65,7 @@ export function SlideOverview({
                         aria-current={selectedId === slide.id ? 'step' : undefined}
                         onClick={() => onSelect(index)}
                         onKeyDown={(event) => {
-                            const next = overviewKeyIndex(event.key, index, slides.length);
+                            const next = collectionKeyIndex(event.key, index, slides.length, true);
                             if (next === undefined || !slides[next]) return;
                             event.preventDefault();
                             onSelect(next);
@@ -101,12 +102,4 @@ export function SlideOverview({
             ))}
         </section>
     );
-}
-
-function overviewKeyIndex(key: string, index: number, count: number): number | undefined {
-    if (key === 'ArrowRight' || key === 'ArrowDown') return index + 1;
-    if (key === 'ArrowLeft' || key === 'ArrowUp') return index - 1;
-    if (key === 'Home') return 0;
-    if (key === 'End') return count - 1;
-    return undefined;
 }

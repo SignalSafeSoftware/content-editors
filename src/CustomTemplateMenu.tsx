@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { Button, Dropdown, Modal } from 'react-bootstrap';
 import { zLessonSlide, zPuckSlideContentInput } from './contracts/zod.gen';
 import type { LessonSlide, PuckSlideContentInput } from './contracts/types.gen';
-import { authoringUuid } from './authoringUuid';
+import { authoringUuid } from '@signalsafe/content-editor-react/authoringUuid';
 import { duplicateSlideContent } from './model';
 import { createSlideDocument, slideDocumentSchema } from './slideDocument';
 

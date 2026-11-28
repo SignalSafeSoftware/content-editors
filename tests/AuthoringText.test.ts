@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { stripHtmlTags, stripMarkdownLinks } from '@signalsafe/lesson-editor-react/authoringText';
-import { blockText } from '@signalsafe/lesson-editor-react/authoringActions';
+import { stripHtmlTags, stripMarkdownLinks } from '@signalsafe/content-editor-react/authoringText';
+import { blockText } from '@signalsafe/content-editor-react/authoringActions';
 import { narrationTimingWarnings } from '@signalsafe/lesson-editor-react/narration';
 
 describe('authoring plain text', () => {

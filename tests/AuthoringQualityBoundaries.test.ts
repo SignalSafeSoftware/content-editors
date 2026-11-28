@@ -1,7 +1,7 @@
 import { afterEach, expect, it } from 'vitest';
 import { lessonQualityIssues, focusIssueField } from '../src/qualityIssues';
 import { createSlideDocument } from '../src/slideDocument';
-import { formatSpacing, type SpacingValue } from '../src/spacingShorthand';
+import { formatSpacing, type SpacingValue } from '@signalsafe/content-editor-react/spacingShorthand';
 import {
     lessonSimulatorSourceLabel,
     lessonSimulatorSourceId,

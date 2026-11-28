@@ -1,17 +1,17 @@
 import { cleanup, fireEvent, render, screen, within, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { FormEvent, ReactNode } from 'react';
-import { EditorKeyboardHelp } from '../src/EditorKeyboardHelp';
+import { ContentKeyboardHelp } from '@signalsafe/content-editor-react/ContentKeyboardHelp';
 import { LessonReviewHeading } from '../src/LessonReviewHeading';
 import { LessonReviewActions } from '../src/LessonReviewActions';
 import { LessonMetadataFields, type LessonMetadata } from '../src/LessonMetadataFields';
 import { SlideMarkdownEditor } from '../src/SlideMarkdownEditor';
 import { CopyComponentDialog } from '../src/CopyComponentDialog';
-import { SpacingEditor } from '../src/SpacingEditor';
+import { SpacingEditor } from '@signalsafe/content-editor-react/SpacingEditor';
 import { leaveLesson, LESSON_DEPARTURE_MESSAGE } from '../src/lessonDeparture';
 import { createSlideDocument } from '../src/slideDocument';
 
-vi.mock('../src/MarkdownEditor', () => ({
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({
     MarkdownEditor: ({
         label,
         markdown,
@@ -44,7 +44,7 @@ afterEach(() => {
 });
 
 it('opens shortcut help and closes it from both modal actions', async () => {
-    render(<EditorKeyboardHelp />);
+    render(<ContentKeyboardHelp><p>Resize adjacent columns</p></ContentKeyboardHelp>);
     fireEvent.click(screen.getByRole('button', { name: 'Keyboard shortcuts' }));
     expect(screen.getByRole('dialog')).toHaveTextContent('Resize adjacent columns');
     const close = within(screen.getByRole('dialog')).getAllByRole('button', { name: 'Close' });

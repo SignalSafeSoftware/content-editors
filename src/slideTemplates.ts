@@ -1,10 +1,13 @@
 import { IMAGE_DEFAULT_PROPS } from './LessonImage';
-import { authoringUuid } from './authoringUuid';
+import { authoringUuid } from '@signalsafe/content-editor-react/authoringUuid';
 import { zPuckSlideContentInput } from './contracts/zod.gen';
 import type { PuckSlideContentInput } from './contracts/types.gen';
 
 export const SLIDE_TEMPLATES = [
     { id: 'title', label: 'Title slide', title: 'Title slide', icon: 'bi-type-h1' },
+    { id: 'question', label: 'Question', title: 'Check your understanding', icon: 'bi-question-circle' },
+    { id: 'scenario-introduction', label: 'Scenario introduction', title: 'Scenario introduction', icon: 'bi-signpost' },
+    { id: 'simulator-activity', label: 'Simulator activity', title: 'Simulator activity', icon: 'bi-phone' },
     { id: 'summary', label: 'Summary', title: 'Summary', icon: 'bi-list-check' },
     {
         id: 'image-left',
@@ -105,6 +108,29 @@ export function createSlideTemplate(template: SlideTemplateId): PuckSlideContent
                 },
             }
         );
+    } else if (template === 'question') {
+        heading('What would you do?');
+        paragraph('Describe a situation and ask learners to choose their next action.');
+        const reveal = authoringUuid();
+        content.push(
+            { type: 'PracticeSelect', props: { id: authoringUuid(), label: 'Your answer', defaultValue: '', options: [{ value: '', label: 'Choose your answer', disabled: true }, { value: 'verify', label: 'Verify through a trusted channel' }, { value: 'respond', label: 'Respond immediately' }] } },
+            { type: 'Button', props: { id: authoringUuid(), text: 'Show explanation', action: 'toggle', targetId: reveal } },
+            { type: 'Reveal', props: { id: reveal, defaultOpen: false } },
+        );
+        paragraph('Explain the safest action and why the other choice creates risk.', reveal);
+    } else if (template === 'scenario-introduction') {
+        heading('Your situation');
+        paragraph('Describe who the learner is, what has happened, and what is at stake.');
+        heading('Your objective');
+        paragraph('State the decision or task learners need to complete.');
+        const alert = authoringUuid();
+        content.push({ type: 'Alert', props: { id: alert, variant: 'info' } });
+        paragraph('Describe the constraints and the signs learners should look for.', alert);
+    } else if (template === 'simulator-activity') {
+        heading('Try it in the simulator');
+        paragraph('Describe the task learners should complete on the device.');
+        heading('Success looks like');
+        paragraph('Explain the observable result, then configure the simulator starting screen and activity events in the inspector.');
     } else if (template === 'summary') {
         heading('What you learned');
         paragraph('- Your first key point\n- Your second key point\n- Your next action');
@@ -145,7 +171,7 @@ export function createSlideTemplate(template: SlideTemplateId): PuckSlideContent
         root: {
             props: {
                 title: definition?.title,
-                simulator: { visible: false, size: 'medium', position: 'right' },
+                simulator: { visible: template === 'simulator-activity', size: 'medium', position: 'right' },
             },
         },
         content,

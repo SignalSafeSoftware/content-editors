@@ -1,3 +1,5 @@
+import type { EditorSiteTheme } from '@signalsafe/content-editor-react/EditorLayoutMenu';
+import { CanvasThemeProvider } from '@signalsafe/content-editor-react/CanvasTheme';
 import { validationIssueRows } from './validationIssueRows';
 import {
     LessonSimulatorLibraryContext,
@@ -5,10 +7,10 @@ import {
 } from './LessonSimulatorLibrary';
 import { LessonImageLibraryContext, type LessonImageLibrary } from './ImageAssetPicker';
 import { AuthoringNumbers, projectAuthoringNumbers, replacePath } from './authoringNumbers';
-import { useMemo, useCallback, type ReactNode } from 'react';
-import JsonTextEditor from './JsonTextEditor';
+import { useMemo, useCallback, useState, useEffect, useRef, type ReactNode } from 'react';
+import JsonTextEditor from '@signalsafe/content-editor-react/JsonTextEditor';
 import { LessonSlides } from './LessonSlides';
-import { slideDocumentSchema, slideDocumentStructureSchema } from './slideDocument';
+import { migrateLessonDocumentGrids, slideDocumentSchema, slideDocumentStructureSchema } from './slideDocument';
 
 function parseDocument(text: string): unknown {
     try { return JSON.parse(text); }
@@ -21,37 +23,53 @@ export function LessonDocumentEditor({
     properties,
     disabled = false,
     controlsTarget,
+    siteTheme,
     imageAssets,
     simulatorLibrary,
+    onPreviewChange,
 }: Readonly<{
     text: string;
-    onChange: (text: string, label?: string) => void;
+    onChange: (text: string, label?: string, group?: string) => void;
     properties: ReactNode;
     disabled?: boolean;
     controlsTarget?: HTMLElement | null;
+    siteTheme?: EditorSiteTheme;
     imageAssets?: LessonImageLibrary;
     simulatorLibrary?: LessonSimulatorLibrary;
+    onPreviewChange?: (preview: boolean) => void;
 }>) {
+    const [preview, setPreview] = useState(false);
     const value = useMemo(() => parseDocument(text), [text]);
     // Structural safety is distinct from cross-field publication validity.
     const numeric = useMemo(() => projectAuthoringNumbers(value), [value]);
     const changeNumber = useCallback((path: readonly (string | number)[], raw: string | number) =>
         onChange(JSON.stringify(replacePath(value, path, raw), null, 2)), [value, onChange]);
     const numberContext = useMemo(() => ({ value, change: changeNumber }), [value, changeNumber]);
-    const renderable = slideDocumentStructureSchema.safeParse(numeric.projected);
+    const renderable = useMemo(() => slideDocumentStructureSchema.safeParse(numeric.projected), [numeric.projected]);
+    const upgraded = useMemo(() => {
+        if (!renderable.success) return null;
+        try { return migrateLessonDocumentGrids(renderable.data); }
+        catch { return renderable.data; } // Preserve the original draft if a migration cannot validate.
+    }, [renderable]);
+    const submittedMigration = useRef<string | null>(null);
+    useEffect(() => {
+        if (disabled || !renderable.success || !upgraded || upgraded === renderable.data || submittedMigration.current === text) return;
+        submittedMigration.current = text;
+        onChange(JSON.stringify(numeric.preserve(upgraded), null, 2), 'Bootstrap grid updated');
+    }, [disabled, renderable, upgraded, text, numeric, onChange]);
     const strict = slideDocumentSchema.safeParse(value);
     const canRender = renderable.success;
-    const document = renderable.success ? renderable.data : null;
+    const document = upgraded;
     const jsonEditor = (
         <JsonTextEditor
             ariaLabel="Lesson content JSON"
             value={text}
             onChange={onChange}
-            disabled={disabled}
+            disabled={disabled || preview}
         />
     );
     return (
-        <LessonSimulatorLibraryContext.Provider value={simulatorLibrary ?? null}>
+        <CanvasThemeProvider editor="lesson"><LessonSimulatorLibraryContext.Provider value={simulatorLibrary ?? null}>
             <LessonImageLibraryContext.Provider value={imageAssets ?? null}>
                 <fieldset disabled={disabled} className="border-0 p-0 m-0">
                     {!canRender && (
@@ -77,18 +95,16 @@ export function LessonDocumentEditor({
                               >
                                   <LessonSlides
                                       controlsTarget={controlsTarget}
+                                      siteTheme={siteTheme}
+                                      onPreviewChange={value => { setPreview(value); onPreviewChange?.(value); }}
                                       document={document}
                                       properties={properties}
-                                      jsonEditor={
-                                          <div className="slide-editor-properties">
-                                              {jsonEditor}
-                                          </div>
-                                      }
+                                      jsonEditor={jsonEditor}
                                       validationIssues={strict.success ? [] : strict.error.issues}
-                                      onChange={(next, label) =>
+                                      onChange={(next, label, group) =>
                                           onChange(
                                               JSON.stringify(numeric.preserve(next), null, 2),
-                                              label
+                                              label, group
                                           )
                                       }
                                   />
@@ -96,6 +112,6 @@ export function LessonDocumentEditor({
                           )}
                 </fieldset>
             </LessonImageLibraryContext.Provider>
-        </LessonSimulatorLibraryContext.Provider>
+        </LessonSimulatorLibraryContext.Provider></CanvasThemeProvider>
     );
 }

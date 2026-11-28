@@ -2055,6 +2055,21 @@
   resolved "https://registry.npmjs.org/@signalsafe/api-philosophy/-/api-philosophy-0.3.4.tgz#f43e07ade73f762300a4ca26ff366317c0eccc22"
   integrity sha512-xuZH9xdhPGbBVec/qYSH0Z3vb0fLhbiu0WPXp5q8Au/HqVWN2I5NGBXbX5wC+MR+OmpCwTBOmu0Tn+WN/ENi/w==
 
+"@signalsafe/content-editor-react@0.1.2":
+  version "0.1.2"
+  resolved "https://registry.yarnpkg.com/@signalsafe/content-editor-react/-/content-editor-react-0.1.2.tgz#f7802f4b325e4d83e1f6ac0ed6728c2934a2d7e0"
+  integrity sha512-AzLhJ9eG61TbcByn2DpQ3CmwV39zwY7cml+pX/NEenhyd9WThK0rSu7OnGyoqUwNvkDKUmYf1VsO27/VTF530w==
+  dependencies:
+    "@mdxeditor/editor" "4.5.0"
+    "@puckeditor/core" "0.24.1"
+    "@signalsafe/api-philosophy" "0.3.4"
+    zod "4.6.7"
+
+"@signalsafe/learning-core@0.1.1":
+  version "0.1.1"
+  resolved "https://registry.yarnpkg.com/@signalsafe/learning-core/-/learning-core-0.1.1.tgz#1eb36d9ac6bbdf44c6cb0264d8b353cb40ece38f"
+  integrity sha512-YIg7wKfvIDQ57XW4RXCk08KsAyTpM7HWcWaw2JR3uzwmvOQwVWbQjxUldN2mcHTA9GU65iGBjIjfyM4kzFrwGw==
+
 "@signalsafe/learning-react@0.2.0":
   version "0.2.0"
   resolved "https://registry.npmjs.org/@signalsafe/learning-react/-/learning-react-0.2.0.tgz"

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { createUsePuck, type Config } from '@puckeditor/core';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { BOOTSTRAP_BLOCK_TYPES } from '../src/bootstrapRegistry';
+import { BOOTSTRAP_BLOCK_TYPES } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import { fromCanvasData, InteractiveSlideCanvas, toCanvasData } from '../src/PuckCanvasAdapter';
 import type {
     PuckSlideData,

@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { LessonSlides } from '../src/LessonSlides';
 import { createSlideDocument } from '../src/slideDocument';
 import { IMAGE_DEFAULT_PROPS } from '../src/LessonImage';
-vi.mock('../src/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
 vi.mock('../src/SlideSimulator', () => ({ SlideSimulator: () => null }));
 afterEach(() => {
     cleanup();

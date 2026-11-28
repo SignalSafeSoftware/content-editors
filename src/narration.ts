@@ -1,7 +1,7 @@
 import type { LessonSlide, LessonSlideDocumentInput } from './contracts/types.gen';
-import { orderedSlideBlocks } from './layout';
+import { orderedSlideBlocks } from '@signalsafe/content-editor-react/layout';
 import type { PuckSlideData } from './slideCanvasTypes';
-import { stripHtmlTags, stripMarkdownLinks } from './authoringText';
+import { stripHtmlTags, stripMarkdownLinks } from '@signalsafe/content-editor-react/authoringText';
 
 export interface NarrationSegment {
     id: string;

@@ -1,8 +1,8 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { SlideOverview } from '../src/SlideOverview';
-import { ReorderTarget } from '../src/ReorderTarget';
-import { ReorderHandle, SLIDE_DRAG_TYPE, reorderScope } from '../src/ReorderHandle';
+import { ReorderTarget } from '@signalsafe/content-editor-react/ReorderTarget';
+import { ReorderHandle, SLIDE_DRAG_TYPE, reorderScope } from '@signalsafe/content-editor-react/ReorderHandle';
 import { createSlideDocument } from '../src/slideDocument';
 import type { PuckSlideContentInput } from '../src/contracts/types.gen';
 vi.mock('../src/PuckSlideEditor', () => ({

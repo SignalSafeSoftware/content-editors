@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validInlineMarkup, validSlideUrl } from '@signalsafe/lesson-editor-react/inlineMarkup';
+import { validInlineMarkup, validContentUrl } from '@signalsafe/content-editor-react/inlineMarkup';
 describe('strict imported inline markup', () => {
     it.each([
         'Plain text &lt; escaped markup',
@@ -44,14 +44,14 @@ describe('strict imported inline markup', () => {
     });
     it('rejects every ASCII control in a URL without rejecting non-ASCII characters', () => {
         for (let codePoint = 0; codePoint < 32; codePoint += 1)
-            expect(validSlideUrl(`/before${String.fromCodePoint(codePoint)}after`)).toBe(false);
-        expect(validSlideUrl(`/before${String.fromCodePoint(127)}after`)).toBe(false);
+            expect(validContentUrl(`/before${String.fromCodePoint(codePoint)}after`)).toBe(false);
+        expect(validContentUrl(`/before${String.fromCodePoint(127)}after`)).toBe(false);
         for (const character of ['é', '中', '😀', '\ud800', '\udfff'])
-            expect(validSlideUrl(`/before${character}after`)).toBe(true);
+            expect(validContentUrl(`/before${character}after`)).toBe(true);
     });
     it.each(['https://example.com/path', '/local/path', '#fragment'])(
         'accepts portable URL %s',
-        (value) => expect(validSlideUrl(value)).toBe(true)
+        (value) => expect(validContentUrl(value)).toBe(true)
     );
     it.each([
         'http:example.com',
@@ -61,5 +61,5 @@ describe('strict imported inline markup', () => {
         '/bad path',
         '/bad\u0000path',
         'data:text/html,content',
-    ])('rejects unsafe URL %s', (value) => expect(validSlideUrl(value)).toBe(false));
+    ])('rejects unsafe URL %s', (value) => expect(validContentUrl(value)).toBe(false));
 });

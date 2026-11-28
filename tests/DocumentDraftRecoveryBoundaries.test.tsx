@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { LessonDocumentEditor } from '../src/LessonDocumentEditor';
 import { createSlideDocument } from '../src/slideDocument';
-vi.mock('../src/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
 vi.mock('../src/SlideSimulator', () => ({ SlideSimulator: () => null }));
 afterEach(cleanup);
 it.each(['{ unfinished', 'null', '{"format":"incorrect","version":3}'])(
@@ -69,4 +69,14 @@ it('keeps structurally valid unfinished timing editable while showing publicatio
         screen.getByRole('button', { name: /Hide time must be later than show time/ }),
     ).toBeInTheDocument();
     expect(change).not.toHaveBeenCalled();
+});
+
+it('mounts the document source directly in its named tab panel without the settings inset', () => {
+    const text = JSON.stringify(createSlideDocument());
+    render(<LessonDocumentEditor text={text} onChange={vi.fn()} properties={null} />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Source' }));
+    const panel = screen.getByRole('tabpanel', { name: 'Source' });
+    expect(panel.firstElementChild).toHaveClass('json-text-editor');
+    expect(panel.querySelector('.slide-editor-properties')).toBeNull();
+    expect(screen.getByRole('textbox', { name: 'Lesson content JSON' })).toHaveValue(text);
 });

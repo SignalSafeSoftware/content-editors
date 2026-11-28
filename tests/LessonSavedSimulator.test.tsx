@@ -12,11 +12,11 @@ import {
     createSlideDocument,
     slideDocumentStructureSchema,
 } from '@signalsafe/lesson-editor-react/slideDocument';
-import { useSerializedHistory } from '@signalsafe/lesson-editor-react/useSerializedHistory';
+import { useContentHistory } from '@signalsafe/content-editor-react/useContentHistory';
 import type { LessonSlideDocumentInput } from '@signalsafe/lesson-editor-react/contracts/types.gen';
 import { zLessonSimulatorSource } from '@signalsafe/lesson-editor-react/contracts/zod.gen';
 
-vi.mock('@signalsafe/lesson-editor-react/MarkdownEditor', () => ({
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({
     MarkdownEditor: ({
         label,
         markdown,
@@ -180,7 +180,7 @@ function library() {
 function editor(simulatorLibrary?: LessonSimulatorLibrary, initial = initialDocument()) {
     let raw = JSON.stringify(initial);
     function Editor() {
-        const history = useSerializedHistory(JSON.stringify(initial));
+        const history = useContentHistory(JSON.stringify(initial));
         raw = history.value;
         return (
             <>
@@ -1061,7 +1061,7 @@ it('inserts a template without inheriting the selected component snapshot', asyn
     );
     const state = editor(library(), initial);
     fireEvent.click(screen.getByRole('button', { name: 'Templates' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Title slide' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Title slide' }));
     const inserted = state.document().lesson.slides.at(-1);
     if (!inserted || initial.content[inserted.id])
         throw new Error('Missing inserted template slide');

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
-import { BootstrapBlockRenderer } from '../src/BootstrapBlockRenderer';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
+import { BootstrapBlockRenderer } from '@signalsafe/content-editor-react/BootstrapBlockRenderer';
 import { SlideInteractionProvider } from '../src/SlideInteractions';
 import { LessonSlidePreview, PuckSlideEditor } from '../src/PuckSlideEditor';
 import { createSlideDocument, slideDocumentSchema } from '../src/slideDocument';

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { PuckSlideEditor } from '../src/PuckSlideEditor';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import type { PuckSlideData } from '../src/slideCanvasTypes';
 
 afterEach(cleanup);
@@ -246,4 +246,17 @@ it('renders a read-only optional-text diagnostic draft without inventing stored 
     expect(outline('empty-button-owner')).toBeInTheDocument();
     expect(host.current().content[0]?.props).toMatchObject({ text: undefined });
     expect(host.changes).not.toHaveBeenCalled();
+});
+
+it('applies shared row and mobile layout presets through the single document validator', () => {
+    const row=createBootstrapBlock('Row','row');
+    const first={type:'Column' as const,props:{id:'first',parentId:'row',width:6,mobileWidth:12}};
+    const second={type:'Column' as const,props:{id:'second',parentId:'row',width:6,mobileWidth:12}};
+    const host=setup({root:{props:{}},content:[row,first,second]});
+    fireEvent.click(outline('row'));
+    fireEvent.change(screen.getByRole('combobox',{name:'Column layout'}),{target:{value:'1'}});
+    expect(host.current().content.filter(block=>block.type==='Column').map(block=>block.props.width)).toEqual([8,4]);
+    fireEvent.click(outline('first'));
+    fireEvent.change(screen.getByRole('combobox',{name:'Mobile layout'}),{target:{value:'keep'}});
+    expect(host.current().content.find(block=>block.props.id==='first')?.props).toMatchObject({mobileWidth:8});
 });

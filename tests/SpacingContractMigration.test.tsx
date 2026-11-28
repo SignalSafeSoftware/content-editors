@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { SpacingEditor } from '../src/SpacingEditor';
-import { formatSpacing, isSpacingValue, type SpacingValue } from '../src/spacingShorthand';
-import type { BootstrapPropertyValue } from '../src/bootstrapRegistry';
+import { SpacingEditor } from '@signalsafe/content-editor-react/SpacingEditor';
+import { formatSpacing, isSpacingValue, type SpacingValue } from '@signalsafe/content-editor-react/spacingShorthand';
+import type { BootstrapPropertyValue } from '@signalsafe/content-editor-react/bootstrapRegistry';
 
 afterEach(cleanup);
 it('accepts scalar spacing without changing valid shorthand or sparse-array formatting', () => {

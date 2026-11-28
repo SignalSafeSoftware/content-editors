@@ -1,11 +1,12 @@
+import { chooseCanvasWidth } from './canvasMenuTesting';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { LessonDocumentEditor } from '@signalsafe/lesson-editor-react/LessonDocumentEditor';
 import { createLessonSimulatorSnapshot } from '@signalsafe/lesson-editor-react/LessonSimulatorLibrary';
 import { createSlideDocument } from '@signalsafe/lesson-editor-react/slideDocument';
-import { useSerializedHistory } from '@signalsafe/lesson-editor-react/useSerializedHistory';
+import { useContentHistory } from '@signalsafe/content-editor-react/useContentHistory';
 
-vi.mock('@signalsafe/lesson-editor-react/MarkdownEditor', () => ({
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({
     MarkdownEditor: ({
         label,
         markdown,
@@ -158,7 +159,7 @@ function editor() {
     const initial = documentFixture();
     let raw = JSON.stringify(initial);
     function Editor() {
-        const history = useSerializedHistory(JSON.stringify(initial));
+        const history = useContentHistory(JSON.stringify(initial));
         raw = history.value;
         return (
             <LessonDocumentEditor
@@ -303,9 +304,7 @@ it('preserves the actual phone and user navigation across Preview clock and view
     );
     expect(state.device()).toBe(phone);
     expect(screen.getByRole('slider', { name: 'Slide time' })).toHaveValue('1500');
-    fireEvent.change(screen.getByRole('combobox', { name: 'Preview width' }), {
-        target: { value: 'tablet' },
-    });
+    chooseCanvasWidth('md (768px)');
     expect(state.device()).toBe(phone);
     fireEvent.click(screen.getByRole('button', { name: 'Play' }));
     await frame(2000);

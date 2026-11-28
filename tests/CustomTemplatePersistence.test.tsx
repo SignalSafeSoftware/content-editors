@@ -125,20 +125,25 @@ it('reports browser write failures without changing the current lesson or hiding
 });
 it('rejects oversized libraries before parsing and refuses a save that would exceed the combined limit', () => {
     expect(() => readCustomTemplates('x'.repeat(2_000_001))).toThrow('too large');
-    const stored = template('Existing large');
-    stored.content.content = Array.from({ length: 17 }, (_, index) => ({
-        type: 'Paragraph',
-        props: { id: 'large-' + index, text: '\\'.repeat(31_000) },
-    }));
-    localStorage.setItem(CUSTOM_TEMPLATE_KEY, JSON.stringify({ version: 1, templates: [stored] }));
-    const incoming = template('Incoming');
-    incoming.content.content = Array.from({ length: 17 }, (_, index) => ({
-        type: 'Paragraph',
-        props: { id: 'incoming-' + index, text: '\\'.repeat(31_000) },
-    }));
+    function largeTemplate(name: string) {
+        const saved = template(name);
+        saved.slide.body = '\n'.repeat(32_000);
+        saved.slide.note = '\n'.repeat(32_000);
+        saved.content.content = [];
+        return saved;
+    }
+    // Real valid slide metadata reaches the wire-size boundary without repeatedly
+    // exercising unrelated structural text-block schema validation.
+    const stored = Array.from({ length: 15 }, (_, index) => largeTemplate('Existing large ' + index));
+    const raw = JSON.stringify({ version: 1, templates: stored });
+    const incoming = largeTemplate('Incoming');
+    expect(raw.length).toBeLessThan(2_000_000);
+    expect(JSON.stringify({ version: 1, templates: [...stored, incoming] }).length).toBeGreaterThan(2_000_000);
+    localStorage.setItem(CUSTOM_TEMPLATE_KEY, raw);
     menu(incoming);
     open();
     save('Second large');
     expect(screen.getByRole('alert')).toHaveTextContent('template library is full');
-    expect(readCustomTemplates(localStorage.getItem(CUSTOM_TEMPLATE_KEY))).toHaveLength(1);
+    expect(localStorage.getItem(CUSTOM_TEMPLATE_KEY)).toBe(raw);
+    expect(readCustomTemplates(localStorage.getItem(CUSTOM_TEMPLATE_KEY))).toHaveLength(15);
 });

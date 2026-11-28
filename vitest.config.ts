@@ -29,7 +29,7 @@ export default defineConfig({
         setupFiles: ['tests/setup.ts'],
         server: {
             deps: {
-                inline: ['@mdxeditor/editor', '@signalsafe/learning-react'],
+                inline: ['@mdxeditor/editor', '@signalsafe/learning-react', '@signalsafe/content-editor-react'],
             },
         },
     },

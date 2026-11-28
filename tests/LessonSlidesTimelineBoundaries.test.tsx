@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { ZodIssue } from 'zod';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import { LessonSlides } from '../src/LessonSlides';
 import { createSlideDocument } from '../src/slideDocument';
 import type { LessonSlideDocumentInput } from '../src/contracts/types.gen';
-vi.mock('../src/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
 vi.mock('../src/SlideSimulator', () => ({ SlideSimulator: () => null }));
 afterEach(() => {
     cleanup();

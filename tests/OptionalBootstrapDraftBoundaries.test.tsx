@@ -1,11 +1,11 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { BootstrapBlockRenderer } from '../src/BootstrapBlockRenderer';
-import { BootstrapProperties } from '../src/BootstrapProperties';
+import { BootstrapBlockRenderer } from '@signalsafe/content-editor-react/BootstrapBlockRenderer';
+import { SlidePropertiesFixture } from './SlidePropertiesFixture';
 import { SlideInteractionProvider } from '../src/SlideInteractions';
-import type { BootstrapBlock } from '../src/bootstrapRegistry';
+import type { BootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import { PuckPropertyField, markdownField } from '../src/puckFields';
-vi.mock('../src/MarkdownEditor', () => ({
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({
     MarkdownEditor: ({
         markdown,
         onChange,
@@ -33,9 +33,9 @@ it('supports optional practice choices and ordinary action defaults in incomplet
     render(
         <>
             <BootstrapBlockRenderer block={choose} />
-            <BootstrapProperties block={choose} onChange={vi.fn()} />
+            <SlidePropertiesFixture block={choose} onChange={vi.fn()} />
             <BootstrapBlockRenderer block={button} />
-            <BootstrapProperties block={button} onChange={vi.fn()} />
+            <SlidePropertiesFixture block={button} onChange={vi.fn()} />
         </>,
     );
     expect(screen.getByRole('combobox', { name: 'Choose a value' }).children).toHaveLength(0);

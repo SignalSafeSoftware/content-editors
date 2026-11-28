@@ -7,6 +7,8 @@ export default tseslint.config(
     {
         ignores: [
             "dist/**",
+            "showcase/dist/**",
+            "showcase/public/**",
             "node_modules/**",
             "coverage/**",
             "src/contracts/**",

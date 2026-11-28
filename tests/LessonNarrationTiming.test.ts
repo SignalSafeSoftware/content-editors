@@ -51,7 +51,7 @@ describe('narration timing warnings', () => {
 });
 
 it('reads nested columns in visual tree order rather than insertion order', async () => {
-    const { orderedSlideBlocks } = await import('@signalsafe/lesson-editor-react/layout');
+    const { orderedSlideBlocks } = await import('@signalsafe/content-editor-react/layout');
     const blocks = [
         { props: { id: 'row' } },
         { props: { id: 'left', parentId: 'row' } },
@@ -138,7 +138,7 @@ it('narrates nested Bootstrap text in visual order while retaining timed callout
 
 it('excludes hidden interaction answers from automatic narration', async () => {
     const { slideNarration } = await import('@signalsafe/lesson-editor-react/narration');
-    const { createBootstrapBlock } = await import('@signalsafe/lesson-editor-react/bootstrapRegistry');
+    const { createBootstrapBlock } = await import('@signalsafe/content-editor-react/bootstrapRegistry');
     const text = (id: string, parentId: string, prose: string) => ({
         type: 'Text' as const, props: { id, parentId, text: prose, format: 'plain' as const, element: 'p' as const },
     });

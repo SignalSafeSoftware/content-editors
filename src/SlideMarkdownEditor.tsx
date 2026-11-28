@@ -1,4 +1,4 @@
-import { MarkdownEditor } from './MarkdownEditor';
+import { MarkdownEditor } from '@signalsafe/content-editor-react/MarkdownEditor';
 export function SlideMarkdownEditor({
     markdown,
     onChange,

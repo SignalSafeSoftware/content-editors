@@ -1,3 +1,4 @@
+import { pickerButton } from './pickerTesting';
 import { useState } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -8,7 +9,7 @@ import { zPuckSlideContentInput } from '@signalsafe/lesson-editor-react/contract
 import type { PuckSlideContentInput } from '@signalsafe/lesson-editor-react/contracts/types.gen';
 
 vi.mock('@signalsafe/lesson-editor-react/SlideSimulator', () => ({ SlideSimulator: () => null }));
-vi.mock('@signalsafe/lesson-editor-react/MarkdownEditor', () => ({
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({
     MarkdownEditor: ({ label, markdown, onChange }: { label: string; markdown: string; onChange: (value: string) => void }) => <textarea aria-label={label} value={markdown} onChange={event => onChange(event.currentTarget.value)} />,
 }));
 afterEach(cleanup);
@@ -25,8 +26,8 @@ it.each([
         return <LessonDocumentEditor text={text} onChange={next => { saved = next; setText(next); }} properties={<p>Lesson metadata</p>} />;
     }
     render(<Editor />);
-    fireEvent.click(screen.getByRole('button', { name: 'Add component', exact: true }));
-    fireEvent.click(await screen.findByRole('button', { name: label, exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add element', exact: true }));
+    fireEvent.click(pickerButton(label));
     await waitFor(() => {
         const document = slideDocumentSchema.parse(JSON.parse(saved));
         const blocks = Object.values(document.content).flatMap(slide => slide.content);

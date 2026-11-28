@@ -7,7 +7,7 @@ import type {
 } from './contracts/types.gen';
 import type { SimulatorDevicePayload } from '@signalsafe/simulator-core/devicePayload';
 import { lessonSimulatorAnchors } from './LessonSimulatorAnchors';
-import { blockLabel } from './authoringActions';
+import { blockLabel } from '@signalsafe/content-editor-react/authoringActions';
 import { AuthoringNumberField } from './authoringNumbers';
 import { CURSOR_CLICK_DURATION_MS, cursorAnchorId, componentAnchorReason } from './timelineCursor';
 

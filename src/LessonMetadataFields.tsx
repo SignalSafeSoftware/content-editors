@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { MarkdownEditor } from './MarkdownEditor';
+import { MarkdownEditor } from '@signalsafe/content-editor-react/MarkdownEditor';
 
 const TEXT_FIELDS = [
     { key: 'key', label: 'Lesson key', max: 50 },

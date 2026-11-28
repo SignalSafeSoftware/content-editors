@@ -1,4 +1,6 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
+import { pickerButton } from './pickerTesting';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
 import { LessonDocumentEditor } from '@signalsafe/lesson-editor-react/LessonDocumentEditor';
@@ -7,6 +9,12 @@ import {
     slideDocumentStructureSchema,
 } from '@signalsafe/lesson-editor-react/slideDocument';
 vi.mock('@signalsafe/lesson-editor-react/SlideSimulator', () => ({ SlideSimulator: () => null }));
+// These tests cover document versions and structural insertion; rich text has its own suite.
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({
+    MarkdownEditor: ({ label, markdown, onChange }: { label: string; markdown: string; onChange: (text: string) => void }) => (
+        <textarea aria-label={label} value={markdown} onChange={event => onChange(event.target.value)} />
+    ),
+}));
 it('keeps root settings on v3 through subsequent canvas changes', () => {
     let latest = JSON.stringify(createSlideDocument());
     function Editor() {
@@ -49,21 +57,22 @@ function mountDocument(initial = createSlideDocument()) {
     return () => slideDocumentStructureSchema.parse(JSON.parse(latest));
 }
 it('inserts table captions before existing sections and prevents duplicate captions', async () => {
-    const read = mountDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Add component' }));
+    // Table insertion is exercised by LessonBootstrapEditor; this case owns caption order.
+    const initial = createSlideDocument();
+    const [initialContent] = Object.values(initial.content);
+    if (!initialContent) throw new Error('Missing slide content');
+    initialContent.content = [
+        createBootstrapBlock('Table', 'table'),
+        createBootstrapBlock('TableHead', 'head', 'table'),
+        createBootstrapBlock('TableBody', 'body', 'table'),
+    ];
+    const read = mountDocument(slideDocumentStructureSchema.parse(initial));
+    fireEvent.click(screen.getByRole('button', { name: '1. Table', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add element' }));
     fireEvent.click(
-        within(await screen.findByRole('dialog')).getByRole('button', {
-            name: 'Table',
-        })
+        pickerButton('Table caption')
     );
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    fireEvent.click(screen.getByRole('button', { name: 'Add component' }));
-    fireEvent.click(
-        within(await screen.findByRole('dialog')).getByRole('button', {
-            name: 'Table caption',
-        })
-    );
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Add element', hidden: true })).not.toBeInTheDocument());
     const document = read(),
         content = Object.values(document.content)[0]!;
     const table = content.content.find((block) => block.type === 'Table');
@@ -73,11 +82,9 @@ it('inserts table captions before existing sections and prevents duplicate capti
             .filter((block) => block.props.parentId === table.props.id)
             .map((block) => block.type)
     ).toEqual(['TableCaption', 'TableHead', 'TableBody']);
-    fireEvent.click(screen.getByRole('button', { name: 'Add component' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add element' }));
     expect(
-        within(await screen.findByRole('dialog')).getByRole('button', {
-            name: 'Table caption',
-        })
+        pickerButton('Table caption')
     ).toBeDisabled();
 });
 it('preserves nested relationships while omitting the parent component inspector', () => {

@@ -1,12 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { BootstrapProperties } from "../src/BootstrapProperties";
+import { SlidePropertiesFixture } from './SlidePropertiesFixture';
 
 describe("atomic interaction properties", () => {
     it("applies action and required target in one valid change", () => {
         const change = vi.fn();
         render(
-            <BootstrapProperties
+            <SlidePropertiesFixture
                 block={{
                     type: "Button",
                     props: { id: "button", text: "Open", action: "none" },
@@ -34,7 +34,7 @@ describe("atomic interaction properties", () => {
     it("clears a removed choice default atomically", () => {
         const change = vi.fn();
         render(
-            <BootstrapProperties
+            <SlidePropertiesFixture
                 block={{
                     type: "PracticeSelect",
                     props: {

@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { BootstrapProperties } from '../src/BootstrapProperties';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
+import { SlidePropertiesFixture } from './SlidePropertiesFixture';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 
 afterEach(cleanup);
 
@@ -16,7 +16,7 @@ it('keeps the surviving choice input focused when an earlier choice is removed',
     const change = vi.fn();
     const { rerender } = render(
         <StrictMode>
-            <BootstrapProperties
+            <SlidePropertiesFixture
                 block={{ ...block, props: { ...block.props, options } }}
                 onChange={change}
             />
@@ -38,7 +38,7 @@ it('keeps the surviving choice input focused when an earlier choice is removed',
     });
     rerender(
         <StrictMode>
-            <BootstrapProperties
+            <SlidePropertiesFixture
                 block={{
                     ...block,
                     props: {
@@ -60,7 +60,7 @@ it('does not remount a value input while its identifier is an incomplete duplica
     const block = createBootstrapBlock('PracticeSelect', 'choices');
     if (block.type !== 'PracticeSelect') throw new Error('Missing choice block');
     render(
-        <BootstrapProperties
+        <SlidePropertiesFixture
             block={{
                 ...block,
                 props: {

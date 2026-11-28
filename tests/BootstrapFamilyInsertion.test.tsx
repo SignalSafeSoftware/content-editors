@@ -1,3 +1,4 @@
+import { pickerButton } from './pickerTesting';
 import { useState } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -7,9 +8,9 @@ import {
     slideDocumentSchema,
     validateSlideContent,
 } from '../src/slideDocument';
-import { bootstrapBlockDefinition } from '../src/bootstrapRegistry';
+import { bootstrapBlockDefinition } from '@signalsafe/content-editor-react/bootstrapRegistry';
 
-vi.mock('../src/MarkdownEditor', () => ({
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({
     MarkdownEditor: ({
         label,
         markdown,
@@ -58,7 +59,7 @@ const families = [
     ['Card', ['CardBody', 'CardTitle', 'CardText']],
     ['CardGroup', ['Card', 'CardBody', 'CardText']],
     ['ListGroup', ['ListGroupItem', 'Text']],
-    ['Figure', ['Text']],
+    ['Figure', ['Image', 'Figcaption', 'Text']],
     ['Group', ['Text']],
     ['Blockquote', ['Text']],
 ] as const;
@@ -84,9 +85,9 @@ it.each(families)(
             );
         }
         render(<Host />);
-        fireEvent.click(screen.getByRole('button', { name: 'Add component' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Add element' }));
         fireEvent.click(
-            await screen.findByRole('button', { name: bootstrapBlockDefinition(type).label }),
+            pickerButton(bootstrapBlockDefinition(type).label),
         );
         await waitFor(() =>
             expect(

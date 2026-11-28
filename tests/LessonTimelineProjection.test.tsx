@@ -8,9 +8,9 @@ import { atPath, projectAuthoringNumbers } from '@signalsafe/lesson-editor-react
 import { LessonDocumentEditor } from '@signalsafe/lesson-editor-react/LessonDocumentEditor';
 import { createLessonSimulatorSnapshot } from '@signalsafe/lesson-editor-react/LessonSimulatorLibrary';
 import { createSlideDocument } from '@signalsafe/lesson-editor-react/slideDocument';
-import { useSerializedHistory } from '@signalsafe/lesson-editor-react/useSerializedHistory';
+import { useContentHistory } from '@signalsafe/content-editor-react/useContentHistory';
 
-vi.mock('@signalsafe/lesson-editor-react/MarkdownEditor', () => ({
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({
     MarkdownEditor: ({
         label,
         markdown,
@@ -128,7 +128,7 @@ it('keeps the existing slide duration minimum and fallback distinct from short c
 function editor(initial: LessonSlideDocumentInput) {
     let raw = JSON.stringify(initial);
     function Editor() {
-        const history = useSerializedHistory(JSON.stringify(initial));
+        const history = useContentHistory(JSON.stringify(initial));
         raw = history.value;
         return (
             <>

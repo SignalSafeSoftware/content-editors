@@ -3,7 +3,7 @@ import type { LessonSlideDocumentInput } from './contracts/types.gen';
 import type { LessonQualityIssue } from './qualityIssues';
 import { LessonMarkdown } from './LessonMarkdown';
 import { headingMarkdown } from './headingMarkdown';
-import { orderedSlideBlocks } from './layout';
+import { orderedSlideBlocks } from '@signalsafe/content-editor-react/layout';
 
 function contentName(element: ParentNode & Node): string {
     return [

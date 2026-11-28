@@ -1,14 +1,15 @@
+import { CanvasThemeProvider } from '@signalsafe/content-editor-react/CanvasTheme';
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { LessonSlides } from '../src/LessonSlides';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import { createSlideDocument } from '../src/slideDocument';
-import { SLIDE_DRAG_TYPE } from '../src/ReorderHandle';
+import { SLIDE_DRAG_TYPE } from '@signalsafe/content-editor-react/ReorderHandle';
 import type { LessonSlideDocumentInput } from '../src/contracts/types.gen';
 
-vi.mock('../src/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
 vi.mock('../src/SlideSimulator', () => ({ SlideSimulator: () => null }));
 afterEach(cleanup);
 
@@ -156,8 +157,9 @@ it('keeps workspace controls in the supplied portal while switching preview with
     );
     try {
         fireEvent.click(within(target).getByRole('button', { name: 'Preview' }));
-        expect(within(target).getByRole('combobox', { name: 'Preview width' })).toBeInTheDocument();
-        fireEvent.change(within(target).getByRole('combobox', { name: 'Preview width' }), {
+        expect(within(target).queryByRole('combobox', { name: 'Canvas width' })).not.toBeInTheDocument();
+        expect(screen.getByRole('combobox', { name: 'Canvas width' })).toBeInTheDocument();
+        fireEvent.change(screen.getByRole('combobox', { name: 'Canvas width' }), {
             target: { value: 'mobile' },
         });
         expect(
@@ -346,4 +348,89 @@ it('does not run pending outline focus against a root synchronously removed by i
     expect(host.current().lesson.slides).toHaveLength(1);
     expect(screen.queryByRole('region', { name: 'Lesson slides' })).not.toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('Lesson closed');
+});
+
+it('keeps authoring canvas controls out of read-only learner rendering', () => {
+    render(<LessonSlides document={fixture()} readOnly onChange={vi.fn()} />);
+    expect(screen.queryByRole('navigation', {name:'Component selection'})).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', {name:'Canvas width'})).not.toBeInTheDocument();
+});
+
+it('keeps keyboard navigation, nesting, inspector focus and row commands attached to the selected slide', async () => {
+    const host=setup();
+    function row(index:number) {
+        const id=host.current().lesson.slides[index]?.id;
+        const button=host.view.container.querySelector<HTMLButtonElement>(`[data-outline-collection="${id}"]`);
+        if(!button) throw new Error('Missing slide row');return button;
+    }
+    fireEvent.click(screen.getByRole('button',{name:'Expand slide 2'}));
+    expect(row(1)).toHaveAttribute('aria-current','step');
+    fireEvent.keyDown(row(1),{key:'Home'});
+    await waitFor(()=>expect(row(0)).toHaveFocus());
+    fireEvent.keyDown(row(0),{key:'ArrowLeft'});
+    expect(screen.getByRole('button',{name:'Expand slide 1'})).toHaveAttribute('aria-expanded','false');
+    fireEvent.keyDown(row(0),{key:'ArrowRight'});
+    fireEvent.keyDown(row(0),{key:'ArrowRight'});
+    await waitFor(()=>expect(document.activeElement).toHaveAttribute('data-outline-block'));
+    fireEvent.keyDown(row(0),{key:'F2'});
+    await waitFor(()=>expect(document.activeElement?.closest('.content-editor-inspector')).not.toBeNull());
+    fireEvent.keyDown(row(0),{key:'d',ctrlKey:true});
+    expect(host.current().lesson.slides).toHaveLength(3);
+    fireEvent.keyDown(row(2),{key:'ArrowUp',altKey:true});
+    expect(host.changes).toHaveBeenLastCalledWith(expect.anything(),'Slide moved');
+    fireEvent.keyDown(row(1),{key:'Delete'});
+    expect(host.current().lesson.slides).toHaveLength(2);
+    fireEvent.keyDown(row(0),{key:'ArrowDown'});
+    expect(row(1)).toHaveAttribute('aria-current','step');
+});
+
+ it('preserves a disabled-narration draft when duplicating an inactive slide whose content is missing', () => {
+    const initial = fixture();
+    const second = initial.lesson.slides[1];
+    if (!second) throw new Error('Expected second fixture slide');
+    initial.narration.enabled = false;
+    delete initial.content[second.id];
+    const host = setup(initial);
+    const row = host.view.container.querySelector(`[data-outline-collection="${second.id}"]`);
+    if (!row) throw new Error('Expected second slide row');
+    fireEvent.keyDown(row, { key: 'd', ctrlKey: true });
+    expect(host.changes).not.toHaveBeenCalled();
+    expect(host.current()).toBe(initial);
+});
+
+it('persists learner viewport choices through the shared canvas preference provider', () => {
+    render(<CanvasThemeProvider><LessonSlides document={fixture()} onChange={vi.fn()} /></CanvasThemeProvider>);
+    fireEvent.click(screen.getByRole('tab', { name: 'Settings' }));
+    const width = screen.getByRole('combobox', { name: 'Canvas width' });
+    fireEvent.change(width, { target: { value: '768' } });
+    expect(width).toHaveValue('768');
+    fireEvent.change(width, { target: { value: 'fluid' } });
+    expect(width).toHaveValue('fluid');
+});
+
+it('keeps slide row keyboard commands bounded and ignores text editing and learner mutations', () => {
+    const initial = createSlideDocument();
+    const host = setup(initial);
+    const row = host.view.container.querySelector('[data-outline-collection]');
+    if (!row) throw new Error('Missing slide row');
+    fireEvent.keyDown(row, { key: 'Delete' });
+    fireEvent.keyDown(row, { key: 'ArrowUp', altKey: true });
+    fireEvent.keyDown(row, { key: 'ArrowDown', altKey: true });
+    row.setAttribute('contenteditable', 'true');
+    fireEvent.keyDown(row, { key: 'd', ctrlKey: true });
+    expect(host.changes).not.toHaveBeenCalled();
+    host.view.unmount();
+    render(<LessonSlides document={fixture()} readOnly onChange={host.changes} />);
+    fireEvent.keyDown(screen.getByRole('button', { name: '01 Alpha' }), { key: 'Delete' });
+    expect(host.changes).not.toHaveBeenCalled();
+});
+
+it('rejects keyboard duplication at the 100-slide document limit', () => {
+    const initial = createSlideDocument('', 'Limit', Array.from({ length: 100 }, (_, index) => ({ name: `Slide ${index}`, description: '' })));
+    const host = setup(initial);
+    const row = host.view.container.querySelector('[data-outline-collection]');
+    if (!row) throw new Error('Missing slide row');
+    fireEvent.keyDown(row, { key: 'd', ctrlKey: true });
+    expect(host.changes).not.toHaveBeenCalled();
+    expect(host.current().lesson.slides).toHaveLength(100);
 });

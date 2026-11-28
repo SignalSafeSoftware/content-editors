@@ -1,5 +1,6 @@
+import { canContainContentBlock } from '@signalsafe/content-editor-react/contentContainment';
 import { describe, expect, it } from 'vitest';
-import { canContainSlideBlock, validateSlideContent } from '../src/slideDocument';
+import {  validateSlideContent } from '../src/slideDocument';
 function block(type: string, id: string, props: Record<string, unknown> = {}) {
     return { type, props: { id, ...props } };
 }
@@ -48,10 +49,10 @@ describe('portable interactive slide document policy', () => {
         expect(valid(block(type, 'example', { unexpected: true }))).toBe(false);
     });
     it('enforces semantic children and structural restrictions', () => {
-        expect(canContainSlideBlock('Accordion', 'AccordionItem')).toBe(true);
-        expect(canContainSlideBlock('Accordion', 'Paragraph')).toBe(false);
-        expect(canContainSlideBlock(undefined, 'Tab')).toBe(false);
-        expect(canContainSlideBlock('Group', 'Row')).toBe(true);
+        expect(canContainContentBlock('Accordion', 'AccordionItem')).toBe(true);
+        expect(canContainContentBlock('Accordion', 'Paragraph')).toBe(false);
+        expect(canContainContentBlock(undefined, 'Tab')).toBe(false);
+        expect(canContainContentBlock('Group', 'Row')).toBe(true);
         expect(
             valid(block('Tabs', 'tabs'), block('Tab', 'tab', { parentId: 'tabs', eventKey: 'one' }))
         ).toBe(true);

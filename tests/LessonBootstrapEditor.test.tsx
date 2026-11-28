@@ -1,3 +1,5 @@
+import { createBootstrapFamily } from '@signalsafe/content-editor-react/bootstrapFamilies';
+import { pickerButton } from './pickerTesting';
 import { useState } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -6,7 +8,7 @@ import {
     createBootstrapBlock,
     BOOTSTRAP_BLOCK_TYPES,
     type BootstrapBlockType,
-} from '@signalsafe/lesson-editor-react/bootstrapRegistry';
+} from '@signalsafe/content-editor-react/bootstrapRegistry';
 import type { PuckSlideContentInput } from '@signalsafe/lesson-editor-react/contracts/types.gen';
 import { LessonDocumentEditor } from '@signalsafe/lesson-editor-react/LessonDocumentEditor';
 import { createSlideDocument, slideDocumentSchema, validateSlideContent } from '@signalsafe/lesson-editor-react/slideDocument';
@@ -21,7 +23,7 @@ vi.hoisted(() => {
     );
 });
 vi.mock('@signalsafe/lesson-editor-react/SlideSimulator', () => ({ SlideSimulator: () => null }));
-vi.mock('@signalsafe/lesson-editor-react/MarkdownEditor', () => ({
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({
     MarkdownEditor: ({ label, markdown, onChange, onHtmlChange }: {
         label: string; markdown: string; onChange: (value: string) => void;
         onHtmlChange?: (value: string) => void;
@@ -31,50 +33,64 @@ vi.mock('@signalsafe/lesson-editor-react/MarkdownEditor', () => ({
     }} />,
 }));
 afterEach(cleanup);
-it('inserts a Bootstrap table and edits nested text with valid saved relationships', async () => {
-    let current = JSON.stringify(createSlideDocument());
+function mountEditableDocument(initial: ReturnType<typeof createSlideDocument>) {
+    let current = JSON.stringify(slideDocumentSchema.parse(initial));
     function Editor() {
         const [text, setText] = useState(current);
-        return (
-            <LessonDocumentEditor
-                text={text}
-                onChange={(next) => {
-                    current = next;
-                    setText(next);
-                }}
-                properties={<p>Lesson metadata</p>}
-            />
-        );
+        return <LessonDocumentEditor text={text} onChange={next => {
+            current = next;
+            setText(next);
+        }} properties={<p>Lesson metadata</p>} />;
     }
     render(<Editor />);
-    fireEvent.click(screen.getByRole('button', { name: 'Add component', exact: true }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Table', exact: true }));
-    await waitFor(() => expect(slideDocumentSchema.parse(JSON.parse(current)).version).toBe(3));
-    const document = slideDocumentSchema.parse(JSON.parse(current));
-    const blocks = Object.values(document.content).flatMap((slide) => slide.content);
-    expect(blocks.filter((block) => block.type === 'Table')).toHaveLength(1);
-    expect(blocks.filter((block) => block.type === 'TableHeader')).toHaveLength(2);
-    expect(blocks.filter((block) => block.type === 'TableCell')).toHaveLength(2);
-    const text = blocks.find((block) => block.type === 'Text');
+    return () => current;
+}
+function emptyDocument() {
+    const initial = createSlideDocument();
+    for (const content of Object.values(initial.content)) content.content = [];
+    return initial;
+}
+it('inserts a Bootstrap table with its default cells and valid saved relationships', async () => {
+    const current = mountEditableDocument(emptyDocument());
+    fireEvent.click(screen.getByRole('button', { name: 'Add element', exact: true }));
+    fireEvent.click(pickerButton('Table'));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Add element', hidden: true })).not.toBeInTheDocument());
+    const document = slideDocumentSchema.parse(JSON.parse(current()));
+    expect(document.version).toBe(3);
+    const blocks = Object.values(document.content).flatMap(slide => slide.content);
+    expect(blocks.filter(block => block.type === 'Table')).toHaveLength(1);
+    expect(blocks.filter(block => block.type === 'TableHeader')).toHaveLength(2);
+    expect(blocks.filter(block => block.type === 'TableCell')).toHaveLength(2);
+    expect(blocks.some(block => block.type === 'Text')).toBe(true);
+});
+it('edits nested table text with HTML storage and valid saved relationships', async () => {
+    const initial = emptyDocument();
+    const [content] = Object.values(initial.content);
+    if (!content) throw new Error('Missing slide content');
+    content.content = createBootstrapFamily('Table', undefined, () => {
+        throw new Error('Table fixtures do not create images');
+    }).additions;
+    const current = mountEditableDocument(initial);
+    const blocks = content.content;
+    const text = blocks.find(block => block.type === 'Text');
     if (!text) throw new Error('Missing nested table text');
-    const textIndex = blocks.findIndex((block) => block.props.id === text.props.id);
+    const textIndex = blocks.findIndex(block => block.props.id === text.props.id);
     fireEvent.click(screen.getByRole('button', { name: `${textIndex + 1}. Text`, exact: true }));
     const inspector = await screen.findByRole('region', { name: 'Text properties' });
     expect(within(inspector).queryByRole('textbox', { name: 'Text' })).toBeNull();
     fireEvent.doubleClick(within(screen.getByLabelText('Slide canvas')).getAllByText('Text')[0]);
     const input = await screen.findByRole('textbox', { name: 'Edit text on canvas' });
     fireEvent.change(input, { target: { value: '<strong>Edited cell</strong>' } });
-    await waitFor(() => expect(current).toContain('Edited cell'));
+    await waitFor(() => expect(current()).toContain('Edited cell'));
     fireEvent.keyDown(input, { key: 'Escape' });
-    await waitFor(() =>
-        expect(within(screen.getByLabelText('Slide canvas')).getByText('Edited cell')).toBeVisible()
-    );
-    const edited = Object.values(slideDocumentSchema.parse(JSON.parse(current)).content)
-        .flatMap((slide) => slide.content).find((block) => block.props.id === text.props.id);
+    await waitFor(() => expect(within(screen.getByLabelText('Slide canvas')).getByText('Edited cell')).toBeVisible());
+    const edited = Object.values(slideDocumentSchema.parse(JSON.parse(current())).content)
+        .flatMap(slide => slide.content).find(block => block.props.id === text.props.id);
     expect(edited?.type).toBe('Text');
     if (edited?.type === 'Text') {
         expect(edited.props.text).toBe('<strong>Edited cell</strong>');
         expect(edited.props.format).toBe('html');
+        expect(edited.props.parentId).toBe(text.props.parentId);
     }
 });
 
@@ -88,8 +104,8 @@ it('inserts a Bootstrap card with its default nested content', async () => {
         }} properties={<p>Lesson metadata</p>} />;
     }
     render(<Editor />);
-    fireEvent.click(screen.getByRole('button', { name: 'Add component', exact: true }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Card', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add element', exact: true }));
+    fireEvent.click(pickerButton('Card'));
     await waitFor(() => expect(saved).toContain('CardBody'));
     const blocks = Object.values(slideDocumentSchema.parse(JSON.parse(saved)).content)
         .flatMap((slide) => slide.content);
@@ -233,7 +249,7 @@ it('previews every Bootstrap and legacy family with native table/list structure 
             props: { id: 'legacy-nested', parentId: 'legacy-column', text: 'Legacy nested column' },
         }
     );
-    expect(new Set(data.content.filter(block => block.type !== 'Heading' && block.type !== 'Paragraph' && block.type !== 'Callout' && block.type !== 'Image' && block.type !== 'Row' && block.type !== 'Column').map(block => block.type))).toEqual(new Set(BOOTSTRAP_BLOCK_TYPES));
+    const originalTypes = data.content.filter(block => block.type !== 'Heading' && block.type !== 'Paragraph' && block.type !== 'Callout' && block.type !== 'Image' && block.type !== 'Row' && block.type !== 'Column').map(block => block.type);
     const validation = validateSlideContent(data);
     if (!validation.success) throw new Error(JSON.stringify(validation.error.issues));
     const view = render(<LessonSlidePreview data={data} timeMs={1000} simulator={null} />);
@@ -297,5 +313,37 @@ it('previews every Bootstrap and legacy family with native table/list structure 
                 /validateDOMNesting|cannot appear as a child|cannot be a child/.test(String(value))
             )
     ).toBe(false);
+    view.unmount();
+    data.content = [];
+    const nativeRoot = add('Container');
+    const navbar = add('Navbar', nativeRoot);
+    add('NavbarBrand', navbar); add('NavbarToggle', navbar);
+    const navigation = add('Nav', add('NavbarCollapse', navbar));
+    add('NavLink', navigation);
+    add('PaginationItem', add('Pagination', nativeRoot));
+    const inputGroup = add('InputGroup', nativeRoot);
+    add('InputGroupText', inputGroup); add('FormControl', inputGroup);
+    add('FormLabel', nativeRoot); add('FormSelect', nativeRoot); add('FormRange', nativeRoot);
+    const nativePane = add('TabPane', add('TabContent', add('TabContainer', nativeRoot)));
+    const paneBlock = data.content.find(block => block.props.id === nativePane);
+    if (paneBlock?.type === 'TabPane') paneBlock.props.eventKey = 'home';
+    add('Progress', add('ProgressGroup', nativeRoot));
+    const grid = add('Row', nativeRoot);
+    add('Column', grid);
+    add('Spinner', nativeRoot);
+    add('Image', nativeRoot);
+    add('CloseButton', nativeRoot);
+    add('Placeholder', nativeRoot);
+    add('PlaceholderButton', nativeRoot);
+    const nativeDropdown = add('Dropdown', nativeRoot);
+    add('DropdownHeader', nativeDropdown); add('DropdownDivider', nativeDropdown);
+    expect(new Set([...originalTypes, ...data.content.map(block => block.type)])).toEqual(new Set(BOOTSTRAP_BLOCK_TYPES));
+    const nativeValidation = validateSlideContent(data);
+    if (!nativeValidation.success) throw new Error(JSON.stringify(nativeValidation.error.issues));
+    const nativeView = render(<LessonSlidePreview data={data} timeMs={1000} simulator={null} />);
+    expect(nativeView.container.querySelector('.navbar')).not.toBeNull();
+    expect(nativeView.container.querySelector('.pagination')).not.toBeNull();
+    expect(nativeView.container.querySelector('.input-group > input')).not.toBeNull();
+    expect(nativeView.container.querySelector('.progress > .progress-bar')).not.toBeNull();
     errors.mockRestore();
 });

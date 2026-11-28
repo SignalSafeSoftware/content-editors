@@ -1,89 +1,12 @@
-import { slideAppearance, spacingStyles } from './slideAppearance';
+import { ContentImage, IMAGE_DEFAULT_PROPS as DEFAULTS, imageSource as source } from '@signalsafe/content-editor-react/ContentImage';
 import { ImageAssetPicker } from './ImageAssetPicker';
-import { useState } from 'react';
 import type { SlideImageProps } from './contracts/types.gen';
 
-export const IMAGE_DEFAULT_PROPS = {
-    src: '',
-    alt: '',
-    caption: '',
-    size: 'full',
-    alignment: 'center',
-} as const satisfies Omit<SlideImageProps, 'id' | 'parentId'>;
-const IMAGE_WIDTHS = { small: '25%', medium: '50%', large: '75%', full: '100%' } as const;
-const IMAGE_ALIGNMENT = { start: 'me-auto', center: 'mx-auto', end: 'ms-auto' } as const;
+export const IMAGE_DEFAULT_PROPS = DEFAULTS;
+export function imageSource(value: string): string | null { return source(value); }
+/** Keep the lesson public entry point while presentation is shared with page authoring. */
+export function LessonImage(props: Readonly<Omit<SlideImageProps, 'id' | 'parentId'>>) { return <ContentImage {...props} />; }
 
-/** Sources remain editable text in draft JSON; only supported URLs reach an img. */
-export function imageSource(value: string): string | null {
-    if (!value || /[\\\s]/.test(value)) return null;
-    if (!/^https?:\/\//i.test(value) && !/^\/[^/]/.test(value)) return null;
-    try {
-        const url = new URL(value, 'https://lesson.invalid');
-        return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password
-            ? value
-            : null;
-    } catch {
-        return null;
-    }
-}
-
-function imageFitClass(objectFit: SlideImageProps['objectFit']): string {
-    return objectFit ? `object-fit-${objectFit}` : '';
-}
-function imagePlaceholder(src: string, source: string | null): string {
-    if (!src) return 'Choose an image';
-    if (source) return 'Image could not be loaded';
-    return 'Enter an HTTP(S) URL or site-relative path';
-}
-
-/** Canvas and learner playback deliberately share this exact presentation. */
-export function LessonImage({
-    src,
-    alt,
-    caption,
-    size,
-    alignment,
-    objectFit,
-    aspectRatio,
-    thumbnail,
-    objectPosition,
-    ...appearance
-}: Readonly<Omit<SlideImageProps, 'id' | 'parentId'>>) {
-    const [failedSource, setFailedSource] = useState<string | null>(null);
-    const source = imageSource(src);
-    return (
-        <figure
-            aria-label={appearance.ariaLabel ?? undefined}
-            className={`lesson-image figure d-block ${IMAGE_ALIGNMENT[alignment]} ${slideAppearance(appearance)}`}
-            style={{ width: IMAGE_WIDTHS[size], ...spacingStyles(appearance) }}
-        >
-            {source && failedSource !== src ? (
-                <img
-                    key={src}
-                    className={`figure-img img-fluid w-100 ${thumbnail ? 'img-thumbnail' : ''} ${imageFitClass(objectFit)}`}
-                    style={{ objectPosition: objectPosition ?? undefined, ...(aspectRatio ? { aspectRatio: aspectRatio.replace('x', ' / '), objectFit: objectFit ?? 'cover' } : {}) }}
-                    src={source}
-                    alt={alt}
-                    referrerPolicy="no-referrer"
-                    decoding="async"
-                    onError={() => setFailedSource(src)}
-                />
-            ) : (
-                <div
-                    className="lesson-image-placeholder bg-body-tertiary border rounded text-body-secondary p-3 text-center"
-                    role="img"
-                    aria-label={alt || 'Image placeholder'}
-                >
-                    <i className="bi bi-image d-block fs-2 mb-2" aria-hidden="true" />
-                    <span>
-                        {imagePlaceholder(src, source)}
-                    </span>
-                </div>
-            )}
-            {caption && <figcaption className="figure-caption">{caption}</figcaption>}
-        </figure>
-    );
-}
 export function ImageFields({
     props,
     onChange,

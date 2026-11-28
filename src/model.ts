@@ -1,4 +1,4 @@
-import { duplicateBlocks } from './authoringActions';
+import { duplicateBlocks } from '@signalsafe/content-editor-react/authoringActions';
 import type {
     LessonSlide,
     PuckSlideContentInput,

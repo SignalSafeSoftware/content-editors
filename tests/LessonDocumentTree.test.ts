@@ -1,16 +1,17 @@
+import { canContainContentBlock } from '@signalsafe/content-editor-react/contentContainment';
 import { describe, expect, it } from 'vitest';
 import {
     blockFamily,
     duplicateBlocks,
     reorderBlocks,
-} from '@signalsafe/lesson-editor-react/authoringActions';
-import { orderedSlideBlocks } from '@signalsafe/lesson-editor-react/layout';
+} from '@signalsafe/content-editor-react/authoringActions';
+import { orderedSlideBlocks } from '@signalsafe/content-editor-react/layout';
 import { copyComponent } from '@signalsafe/lesson-editor-react/reusableContent';
 import {
     createSlideDocument,
     slideDocumentSchema,
     slideDocumentStructureSchema,
-    canContainSlideBlock,
+
     validateSlideContent,
 } from '@signalsafe/lesson-editor-react/slideDocument';
 function reparent<Block extends { props: { id: string } }>(block: Block, parentId: string): Block {
@@ -179,11 +180,11 @@ describe('generalized slide document trees', () => {
         ).toBe(true);
     });
     it('uses the same containment and validation rules for canvas edits and imported data', () => {
-        expect(canContainSlideBlock(undefined, 'Card')).toBe(true);
-        expect(canContainSlideBlock(undefined, 'TableCell')).toBe(false);
-        expect(canContainSlideBlock('TableRow', 'TableCell')).toBe(true);
-        expect(canContainSlideBlock('Row', 'Text')).toBe(false);
-        expect(canContainSlideBlock('CardBody', 'CardTitle')).toBe(true);
+        expect(canContainContentBlock(undefined, 'Card')).toBe(true);
+        expect(canContainContentBlock(undefined, 'TableCell')).toBe(false);
+        expect(canContainContentBlock('TableRow', 'TableCell')).toBe(true);
+        expect(canContainContentBlock('Row', 'Text')).toBe(false);
+        expect(canContainContentBlock('CardBody', 'CardTitle')).toBe(true);
         const content = Object.values(treeDocument().content)[0]!;
         expect(validateSlideContent(content).success).toBe(true);
         expect(

@@ -1,8 +1,8 @@
-import { authoringUuid } from "./authoringUuid";
+import { authoringUuid } from "@signalsafe/content-editor-react/authoringUuid";
 import type { LessonSlideDocumentInput, LessonSlide, PuckSlideContentInput } from "./contracts/types.gen";
 import { zPuckSlideContentInput } from "./contracts/zod.gen";
-import { blockFamily, duplicateBlocks } from "./authoringActions";
-import { layoutParent } from "./layout";
+import { blockFamily, duplicateBlocks } from "@signalsafe/content-editor-react/authoringActions";
+import { layoutParent } from "@signalsafe/content-editor-react/layout";
 function detached<Props extends { id: string; parentId?: string | null }>(
     props: Props,
 ): Omit<Props, "parentId"> {
@@ -59,9 +59,8 @@ export function copyComponent(
             ...(type === "Row" ? { gap: 3, alignment: "stretch" } : {}),
         },
     }));
-    let rootProps = copy.props;
-    if (ownerId) rootProps = { ...copy.props, parentId: ownerId };
-    else if (layoutParent(copy)) rootProps = detached(copy.props);
+    const rootProps = ownerId ? { ...copy.props, parentId: ownerId }
+        : layoutParent(copy) ? detached(copy.props) : copy.props;
     const copiedContent = copies.map((block, index) =>
         index === rootIndex ? { ...block, props: rootProps } : block,
     );

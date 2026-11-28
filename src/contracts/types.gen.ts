@@ -1,5 +1,5 @@
 // Generated lesson model closure. Run yarn lesson-editor:contracts; do not edit.
-type ApiPhilosophySharedTypeShape58 = {
+type ApiPhilosophySharedTypeShape71 = {
     /**
      * Marginbottom
      */
@@ -36,25 +36,9 @@ type ApiPhilosophySharedTypeShape58 = {
      * Marginxxl
      */
     marginXxl?: string | null;
-    /**
-     * Maxheight
-     */
-    maxHeight?: string | null;
-    /**
-     * Maxwidth
-     */
-    maxWidth?: string | null;
-    /**
-     * Minheight
-     */
-    minHeight?: string | null;
-    /**
-     * Minwidth
-     */
-    minWidth?: string | null;
 };
 
-type ApiPhilosophySharedTypeShape59 = {
+type ApiPhilosophySharedTypeShape72 = {
     /**
      * Overflow
      */
@@ -109,7 +93,26 @@ type ApiPhilosophySharedTypeShape59 = {
     parentId?: string | null;
 };
 
-type ApiPhilosophySharedTypeShape60 = {
+type ApiPhilosophySharedTypeShape73 = {
+    /**
+     * Maxheight
+     */
+    maxHeight?: string | null;
+    /**
+     * Maxwidth
+     */
+    maxWidth?: string | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+};
+
+type ApiPhilosophySharedTypeShape74 = {
     /**
      * Background
      */
@@ -148,7 +151,7 @@ type ApiPhilosophySharedTypeShape60 = {
     borderWidth?: number | null;
 };
 
-type ApiPhilosophySharedTypeShape61 = {
+type ApiPhilosophySharedTypeShape75 = {
     /**
      * Flexgrow
      */
@@ -167,7 +170,7 @@ type ApiPhilosophySharedTypeShape61 = {
     fontWeight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold' | null;
 };
 
-type ApiPhilosophySharedTypeShape62 = {
+type ApiPhilosophySharedTypeShape76 = {
     /**
      * Alignself
      */
@@ -192,7 +195,8 @@ type ApiPhilosophySharedTypeShape0 = ApiPhilosophySharedTypeObject0<
          * Lineheight
          */
         lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
-    } & ApiPhilosophySharedTypeShape58 & {
+    } & ApiPhilosophySharedTypeShape71 &
+        ApiPhilosophySharedTypeShape73 & {
             /**
              * Objectposition
              */
@@ -201,7 +205,7 @@ type ApiPhilosophySharedTypeShape0 = ApiPhilosophySharedTypeObject0<
              * Opacity
              */
             opacity?: number | null;
-        } & ApiPhilosophySharedTypeShape59
+        } & ApiPhilosophySharedTypeShape72
 >;
 
 type ApiPhilosophySharedTypeShape1 = ApiPhilosophySharedTypeObject0<
@@ -214,7 +218,7 @@ type ApiPhilosophySharedTypeShape1 = ApiPhilosophySharedTypeObject0<
          * Opacity
          */
         opacity?: number | null;
-    } & ApiPhilosophySharedTypeShape59
+    } & ApiPhilosophySharedTypeShape72
 >;
 
 type ApiPhilosophySharedTypeShape2 = {
@@ -288,7 +292,7 @@ type ApiPhilosophySharedTypeShape2 = {
         | null;
 };
 
-type ApiPhilosophySharedTypeShape3 = ApiPhilosophySharedTypeObject0<ApiPhilosophySharedTypeShape59>;
+type ApiPhilosophySharedTypeShape3 = ApiPhilosophySharedTypeObject0<ApiPhilosophySharedTypeShape72>;
 
 type ApiPhilosophySharedTypeShape4 = ApiPhilosophySharedTypeObject0<
     {
@@ -296,7 +300,8 @@ type ApiPhilosophySharedTypeShape4 = ApiPhilosophySharedTypeObject0<
          * Lineheight
          */
         lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
-    } & ApiPhilosophySharedTypeShape58 & {
+    } & ApiPhilosophySharedTypeShape71 &
+        ApiPhilosophySharedTypeShape73 & {
             /**
              * Objectposition
              */
@@ -314,59 +319,46 @@ type ApiPhilosophySharedTypeShape5 = ApiPhilosophySharedTypeObject0<
          * Lineheight
          */
         lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
-    } & ApiPhilosophySharedTypeShape58
+    } & ApiPhilosophySharedTypeShape71 &
+        ApiPhilosophySharedTypeShape73
 >;
 
-type ApiPhilosophySharedTypeShape7 = ApiPhilosophySharedTypeObject0<ApiPhilosophySharedTypeShape58>;
-
-type ApiPhilosophySharedTypeShape8 = {
-    /**
-     * Lineheight
-     */
-    lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
-    /**
-     * Marginbottom
-     */
-    marginBottom?: number | string | null;
-    /**
-     * Marginend
-     */
-    marginEnd?: number | string | null;
-    /**
-     * Marginlg
-     */
-    marginLg?: string | null;
-    /**
-     * Marginmd
-     */
-    marginMd?: string | null;
-    /**
-     * Marginsm
-     */
-    marginSm?: string | null;
-    /**
-     * Marginstart
-     */
-    marginStart?: number | string | null;
-    /**
-     * Margintop
-     */
-    marginTop?: number | string | null;
-    /**
-     * Marginxl
-     */
-    marginXl?: string | null;
-    /**
-     * Marginxxl
-     */
-    marginXxl?: string | null;
-};
-
-type ApiPhilosophySharedTypeShape9 = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape62 & ApiPhilosophySharedTypeShape60
+type ApiPhilosophySharedTypeShape6 = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape71 & ApiPhilosophySharedTypeShape73
 >;
 
-type ApiPhilosophySharedTypeShape10 = {
+type ApiPhilosophySharedTypeShape7 = ApiPhilosophySharedTypeObject0<
+    {
+        /**
+         * Lineheight
+         */
+        lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    } & ApiPhilosophySharedTypeShape71 & {
+            /**
+             * Maxheight
+             */
+            maxHeight?: string | null;
+            /**
+             * Maxwidth
+             */
+            maxWidth?: string | null;
+        }
+>;
+
+type ApiPhilosophySharedTypeShape8 = ApiPhilosophySharedTypeObject0<
+    {
+        /**
+         * Lineheight
+         */
+        lineHeight?: '1' | 'sm' | 'base' | 'lg' | null;
+    } & ApiPhilosophySharedTypeShape71
+>;
+
+type ApiPhilosophySharedTypeShape10 = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape76 & ApiPhilosophySharedTypeShape74
+>;
+
+type ApiPhilosophySharedTypeShape11 = {
     /**
      * Paddingbottom
      */
@@ -405,10 +397,10 @@ type ApiPhilosophySharedTypeShape10 = {
     paddingXxl?: string | null;
 };
 
-type ApiPhilosophySharedTypeShape11 =
-    ApiPhilosophySharedTypeObject0<ApiPhilosophySharedTypeShape60>;
+type ApiPhilosophySharedTypeShape12 =
+    ApiPhilosophySharedTypeObject0<ApiPhilosophySharedTypeShape74>;
 
-type ApiPhilosophySharedTypeShape12 = {
+type ApiPhilosophySharedTypeShape13 = {
     /**
      * Textcolor
      */
@@ -439,8 +431,8 @@ type ApiPhilosophySharedTypeShape12 = {
     textWrap?: 'wrap' | 'nowrap' | 'break' | null;
 };
 
-type ApiPhilosophySharedTypeShape13 = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape61 & {
+type ApiPhilosophySharedTypeShape14 = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape75 & {
         /**
          * Heightvalue
          */
@@ -448,7 +440,7 @@ type ApiPhilosophySharedTypeShape13 = ApiPhilosophySharedTypeObject0<
     }
 >;
 
-type ApiPhilosophySharedTypeShape14 = {
+type ApiPhilosophySharedTypeShape15 = {
     /**
      * Overflow
      */
@@ -463,10 +455,10 @@ type ApiPhilosophySharedTypeShape14 = {
     overflowY?: 'visible' | 'hidden' | 'auto' | 'scroll' | null;
 };
 
-type ApiPhilosophySharedTypeShape15 =
-    ApiPhilosophySharedTypeObject0<ApiPhilosophySharedTypeShape61>;
+type ApiPhilosophySharedTypeShape16 =
+    ApiPhilosophySharedTypeObject0<ApiPhilosophySharedTypeShape75>;
 
-type ApiPhilosophySharedTypeShape16 = {
+type ApiPhilosophySharedTypeShape17 = {
     /**
      * Fontsize
      */
@@ -481,10 +473,10 @@ type ApiPhilosophySharedTypeShape16 = {
     heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
 
-type ApiPhilosophySharedTypeShape17 =
-    ApiPhilosophySharedTypeObject0<ApiPhilosophySharedTypeShape62>;
+type ApiPhilosophySharedTypeShape18 =
+    ApiPhilosophySharedTypeObject0<ApiPhilosophySharedTypeShape76>;
 
-type ApiPhilosophySharedTypeShape18 = {
+type ApiPhilosophySharedTypeShape19 = {
     /**
      * Rounded
      */
@@ -499,7 +491,7 @@ type ApiPhilosophySharedTypeShape18 = {
     spacing?: 'compact' | 'normal' | 'relaxed' | null;
 };
 
-type ApiPhilosophySharedTypeShape19 = {
+type ApiPhilosophySharedTypeShape20 = {
     /**
      * Variant
      */
@@ -522,22 +514,7 @@ type ApiPhilosophySharedTypeShape19 = {
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
 
-type ApiPhilosophySharedTypeShape20 = {
-    /**
-     * Title
-     */
-    title?: string;
-    /**
-     * Verticalalign
-     */
-    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
-    /**
-     * Widthvalue
-     */
-    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
-};
-
-type ApiPhilosophySharedTypeShape26 = {
+type ApiPhilosophySharedTypeShape21 = {
     /**
      * Rounded
      */
@@ -556,7 +533,67 @@ type ApiPhilosophySharedTypeShape26 = {
     spacing?: 'compact' | 'normal' | 'relaxed' | null;
 };
 
-type ApiPhilosophySharedTypeShape30 = {
+type ApiPhilosophySharedTypeShape22 = {
+    /**
+     * Title
+     */
+    title?: string;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+type ApiPhilosophySharedTypeShape24 = {
+    /**
+     * Colormode
+     */
+    colorMode?: 'light' | 'dark' | null;
+    /**
+     * Cssclasses
+     */
+    cssClasses?: string | null;
+    /**
+     * Disabled
+     */
+    disabled?: boolean;
+};
+
+type ApiPhilosophySharedTypeShape32 = {
+    /**
+     * Colormode
+     */
+    colorMode?: 'light' | 'dark' | null;
+    /**
+     * Cssclasses
+     */
+    cssClasses?: string | null;
+    /**
+     * Defaultactivekey
+     */
+    defaultActiveKey?: string;
+};
+
+type ApiPhilosophySharedTypeShape33 = {
+    /**
+     * Colormode
+     */
+    colorMode?: 'light' | 'dark' | null;
+    /**
+     * Cssclasses
+     */
+    cssClasses?: string | null;
+    /**
+     * Defaultopen
+     */
+    defaultOpen?: boolean;
+};
+
+type ApiPhilosophySharedTypeShape34 = {
     /**
      * Format
      */
@@ -571,7 +608,7 @@ type ApiPhilosophySharedTypeShape30 = {
     id: string;
 };
 
-type ApiPhilosophySharedTypeShape34 = {
+type ApiPhilosophySharedTypeShape38 = {
     /**
      * Release Id
      */
@@ -586,7 +623,58 @@ type ApiPhilosophySharedTypeShape34 = {
     version: number;
 };
 
-type ApiPhilosophySharedTypeShape37 = {
+type ApiPhilosophySharedTypeShape41 = {
+    /**
+     * Variant
+     */
+    variant?:
+        | 'primary'
+        | 'secondary'
+        | 'success'
+        | 'info'
+        | 'warning'
+        | 'danger'
+        | 'light'
+        | 'dark'
+        | 'link';
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+type ApiPhilosophySharedTypeShape42 = {
+    /**
+     * Captionslabel
+     */
+    captionsLabel?: string;
+    /**
+     * Captionslanguage
+     */
+    captionsLanguage?: string;
+    /**
+     * Captionssrc
+     */
+    captionsSrc?: string;
+    /**
+     * Colormode
+     */
+    colorMode?: 'light' | 'dark' | null;
+    /**
+     * Controls
+     */
+    controls?: boolean;
+    /**
+     * Cssclasses
+     */
+    cssClasses?: string | null;
+};
+
+type ApiPhilosophySharedTypeShape43 = {
     /**
      * Variant
      */
@@ -610,7 +698,26 @@ type ApiPhilosophySharedTypeShape37 = {
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
 
-type ApiPhilosophySharedTypeShape41 = {
+type ApiPhilosophySharedTypeShape45 = {
+    /**
+     * Alignself
+     */
+    alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+    /**
+     * Alignment
+     */
+    alignment?: 'start' | 'center' | 'end' | null;
+    /**
+     * Animation
+     */
+    animation?: 'glow' | 'wave' | null;
+    /**
+     * Arialabel
+     */
+    ariaLabel?: string | null;
+};
+
+type ApiPhilosophySharedTypeShape48 = {
     /**
      * Max
      */
@@ -637,7 +744,7 @@ type ApiPhilosophySharedTypeShape41 = {
     minWidth?: string | null;
 };
 
-type ApiPhilosophySharedTypeShape43 = {
+type ApiPhilosophySharedTypeShape50 = {
     /**
      * Newwindow
      */
@@ -656,7 +763,22 @@ type ApiPhilosophySharedTypeShape43 = {
     outline?: boolean;
 };
 
-type ApiPhilosophySharedTypeShape44 = {
+type ApiPhilosophySharedTypeShape51 = {
+    /**
+     * Triggertext
+     */
+    triggerText?: string | null;
+    /**
+     * Verticalalign
+     */
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+    /**
+     * Widthvalue
+     */
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+};
+
+type ApiPhilosophySharedTypeShape52 = {
     /**
      * Thumbnail
      */
@@ -671,26 +793,37 @@ type ApiPhilosophySharedTypeShape44 = {
     widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
 
-type ApiPhilosophySharedTypeShape45 = {
+type ApiPhilosophySharedTypeShape53 = {
     /**
-     * Captionslabel
+     * Vertical
      */
-    captionsLabel?: string;
+    vertical?: boolean;
     /**
-     * Captionslanguage
+     * Verticalalign
      */
-    captionsLanguage?: string;
+    verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
     /**
-     * Captionssrc
+     * Widthvalue
      */
-    captionsSrc?: string;
-    /**
-     * Controls
-     */
-    controls?: boolean;
+    widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
 };
 
-type ApiPhilosophySharedTypeShape47 = {
+type ApiPhilosophySharedTypeShape54 = {
+    /**
+     * Colormode
+     */
+    colorMode?: 'light' | 'dark' | null;
+    /**
+     * Cssclasses
+     */
+    cssClasses?: string | null;
+    /**
+     * Direction
+     */
+    direction?: 'horizontal' | 'vertical';
+};
+
+type ApiPhilosophySharedTypeShape56 = {
     /**
      * Alt
      */
@@ -705,7 +838,37 @@ type ApiPhilosophySharedTypeShape47 = {
     aspectRatio?: '1x1' | '4x3' | '16x9' | '21x9' | null;
 };
 
-type ApiPhilosophySharedTypeShape51 = {
+type ApiPhilosophySharedTypeShape60 = {
+    /**
+     * Colspan
+     */
+    colSpan?: number;
+    /**
+     * Colormode
+     */
+    colorMode?: 'light' | 'dark' | null;
+    /**
+     * Cssclasses
+     */
+    cssClasses?: string | null;
+};
+
+type ApiPhilosophySharedTypeShape61 = {
+    /**
+     * Cssclasses
+     */
+    cssClasses?: string | null;
+    /**
+     * Defaultvalue
+     */
+    defaultValue?: string;
+    /**
+     * Disabled
+     */
+    disabled?: boolean;
+};
+
+type ApiPhilosophySharedTypeShape62 = {
     /**
      * Flexgrow
      */
@@ -720,7 +883,7 @@ type ApiPhilosophySharedTypeShape51 = {
     flush?: boolean;
 };
 
-type ApiPhilosophySharedTypeShape52 = {
+type ApiPhilosophySharedTypeShape63 = {
     /**
      * Id
      */
@@ -735,7 +898,22 @@ type ApiPhilosophySharedTypeShape52 = {
     loop?: boolean;
 };
 
-type ApiPhilosophySharedTypeShape54 = {
+type ApiPhilosophySharedTypeShape64 = {
+    /**
+     * Md
+     */
+    md?: number | null;
+    /**
+     * Minheight
+     */
+    minHeight?: string | null;
+    /**
+     * Minwidth
+     */
+    minWidth?: string | null;
+};
+
+type ApiPhilosophySharedTypeShape66 = {
     /**
      * Targetid
      */
@@ -750,22 +928,45 @@ type ApiPhilosophySharedTypeShape54 = {
     text?: string;
 };
 
+type ApiPhilosophySharedTypeShape68 = {
+    /**
+     * Xl
+     */
+    xl?: number | null;
+    /**
+     * Xs
+     */
+    xs?: number;
+    /**
+     * Xxl
+     */
+    xxl?: number | null;
+};
+
 export type AccordionItemProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 & {
             /**
              * Eventkey
              */
             eventKey: string;
-        } & ApiPhilosophySharedTypeShape13 & {
+        } & ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape20
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape22
 >;
 
 export type AccordionProps = ApiPhilosophySharedTypeObject0<
@@ -786,21 +987,18 @@ export type AccordionProps = ApiPhilosophySharedTypeObject0<
          * Arialabel
          */
         ariaLabel?: string | null;
-    } & ApiPhilosophySharedTypeShape11 & {
-            /**
-             * Defaultactivekey
-             */
-            defaultActiveKey?: string;
-        } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape51 &
-        ApiPhilosophySharedTypeShape16 & {
+    } & ApiPhilosophySharedTypeShape12 &
+        ApiPhilosophySharedTypeShape32 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape62 &
+        ApiPhilosophySharedTypeShape17 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -813,46 +1011,54 @@ export type AccordionProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type AlertProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
         /**
          * Dismissible
          */
         dismissible?: boolean;
     } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape19
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape20
 >;
 
 export type AudioProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape17 & {
+    ApiPhilosophySharedTypeShape18 & {
         /**
          * Autoplay
          */
         autoPlay?: boolean;
-    } & ApiPhilosophySharedTypeShape11 &
-        ApiPhilosophySharedTypeShape45 &
+    } & ApiPhilosophySharedTypeShape12 &
+        ApiPhilosophySharedTypeShape42 &
         ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 &
-        ApiPhilosophySharedTypeShape52 &
-        ApiPhilosophySharedTypeShape7 & {
+        ApiPhilosophySharedTypeShape14 &
+        ApiPhilosophySharedTypeShape63 &
+        ApiPhilosophySharedTypeShape6 & {
             /**
              * Muted
              */
             muted?: boolean;
         } & ApiPhilosophySharedTypeShape1 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Src
              */
             src?: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -865,13 +1071,21 @@ export type AudioProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type BadgeProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 & {
             /**
              * Element
              */
             element?: 'div' | 'span';
-        } & ApiPhilosophySharedTypeShape13 & {
+        } & ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -881,16 +1095,37 @@ export type BadgeProps = ApiPhilosophySharedTypeObject0<
              * Pill
              */
             pill?: boolean;
-        } & ApiPhilosophySharedTypeShape18 & {
+        } & ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text: string;
-        } & ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape19
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape20
 >;
 
 export type BootstrapBlock =
+    | SlideCloseButton
+    | SlidePlaceholder
+    | SlidePlaceholderButton
+    | SlideSpinner
+    | SlideFormLabel
+    | SlideTabContainer
+    | SlideTabContent
+    | SlideTabPane
+    | SlideNavbar
+    | SlideNavbarBrand
+    | SlideNavbarToggle
+    | SlideNavbarCollapse
+    | SlideNav
+    | SlideNavLink
+    | SlidePagination
+    | SlidePaginationItem
+    | SlideInputGroup
+    | SlideInputGroupText
+    | SlideProgressGroup
+    | SlideDropdownDivider
+    | SlideDropdownHeader
     | SlideStack
     | SlideDivider
     | SlideAlert
@@ -930,16 +1165,24 @@ export type BootstrapBlock =
     | SlideCardGroup;
 
 export type BootstrapProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -957,9 +1200,17 @@ export type BreadcrumbItemProps = ApiPhilosophySharedTypeObject0<
          * Active
          */
         active?: boolean;
-    } & ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    } & ApiPhilosophySharedTypeShape10 & {
+            /**
+             * Colormode
+             */
+            colorMode?: 'light' | 'dark' | null;
+            /**
+             * Cssclasses
+             */
+            cssClasses?: string | null;
+        } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Href
              */
@@ -969,12 +1220,12 @@ export type BreadcrumbItemProps = ApiPhilosophySharedTypeObject0<
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text?: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -987,16 +1238,24 @@ export type BreadcrumbItemProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type BreadcrumbProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -1009,29 +1268,25 @@ export type BreadcrumbProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type ButtonGroupProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape26 &
-        ApiPhilosophySharedTypeShape12 & {
-            /**
-             * Vertical
-             */
-            vertical?: boolean;
-            /**
-             * Verticalalign
-             */
-            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
-            /**
-             * Widthvalue
-             */
-            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
-        }
+        ApiPhilosophySharedTypeShape21 &
+        ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape53
 >;
 
 export type ButtonProps = ApiPhilosophySharedTypeObject0<
@@ -1048,13 +1303,14 @@ export type ButtonProps = ApiPhilosophySharedTypeObject0<
             | 'select-tab'
             | 'next-slide'
             | 'previous-slide';
-    } & ApiPhilosophySharedTypeShape9 & {
-            /**
-             * Disabled
-             */
-            disabled?: boolean;
-        } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        /**
+         * Active
+         */
+        active?: boolean | null;
+    } & ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape24 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Href
              */
@@ -1064,12 +1320,12 @@ export type ButtonProps = ApiPhilosophySharedTypeObject0<
              */
             id: string;
         } & ApiPhilosophySharedTypeShape5 &
-        ApiPhilosophySharedTypeShape43 &
+        ApiPhilosophySharedTypeShape50 &
         ApiPhilosophySharedTypeShape3 &
-        ApiPhilosophySharedTypeShape26 &
-        ApiPhilosophySharedTypeShape54 &
-        ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape19
+        ApiPhilosophySharedTypeShape21 &
+        ApiPhilosophySharedTypeShape66 &
+        ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape41
 >;
 
 export type CardImageProps = ApiPhilosophySharedTypeObject0<
@@ -1082,10 +1338,18 @@ export type CardImageProps = ApiPhilosophySharedTypeObject0<
          * Alignment
          */
         alignment?: 'start' | 'center' | 'end' | null;
-    } & ApiPhilosophySharedTypeShape47 &
-        ApiPhilosophySharedTypeShape11 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    } & ApiPhilosophySharedTypeShape56 &
+        ApiPhilosophySharedTypeShape12 & {
+            /**
+             * Colormode
+             */
+            colorMode?: 'light' | 'dark' | null;
+            /**
+             * Cssclasses
+             */
+            cssClasses?: string | null;
+        } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -1100,19 +1364,27 @@ export type CardImageProps = ApiPhilosophySharedTypeObject0<
              * Position
              */
             position?: 'top' | 'bottom';
-        } & ApiPhilosophySharedTypeShape18 & {
+        } & ApiPhilosophySharedTypeShape19 & {
             /**
              * Src
              */
             src: string;
-        } & ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape44
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape52
 >;
 
 export type CardLinkProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Href
              */
@@ -1122,12 +1394,12 @@ export type CardLinkProps = ApiPhilosophySharedTypeObject0<
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -1140,21 +1412,29 @@ export type CardLinkProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type CardSubtitleProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 & {
             /**
              * Element
              */
             element?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-        } & ApiPhilosophySharedTypeShape15 &
-        ApiPhilosophySharedTypeShape30 &
+        } & ApiPhilosophySharedTypeShape16 &
+        ApiPhilosophySharedTypeShape34 &
         ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -1167,21 +1447,29 @@ export type CardSubtitleProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type CardTitleProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 & {
             /**
              * Element
              */
             element?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-        } & ApiPhilosophySharedTypeShape15 &
-        ApiPhilosophySharedTypeShape30 &
+        } & ApiPhilosophySharedTypeShape16 &
+        ApiPhilosophySharedTypeShape34 &
         ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -1194,33 +1482,49 @@ export type CardTitleProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type CarouselItemProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
+    ApiPhilosophySharedTypeShape10 & {
         /**
          * Caption
          */
         caption?: string;
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
     } & ApiPhilosophySharedTypeShape2 & {
             /**
              * Eventkey
              */
             eventKey: string;
-        } & ApiPhilosophySharedTypeShape13 & {
+        } & ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape20
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape22
 >;
 
 export type CarouselProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
         /**
          * Controls
          */
         controls?: boolean;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
         /**
          * Defaultactivekey
          */
@@ -1230,7 +1534,7 @@ export type CarouselProps = ApiPhilosophySharedTypeObject0<
              * Fade
              */
             fade?: boolean;
-        } & ApiPhilosophySharedTypeShape13 & {
+        } & ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -1244,8 +1548,35 @@ export type CarouselProps = ApiPhilosophySharedTypeObject0<
              */
             interval?: number;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Verticalalign
+             */
+            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+            /**
+             * Widthvalue
+             */
+            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+        }
+>;
+
+export type CloseButtonProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape24 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+            /**
+             * Label
+             */
+            label?: string;
+        } & ApiPhilosophySharedTypeShape0 &
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -1258,8 +1589,16 @@ export type CarouselProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type ContainerProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 & {
             /**
              * Flexgrow
              */
@@ -1272,24 +1611,24 @@ export type ContainerProps = ApiPhilosophySharedTypeObject0<
              * Fluid
              */
             fluid?: boolean | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
-        } & ApiPhilosophySharedTypeShape16 & {
+        } & ApiPhilosophySharedTypeShape17 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape4 &
-        ApiPhilosophySharedTypeShape14 & {
+        ApiPhilosophySharedTypeShape15 & {
             /**
              * Padding
              */
             padding?: number;
-        } & ApiPhilosophySharedTypeShape10 & {
+        } & ApiPhilosophySharedTypeShape11 & {
             /**
              * Parentid
              */
             parentId?: string | null;
-        } & ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -1302,9 +1641,17 @@ export type ContainerProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type ContentListProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -1319,8 +1666,8 @@ export type ContentListProps = ApiPhilosophySharedTypeObject0<
              */
             ordered?: boolean;
         } & ApiPhilosophySharedTypeShape3 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Unstyled
              */
@@ -1337,20 +1684,17 @@ export type ContentListProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type DividerProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
-        /**
-         * Direction
-         */
-        direction?: 'horizontal' | 'vertical';
-    } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape54 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -1376,13 +1720,18 @@ export type DropdownItemProps = ApiPhilosophySharedTypeObject0<
             | 'select-tab'
             | 'next-slide'
             | 'previous-slide';
-    } & ApiPhilosophySharedTypeShape9 & {
+        /**
+         * Active
+         */
+        active?: boolean | null;
+    } & ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape24 &
+        ApiPhilosophySharedTypeShape2 & {
             /**
-             * Disabled
+             * Eventkey
              */
-            disabled?: boolean;
-        } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+            eventKey?: string | null;
+        } & ApiPhilosophySharedTypeShape14 & {
             /**
              * Href
              */
@@ -1392,30 +1741,47 @@ export type DropdownItemProps = ApiPhilosophySharedTypeObject0<
              */
             id: string;
         } & ApiPhilosophySharedTypeShape5 &
-        ApiPhilosophySharedTypeShape43 &
+        ApiPhilosophySharedTypeShape50 &
         ApiPhilosophySharedTypeShape3 &
-        ApiPhilosophySharedTypeShape26 &
-        ApiPhilosophySharedTypeShape54 &
-        ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape19
+        ApiPhilosophySharedTypeShape21 &
+        ApiPhilosophySharedTypeShape66 &
+        ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape41
 >;
 
 export type DropdownProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
-        } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 & {
+        } & ApiPhilosophySharedTypeShape5 & {
+            /**
+             * Nav
+             */
+            nav?: boolean | null;
+        } & ApiPhilosophySharedTypeShape1 &
+        ApiPhilosophySharedTypeShape21 & {
+            /**
+             * Split
+             */
+            split?: boolean | null;
             /**
              * Text
              */
             text?: string;
-        } & ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape19
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape20
 >;
 
 export type EmbedProps = ApiPhilosophySharedTypeObject0<
@@ -1436,38 +1802,139 @@ export type EmbedProps = ApiPhilosophySharedTypeObject0<
          * Arialabel
          */
         ariaLabel?: string | null;
-    } & ApiPhilosophySharedTypeShape11 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    } & ApiPhilosophySharedTypeShape12 & {
+            /**
+             * Colormode
+             */
+            colorMode?: 'light' | 'dark' | null;
+            /**
+             * Cssclasses
+             */
+            cssClasses?: string | null;
+        } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Src
              */
             src?: string;
-        } & ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape20
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape22
 >;
 
-export type GroupProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 & {
+export type FormLabelProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape16 & {
             /**
-             * Element
+             * Format
              */
-            element?: 'div' | 'section' | 'article' | 'aside';
-        } & ApiPhilosophySharedTypeShape13 & {
+            format: 'plain' | 'html';
+            /**
+             * Heightvalue
+             */
+            heightValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+            /**
+             * Htmlfor
+             */
+            htmlFor?: string | null;
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 & {
+            /**
+             * Text
+             */
+            text: string;
+        } & ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Verticalalign
+             */
+            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+            /**
+             * Widthvalue
+             */
+            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+        }
+>;
+
+export type GroupProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 & {
+            /**
+             * Element
+             */
+            element?:
+                | 'div'
+                | 'section'
+                | 'article'
+                | 'aside'
+                | 'form'
+                | 'fieldset'
+                | 'nav'
+                | 'ul'
+                | 'li';
+        } & ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+        } & ApiPhilosophySharedTypeShape0 &
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Verticalalign
+             */
+            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+            /**
+             * Widthvalue
+             */
+            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+        }
+>;
+
+export type InputGroupProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+        } & ApiPhilosophySharedTypeShape0 &
+        ApiPhilosophySharedTypeShape21 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -1480,6 +1947,9 @@ export type GroupProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type InteractionBlock =
+    | SlideFormControl
+    | SlideFormSelect
+    | SlideFormRange
     | SlideGroup
     | SlideRatio
     | SlideAccordion
@@ -1571,7 +2041,7 @@ export type LessonSimulatorStaffReleaseSource = ApiPhilosophySharedTypeObject0<
          * Name
          */
         name: string;
-    } & ApiPhilosophySharedTypeShape34
+    } & ApiPhilosophySharedTypeShape38
 >;
 
 export type LessonSimulatorWorkspaceTemplateSource = {
@@ -1653,28 +2123,33 @@ export type ListGroupItemProps = ApiPhilosophySharedTypeObject0<
          * Active
          */
         active?: boolean;
-    } & ApiPhilosophySharedTypeShape9 & {
-            /**
-             * Disabled
-             */
-            disabled?: boolean;
-        } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    } & ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape24 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape37
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape43
 >;
 
 export type ListGroupProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape51 &
-        ApiPhilosophySharedTypeShape16 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape62 &
+        ApiPhilosophySharedTypeShape17 & {
             /**
              * Horizontal
              */
@@ -1693,8 +2168,8 @@ export type ListGroupProps = ApiPhilosophySharedTypeObject0<
              */
             numbered?: boolean;
         } & ApiPhilosophySharedTypeShape1 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -1707,7 +2182,7 @@ export type ListGroupProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type ModalProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
+    ApiPhilosophySharedTypeShape10 & {
         /**
          * Centered
          */
@@ -1716,16 +2191,17 @@ export type ModalProps = ApiPhilosophySharedTypeObject0<
          * Closebutton
          */
         closeButton?: boolean;
-        /**
-         * Defaultopen
-         */
-        defaultOpen?: boolean;
-    } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    } & ApiPhilosophySharedTypeShape33 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
+            /**
+             * Inline
+             */
+            inline?: boolean | null;
         } & ApiPhilosophySharedTypeShape0 & {
             /**
              * Rounded
@@ -1747,27 +2223,122 @@ export type ModalProps = ApiPhilosophySharedTypeObject0<
              * Spacing
              */
             spacing?: 'compact' | 'normal' | 'relaxed' | null;
-        } & ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape20
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape22
+>;
+
+export type NavbarProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 & {
+            /**
+             * Expand
+             */
+            expand?: 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
+        } & ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+        } & ApiPhilosophySharedTypeShape0 &
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Verticalalign
+             */
+            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+            /**
+             * Widthvalue
+             */
+            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+        }
+>;
+
+export type NavigationLinkProps = ApiPhilosophySharedTypeObject0<
+    {
+        /**
+         * Active
+         */
+        active?: boolean;
+    } & ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape24 &
+        ApiPhilosophySharedTypeShape2 & {
+            /**
+             * Eventkey
+             */
+            eventKey?: string | null;
+        } & ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Href
+             */
+            href?: string;
+            /**
+             * Id
+             */
+            id: string;
+        } & ApiPhilosophySharedTypeShape0 &
+        ApiPhilosophySharedTypeShape19 & {
+            /**
+             * Text
+             */
+            text?: string;
+        } & ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Verticalalign
+             */
+            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+            /**
+             * Widthvalue
+             */
+            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+        }
+>;
+
+export type NavigationProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape32 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+        } & ApiPhilosophySharedTypeShape5 & {
+            /**
+             * Navbar
+             */
+            navbar?: boolean;
+        } & ApiPhilosophySharedTypeShape1 &
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Variant
+             */
+            variant?: 'tabs' | 'pills' | 'underline' | null;
+        } & ApiPhilosophySharedTypeShape53
 >;
 
 export type OffcanvasProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape17 & {
+    ApiPhilosophySharedTypeShape18 & {
         /**
          * Backdrop
          */
         backdrop?: boolean;
-    } & ApiPhilosophySharedTypeShape11 & {
+    } & ApiPhilosophySharedTypeShape12 & {
             /**
              * Closebutton
              */
             closeButton?: boolean;
-            /**
-             * Defaultopen
-             */
-            defaultOpen?: boolean;
-        } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        } & ApiPhilosophySharedTypeShape33 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -1777,15 +2348,183 @@ export type OffcanvasProps = ApiPhilosophySharedTypeObject0<
              * Placement
              */
             placement?: 'start' | 'end' | 'top' | 'bottom';
-        } & ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape20
+        } & ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape22
+>;
+
+export type PaginationItemProps = ApiPhilosophySharedTypeObject0<
+    {
+        /**
+         * Active
+         */
+        active?: boolean;
+    } & ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape24 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+        } & ApiPhilosophySharedTypeShape0 &
+        ApiPhilosophySharedTypeShape19 & {
+            /**
+             * Text
+             */
+            text?: string;
+        } & ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Verticalalign
+             */
+            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+            /**
+             * Widthvalue
+             */
+            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+        }
+>;
+
+export type PaginationProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+        } & ApiPhilosophySharedTypeShape0 &
+        ApiPhilosophySharedTypeShape21 &
+        ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Verticalalign
+             */
+            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+            /**
+             * Widthvalue
+             */
+            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+        }
+>;
+
+export type PlaceholderButtonProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape45 &
+        ApiPhilosophySharedTypeShape12 & {
+            /**
+             * Colormode
+             */
+            colorMode?: 'light' | 'dark' | null;
+            /**
+             * Cssclasses
+             */
+            cssClasses?: string | null;
+        } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+            /**
+             * Lg
+             */
+            lg?: number | null;
+        } & ApiPhilosophySharedTypeShape7 &
+        ApiPhilosophySharedTypeShape64 &
+        ApiPhilosophySharedTypeShape1 & {
+            /**
+             * Rounded
+             */
+            rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+            /**
+             * Shadow
+             */
+            shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+            /**
+             * Size
+             */
+            size?: 'sm' | 'lg' | null;
+            /**
+             * Sm
+             */
+            sm?: number | null;
+            /**
+             * Spacing
+             */
+            spacing?: 'compact' | 'normal' | 'relaxed' | null;
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape20 &
+        ApiPhilosophySharedTypeShape68
+>;
+
+export type PlaceholderProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape45 &
+        ApiPhilosophySharedTypeShape12 & {
+            /**
+             * Colormode
+             */
+            colorMode?: 'light' | 'dark' | null;
+            /**
+             * Cssclasses
+             */
+            cssClasses?: string | null;
+        } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+            /**
+             * Lg
+             */
+            lg?: number | null;
+        } & ApiPhilosophySharedTypeShape7 &
+        ApiPhilosophySharedTypeShape64 &
+        ApiPhilosophySharedTypeShape1 & {
+            /**
+             * Rounded
+             */
+            rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+            /**
+             * Shadow
+             */
+            shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+            /**
+             * Size
+             */
+            size?: 'xs' | 'sm' | 'lg' | null;
+            /**
+             * Sm
+             */
+            sm?: number | null;
+            /**
+             * Spacing
+             */
+            spacing?: 'compact' | 'normal' | 'relaxed' | null;
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape20 &
+        ApiPhilosophySharedTypeShape68
 >;
 
 export type PopoverProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -1795,17 +2534,29 @@ export type PopoverProps = ApiPhilosophySharedTypeObject0<
              * Placement
              */
             placement?: 'top' | 'bottom' | 'start' | 'end';
-        } & ApiPhilosophySharedTypeShape18 & {
+        } & ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text?: string;
-        } & ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape20
+        } & ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Title
+             */
+            title?: string;
+        } & ApiPhilosophySharedTypeShape51
 >;
 
 export type PracticeCheckProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
         /**
          * Defaultchecked
          */
@@ -1815,7 +2566,7 @@ export type PracticeCheckProps = ApiPhilosophySharedTypeObject0<
          */
         disabled?: boolean;
     } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -1830,8 +2581,8 @@ export type PracticeCheckProps = ApiPhilosophySharedTypeObject0<
              */
             name?: string;
         } & ApiPhilosophySharedTypeShape1 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Type
              */
@@ -1848,17 +2599,38 @@ export type PracticeCheckProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type PracticeInputProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
+    ApiPhilosophySharedTypeShape10 & {
         /**
-         * Defaultvalue
+         * Colormode
          */
-        defaultValue?: string;
+        colorMode?: 'light' | 'dark' | null;
         /**
-         * Disabled
+         * Controlonly
          */
-        disabled?: boolean;
-    } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        controlOnly?: boolean | null;
+    } & ApiPhilosophySharedTypeShape61 &
+        ApiPhilosophySharedTypeShape2 & {
+            /**
+             * Feedback
+             */
+            feedback?: string | null;
+            /**
+             * Flexgrow
+             */
+            flexGrow?: boolean | null;
+            /**
+             * Flexshrink
+             */
+            flexShrink?: boolean | null;
+            /**
+             * Floating
+             */
+            floating?: boolean | null;
+        } & ApiPhilosophySharedTypeShape17 & {
+            /**
+             * Helptext
+             */
+            helpText?: string | null;
             /**
              * Id
              */
@@ -1873,15 +2645,46 @@ export type PracticeInputProps = ApiPhilosophySharedTypeObject0<
              */
             placeholder?: string;
             /**
+             * Plaintext
+             */
+            plaintext?: boolean | null;
+            /**
+             * Readonly
+             */
+            readOnly?: boolean | null;
+            /**
              * Required
              */
             required?: boolean;
-        } & ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+            /**
+             * Rounded
+             */
+            rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+            /**
+             * Rows
+             */
+            rows?: number | null;
+            /**
+             * Shadow
+             */
+            shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+            /**
+             * Size
+             */
+            size?: 'sm' | 'lg' | null;
+            /**
+             * Spacing
+             */
+            spacing?: 'compact' | 'normal' | 'relaxed' | null;
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Type
              */
-            type?: 'text' | 'email' | 'number' | 'textarea';
+            type?: 'text' | 'email' | 'number' | 'textarea' | 'password' | 'file' | 'search';
+            /**
+             * Validation
+             */
+            validation?: 'valid' | 'invalid' | null;
             /**
              * Verticalalign
              */
@@ -1909,7 +2712,15 @@ export type PracticeOption = {
 };
 
 export type PracticeRangeProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
         /**
          * Defaultvalue
          */
@@ -1919,7 +2730,7 @@ export type PracticeRangeProps = ApiPhilosophySharedTypeObject0<
          */
         disabled?: boolean;
     } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -1929,14 +2740,14 @@ export type PracticeRangeProps = ApiPhilosophySharedTypeObject0<
              */
             label?: string;
         } & ApiPhilosophySharedTypeShape8 &
-        ApiPhilosophySharedTypeShape41 &
+        ApiPhilosophySharedTypeShape48 &
         ApiPhilosophySharedTypeShape1 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Step
              */
             step?: number;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -1949,17 +2760,14 @@ export type PracticeRangeProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type PracticeSelectProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
+    ApiPhilosophySharedTypeShape10 & {
         /**
-         * Defaultvalue
+         * Colormode
          */
-        defaultValue?: string;
-        /**
-         * Disabled
-         */
-        disabled?: boolean;
-    } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        colorMode?: 'light' | 'dark' | null;
+    } & ApiPhilosophySharedTypeShape61 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -1968,7 +2776,19 @@ export type PracticeSelectProps = ApiPhilosophySharedTypeObject0<
              * Label
              */
             label?: string;
-        } & ApiPhilosophySharedTypeShape4 & {
+        } & ApiPhilosophySharedTypeShape5 & {
+            /**
+             * Multiple
+             */
+            multiple?: boolean | null;
+            /**
+             * Objectposition
+             */
+            objectPosition?: 'center' | 'top' | 'bottom' | 'left' | 'right' | null;
+            /**
+             * Opacity
+             */
+            opacity?: number | null;
             /**
              * Options
              */
@@ -1978,8 +2798,8 @@ export type PracticeSelectProps = ApiPhilosophySharedTypeObject0<
              * Required
              */
             required?: boolean;
-        } & ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape21 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -2009,9 +2829,17 @@ export type ProgressProps = ApiPhilosophySharedTypeObject0<
          * Arialabel
          */
         ariaLabel?: string | null;
-    } & ApiPhilosophySharedTypeShape11 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    } & ApiPhilosophySharedTypeShape12 & {
+            /**
+             * Colormode
+             */
+            colorMode?: 'light' | 'dark' | null;
+            /**
+             * Cssclasses
+             */
+            cssClasses?: string | null;
+        } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -2021,19 +2849,19 @@ export type ProgressProps = ApiPhilosophySharedTypeObject0<
              */
             label?: string;
         } & ApiPhilosophySharedTypeShape8 &
-        ApiPhilosophySharedTypeShape41 &
+        ApiPhilosophySharedTypeShape48 &
         ApiPhilosophySharedTypeShape1 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Striped
              */
             striped?: boolean;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Value
              */
             value?: number;
-        } & ApiPhilosophySharedTypeShape19
+        } & ApiPhilosophySharedTypeShape20
 >;
 
 export type PuckRootInput = {
@@ -2067,21 +2895,29 @@ export type PuckSlideContentInput = {
 };
 
 export type RatioProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape17 & {
+    ApiPhilosophySharedTypeShape18 & {
         /**
          * Aspectratio
          */
         aspectRatio?: '1x1' | '4x3' | '16x9' | '21x9';
-    } & ApiPhilosophySharedTypeShape11 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    } & ApiPhilosophySharedTypeShape12 & {
+            /**
+             * Colormode
+             */
+            colorMode?: 'light' | 'dark' | null;
+            /**
+             * Cssclasses
+             */
+            cssClasses?: string | null;
+        } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -2094,20 +2930,17 @@ export type RatioProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type RevealProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
-        /**
-         * Defaultopen
-         */
-        defaultOpen?: boolean;
-    } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape33 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -2120,17 +2953,25 @@ export type RevealProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type RichTextProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape15 &
-        ApiPhilosophySharedTypeShape30 &
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape16 &
+        ApiPhilosophySharedTypeShape34 &
         ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -2143,21 +2984,42 @@ export type RichTextProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type SemanticTextProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 & {
             /**
              * Element
              */
-            element: 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div' | 'span' | 'lead';
-        } & ApiPhilosophySharedTypeShape15 &
-        ApiPhilosophySharedTypeShape30 &
+            element:
+                | 'p'
+                | 'h1'
+                | 'h2'
+                | 'h3'
+                | 'h4'
+                | 'h5'
+                | 'h6'
+                | 'div'
+                | 'span'
+                | 'lead'
+                | 'legend'
+                | 'label'
+                | 'small';
+        } & ApiPhilosophySharedTypeShape16 &
+        ApiPhilosophySharedTypeShape34 &
         ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -2258,9 +3120,9 @@ export type SlideCallout = {
 };
 
 export type SlideCalloutProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
+    ApiPhilosophySharedTypeShape10 &
         ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Hideafterseconds
              */
@@ -2290,7 +3152,7 @@ export type SlideCalloutProps = ApiPhilosophySharedTypeObject0<
              * Text
              */
             text: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Variant
              */
@@ -2418,6 +3280,14 @@ export type SlideCite = {
     type: 'Cite';
 };
 
+export type SlideCloseButton = {
+    props: CloseButtonProps;
+    /**
+     * Type
+     */
+    type: 'CloseButton';
+};
+
 export type SlideColumn = {
     props: SlideColumnProps;
     /**
@@ -2427,17 +3297,16 @@ export type SlideColumn = {
 };
 
 export type SlideColumnProps = ApiPhilosophySharedTypeObject0<
-    {
+    ApiPhilosophySharedTypeShape10 & {
         /**
-         * Alignself
+         * Colormode
          */
-        alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+        colorMode?: 'light' | 'dark' | null;
         /**
-         * Arialabel
+         * Cssclasses
          */
-        ariaLabel?: string | null;
-    } & ApiPhilosophySharedTypeShape11 &
-        ApiPhilosophySharedTypeShape2 & {
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 & {
             /**
              * Extraextralargeoffset
              */
@@ -2470,7 +3339,7 @@ export type SlideColumnProps = ApiPhilosophySharedTypeObject0<
              * Extralargewidthmode
              */
             extraLargeWidthMode?: 'fixed' | 'equal' | 'auto' | null;
-        } & ApiPhilosophySharedTypeShape13 & {
+        } & ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -2491,15 +3360,7 @@ export type SlideColumnProps = ApiPhilosophySharedTypeObject0<
              * Largewidthmode
              */
             largeWidthMode?: 'fixed' | 'equal' | 'auto' | null;
-        } & ApiPhilosophySharedTypeShape8 & {
-            /**
-             * Maxheight
-             */
-            maxHeight?: string | null;
-            /**
-             * Maxwidth
-             */
-            maxWidth?: string | null;
+        } & ApiPhilosophySharedTypeShape7 & {
             /**
              * Mediumoffset
              */
@@ -2525,6 +3386,14 @@ export type SlideColumnProps = ApiPhilosophySharedTypeObject0<
              */
             minWidth?: string | null;
             /**
+             * Mobileoffset
+             */
+            mobileOffset?: number | null;
+            /**
+             * Mobileorder
+             */
+            mobileOrder?: number | null;
+            /**
              * Mobilewidth
              */
             mobileWidth: number;
@@ -2548,8 +3417,8 @@ export type SlideColumnProps = ApiPhilosophySharedTypeObject0<
              * Order
              */
             order?: number | null;
-        } & ApiPhilosophySharedTypeShape14 &
-        ApiPhilosophySharedTypeShape10 & {
+        } & ApiPhilosophySharedTypeShape15 &
+        ApiPhilosophySharedTypeShape11 & {
             /**
              * Parentid
              */
@@ -2578,7 +3447,11 @@ export type SlideColumnProps = ApiPhilosophySharedTypeObject0<
              * Smallwidthmode
              */
             smallWidthMode?: 'fixed' | 'equal' | 'auto' | null;
-        } & ApiPhilosophySharedTypeShape12 & {
+            /**
+             * Spacing
+             */
+            spacing?: 'compact' | 'normal' | 'relaxed' | null;
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -2744,6 +3617,22 @@ export type SlideDropdown = {
     type: 'Dropdown';
 };
 
+export type SlideDropdownDivider = {
+    props: BootstrapProps;
+    /**
+     * Type
+     */
+    type: 'DropdownDivider';
+};
+
+export type SlideDropdownHeader = {
+    props: RichTextProps;
+    /**
+     * Type
+     */
+    type: 'DropdownHeader';
+};
+
 export type SlideDropdownItem = {
     props: DropdownItemProps;
     /**
@@ -2776,6 +3665,38 @@ export type SlideFigure = {
     type: 'Figure';
 };
 
+export type SlideFormControl = {
+    props: PracticeInputProps;
+    /**
+     * Type
+     */
+    type: 'FormControl';
+};
+
+export type SlideFormLabel = {
+    props: FormLabelProps;
+    /**
+     * Type
+     */
+    type: 'FormLabel';
+};
+
+export type SlideFormRange = {
+    props: PracticeRangeProps;
+    /**
+     * Type
+     */
+    type: 'FormRange';
+};
+
+export type SlideFormSelect = {
+    props: PracticeSelectProps;
+    /**
+     * Type
+     */
+    type: 'FormSelect';
+};
+
 export type SlideGroup = {
     props: GroupProps;
     /**
@@ -2793,9 +3714,9 @@ export type SlideHeading = {
 };
 
 export type SlideHeadingProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
+    ApiPhilosophySharedTypeShape10 &
         ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -2805,12 +3726,12 @@ export type SlideHeadingProps = ApiPhilosophySharedTypeObject0<
              */
             level?: 1 | 2 | 3 | 4 | 5 | 6 | null;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -2840,14 +3761,14 @@ export type SlideImageProps = ApiPhilosophySharedTypeObject0<
          * Alignment
          */
         alignment: 'start' | 'center' | 'end';
-    } & ApiPhilosophySharedTypeShape47 &
-        ApiPhilosophySharedTypeShape11 & {
+    } & ApiPhilosophySharedTypeShape56 &
+        ApiPhilosophySharedTypeShape12 & {
             /**
              * Caption
              */
             caption: string;
         } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -2863,6 +3784,10 @@ export type SlideImageProps = ApiPhilosophySharedTypeObject0<
              */
             rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
             /**
+             * Roundedcircle
+             */
+            roundedCircle?: boolean | null;
+            /**
              * Shadow
              */
             shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
@@ -2874,8 +3799,8 @@ export type SlideImageProps = ApiPhilosophySharedTypeObject0<
              * Src
              */
             src: string;
-        } & ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape44
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape52
 >;
 
 export type SlideIndicator = {
@@ -2884,6 +3809,22 @@ export type SlideIndicator = {
      * Type
      */
     type: 'Indicator';
+};
+
+export type SlideInputGroup = {
+    props: InputGroupProps;
+    /**
+     * Type
+     */
+    type: 'InputGroup';
+};
+
+export type SlideInputGroupText = {
+    props: RichTextProps;
+    /**
+     * Type
+     */
+    type: 'InputGroupText';
 };
 
 export type SlideLesson = {
@@ -2932,6 +3873,54 @@ export type SlideNarration = {
     voice: string;
 };
 
+export type SlideNav = {
+    props: NavigationProps;
+    /**
+     * Type
+     */
+    type: 'Nav';
+};
+
+export type SlideNavLink = {
+    props: NavigationLinkProps;
+    /**
+     * Type
+     */
+    type: 'NavLink';
+};
+
+export type SlideNavbar = {
+    props: NavbarProps;
+    /**
+     * Type
+     */
+    type: 'Navbar';
+};
+
+export type SlideNavbarBrand = {
+    props: NavigationLinkProps;
+    /**
+     * Type
+     */
+    type: 'NavbarBrand';
+};
+
+export type SlideNavbarCollapse = {
+    props: BootstrapProps;
+    /**
+     * Type
+     */
+    type: 'NavbarCollapse';
+};
+
+export type SlideNavbarToggle = {
+    props: BootstrapProps;
+    /**
+     * Type
+     */
+    type: 'NavbarToggle';
+};
+
 export type SlideNavigateEvent = {
     /**
      * Atms
@@ -2956,12 +3945,44 @@ export type SlideOffcanvas = {
     type: 'Offcanvas';
 };
 
+export type SlidePagination = {
+    props: PaginationProps;
+    /**
+     * Type
+     */
+    type: 'Pagination';
+};
+
+export type SlidePaginationItem = {
+    props: PaginationItemProps;
+    /**
+     * Type
+     */
+    type: 'PaginationItem';
+};
+
 export type SlideParagraph = {
     props: SlideTextProps;
     /**
      * Type
      */
     type: 'Paragraph';
+};
+
+export type SlidePlaceholder = {
+    props: PlaceholderProps;
+    /**
+     * Type
+     */
+    type: 'Placeholder';
+};
+
+export type SlidePlaceholderButton = {
+    props: PlaceholderButtonProps;
+    /**
+     * Type
+     */
+    type: 'PlaceholderButton';
 };
 
 export type SlidePopover = {
@@ -3010,6 +4031,14 @@ export type SlideProgress = {
      * Type
      */
     type: 'Progress';
+};
+
+export type SlideProgressGroup = {
+    props: BootstrapProps;
+    /**
+     * Type
+     */
+    type: 'ProgressGroup';
 };
 
 export type SlideRatio = {
@@ -3075,7 +4104,11 @@ export type SlideRowProps = ApiPhilosophySharedTypeObject0<
          * Arialabel
          */
         ariaLabel?: string | null;
-    } & ApiPhilosophySharedTypeShape11 & {
+    } & ApiPhilosophySharedTypeShape12 & {
+            /**
+             * Colormode
+             */
+            colorMode?: 'light' | 'dark' | null;
             /**
              * Columns
              */
@@ -3100,8 +4133,12 @@ export type SlideRowProps = ApiPhilosophySharedTypeObject0<
              * Columnsxxl
              */
             columnsXxl?: number | null;
+            /**
+             * Cssclasses
+             */
+            cssClasses?: string | null;
         } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape15 & {
+        ApiPhilosophySharedTypeShape16 & {
             /**
              * Gap
              */
@@ -3162,16 +4199,9 @@ export type SlideRowProps = ApiPhilosophySharedTypeObject0<
              * Justify
              */
             justify?: 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | null;
-        } & ApiPhilosophySharedTypeShape0 & {
-            /**
-             * Rounded
-             */
-            rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
-            /**
-             * Shadow
-             */
-            shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape0 &
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -3258,6 +4288,14 @@ export type SlideSimulatorVaultFolderTarget = {
     kind: 'vault-folder';
 };
 
+export type SlideSpinner = {
+    props: SpinnerProps;
+    /**
+     * Type
+     */
+    type: 'Spinner';
+};
+
 export type SlideStack = {
     props: StackProps;
     /**
@@ -3272,6 +4310,30 @@ export type SlideTab = {
      * Type
      */
     type: 'Tab';
+};
+
+export type SlideTabContainer = {
+    props: TabContainerProps;
+    /**
+     * Type
+     */
+    type: 'TabContainer';
+};
+
+export type SlideTabContent = {
+    props: BootstrapProps;
+    /**
+     * Type
+     */
+    type: 'TabContent';
+};
+
+export type SlideTabPane = {
+    props: TabPaneProps;
+    /**
+     * Type
+     */
+    type: 'TabPane';
 };
 
 export type SlideTable = {
@@ -3355,20 +4417,20 @@ export type SlideText = {
 };
 
 export type SlideTextProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
+    ApiPhilosophySharedTypeShape10 &
         ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 & {
+        ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -3412,17 +4474,72 @@ export type SlideVideo = {
     type: 'Video';
 };
 
+export type SpinnerProps = ApiPhilosophySharedTypeObject0<
+    {
+        /**
+         * Alignself
+         */
+        alignSelf?: 'auto' | 'start' | 'end' | 'center' | 'baseline' | 'stretch' | null;
+        /**
+         * Alignment
+         */
+        alignment?: 'start' | 'center' | 'end' | null;
+        /**
+         * Animation
+         */
+        animation?: 'border' | 'grow';
+        /**
+         * Arialabel
+         */
+        ariaLabel?: string | null;
+    } & ApiPhilosophySharedTypeShape12 & {
+            /**
+             * Colormode
+             */
+            colorMode?: 'light' | 'dark' | null;
+            /**
+             * Cssclasses
+             */
+            cssClasses?: string | null;
+        } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+            /**
+             * Label
+             */
+            label?: string;
+        } & ApiPhilosophySharedTypeShape0 & {
+            /**
+             * Rounded
+             */
+            rounded?: '0' | '1' | '2' | '3' | '4' | '5' | 'circle' | 'pill' | null;
+            /**
+             * Shadow
+             */
+            shadow?: 'none' | 'sm' | 'normal' | 'lg' | null;
+            /**
+             * Size
+             */
+            size?: 'sm' | null;
+            /**
+             * Spacing
+             */
+            spacing?: 'compact' | 'normal' | 'relaxed' | null;
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape20
+>;
+
 export type StackProps = ApiPhilosophySharedTypeObject0<
     {
         /**
          * Align
          */
         align?: 'start' | 'center' | 'end' | 'stretch';
-    } & ApiPhilosophySharedTypeShape9 & {
-            /**
-             * Direction
-             */
-            direction?: 'horizontal' | 'vertical';
+    } & ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape54 & {
             /**
              * Directionlg
              */
@@ -3444,7 +4561,7 @@ export type StackProps = ApiPhilosophySharedTypeObject0<
              */
             directionXxl?: 'horizontal' | 'vertical' | null;
         } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape15 & {
+        ApiPhilosophySharedTypeShape16 & {
             /**
              * Gap
              */
@@ -3482,8 +4599,8 @@ export type StackProps = ApiPhilosophySharedTypeObject0<
              */
             justify?: 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly';
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -3541,36 +4658,87 @@ export type StaffImagePage = {
     next_cursor: string | null;
 };
 
-export type TabProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
-        /**
-         * Disabled
-         */
-        disabled?: boolean;
-    } & ApiPhilosophySharedTypeShape2 & {
-            /**
-             * Eventkey
-             */
-            eventKey: string;
-        } & ApiPhilosophySharedTypeShape13 & {
+export type TabContainerProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape32 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape20
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Verticalalign
+             */
+            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+            /**
+             * Widthvalue
+             */
+            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+        }
+>;
+
+export type TabPaneProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 & {
+            /**
+             * Eventkey
+             */
+            eventKey: string;
+        } & ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+        } & ApiPhilosophySharedTypeShape0 &
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
+            /**
+             * Verticalalign
+             */
+            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
+            /**
+             * Widthvalue
+             */
+            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
+        }
+>;
+
+export type TabProps = ApiPhilosophySharedTypeObject0<
+    ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape24 &
+        ApiPhilosophySharedTypeShape2 & {
+            /**
+             * Eventkey
+             */
+            eventKey: string;
+        } & ApiPhilosophySharedTypeShape14 & {
+            /**
+             * Id
+             */
+            id: string;
+        } & ApiPhilosophySharedTypeShape0 &
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape22
 >;
 
 export type TableCellProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
-        /**
-         * Colspan
-         */
-        colSpan?: number;
-    } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape60 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -3592,7 +4760,7 @@ export type TableCellProps = ApiPhilosophySharedTypeObject0<
              * Spacing
              */
             spacing?: 'compact' | 'normal' | 'relaxed' | null;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -3605,13 +4773,10 @@ export type TableCellProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type TableHeaderProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
-        /**
-         * Colspan
-         */
-        colSpan?: number;
-    } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape60 &
+        ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -3637,7 +4802,7 @@ export type TableHeaderProps = ApiPhilosophySharedTypeObject0<
              * Spacing
              */
             spacing?: 'compact' | 'normal' | 'relaxed' | null;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */
@@ -3650,7 +4815,7 @@ export type TableHeaderProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type TableProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
+    ApiPhilosophySharedTypeShape10 & {
         /**
          * Bordered
          */
@@ -3664,11 +4829,19 @@ export type TableProps = ApiPhilosophySharedTypeObject0<
          */
         captionTop?: boolean | null;
         /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
          * Compact
          */
         compact?: boolean | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
     } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Hover
              */
@@ -3686,7 +4859,7 @@ export type TableProps = ApiPhilosophySharedTypeObject0<
              * Responsivebreakpoint
              */
             responsiveBreakpoint?: 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | null;
-        } & ApiPhilosophySharedTypeShape18 & {
+        } & ApiPhilosophySharedTypeShape19 & {
             /**
              * Striped
              */
@@ -3695,22 +4868,19 @@ export type TableProps = ApiPhilosophySharedTypeObject0<
              * Stripedcolumns
              */
             stripedColumns?: boolean | null;
-        } & ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape37
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape43
 >;
 
 export type TabsProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 & {
-        /**
-         * Defaultactivekey
-         */
-        defaultActiveKey?: string;
-    } & ApiPhilosophySharedTypeShape2 & {
+    ApiPhilosophySharedTypeShape10 &
+        ApiPhilosophySharedTypeShape32 &
+        ApiPhilosophySharedTypeShape2 & {
             /**
              * Fill
              */
             fill?: boolean;
-        } & ApiPhilosophySharedTypeShape13 & {
+        } & ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -3720,8 +4890,8 @@ export type TabsProps = ApiPhilosophySharedTypeObject0<
              */
             justify?: boolean;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 & {
+        ApiPhilosophySharedTypeShape19 &
+        ApiPhilosophySharedTypeShape13 & {
             /**
              * Variant
              */
@@ -3738,36 +4908,45 @@ export type TabsProps = ApiPhilosophySharedTypeObject0<
 >;
 
 export type ToastProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape17 & {
+    ApiPhilosophySharedTypeShape18 & {
         /**
          * Autohide
          */
         autohide?: boolean;
-    } & ApiPhilosophySharedTypeShape11 & {
-            /**
-             * Defaultopen
-             */
-            defaultOpen?: boolean;
+    } & ApiPhilosophySharedTypeShape12 &
+        ApiPhilosophySharedTypeShape33 & {
             /**
              * Delay
              */
             delay?: number;
         } & ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
             id: string;
         } & ApiPhilosophySharedTypeShape0 &
-        ApiPhilosophySharedTypeShape18 &
-        ApiPhilosophySharedTypeShape12 &
-        ApiPhilosophySharedTypeShape20
+        ApiPhilosophySharedTypeShape19 & {
+            /**
+             * Subtitle
+             */
+            subtitle?: string | null;
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape22
 >;
 
 export type TooltipProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape9 &
-        ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 & {
+    ApiPhilosophySharedTypeShape10 & {
+        /**
+         * Colormode
+         */
+        colorMode?: 'light' | 'dark' | null;
+        /**
+         * Cssclasses
+         */
+        cssClasses?: string | null;
+    } & ApiPhilosophySharedTypeShape2 &
+        ApiPhilosophySharedTypeShape14 & {
             /**
              * Id
              */
@@ -3777,35 +4956,27 @@ export type TooltipProps = ApiPhilosophySharedTypeObject0<
              * Placement
              */
             placement?: 'top' | 'bottom' | 'start' | 'end';
-        } & ApiPhilosophySharedTypeShape18 & {
+        } & ApiPhilosophySharedTypeShape19 & {
             /**
              * Text
              */
             text?: string;
-        } & ApiPhilosophySharedTypeShape12 & {
-            /**
-             * Verticalalign
-             */
-            verticalAlign?: 'baseline' | 'top' | 'middle' | 'bottom' | null;
-            /**
-             * Widthvalue
-             */
-            widthValue?: 'auto' | '25' | '50' | '75' | '100' | null;
-        }
+        } & ApiPhilosophySharedTypeShape13 &
+        ApiPhilosophySharedTypeShape51
 >;
 
 export type VideoProps = ApiPhilosophySharedTypeObject0<
-    ApiPhilosophySharedTypeShape17 & {
+    ApiPhilosophySharedTypeShape18 & {
         /**
          * Autoplay
          */
         autoPlay?: boolean;
-    } & ApiPhilosophySharedTypeShape11 &
-        ApiPhilosophySharedTypeShape45 &
+    } & ApiPhilosophySharedTypeShape12 &
+        ApiPhilosophySharedTypeShape42 &
         ApiPhilosophySharedTypeShape2 &
-        ApiPhilosophySharedTypeShape13 &
-        ApiPhilosophySharedTypeShape52 &
-        ApiPhilosophySharedTypeShape7 & {
+        ApiPhilosophySharedTypeShape14 &
+        ApiPhilosophySharedTypeShape63 &
+        ApiPhilosophySharedTypeShape6 & {
             /**
              * Muted
              */
@@ -3815,12 +4986,12 @@ export type VideoProps = ApiPhilosophySharedTypeObject0<
              * Poster
              */
             poster?: string;
-        } & ApiPhilosophySharedTypeShape18 & {
+        } & ApiPhilosophySharedTypeShape19 & {
             /**
              * Src
              */
             src?: string;
-        } & ApiPhilosophySharedTypeShape12 & {
+        } & ApiPhilosophySharedTypeShape13 & {
             /**
              * Verticalalign
              */

@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { PuckSlideEditor } from '../src/PuckSlideEditor';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import { createSlideDocument } from '../src/slideDocument';
 import type { PuckSlideData } from '../src/slideCanvasTypes';
 afterEach(cleanup);
@@ -81,9 +81,30 @@ it('selects an interleaved nested component without rewriting the saved flat doc
     render(editor(data, changes));
     fireEvent.click(screen.getByRole('heading', { name: 'Right heading' }));
     await waitFor(() =>
-        expect(screen.getByRole('heading', { name: 'Right heading' }).closest('[data-block-id]'))
+        expect(document.querySelector('[data-block-id="right-heading"]'))
             .toHaveAttribute('data-selected', 'true'),
     );
     expect(changes).not.toHaveBeenCalled();
     expect(data).toEqual(before);
+});
+
+it('does not duplicate breadcrumb skin in the lesson canvas projection', () => {
+    const document = createSlideDocument();
+    const slide = document.lesson.slides[0];
+    if (!slide) throw new Error('Missing slide');
+    const data = document.content[slide.id];
+    if (!data) throw new Error('Missing content');
+    const breadcrumb = createBootstrapBlock('Breadcrumb', 'path');
+    breadcrumb.props.cssClasses = 'breadcrumb';
+    breadcrumb.props.ariaLabel = 'Lesson location';
+    const home = createBootstrapBlock('BreadcrumbItem', 'home', 'path');
+    home.props.text = 'Home';
+    home.props.active = true;
+    data.content = [breadcrumb, home];
+    render(editor(data, vi.fn()));
+    const navigation = screen.getByRole('navigation', { name: 'Lesson location' });
+    expect(navigation).not.toHaveClass('breadcrumb');
+    expect(navigation.querySelectorAll('.breadcrumb')).toHaveLength(1);
+    // Puck's initial jsdom projection remains hidden until its browser layout handshake.
+    expect(navigation).toHaveTextContent('Home');
 });

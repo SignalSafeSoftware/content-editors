@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { LessonEditor } from '../src/LessonEditor';
 import type { LessonDraftState } from '../src/LessonDraftStatus';
 import { createSlideDocument } from '../src/slideDocument';
-vi.mock('../src/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
 vi.mock('../src/SlideSimulator', () => ({ SlideSimulator: () => null }));
 afterEach(() => {
     cleanup();
@@ -113,4 +113,25 @@ it('confirms leaving dirty or uncertain drafts and leaves a clean draft immediat
     view.rerender(<LessonEditor {...value} draftState={{ ...clean, failed: true }} />);
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(value.workflow.cancel).toHaveBeenCalledTimes(4);
+});
+
+it('leaves native input undo to the input and component deletion keys out of inline editors', () => {
+    const value = props();
+    render(<LessonEditor {...value} properties={<input aria-label="Native lesson field" defaultValue="Text" />} />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Settings' }));
+    const input = screen.getByRole('textbox', { name: 'Native lesson field' });
+    expect(fireEvent.keyDown(input, { key: 'z', ctrlKey: true })).toBe(true);
+    expect(value.history.undo).not.toHaveBeenCalled();
+});
+
+it('protects authored history while preview is active and restores it on return to editing', () => {
+    const value = props();
+    const view = render(<LessonEditor {...value} />);
+    fireEvent.click(screen.getByRole('button',{name:'Preview',exact:true}));
+    expect(screen.getByRole('button',{name:'Undo',exact:true})).toBeDisabled();
+    expect(screen.getByRole('button',{name:'Redo',exact:true})).toBeDisabled();
+    fireEvent.keyDown(view.container.querySelector('.lesson-editor') ?? view.container,{key:'z',ctrlKey:true});
+    expect(value.history.undo).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button',{name:'Back to editing',exact:true}));
+    expect(screen.getByRole('button',{name:'Undo',exact:true})).toBeEnabled();
 });

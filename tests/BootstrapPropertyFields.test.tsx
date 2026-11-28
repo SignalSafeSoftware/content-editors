@@ -1,3 +1,4 @@
+import { SlidePropertiesFixture } from './SlidePropertiesFixture';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { PuckPropertyField, slideFields } from '@signalsafe/lesson-editor-react/puckFields';
@@ -39,11 +40,11 @@ it('retains numeric bounds and emits finite numbers without blank coercion', () 
 });
 
 it('keeps incomplete unit values local and clears optional dimensions on commit', async () => {
-    const { BootstrapProperties } = await import('@signalsafe/lesson-editor-react/BootstrapProperties');
-    const { createBootstrapBlock } = await import('@signalsafe/lesson-editor-react/bootstrapRegistry');
+
+    const { createBootstrapBlock } = await import('@signalsafe/content-editor-react/bootstrapRegistry');
     const change = vi.fn();
     const block = createBootstrapBlock('Group', 'group');
-    const { rerender } = render(<BootstrapProperties block={block} onChange={change} />);
+    const { rerender } = render(<SlidePropertiesFixture block={block} onChange={change} />);
     const input = screen.getByRole('textbox', { name: /min width/i });
     fireEvent.change(input, { target: { value: '3' } });
     expect(input).toHaveValue('3');
@@ -54,25 +55,25 @@ it('keeps incomplete unit values local and clears optional dimensions on commit'
     fireEvent.change(input, { target: { value: '3px' } });
     fireEvent.blur(input);
     expect(change).toHaveBeenLastCalledWith({ minWidth: '3px' });
-    rerender(<BootstrapProperties block={{ ...block, props: { ...block.props, minWidth: '3px' } }} onChange={change} />);
+    rerender(<SlidePropertiesFixture block={{ ...block, props: { ...block.props, minWidth: '3px' } }} onChange={change} />);
     fireEvent.change(input, { target: { value: '' } });
     fireEvent.blur(input);
     expect(change).toHaveBeenLastCalledWith({ minWidth: null });
 });
 
 it('only offers Default for nullable enums', async () => {
-    const { BootstrapProperties } = await import('@signalsafe/lesson-editor-react/BootstrapProperties');
-    const { createBootstrapBlock } = await import('@signalsafe/lesson-editor-react/bootstrapRegistry');
-    render(<BootstrapProperties block={createBootstrapBlock('Ratio', 'ratio')} onChange={vi.fn()} />);
+
+    const { createBootstrapBlock } = await import('@signalsafe/content-editor-react/bootstrapRegistry');
+    render(<SlidePropertiesFixture block={createBootstrapBlock('Ratio', 'ratio')} onChange={vi.fn()} />);
     expect(screen.getByRole('combobox', { name: 'Aspect ratio' }).querySelector('option[value=""]')).toBeNull();
     expect(screen.getByRole('combobox', { name: 'Background' }).querySelector('option[value=""]')).not.toBeNull();
 });
 
 it('lets authors complete an embed URL before committing', async () => {
-    const { BootstrapProperties } = await import('@signalsafe/lesson-editor-react/BootstrapProperties');
-    const { createBootstrapBlock } = await import('@signalsafe/lesson-editor-react/bootstrapRegistry');
+
+    const { createBootstrapBlock } = await import('@signalsafe/content-editor-react/bootstrapRegistry');
     const change = vi.fn();
-    render(<BootstrapProperties block={createBootstrapBlock('Embed', 'embed')} onChange={change} />);
+    render(<SlidePropertiesFixture block={createBootstrapBlock('Embed', 'embed')} onChange={change} />);
     const input = screen.getByRole('textbox', { name: 'Src' });
     fireEvent.change(input, { target: { value: 'https:' } });
     expect(input).toHaveValue('https:');

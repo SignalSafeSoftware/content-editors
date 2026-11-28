@@ -6,8 +6,8 @@ import {
     slideMarkdown,
     validateSlideContent,
 } from '../src/slideDocument';
-import { createBootstrapBlock, isBootstrapBlockType } from '../src/bootstrapRegistry';
-import { slideAppearance, spacingStyles } from '../src/slideAppearance';
+import { createBootstrapBlock, isBootstrapBlockType } from '@signalsafe/content-editor-react/bootstrapRegistry';
+import { slideAppearance, spacingStyles } from '@signalsafe/content-editor-react/slideAppearance';
 function block(type: string, id: string, props: Record<string, unknown> = {}) {
     const defaults = isBootstrapBlockType(type) ? createBootstrapBlock(type, id).props : {};
     return { type, props: { ...defaults, id, ...props } };

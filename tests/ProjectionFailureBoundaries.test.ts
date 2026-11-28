@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import { createSlideDocument } from '../src/slideDocument';
-import { orderedSlideBlocks } from '../src/layout';
+import { orderedSlideBlocks } from '@signalsafe/content-editor-react/layout';
 import { slideNarration } from '../src/narration';
 import { lessonSimulatorDestinations } from '../src/LessonSimulatorNavigation';
 import { simulatorPreviewData } from '../src/simulator/simulatorPreviewData';

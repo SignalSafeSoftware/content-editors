@@ -3,7 +3,7 @@ import type {
     PuckSlideContentInput,
     SlideTimelineEvent,
 } from './contracts/types.gen';
-import { blockText } from './authoringActions';
+import { blockText } from '@signalsafe/content-editor-react/authoringActions';
 import { cursorEnd } from './timelineCursor';
 
 const STEP_SECONDS = 0.1;

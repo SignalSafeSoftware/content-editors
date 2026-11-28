@@ -1,8 +1,14 @@
 # @signalsafe/lesson-editor-react
 
-[![Build](https://github.com/SignalSafeSoftware/lesson-editor-react/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/SignalSafeSoftware/lesson-editor-react/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/@signalsafe/lesson-editor-react?logo=npm)](https://www.npmjs.com/package/@signalsafe/lesson-editor-react)
-[![npm downloads per month](https://img.shields.io/npm/dm/@signalsafe/lesson-editor-react?label=downloads%2Fmonth)](https://www.npmjs.com/package/@signalsafe/lesson-editor-react)
+[Documentation](docs/README.md) · [Current state](docs/current-state-summary.md) ·
+[Live demo](https://signalsafesoftware.github.io/lesson-editor-react/) ·
+[GitHub](https://github.com/SignalSafeSoftware/lesson-editor-react) · [MIT license](LICENSE)
+
+Install with `yarn add @signalsafe/lesson-editor-react` and provide the declared React, React DOM,
+React Bootstrap and Bootstrap peers. Node 24 is used for development and builds.
+The static demo uses synthetic example data and runs without a backend.
+Publication status and validation scope are recorded in the current-state summary.
+
 
 Canonical ecosystem source: https://github.com/SignalSafeSoftware/lesson-editor-react. DeliveryPlus retains a reviewed source snapshot for contract generation and CI; the pinned archive contains the same build.
 
@@ -87,3 +93,77 @@ CI requires 100% statements, branches, functions and lines across authored runti
 source and the build script. It imports the resulting LCOV report into the existing
 Sonar project and waits for its quality gate; coverage exclusions and thresholds are
 not relaxed.
+
+## Content composition
+
+The lesson editor uses `@signalsafe/content-editor-react` for generic
+Bootstrap composition: component definitions/rendering, the palette and outline,
+selection, insertion and subtree operations, responsive/property controls, and rich text.
+`slideContentPolicy` selects the components available in slides and explicitly enables
+slide navigation actions. Import moved generic APIs from their owning content package;
+there are no compatibility re-exports.
+
+The lesson editor retains its current authoring layout, slide components and document
+projection, schema/semantic validation, narration, timing, transitions, playback,
+simulator integration, draft saving, recovery and publication controls. Saved lesson
+JSON remains compatible. DeliveryPlus continues to mount `LessonEditor` for slides.
+
+The content dependency is pinned to registry version `0.1.1`. DeliveryPlus retains
+reviewed release archives for source/build parity checks; runtime dependencies select
+the published versions, without source aliases or local archive resolutions.
+
+## Lesson authoring tools
+
+The component palette uses shared category tabs and labeled icon tiles, matching the
+content editor. The additional Lesson tab holds slide blocks and the simulator.
+Ownership restrictions and component limits remain enforced, and compound components
+still insert their editable starter parts.
+
+Slide duration and transition have a dedicated inspector panel that stays available
+while a component is selected. Component appearance, callout timing, simulator
+settings/events, and lesson-wide narration each retain their own controls.
+
+Templates add independent slides with fresh component identities. In addition to
+title, image/text and summary layouts, authors can start from Question (practice
+answer plus revealable explanation), Scenario introduction (situation, objective
+and constraints), and Simulator activity (task, success criteria and visible device).
+Question starters are ungraded practice; authors edit their choices/explanation.
+Activity starters require the author to choose/configure their simulator content.
+
+Shared navigation commands, grouped history and keyboard help now come directly
+from the content package. Import `useContentHistory` from its owning module; the
+former lesson-owned history and keyboard-help modules have been removed. Common
+content-tree validation and structural insertion are shared as well; lesson and
+simulator validation remain lesson-owned. Native text/form/dialog controls retain
+their own undo keys. Shared editing CSS is imported by the lesson stylesheet.
+
+Page/slide row actions now use the content package's CollectionRowActions. Bounded
+tree/grid navigation and identifier-safe outline/canvas focus lookup also share
+one implementation. Slide commands, layout, persistence and narration remain
+lesson-owned. Keyboard help and Copy to slide use labelled, tooltip-equipped icons.
+
+The Source view imports JsonTextEditor directly from @signalsafe/content-editor-react. Raw JSON editor lifecycle and styling are shared with the standalone content editor.
+
+## Showcase and shared authoring UI
+
+`yarn showcase:build` builds the standalone lesson showcase; `yarn showcase:preview` serves it locally. See `showcase/README.md`. It uses the same `LessonEditor` and `LessonDocumentEditor` as DeliveryPlus, with locally bundled Sandstone/Bootstrap themes and JSONEditor. Panels, tabs, collection rows and canvas breadcrumbs are rendered by the owning content editor components. The Pages workflow prepares an artifact; it does not publish on pull requests.
+
+The shared compact command bar uses Layout with a Panels submenu; customer
+settings is supplied there by the host. Canvas theme, light/dark variant and width
+are Settings fields, independent of site appearance. The shared status bar sits at
+the bottom of the editor page, outside the canvas scroll area. Source styling,
+inline code and rich-text editing, icons/short labels, Bootstrap grid migration,
+overlay focus and authoring guides follow the content editor contract. Slide
+navigation, timing, narration, simulator tools and persistence remain lesson-owned.
+Canvas preferences persist independently; hosts own document persistence rather
+than the showcase's in-memory Save draft adapter.
+
+## Registry release
+
+Version 0.3.0 depends on content editor 0.1.1 and owns `LegacyLessonMarkdown`, preserving legacy checkpoints, reference labels, sanitization, and validation focus. Hosts supply checkpoint persistence callbacks.
+
+Version 0.3.1 removes redundant indexed-line fallbacks in the legacy renderer. Its malformed-block, pending-submission and unfinished-fence behavior is covered without changing accepted content.
+
+## 0.3.2
+
+Property edits use one validation path, slot child permissions come from the lesson component policy, and empty-container insertion retains its explicit owner while the picker is open. Shared selection paths replace the local ancestry traversal. Row keyboard commands preserve child/inspector focus, and redundant bounded-index fallbacks have been removed. Stored lesson and legacy Markdown formats remain supported by their existing single package-owned implementations.

@@ -1,5 +1,6 @@
-import { BLOCK_DRAG_TYPE } from '../src/ReorderHandle';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
+import { pickerButton } from './pickerTesting';
+import { BLOCK_DRAG_TYPE } from '@signalsafe/content-editor-react/ReorderHandle';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import { StrictMode, useState } from 'react';
 import { cleanup, fireEvent, render, screen, within, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -7,7 +8,7 @@ import { LessonImageLibraryContext, type LessonImageLibrary } from '../src/Image
 import { PuckSlideEditor } from '../src/PuckSlideEditor';
 import { createSlideDocument } from '../src/slideDocument';
 import type { PuckSlideData } from '../src/slideCanvasTypes';
-vi.mock('../src/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
 afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
@@ -72,7 +73,7 @@ function setup(
 }
 it('preserves valid JSON changes and rejects both malformed JSON and structurally invalid drafts', () => {
     const host = setup();
-    fireEvent.click(screen.getByRole('tab', { name: 'Advanced' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Source' }));
     const json = screen.getByRole('textbox', { name: 'Slide JSON' });
     fireEvent.change(json, { target: { value: '{' } });
     fireEvent.click(screen.getByRole('button', { name: 'Apply JSON' }));
@@ -98,15 +99,15 @@ it('provides wrapping keyboard navigation for all editor tabs and leaves unrelat
     setup();
     const canvas = screen.getByRole('tab', { name: 'Canvas' });
     fireEvent.keyDown(canvas, { key: 'ArrowRight' });
-    expect(screen.getByRole('tab', { name: 'Lesson settings' })).toHaveAttribute(
+    expect(screen.getByRole('tab', { name: 'Settings' })).toHaveAttribute(
         'aria-selected',
         'true',
     );
-    fireEvent.keyDown(screen.getByRole('tab', { name: 'Lesson settings' }), { key: 'ArrowLeft' });
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Settings' }), { key: 'ArrowLeft' });
     expect(canvas).toHaveFocus();
     fireEvent.keyDown(canvas, { key: 'End' });
-    expect(screen.getByRole('tab', { name: 'Advanced' })).toHaveFocus();
-    fireEvent.keyDown(screen.getByRole('tab', { name: 'Advanced' }), { key: 'Home' });
+    expect(screen.getByRole('tab', { name: 'Source' })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Source' }), { key: 'Home' });
     expect(canvas).toHaveFocus();
     fireEvent.keyDown(canvas, { key: 'Escape' });
     expect(canvas).toHaveAttribute('aria-selected', 'true');
@@ -117,10 +118,10 @@ it('edits slide container modes, padding, background and title through its actua
     fireEvent.change(title, { target: { value: 'Inspector title' } });
     expect(host.current().root.props?.title).toBe('Inspector title');
     const fluid = screen.getByRole('combobox', { name: 'Slide container' });
-    for (const value of ['false', 'sm', 'md', 'lg', 'xl', 'xxl', 'true']) {
+    for (const value of ['fixed', 'sm', 'md', 'lg', 'xl', 'xxl', 'fluid']) {
         fireEvent.change(fluid, { target: { value } });
         expect(host.current().root.props?.container?.fluid).toBe(
-            value === 'true' ? true : value === 'false' ? false : value,
+            value === 'fluid' ? true : value === 'fixed' ? false : value,
         );
     }
     fireEvent.change(screen.getByRole('combobox', { name: 'Slide padding' }), {
@@ -139,8 +140,7 @@ it.each(['Row', 'Heading', 'Paragraph', 'Callout', 'Image', 'Simulator'] as cons
     async (type) => {
         const host = setup();
         fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
-        const dialog = screen.getByRole('dialog');
-        fireEvent.click(within(dialog).getByRole('button', { name: type }));
+        fireEvent.click(pickerButton(type));
         if (type === 'Simulator') {
             expect(host.current().root.props?.simulator?.visible).toBe(true);
             fireEvent.change(screen.getByRole('combobox', { name: 'Simulator size' }), {
@@ -212,13 +212,13 @@ it('enables new columns only after a row exists and assigns the actual owning ro
     const host = setup();
     fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
     expect(
-        within(screen.getByRole('dialog')).getByRole('button', { name: 'Column' }),
+        pickerButton('Column'),
     ).toBeDisabled();
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Row' }));
+    fireEvent.click(pickerButton('Row'));
     const row = host.current().content.at(-1);
     if (row?.type !== 'Row') throw new Error('Missing new row');
     fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Column' }));
+    fireEvent.click(pickerButton('Column'));
     expect(host.current().content.at(-1)).toMatchObject({
         type: 'Column',
         props: { parentId: row.props.id, width: 6, mobileWidth: 12 },
@@ -260,18 +260,19 @@ it('preserves keyboard selection, duplication and deletion commands through the 
     expect(host.current().content.some((block) => block.props.id === first.props.id)).toBe(false);
 });
 it('keeps ancestor branch navigation and nested core insertion attached to the selected column', async () => {
-    const host = setup();
+    const initialDocument = createSlideDocument();
+    const [initial] = Object.values(initialDocument.content);
+    if (!initial) throw new Error('Missing slide content');
+    const row = createBootstrapBlock('Row', 'row');
+    const column = createBootstrapBlock('Column', 'column', row.props.id);
+    initial.content = [row, column];
+    const host = setup(initial);
+    fireEvent.click(outline(column.props.id));
     const insert = async (name: string) => {
         fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
-        fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name }));
-        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        fireEvent.click(pickerButton(name));
+        await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Add element', hidden: true })).not.toBeInTheDocument());
     };
-    await insert('Row');
-    const row = host.current().content.at(-1);
-    if (!row) throw new Error('Missing row');
-    await insert('Column');
-    const column = host.current().content.at(-1);
-    if (!column) throw new Error('Missing column');
     await insert('Paragraph');
     const paragraph = host.current().content.at(-1);
     if (!paragraph) throw new Error('Missing paragraph');
@@ -306,10 +307,10 @@ it('keeps oversized family insertion and keyboard duplication inside the 100-com
     }));
     const host = setup(initial);
     fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Card' }));
+    fireEvent.click(pickerButton('Card'));
     expect(screen.getByRole('alert')).toHaveTextContent('A slide supports up to 100 components.');
     expect(host.current().content).toHaveLength(99);
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Text' }));
+    fireEvent.click(pickerButton('Text'));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(host.current().content).toHaveLength(100);
     const added = host.current().content.at(-1);
@@ -327,7 +328,7 @@ it('keeps oversized family insertion and keyboard duplication inside the 100-com
 it('moves keyboard editing focus into an image tool without entering inline prose', async () => {
     const host = setup();
     fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Image' }));
+    fireEvent.click(pickerButton('Image'));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     const image = host.current().content.at(-1);
     if (!image) throw new Error('Missing image');
@@ -347,7 +348,6 @@ it.each([
     ['nested-row', 'nested-row'],
     ['outer-row', 'outer-row'],
     ['outer-column', 'outer-row'],
-    ['', 'outer-row'],
 ])('adds a new column after selecting %s to the owning row %s', async (selectedId, expectedRow) => {
     const document = createSlideDocument(),
         slide = document.lesson.slides[0];
@@ -382,7 +382,7 @@ it.each([
         fireEvent.click(child);
     }
     fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Column' }));
+    fireEvent.click(pickerButton('Column'));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(host.current().content.at(-1)).toMatchObject({
         type: 'Column',
@@ -394,6 +394,20 @@ it.each([
     expect(
         host.view.container.querySelector(`[data-outline-block="${added.props.id}"]`),
     ).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('requires a selected owning row instead of inserting into an arbitrary existing row', () => {
+    const document = createSlideDocument();
+    const slide = document.lesson.slides[0];
+    if (!slide) throw new Error('Missing slide');
+    const initial = document.content[slide.id];
+    if (!initial) throw new Error('Missing content');
+    initial.content = [createBootstrapBlock('Row', 'unselected-row')];
+    const host = setup(initial);
+    fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
+    expect(pickerButton('Column')).toBeDisabled();
+    expect(host.changes).not.toHaveBeenCalled();
+    expect(host.current().content).toEqual(initial.content);
 });
 
 it('rejects an oversized image-library source at the document boundary and keeps later valid replacement usable', async () => {
@@ -417,7 +431,7 @@ it('rejects an oversized image-library source at the document boundary and keeps
         upload: vi.fn(),
     });
     fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Image' }));
+    fireEvent.click(pickerButton('Image'));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     const inspector = screen.getByRole('complementary', { name: 'Block properties' });
     const before = host.changes.mock.calls.length;
@@ -471,7 +485,7 @@ it('creates a cite with inline text and preserves inline semantics for subsequen
     const host = setup(data);
     fireEvent.click(outline('quote-owner'));
     fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Citation' }));
+    fireEvent.click(pickerButton('Citation'));
     const cite = host.current().content.find((block) => block.type === 'Cite');
     if (!cite) throw new Error('Missing cite');
     expect(host.current().content.at(-1)?.props).toMatchObject({
@@ -480,7 +494,7 @@ it('creates a cite with inline text and preserves inline semantics for subsequen
     });
     fireEvent.click(outline(cite.props.id));
     fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Text' }));
+    fireEvent.click(pickerButton('Text'));
     expect(host.current().content.at(-1)?.props).toMatchObject({
         parentId: cite.props.id,
         element: 'span',
@@ -493,7 +507,7 @@ it('keeps relationally invalid JSON drafts visible with an actionable error and 
     const first = invalid.content[0];
     if (!first) throw new Error('Missing content');
     first.props.parentId = 'missing-owner';
-    fireEvent.click(screen.getByRole('tab', { name: 'Advanced' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Source' }));
     fireEvent.change(screen.getByRole('textbox', { name: 'Slide JSON' }), {
         target: { value: JSON.stringify(invalid) },
     });
@@ -526,9 +540,24 @@ it('rejects generated identity collisions when duplicating or inserting instead 
         screen.getAllByRole('alert').some((alert) => alert.textContent?.includes('unique')),
     ).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Open component picker' }));
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Badge' }));
+    fireEvent.click(pickerButton('Badge'));
     expect(host.changes).not.toHaveBeenCalled();
     expect(host.current()).toEqual(original);
+});
+it('keeps native canvas input editing keys from deleting or duplicating its component', () => {
+    const document = createSlideDocument();
+    const slide = document.lesson.slides[0];
+    if (!slide) throw new Error('Missing slide');
+    const data = document.content[slide.id];
+    if (!data) throw new Error('Missing content');
+    data.content = [createBootstrapBlock('PracticeInput', 'practice-input')];
+    const host = setup(data);
+    const input = host.view.container.querySelector('[aria-label="Slide canvas"] input');
+    if (!input) throw new Error('Missing native canvas input');
+    expect(fireEvent.keyDown(input, { key: 'Backspace' })).toBe(true);
+    expect(fireEvent.keyDown(input, { key: 'd', ctrlKey: true })).toBe(true);
+    expect(host.changes).not.toHaveBeenCalled();
+    expect(host.current().content).toEqual(data.content);
 });
 it('ignores stale and self drops and refuses a table section move that violates structural order', () => {
     const document = createSlideDocument();
@@ -563,7 +592,7 @@ it('ignores stale and self drops and refuses a table section move that violates 
             ),
     ).toBe(true);
 });
-it('keeps inline editing attached to its component until another actual component is selected', () => {
+it('closes inline editing when selecting a component or the root from navigation', () => {
     const host = setup();
     const first = host.current().content[0],
         second = host.current().content[1];
@@ -571,13 +600,14 @@ it('keeps inline editing attached to its component until another actual componen
     fireEvent.keyDown(outline(first.props.id), { key: 'Enter' });
     expect(screen.getByRole('group', { name: 'Inline text editor' })).toBeInTheDocument();
     fireEvent.click(outline(first.props.id));
-    expect(screen.getByRole('group', { name: 'Inline text editor' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Inline text editor' })).not.toBeInTheDocument();
+    fireEvent.keyDown(outline(first.props.id), { key: 'Enter' });
     const root = within(
         screen.getByRole('navigation', { name: 'Component selection' }),
     ).getAllByRole('button')[0];
     if (!root) throw new Error('Missing slide breadcrumb');
     fireEvent.click(root);
-    expect(screen.getByRole('group', { name: 'Inline text editor' })).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Inline text editor' })).not.toBeInTheDocument();
     fireEvent.click(outline(second.props.id));
     expect(screen.queryByRole('group', { name: 'Inline text editor' })).not.toBeInTheDocument();
     expect(outline(second.props.id)).toHaveAttribute('aria-pressed', 'true');
@@ -671,4 +701,64 @@ it('restores focus within the nearest editor when two independent lessons are mo
     expect(first.changes).not.toHaveBeenCalled();
     expect(second.current().content).toEqual([]);
     expect(second.changes).toHaveBeenCalledTimes(1);
+});
+
+it.each(['Group','Column'] as const)('inserts a child through the native empty %s guide', async type => {
+    const document=createSlideDocument();const slide=document.lesson.slides[0];
+    if(!slide) throw new Error('Missing slide');const initial=document.content[slide.id];
+    if(!initial) throw new Error('Missing content');
+    initial.content=type==='Group' ? [createBootstrapBlock('Group','empty')] : [createBootstrapBlock('Row','row'),{type:'Column',props:{id:'empty',parentId:'row',width:12,mobileWidth:12}}];
+    const host=setup(initial);
+    fireEvent.click(outline('empty'));
+    const guide=(await screen.findAllByRole('button',{name:`Add content to ${type}`})).find(node=>node.tagName==='BUTTON');
+    if(!guide) throw new Error('Missing native insertion guide');
+    fireEvent.pointerDown(guide);
+    fireEvent.click(guide);
+    await screen.findByRole('dialog',{name:'Add element'});
+    fireEvent.click(pickerButton('Paragraph'));
+    await waitFor(()=>expect(host.current().content.some(block=>block.type==='Paragraph'&&block.props.parentId==='empty')).toBe(true));
+});
+
+it('moves focus from image canvas tools into the owning inspector', async () => {
+    const document=createSlideDocument();const slide=document.lesson.slides[0];if(!slide) throw new Error('Missing slide');
+    const initial=document.content[slide.id];if(!initial) throw new Error('Missing content');
+    initial.content=[{type:'Image',props:{id:'photo',src:'/photo.png',alt:'Photo',caption:'',size:'full',alignment:'center'}}];
+    const host=setup(initial);fireEvent.click(outline('photo'));
+    fireEvent.click(await screen.findByRole('button',{name:'Image properties'}));
+    expect(window.document.activeElement?.closest('[aria-label="Block properties"]')).not.toBeNull();
+    expect(host.changes).not.toHaveBeenCalled();
+});
+
+it.each(['Tabs','Accordion'] as const)('keeps native %s disclosure keys separate from canvas selection commands', async type => {
+    const document=createSlideDocument();const slide=document.lesson.slides[0];if(!slide) throw new Error('Missing slide');
+    const initial=document.content[slide.id];if(!initial) throw new Error('Missing content');
+    const owner=createBootstrapBlock(type,'owner');
+    const child=type==='Tabs'?createBootstrapBlock('Tab','child','owner'):createBootstrapBlock('AccordionItem','child','owner');
+    child.props.title='Native disclosure';child.props.eventKey='one';
+    initial.content=[owner,child];const host=setup(initial);
+    const trigger=type==='Tabs'?screen.getByRole('tab',{name:'Native disclosure'}):screen.getByRole('button',{name:'Native disclosure'});
+    fireEvent.keyDown(trigger,{key:'ArrowRight'});fireEvent.click(trigger);
+    await waitFor(()=>expect(outline('owner')).toHaveAttribute('aria-pressed','true'));
+    expect(host.changes).not.toHaveBeenCalled();
+});
+
+it('shows an authoring prompt for empty inline content and safely handles an authored orphan disclosure class', () => {
+    const document = createSlideDocument();
+    const slide = document.lesson.slides[0];
+    if (!slide) throw new Error('Missing slide');
+    const initial = document.content[slide.id];
+    if (!initial) throw new Error('Missing content');
+    const empty = createBootstrapBlock('Text', 'empty');
+    empty.props.text = '';
+    const custom = createBootstrapBlock('Button', 'custom');
+    custom.props.cssClasses = 'accordion-button';
+    custom.props.text = 'Custom disclosure';
+    initial.content = [empty, custom];
+    const host = setup(initial);
+    expect(screen.getByText('Add text', { selector: '.content-empty-text' })).toBeInTheDocument();
+    const trigger = screen.getByRole('button', { name: 'Custom disclosure' });
+    fireEvent.keyDown(trigger, { key: 'Delete' });
+    fireEvent.click(trigger);
+    expect(host.changes).not.toHaveBeenCalled();
+    expect(outline('empty')).toHaveAttribute('aria-pressed', 'false');
 });

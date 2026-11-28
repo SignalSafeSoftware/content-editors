@@ -1,10 +1,9 @@
+@import '@signalsafe/content-editor-react/styles.css';
 @import '@puckeditor/core/puck.css';
 
 /* Host authoring layout only. Device screens and theme remain package-owned. */
 .lesson-slides-columns {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-    gap: 1rem;
     align-items: start;
 }
 .lesson-slides-columns > *,
@@ -37,83 +36,18 @@
     border: 1px solid var(--bs-border-color);
     border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
 }
-.lesson-slides .slide-tree-row.selected {
-    background: var(--bs-light);
-}
-.lesson-slides .slide-tree-select {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 0.5rem 0.5rem;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    text-align: left;
-    font-weight: 600;
-}
-.lesson-slides .slide-row-actions {
-    display: flex;
-    flex-shrink: 0;
-    flex-wrap: wrap;
-    max-width: 100%;
-    margin-left: auto;
-}
-.lesson-slides .slide-row-actions .btn {
-    padding: 0.25rem;
-}
-.lesson-slides .slide-tree-children {
-    padding-left: 0;
-}
-.lesson-slides .editor-panel {
-    border: 1px solid var(--bs-border-color);
-    border-radius: var(--bs-border-radius);
-    overflow: hidden;
-    background: var(--bs-body-bg);
-}
-.lesson-slides .editor-panel > summary {
-    padding: 0.5rem 0.75rem;
-    background: var(--bs-tertiary-bg);
-    font-weight: 600;
-    list-style: none;
-    cursor: pointer;
-}
-.lesson-slides .editor-panel > summary::-webkit-details-marker {
-    display: none;
-}
-.lesson-slides .editor-panel > summary::after {
-    content: '\25B2';
-    margin-left: 0.4rem;
-    color: var(--bs-secondary-color);
-    font-size: 0.8em;
-}
-.lesson-slides .editor-panel:not([open]) > summary::after {
-    content: '\25BC';
-}
-.lesson-slides .editor-panel[open] > summary {
-    border-bottom: 1px solid var(--bs-border-color);
-}
-.lesson-slides .editor-panel-fields,
+
 .lesson-slides .slide-editor-properties {
     display: grid;
     gap: 0.75rem;
     padding: 0.75rem;
 }
-.lesson-slides .editor-panel-fields label,
 .lesson-slides .slide-settings label {
     display: block;
     margin: 0;
 }
-.lesson-slides .editor-panel-fields label > :is(input, select),
 .lesson-slides .slide-settings label > :is(input, select) {
     margin-top: 0.25rem;
-}
-.lesson-slides .editor-panel-fields .editor-checkbox {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-.lesson-slides .editor-checkbox .form-check-input {
-    margin: 0;
-    flex: 0 0 1em;
 }
 .lesson-slides .slide-settings,
 .lesson-slides .slide-block-properties {
@@ -126,39 +60,7 @@
     display: inline-flex;
     gap: 0.25rem;
 }
-.lesson-slides .editor-icon-action {
-    border: 0;
-    background: transparent;
-    color: inherit;
-    padding: 0.25rem;
-    border-radius: var(--bs-border-radius-sm);
-    line-height: 1;
-}
-.lesson-slides .editor-icon-action:disabled {
-    opacity: 0.4;
-}
-.lesson-slides .editor-icon-action:is([aria-label='Delete block'], [aria-label='Remove slide']) {
-    color: var(--bs-danger);
-}
-.lesson-slides .editor-icon-action:hover:not(:disabled) {
-    background: var(--bs-light);
-}
-.lesson-slides .slide-content-tree {
-    border: 0;
-}
-.lesson-slides .editor-list-row:last-child {
-    border-bottom: 0;
-}
-.lesson-slides .editor-list-row:has([aria-pressed='true']) {
-    background: var(--bs-light);
-}
-.lesson-slides .nav-tabs .nav-link {
-    font-size: 0.75rem;
-}
-.lesson-slides .slide-editor-tabs {
-    display: flex;
-    margin: 0;
-}
+
 .lesson-slides .text-simulator-slide {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(var(--lesson-device-width, 245px), 35%);
@@ -169,7 +71,6 @@
 }
 .lesson-slides .slide-text-column {
     min-width: 0;
-    overflow-wrap: anywhere;
 }
 .lesson-slides .slide-device-column {
     container-type: inline-size;
@@ -205,7 +106,7 @@
     display: none;
 }
 .lesson-slides .slide-callout {
-    background: var(--bs-light);
+    background: var(--bs-tertiary-bg);
     border-left: 3px solid var(--bs-primary);
     padding: 1rem;
     margin-top: 1rem;
@@ -234,18 +135,12 @@
     .center-playback-footer {
     display: none;
 }
-.lesson-slides .selection-path > .ms-auto,
-.lesson-slides .lesson-viewport-select,
+.lesson-slides .editor-selection-toolbar > .ms-auto,
 .lesson-slides .lesson-playback-actions,
 .lesson-slides .lesson-playback-status,
-.lesson-slides .lesson-viewport-select .form-select,
 .lesson-slides .lesson-playback-status .form-select {
     min-width: 0;
     max-width: 100%;
-}
-.lesson-slides .lesson-bootstrap-paragraph {
-    margin-top: 0;
-    margin-bottom: 1rem;
 }
 .lesson-slides .lesson-slide-volume {
     width: 5rem;
@@ -271,7 +166,7 @@
     font-size: 1rem;
     font-weight: 600;
 }
-.lesson-slides-read-only .slide-editor-tabs {
+.lesson-slides-read-only .editor-tabs {
     display: none;
 }
 @container (max-width: 600px) {
@@ -280,132 +175,14 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
-@media (max-width: 767px) {
-    .lesson-slides .lesson-slides-columns {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
 
-/* Match the simulator authoring tree; keep indentation inside full-width rows. */
-.lesson-slides .slide-tree-panel {
-    border-radius: var(--graph-editor-radius, var(--bs-border-radius));
-}
-.lesson-slides .slide-tree-header {
-    padding: 0.5rem 0.75rem;
-    background: var(--graph-editor-panel-bg, var(--bs-tertiary-bg));
-    font-weight: 600;
-    list-style: none;
-    cursor: pointer;
-}
-.lesson-slides .slide-tree-header::-webkit-details-marker {
-    display: none;
-}
-.lesson-slides .slide-tree-title::after {
-    content: '\25B2';
-    margin-left: 0.4rem;
-    color: var(--bs-secondary-color);
-    font-size: 0.8em;
-}
-.lesson-slides .slide-tree-panel:not([open]) .slide-tree-title::after {
-    content: '\25BC';
-}
-.lesson-slides .slide-tree-add {
-    color: var(--bs-primary);
-    padding: 0;
-    border: 0;
-    line-height: 1;
-}
-.lesson-slides .slide-tree-add svg,
-.lesson-slides .slide-row-actions svg,
-.lesson-slides .list-row-actions svg {
-    width: var(--graph-editor-icon-size, 1rem);
-    height: var(--graph-editor-icon-size, 1rem);
-}
-.lesson-slides .slide-tree-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    padding: 0;
-    border-width: 0 0 1px;
-    border-radius: 0;
-}
-.lesson-slides .slide-tree-row > .btn {
-    margin-left: 0.25rem;
-}
-.lesson-slides .slide-tree-panel .list-group > div:not(:last-child) .slide-tree-children {
-    border-bottom: 1px solid var(--bs-border-color);
-}
 
 .lesson-slides .slide-authoring .slide-editor-canvas .row:empty,
 .lesson-slides .slide-authoring .slide-editor-canvas [class*='col-']:empty {
     min-height: 3rem;
 }
 
-.lesson-authoring-title {
-    flex: 1 1 18rem;
-    min-width: min(100%, 18rem);
-}
-.lesson-authoring-actions {
-    flex: 0 1 auto;
-}
-
-/* Authoring chrome; shared device presentation remains owned by its packages. */
-.lesson-authoring-toolbar {
-    position: sticky;
-    top: 3.5rem;
-    z-index: 5;
-    padding: 0.75rem 0;
-    background: var(--bs-body-bg);
-    border-bottom: 1px solid var(--bs-border-color);
-}
-.lesson-slides .lesson-slides-columns {
-    grid-template-columns: minmax(16rem, 1fr) minmax(0, 3fr) minmax(14rem, 1fr);
-}
-.lesson-slides-read-only .lesson-slides-columns {
-    grid-template-columns: minmax(10rem, 1fr) minmax(0, 4fr);
-}
-/* Keep the outline compact while long lessons scroll independently. */
-.lesson-slides .slide-tree-list {
-    max-block-size: min(60vh, 36rem);
-    overflow-y: scroll;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    scrollbar-width: thin;
-    scrollbar-color: var(--bs-secondary-color, #6c757d) var(--bs-tertiary-bg, #f8f9fa);
-}
-.lesson-slides .editor-list-row {
-    display: flex;
-    align-items: stretch;
-    border-bottom: 1px solid var(--bs-border-color);
-    flex-wrap: wrap;
-}
-.lesson-slides .list-row-actions {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    padding-right: 0.75rem;
-    flex-wrap: wrap;
-    margin-left: auto;
-    max-width: 100%;
-}
-.lesson-slides .slide-editor-tabs .nav-link {
-    font-size: 0.875rem;
-}
-@media (max-width: 1100px) {
-    .lesson-slides .lesson-slides-columns {
-        grid-template-columns: minmax(16rem, 1fr) minmax(0, 3fr);
-    }
-    .lesson-slides-columns > aside[aria-label='Slide inspector'] {
-        grid-column: 2;
-    }
-}
 @media (max-width: 767px) {
-    .lesson-slides .lesson-slides-columns {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .lesson-slides-columns > aside[aria-label='Slide inspector'] {
-        grid-column: 1;
-    }
     .lesson-slides .slide-event-fields {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -414,79 +191,11 @@
     min-width: 0;
     container-type: inline-size;
 }
-@container (max-width: 65rem) {
-    .lesson-slides .lesson-slides-columns {
-        grid-template-columns: minmax(16rem, 1fr) minmax(0, 3fr);
-    }
-    .lesson-slides-columns > aside[aria-label='Slide inspector'] {
-        grid-column: 2;
-    }
-}
-@container (max-width: 45rem) {
-    .lesson-slides .lesson-slides-columns {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .lesson-slides-columns > aside[aria-label='Slide inspector'] {
-        grid-column: 1;
-    }
-}
-.lesson-slides .editor-list-item {
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    text-align: left;
-    padding: 0.5rem 1rem 0.5rem 3rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    flex: 1 1 7rem;
-    font-weight: 400;
-}
 
 .lesson-text-spacing > :last-child {
     margin-bottom: 0;
 }
 
-/* Selection uses Sandstone primary tokens in the outline and authored canvas. */
-.lesson-slides .editor-list-row.selected {
-    background: var(--bs-primary-bg-subtle);
-    box-shadow: inset 3px 0 var(--bs-primary);
-}
-.lesson-slides .editor-list-row.selection-ancestor {
-    box-shadow: inset 3px 0 var(--bs-border-color);
-}
-.lesson-slides .slide-editor-canvas [data-selected='true'] {
-    outline: 2px solid var(--bs-primary);
-    outline-offset: -2px;
-}
-/* Paint row selection above child surfaces so empty slots cannot cover its edges. */
-.lesson-layout-row {
-    position: relative;
-}
-.lesson-slides .slide-editor-canvas .lesson-layout-row[data-selected='true'] {
-    outline: none;
-}
-.lesson-layout-row[data-selected='true']::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: 2px dashed var(--bs-primary);
-    pointer-events: none;
-    z-index: 3;
-}
-/* Bootstrap columns include half a gutter; keep selection clear of the resize control. */
-.lesson-slides .slide-editor-canvas .lesson-layout-column[data-selected='true'] {
-    outline: none;
-}
-.lesson-layout-column[data-selected='true']::after {
-    content: '';
-    position: absolute;
-    inset: 0 max(calc(var(--bs-gutter-x, 1.5rem) / 2), 0.75rem);
-    border: 2px dashed var(--bs-primary);
-    pointer-events: none;
-}
 /* The host owns one selection outline; Puck slots highlight only during a drag. */
 .lesson-slides .slide-editor-canvas [data-puck-entry]:not([data-puck-dragging]) {
     --puck-slot-border-width: 0px;
@@ -499,44 +208,15 @@
     outline: none;
     background: transparent;
 }
-/* Bootstrap's responsive wrapper contains the registered Puck table component. */
-.lesson-slides
-    .slide-editor-canvas
-    [data-puck-dropzone]
-    > .table-responsive:has(> table[data-puck-component]) {
-    opacity: 1;
-}
 /* Puck's full-width drop zones must not force every native table cell to 100%. */
 .lesson-slides .slide-editor-canvas table [data-puck-dropzone] {
     width: auto;
 }
-/* Empty-column canvas surfaces belong to the column, outside content gutters. */
-.lesson-layout-column:has(> [data-puck-dropzone]:empty) {
-    background: var(--bs-tertiary-bg);
-}
-.lesson-layout-row > [data-puck-dropzone] {
-    margin: 0;
-}
-.lesson-layout-row > [data-puck-dropzone] > .lesson-layout-column {
-    margin-top: 0;
-    padding-top: var(--bs-gutter-y, 0);
-}
 /* Text editing takes over from canvas selection until Done or Escape. */
-.lesson-slides .slide-editor-canvas [data-selected='true']:has(.lesson-inline-editor) {
-    outline: none;
-}
-.lesson-slides .slide-editor-canvas:has(.lesson-inline-editor) [data-puck-overlay] {
+.lesson-slides .slide-editor-canvas:has(.content-inline-editor) [data-puck-overlay] {
     visibility: hidden;
 }
-.lesson-slides .selection-path .btn {
-    text-transform: none;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
 
-.lesson-slides .slide-editor-canvas[data-viewport='mobile'] {
-    margin-inline: auto;
-}
 
 .lesson-slides .lesson-image {
     max-width: 100%;
@@ -551,91 +231,10 @@
     min-height: 7rem;
 }
 
-.lesson-reorder-handle {
-    cursor: grab;
-    touch-action: none;
-    flex-shrink: 0;
-}
-.lesson-reorder-handle:active {
-    cursor: grabbing;
-}
-.lesson-reorder-handle:focus-visible {
-    outline: 2px solid var(--bs-primary);
-    outline-offset: -2px;
-}
-.lesson-inline-editor {
-    position: relative;
-    z-index: 2;
-    min-width: 0;
-}
 .lesson-slides
     .slide-editor-canvas
-    .lesson-inline-editor[data-puck-overlay-portal]:is(:hover, :focus-within) {
+    .content-inline-editor[data-puck-overlay-portal]:is(:hover, :focus-within) {
     outline: none;
-}
-.lesson-inline-editor .lesson-metadata-field {
-    margin-bottom: 0 !important;
-}
-/* Inline editing inherits the authored surface instead of adding a second card. */
-.lesson-inline-editor .lesson-metadata-editor {
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: inherit;
-    font-family: inherit;
-}
-.lesson-inline-editor .lesson-metadata-content {
-    min-height: 1.5em;
-    padding: 0;
-    color: inherit;
-    font-family: inherit;
-    font-size: inherit;
-    line-height: inherit;
-}
-.lesson-inline-editor .lesson-metadata-content:focus {
-    outline: none;
-}
-.lesson-inline-editor .lesson-metadata-toolbar {
-    gap: 0.125rem;
-    padding: 0.25rem;
-    margin-bottom: 0.375rem;
-    min-height: 0;
-    background: var(--bs-body-bg);
-    color: var(--bs-body-color);
-    border: 1px solid var(--bs-secondary);
-    border-radius: var(--bs-border-radius-sm);
-}
-.lesson-inline-editor .lesson-metadata-toolbar button[data-state='on'] {
-    background: var(--bs-primary);
-    color: var(--bs-white);
-}
-.lesson-inline-editor .lesson-metadata-toolbar button:focus-visible {
-    outline: 2px solid var(--bs-primary);
-    outline-offset: 2px;
-}
-.lesson-inline-editor[data-block-type='Heading']
-    .lesson-metadata-content
-    :is(p, h1, h2, h3, h4, h5, h6) {
-    font-size: var(--lesson-inline-heading-size, 2rem);
-    font-weight: 500;
-    line-height: 1.2;
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-}
-.lesson-inline-editor[data-heading-level='1'] {
-    --lesson-inline-heading-size: 2.5rem;
-}
-.lesson-inline-editor[data-heading-level='3'] {
-    --lesson-inline-heading-size: 1.75rem;
-}
-.lesson-inline-editor[data-heading-level='4'] {
-    --lesson-inline-heading-size: 1.5rem;
-}
-.lesson-inline-editor[data-heading-level='5'] {
-    --lesson-inline-heading-size: 1.25rem;
-}
-.lesson-inline-editor[data-heading-level='6'] {
-    --lesson-inline-heading-size: 1rem;
 }
 .lesson-callout-timeline {
     background: var(--bs-body-bg);
@@ -698,17 +297,6 @@
 }
 .lesson-time-end {
     z-index: 2;
-}
-
-/* Puck suppresses pointer input inside draggable blocks; the active text editor owns it. */
-.lesson-slides .lesson-inline-editor,
-.lesson-slides .lesson-inline-editor * {
-    pointer-events: auto;
-}
-.lesson-slides .lesson-inline-editor [contenteditable='true'] {
-    user-select: text;
-    -webkit-user-select: text;
-    cursor: text;
 }
 
 /* Authoring insertion markers follow the same edge as the drop handler. */
@@ -821,31 +409,12 @@
 .lesson-slides .lesson-canvas-tools {
     margin-top: 0.5rem;
 }
-.lesson-slides [data-puck-overlay-portal]:focus-visible {
-    outline: 2px solid var(--bs-primary);
-}
-.lesson-slides [data-outline-block]:focus-visible {
-    outline: 2px solid var(--bs-primary);
-    outline-offset: -3px;
-}
 @container (max-width: 600px) {
     .lesson-slides .lesson-column-resizer {
         display: none;
     }
 }
 
-.lesson-canvas-scroll {
-    overflow: auto;
-    max-width: 100%;
-    min-width: 0;
-}
-.lesson-slides .slide-editor-canvas[data-viewport] {
-    max-width: none;
-    flex-shrink: 0;
-}
-.lesson-slides .slide-editor-canvas:not([data-viewport='full']) {
-    margin-inline: auto;
-}
 .lesson-slide-overview {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -1006,319 +575,6 @@
     border-color: var(--bs-primary);
 }
 
-/* Every authored component retains its boundary without changing layout or saved styles.
-   Empty text placeholders already draw their own boundary; preview/playback omit these guides. */
-.lesson-slides .slide-authoring[data-editing='true'] .slide-editor-canvas [data-block-id]:not([data-selected='true']):not(:has(> .lesson-empty-canvas-text)) {
-    outline: 1px dashed var(--bs-secondary-color, #6c757d);
-    outline-offset: -1px;
-}
-.lesson-slides .slide-authoring[data-editing='true'] .slide-editor-canvas [data-block-id][data-selected='true']:not(.lesson-layout-row):not(.lesson-layout-column) {
-    outline: 2px dashed var(--bs-primary);
-    outline-offset: -2px;
-}
-
-/* Empty authored text still needs a visible target for canvas editing. */
-.lesson-slides .lesson-empty-canvas-text {
-    display: block;
-    min-height: 2.5rem;
-    padding: 0.5rem;
-    border: 1px dashed var(--bs-secondary-color, #6c757d);
-    border-radius: var(--bs-border-radius, 0.375rem);
-    color: var(--bs-secondary-color, #6c757d);
-    cursor: text;
-}
-
-.lesson-slides .list-inline > li {
-    display: inline-block;
-    margin-inline-end: 0.5rem;
-}
-
-/* A named query prevents nested device containers and viewport media rules from
-   changing slide layouts. All authored responsive utilities follow this width. */
-.lesson-slides .lesson-slide {
-    container-type: inline-size;
-    container-name: lesson-slide;
-}
-/* Exact spacing lengths override Bootstrap spacing utility defaults on this block. */
-.lesson-slides .lesson-custom-mt { margin-top: var(--lesson-marginTop) !important; }
-.lesson-slides .lesson-custom-mb { margin-bottom: var(--lesson-marginBottom) !important; }
-.lesson-slides .lesson-custom-ms { margin-inline-start: var(--lesson-marginStart) !important; }
-.lesson-slides .lesson-custom-me { margin-inline-end: var(--lesson-marginEnd) !important; }
-.lesson-slides .lesson-custom-pt { padding-top: var(--lesson-paddingTop) !important; }
-.lesson-slides .lesson-custom-pb { padding-bottom: var(--lesson-paddingBottom) !important; }
-.lesson-slides .lesson-custom-ps { padding-inline-start: var(--lesson-paddingStart) !important; }
-.lesson-slides .lesson-custom-pe { padding-inline-end: var(--lesson-paddingEnd) !important; }
-
-.lesson-slides .alert > :last-child,
-.lesson-slides .slide-callout > :last-child {
-    margin-bottom: 0;
-}
-
-/* Nested authoring slots follow content instead of each filling the slide height. */
-.lesson-slides .slide-editor-canvas [data-puck-dropzone] {
-    height: auto;
-}
-.lesson-slides .lesson-layout-column {
-    min-width: 0;
-    max-width: 100%;
-    flex: var(--lesson-row-child-flex-xs, var(--lesson-column-flex-xs, 0 0 auto));
-    width: var(--lesson-row-child-width-xs, var(--lesson-column-width-xs, 100%));
-    margin-inline-start: var(--lesson-column-offset-xs, 0);
-    order: var(--lesson-column-order-xs, 0);
-}
-.lesson-slides .lesson-responsive-row {
-    --bs-gutter-x: var(--lesson-row-gutter-x-xs, 1rem);
-    --bs-gutter-y: var(--lesson-row-gutter-y-xs, 1rem);
-}
-.lesson-slides .lesson-responsive-stack {
-    flex-direction: var(--lesson-stack-direction-xs, column);
-    gap: var(--lesson-stack-gap-xs, 0) !important;
-}
-
-@container lesson-slide (min-width: 576px) {
-.lesson-slides .lesson-layout-column {
-    flex: var(--lesson-row-child-flex-sm, var(--lesson-column-flex-sm, 0 0 auto));
-    width: var(--lesson-row-child-width-sm, var(--lesson-column-width-sm, 100%));
-    margin-inline-start: var(--lesson-column-offset-sm, 0);
-    order: var(--lesson-column-order-sm, 0);
-}
-.lesson-slides .lesson-responsive-row {
-    --bs-gutter-x: var(--lesson-row-gutter-x-sm, 1rem);
-    --bs-gutter-y: var(--lesson-row-gutter-y-sm, 1rem);
-}
-.lesson-slides .lesson-responsive-stack {
-    flex-direction: var(--lesson-stack-direction-sm, column);
-    gap: var(--lesson-stack-gap-sm, 0) !important;
-}
-}
-
-@container lesson-slide (min-width: 768px) {
-.lesson-slides .lesson-layout-column {
-    flex: var(--lesson-row-child-flex-md, var(--lesson-column-flex-md, 0 0 auto));
-    width: var(--lesson-row-child-width-md, var(--lesson-column-width-md, 100%));
-    margin-inline-start: var(--lesson-column-offset-md, 0);
-    order: var(--lesson-column-order-md, 0);
-}
-.lesson-slides .lesson-responsive-row {
-    --bs-gutter-x: var(--lesson-row-gutter-x-md, 1rem);
-    --bs-gutter-y: var(--lesson-row-gutter-y-md, 1rem);
-}
-.lesson-slides .lesson-responsive-stack {
-    flex-direction: var(--lesson-stack-direction-md, column);
-    gap: var(--lesson-stack-gap-md, 0) !important;
-}
-}
-
-@container lesson-slide (min-width: 992px) {
-.lesson-slides .lesson-layout-column {
-    flex: var(--lesson-row-child-flex-lg, var(--lesson-column-flex-lg, 0 0 auto));
-    width: var(--lesson-row-child-width-lg, var(--lesson-column-width-lg, 100%));
-    margin-inline-start: var(--lesson-column-offset-lg, 0);
-    order: var(--lesson-column-order-lg, 0);
-}
-.lesson-slides .lesson-responsive-row {
-    --bs-gutter-x: var(--lesson-row-gutter-x-lg, 1rem);
-    --bs-gutter-y: var(--lesson-row-gutter-y-lg, 1rem);
-}
-.lesson-slides .lesson-responsive-stack {
-    flex-direction: var(--lesson-stack-direction-lg, column);
-    gap: var(--lesson-stack-gap-lg, 0) !important;
-}
-}
-
-@container lesson-slide (min-width: 1200px) {
-.lesson-slides .lesson-layout-column {
-    flex: var(--lesson-row-child-flex-xl, var(--lesson-column-flex-xl, 0 0 auto));
-    width: var(--lesson-row-child-width-xl, var(--lesson-column-width-xl, 100%));
-    margin-inline-start: var(--lesson-column-offset-xl, 0);
-    order: var(--lesson-column-order-xl, 0);
-}
-.lesson-slides .lesson-responsive-row {
-    --bs-gutter-x: var(--lesson-row-gutter-x-xl, 1rem);
-    --bs-gutter-y: var(--lesson-row-gutter-y-xl, 1rem);
-}
-.lesson-slides .lesson-responsive-stack {
-    flex-direction: var(--lesson-stack-direction-xl, column);
-    gap: var(--lesson-stack-gap-xl, 0) !important;
-}
-}
-
-@container lesson-slide (min-width: 1400px) {
-.lesson-slides .lesson-layout-column {
-    flex: var(--lesson-row-child-flex-xxl, var(--lesson-column-flex-xxl, 0 0 auto));
-    width: var(--lesson-row-child-width-xxl, var(--lesson-column-width-xxl, 100%));
-    margin-inline-start: var(--lesson-column-offset-xxl, 0);
-    order: var(--lesson-column-order-xxl, 0);
-}
-.lesson-slides .lesson-responsive-row {
-    --bs-gutter-x: var(--lesson-row-gutter-x-xxl, 1rem);
-    --bs-gutter-y: var(--lesson-row-gutter-y-xxl, 1rem);
-}
-.lesson-slides .lesson-responsive-stack {
-    flex-direction: var(--lesson-stack-direction-xxl, column);
-    gap: var(--lesson-stack-gap-xxl, 0) !important;
-}
-}
-.lesson-slides .lesson-display-xs { display: var(--lesson-display-xs) !important; }
-@container lesson-slide (min-width: 576px) {
-.lesson-slides .lesson-display-sm { display: var(--lesson-display-sm) !important; }
-.lesson-slides .lesson-margin-sm {
-    margin-top: var(--lesson-margin-top-sm) !important;
-    margin-right: var(--lesson-margin-right-sm) !important;
-    margin-bottom: var(--lesson-margin-bottom-sm) !important;
-    margin-left: var(--lesson-margin-left-sm) !important;
-}
-.lesson-slides .lesson-padding-sm {
-    padding-top: var(--lesson-padding-top-sm) !important;
-    padding-right: var(--lesson-padding-right-sm) !important;
-    padding-bottom: var(--lesson-padding-bottom-sm) !important;
-    padding-left: var(--lesson-padding-left-sm) !important;
-}
-}
-@container lesson-slide (min-width: 768px) {
-.lesson-slides .lesson-display-md { display: var(--lesson-display-md) !important; }
-.lesson-slides .lesson-margin-md {
-    margin-top: var(--lesson-margin-top-md) !important;
-    margin-right: var(--lesson-margin-right-md) !important;
-    margin-bottom: var(--lesson-margin-bottom-md) !important;
-    margin-left: var(--lesson-margin-left-md) !important;
-}
-.lesson-slides .lesson-padding-md {
-    padding-top: var(--lesson-padding-top-md) !important;
-    padding-right: var(--lesson-padding-right-md) !important;
-    padding-bottom: var(--lesson-padding-bottom-md) !important;
-    padding-left: var(--lesson-padding-left-md) !important;
-}
-}
-@container lesson-slide (min-width: 992px) {
-.lesson-slides .lesson-display-lg { display: var(--lesson-display-lg) !important; }
-.lesson-slides .lesson-margin-lg {
-    margin-top: var(--lesson-margin-top-lg) !important;
-    margin-right: var(--lesson-margin-right-lg) !important;
-    margin-bottom: var(--lesson-margin-bottom-lg) !important;
-    margin-left: var(--lesson-margin-left-lg) !important;
-}
-.lesson-slides .lesson-padding-lg {
-    padding-top: var(--lesson-padding-top-lg) !important;
-    padding-right: var(--lesson-padding-right-lg) !important;
-    padding-bottom: var(--lesson-padding-bottom-lg) !important;
-    padding-left: var(--lesson-padding-left-lg) !important;
-}
-}
-@container lesson-slide (min-width: 1200px) {
-.lesson-slides .lesson-display-xl { display: var(--lesson-display-xl) !important; }
-.lesson-slides .lesson-margin-xl {
-    margin-top: var(--lesson-margin-top-xl) !important;
-    margin-right: var(--lesson-margin-right-xl) !important;
-    margin-bottom: var(--lesson-margin-bottom-xl) !important;
-    margin-left: var(--lesson-margin-left-xl) !important;
-}
-.lesson-slides .lesson-padding-xl {
-    padding-top: var(--lesson-padding-top-xl) !important;
-    padding-right: var(--lesson-padding-right-xl) !important;
-    padding-bottom: var(--lesson-padding-bottom-xl) !important;
-    padding-left: var(--lesson-padding-left-xl) !important;
-}
-}
-@container lesson-slide (min-width: 1400px) {
-.lesson-slides .lesson-display-xxl { display: var(--lesson-display-xxl) !important; }
-.lesson-slides .lesson-margin-xxl {
-    margin-top: var(--lesson-margin-top-xxl) !important;
-    margin-right: var(--lesson-margin-right-xxl) !important;
-    margin-bottom: var(--lesson-margin-bottom-xxl) !important;
-    margin-left: var(--lesson-margin-left-xxl) !important;
-}
-.lesson-slides .lesson-padding-xxl {
-    padding-top: var(--lesson-padding-top-xxl) !important;
-    padding-right: var(--lesson-padding-right-xxl) !important;
-    padding-bottom: var(--lesson-padding-bottom-xxl) !important;
-    padding-left: var(--lesson-padding-left-xxl) !important;
-}
-}
-.lesson-slides .lesson-responsive-container {
-    width: 100%;
-    margin-inline: auto;
-    max-width: none;
-}
-@container lesson-slide (min-width: 576px) {
-    .lesson-slides .lesson-responsive-container.lesson-container-fixed,
-    .lesson-slides .lesson-responsive-container.lesson-container-sm { max-width: 540px; }
-}
-@container lesson-slide (min-width: 768px) {
-    .lesson-slides .lesson-responsive-container.lesson-container-fixed,
-    .lesson-slides .lesson-responsive-container.lesson-container-sm,
-    .lesson-slides .lesson-responsive-container.lesson-container-md { max-width: 720px; }
-}
-@container lesson-slide (min-width: 992px) {
-    .lesson-slides .lesson-responsive-container.lesson-container-fixed,
-    .lesson-slides .lesson-responsive-container.lesson-container-sm,
-    .lesson-slides .lesson-responsive-container.lesson-container-md,
-    .lesson-slides .lesson-responsive-container.lesson-container-lg { max-width: 960px; }
-}
-@container lesson-slide (min-width: 1200px) {
-    .lesson-slides .lesson-responsive-container.lesson-container-fixed,
-    .lesson-slides .lesson-responsive-container.lesson-container-sm,
-    .lesson-slides .lesson-responsive-container.lesson-container-md,
-    .lesson-slides .lesson-responsive-container.lesson-container-lg,
-    .lesson-slides .lesson-responsive-container.lesson-container-xl { max-width: 1140px; }
-}
-@container lesson-slide (min-width: 1400px) {
-    .lesson-slides .lesson-responsive-container.lesson-container-fixed,
-    .lesson-slides .lesson-responsive-container.lesson-container-sm,
-    .lesson-slides .lesson-responsive-container.lesson-container-md,
-    .lesson-slides .lesson-responsive-container.lesson-container-lg,
-    .lesson-slides .lesson-responsive-container.lesson-container-xl,
-    .lesson-slides .lesson-responsive-container.lesson-container-xxl { max-width: 1320px; }
-}
-
-/* Hidden learner content stays reachable and editable on the authoring canvas.
-   Later authored breakpoints restore normal display and remove the ghost affordance. */
-.lesson-slides .slide-editor-canvas .lesson-display-xs {
-    display: var(--lesson-authoring-display-xs) !important;
-    outline: var(--lesson-authoring-outline-xs);
-    outline-offset: -1px;
-    background-image: var(--lesson-authoring-background-xs);
-}
-@container lesson-slide (min-width: 576px) {
-.lesson-slides .slide-editor-canvas .lesson-display-sm {
-    display: var(--lesson-authoring-display-sm) !important;
-    outline: var(--lesson-authoring-outline-sm);
-    outline-offset: -1px;
-    background-image: var(--lesson-authoring-background-sm);
-}
-}
-@container lesson-slide (min-width: 768px) {
-.lesson-slides .slide-editor-canvas .lesson-display-md {
-    display: var(--lesson-authoring-display-md) !important;
-    outline: var(--lesson-authoring-outline-md);
-    outline-offset: -1px;
-    background-image: var(--lesson-authoring-background-md);
-}
-}
-@container lesson-slide (min-width: 992px) {
-.lesson-slides .slide-editor-canvas .lesson-display-lg {
-    display: var(--lesson-authoring-display-lg) !important;
-    outline: var(--lesson-authoring-outline-lg);
-    outline-offset: -1px;
-    background-image: var(--lesson-authoring-background-lg);
-}
-}
-@container lesson-slide (min-width: 1200px) {
-.lesson-slides .slide-editor-canvas .lesson-display-xl {
-    display: var(--lesson-authoring-display-xl) !important;
-    outline: var(--lesson-authoring-outline-xl);
-    outline-offset: -1px;
-    background-image: var(--lesson-authoring-background-xl);
-}
-}
-@container lesson-slide (min-width: 1400px) {
-.lesson-slides .slide-editor-canvas .lesson-display-xxl {
-    display: var(--lesson-authoring-display-xxl) !important;
-    outline: var(--lesson-authoring-outline-xxl);
-    outline-offset: -1px;
-    background-image: var(--lesson-authoring-background-xxl);
-}
-}
 
 /* Compound gallery slides switch by identity; animate only the newly active item. */
 @keyframes lesson-carousel-enter {
@@ -1338,4 +594,15 @@
 }
 .lesson-slides .lesson-slide-audio {
     max-width: 100%;
+}
+
+.lesson-slides .slide-editor-source { padding: 0; margin: 0; }
+.lesson-slides .slide-editor-source > .form-label { display: block; margin: 0; }
+.lesson-slides .slide-editor-source > .json-text-editor { margin: 0; }
+
+.lesson-slides .slide-callout > :last-child { margin-bottom: 0; }
+
+/* Learner playback retains its separate navigation layout; editor Preview uses shared columns. */
+.lesson-slides-read-only:not([data-preview='true']) .lesson-slides-columns {
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, 4fr);
 }

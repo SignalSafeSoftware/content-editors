@@ -1,5 +1,17 @@
+import { EditorTemplateMenu } from '@signalsafe/content-editor-react/EditorTemplateMenu';
+import type { EditorSiteTheme } from '@signalsafe/content-editor-react/EditorLayoutMenu';
+import { EditorIssuesPanel } from '@signalsafe/content-editor-react/EditorIssuesPanel';
+import { EditorSidebarLayout } from '@signalsafe/content-editor-react/EditorSidebarLayout';
+import { useCanvasTheme } from '@signalsafe/content-editor-react/CanvasTheme';
+import { EditorPreviewToggle } from '@signalsafe/content-editor-react/EditorPreviewToggle';
+import { EditorCollectionAdd } from '@signalsafe/content-editor-react/EditorCollectionAdd';
+import { isContentEditingTarget } from '@signalsafe/content-editor-react/contentEditingCommands';
+import { EditorPanel } from '@signalsafe/content-editor-react/EditorPanel';
+import { EditorCollectionRow } from '@signalsafe/content-editor-react/EditorCollectionRow';
+import { CollectionRowActions } from '@signalsafe/content-editor-react/CollectionRowActions';
+import { collectionEditingCommand, findOutlineElement } from '@signalsafe/content-editor-react/collectionNavigation';
 import { validationIssueRows } from './validationIssueRows';
-import { ViewportSelect, type LessonViewport } from './ResponsiveViewport';
+import { viewportId, type LessonViewport } from './ResponsiveViewport';
 import { SlideOverview } from './SlideOverview';
 import {
     CustomTemplateMenu,
@@ -9,16 +21,16 @@ import {
 import { CopyComponentDialog } from './CopyComponentDialog';
 import { copyComponentToSlide } from './reusableContent';
 import { lessonQualityIssues } from './qualityIssues';
-import { ReorderTarget } from './ReorderTarget';
+import { ReorderTarget } from '@signalsafe/content-editor-react/ReorderTarget';
 import { CalloutTimeline } from './CalloutTimeline';
-import { ReorderHandle, SLIDE_DRAG_TYPE } from './ReorderHandle';
+import { ReorderHandle, SLIDE_DRAG_TYPE } from '@signalsafe/content-editor-react/ReorderHandle';
 import { AuthoringNumberField } from './authoringNumbers';
 import type { $ZodIssue } from 'zod/v4/core';
 import { slideFields, PuckPropertyField } from './puckFields';
-import { authoringUuid } from './authoringUuid';
+import { authoringUuid } from '@signalsafe/content-editor-react/authoringUuid';
 import { useEffect, useMemo, useState, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Button, Card, Dropdown, Form, ListGroup } from 'react-bootstrap';
+import { Button, Form, ListGroup } from 'react-bootstrap';
 import type {
     LessonSlideDocumentInput,
     LessonSlide,
@@ -40,39 +52,13 @@ import { SlidePlaybackControls } from './SlidePlaybackControls';
 import { SpeechControls } from './SpeechControls';
 import { lessonNarrationWarnings, slideNarration } from './narration';
 import { renderedNarrationText } from './narrationDom';
-import { EditorActionIcon } from './EditorActionIcon';
+import { EditorActionIcon } from '@signalsafe/content-editor-react/EditorActionIcon';
 import { zPuckSlideContentInput } from './contracts/zod.gen';
 const normalizeContent = (value: unknown) => zPuckSlideContentInput.parse(value);
 import { validateDeviceJson } from '@signalsafe/simulator-core/validateDeviceJson';
 import { createSlideTemplate, SLIDE_TEMPLATES, type SlideTemplateId } from './slideTemplates';
 import './lesson-slides.css';
 
-type SlideAction = 'up' | 'down' | 'add' | 'delete';
-const SLIDE_ACTION_LABELS: Readonly<Record<SlideAction, string>> = {
-    up: 'Move up',
-    down: 'Move down',
-    add: 'Add component',
-    delete: 'Remove slide',
-};
-function slideActionDisabled(action: SlideAction, index: number, count: number): boolean {
-    if (action === 'up') return index === 0;
-    if (action === 'down') return index === count - 1;
-    return action === 'delete' && count === 1;
-}
-function slideTreeKeyIndex(key: string, position: number, count: number): number | undefined {
-    switch (key) {
-        case 'ArrowDown':
-            return position + 1;
-        case 'ArrowUp':
-            return position - 1;
-        case 'Home':
-            return 0;
-        case 'End':
-            return count - 1;
-        default:
-            return undefined;
-    }
-}
 function timelineCommandLabel(command: SlideTimelineEvent['command']): string {
     return command === 'navigate' ? 'Navigate simulator' : 'Move cursor';
 }
@@ -145,11 +131,10 @@ function editorPresentation(
     overview: boolean,
 ) {
     return {
-        previewLabel: preview ? 'Back to editing' : 'Preview',
-        lessonClass: editing ? 'lesson-slides' : 'lesson-slides lesson-slides-read-only',
+        lessonClass: editing ? 'lesson-slides content-editor-shell' : 'lesson-slides content-editor-shell lesson-slides-read-only',
         columnsClass: preview
-            ? `lesson-slides-columns lesson-preview-${previewWidth}`
-            : 'lesson-slides-columns',
+            ? `lesson-slides-columns content-editor-columns lesson-preview-${previewWidth}`
+            : 'lesson-slides-columns content-editor-columns',
         outlineTitle: overview ? 'Show outline' : 'Show slide thumbnails',
         outlineIcon: overview ? 'bi bi-list-ul' : 'bi bi-grid-3x2-gap',
     };
@@ -163,38 +148,36 @@ function effectiveSlideIndex(slides: readonly LessonSlide[], requestedIndex: num
 export function LessonSlides({
     properties,
     controlsTarget,
+    siteTheme,
     jsonEditor,
     document,
     onChange,
     readOnly = false,
+    onPreviewChange,
     validationIssues = [],
 }: Readonly<{
     properties?: ReactNode;
     controlsTarget?: HTMLElement | null;
+    siteTheme?: EditorSiteTheme;
     jsonEditor?: ReactNode;
     document: LessonSlideDocumentInput;
-    onChange?: (document: LessonSlideDocumentInput, label?: string) => void;
+    onChange?: (document: LessonSlideDocumentInput, label?: string, group?: string) => void;
     validationIssues?: readonly $ZodIssue[];
     readOnly?: boolean;
+    onPreviewChange?: (preview: boolean) => void;
 }>) {
     const [requestedIndex, setRequestedIndex] = useState(0);
     // Host updates may remove the selected slide. Every command uses the displayed fallback.
     const index = effectiveSlideIndex(document.lesson.slides, requestedIndex);
     const root = useRef<HTMLElement>(null);
     const focusSlide = useRef<string | undefined>(undefined);
-    useEffect(() => {
-        if (!focusSlide.current) return;
-        // React attaches this owner before passive effects; host unmount cancels the effect.
-        const mountedRoot = root.current as HTMLElement;
-        Array.from(mountedRoot.querySelectorAll<HTMLButtonElement>('[data-outline-slide]'))
-            .find((button) => button.dataset.outlineSlide === focusSlide.current)
-            ?.focus();
-        focusSlide.current = undefined;
-    }, [document.lesson.slides, index]);
     const [moveAnnouncement, setMoveAnnouncement] = useState('');
     const [addOpen, setAddOpen] = useState(false);
     const [preview, setPreview] = useState(false);
-    const [previewWidth, setPreviewWidth] = useState<LessonViewport>('full');
+    const changePreview = (value: boolean) => { setPreview(value); onPreviewChange?.(value); };
+    const preferences = useCanvasTheme();
+    const [localPreviewWidth, setLocalPreviewWidth] = useState<LessonViewport>('full');
+    const previewWidth = preferences ? viewportId(preferences.width) : localPreviewWidth;
     const [overview, setOverview] = useState(false);
     const [copyId, setCopyId] = useState('');
     const [overflow, setOverflow] = useState<{ slideId: string; ids: string[] }>({
@@ -204,6 +187,7 @@ export function LessonSlides({
     const [continuous, setContinuous] = useState(false);
     const editing = !readOnly && !preview;
     const [selection, setSelection] = useState(0);
+    const collectionFocus = useRef<'row' | 'inspector' | 'child'>('row');
     const [issueTarget, setIssueTarget] = useState<{
         id: string;
         revision: number;
@@ -212,6 +196,23 @@ export function LessonSlides({
     const [expanded, setExpanded] = useState(true);
     const [inspector, setInspector] = useState<HTMLElement | null>(null);
     const [tree, setTree] = useState<HTMLElement | null>(null);
+    useEffect(() => {
+        if (!focusSlide.current) return;
+        if (collectionFocus.current === 'row') {
+            findOutlineElement(root.current, 'data-outline-collection', focusSlide.current)?.focus();
+            focusSlide.current = undefined; return;
+        }
+        const target = collectionFocus.current;
+        const frame = requestAnimationFrame(() => {
+            if (target === 'inspector') inspector?.querySelector<HTMLElement>('input, textarea, select')?.focus();
+            else {
+                const child = tree?.querySelector<HTMLButtonElement>('[data-outline-block]');
+                child?.click(); child?.focus();
+            }
+            focusSlide.current = undefined; collectionFocus.current = 'row';
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [document.lesson.slides, index, selection, inspector, tree]);
     const [narrationTarget, setNarrationTarget] = useState<HTMLElement | null>(null);
     const [eventsTarget, setEventsTarget] = useState<HTMLElement | null>(null);
     const eventsPanel = useRef<HTMLDetailsElement>(null);
@@ -240,7 +241,7 @@ export function LessonSlides({
     const overflowIssues = contentOverflowIssues(overflow, slide, data);
     const advisoryIssues = [...qualityIssues, ...overflowIssues];
     const narrationWarnings = useMemo(() => lessonNarrationWarnings(document), [document]);
-    const updateSlides = (slides: LessonSlide[], content = document.content, label?: string) => {
+    const updateSlides = (slides: LessonSlide[], content = document.content, label?: string, group?: string) => {
         onChange?.(
             {
                 ...document,
@@ -250,7 +251,7 @@ export function LessonSlides({
                 },
                 content,
             },
-            label,
+            label, group,
         );
     };
     const replaceEvent = (event: SlideTimelineEvent) =>
@@ -303,27 +304,32 @@ export function LessonSlides({
         );
         select(document.lesson.slides.length);
     };
-    const duplicate = () => {
+    const duplicate = (position = index) => {
+        if (!editing || document.lesson.slides.length >= 100) return;
+        const source = document.lesson.slides[position];
+        const sourceData = document.content[source.id];
+        if (!sourceData) return;
         const id = authoringUuid();
-        const title = `${slide.title.slice(0, 190)} (copy)`;
-        const identities = new Map(data.content.map((block) => [block.props.id, authoringUuid()]));
+        const title = `${source.title.slice(0, 190)} (copy)`;
+        const identities = new Map(sourceData.content.map((block) => [block.props.id, authoringUuid()]));
         const next = {
-            ...slide,
+            ...source,
             id,
             title,
-            events: remapTimelineEvents(slide.events, identities, authoringUuid),
+            events: remapTimelineEvents(source.events, identities, authoringUuid),
         };
         const slides = [...document.lesson.slides];
-        slides.splice(index + 1, 0, next);
+        slides.splice(position + 1, 0, next);
         updateSlides(
             slides,
             {
                 ...document.content,
-                [id]: duplicateSlideContent(data, title, identities),
+                [id]: duplicateSlideContent(sourceData, title, identities),
             },
             'Slide duplicated',
         );
-        select(index + 1);
+        focusSlide.current = id;
+        select(position + 1);
     };
     const addTemplate = (template: SlideTemplateId) => {
         const id = authoringUuid();
@@ -346,33 +352,26 @@ export function LessonSlides({
         );
         select(document.lesson.slides.length);
     };
-    const remove = () => {
+    const remove = (position = index) => {
+        if (!editing || document.lesson.slides.length <= 1) return;
+        const source = document.lesson.slides[position];
         const content = { ...document.content };
-        delete content[slide.id];
-        updateSlides(
-            document.lesson.slides.filter((item) => item.id !== slide.id),
-            content,
-            'Slide deleted',
-        );
-        const next = document.lesson.slides.filter((item) => item.id !== slide.id)[
-            Math.max(0, index - 1)
-        ];
-        focusSlide.current = next?.id;
-        select(Math.max(0, index - 1));
+        delete content[source.id];
+        const slides = document.lesson.slides.filter(item => item.id !== source.id);
+        updateSlides(slides, content, 'Slide deleted');
+        const nextIndex = Math.min(position, slides.length - 1);
+        focusSlide.current = slides[nextIndex]?.id;
+        select(nextIndex);
     };
-    const move = (offset: number) => {
-        const target = index + offset;
-        // The sole up/down controls are disabled at their respective lesson boundaries.
+    const move = (offset: number, position = index) => {
+        const target = position + offset;
+        const source = document.lesson.slides[position];
+        if (!editing || target < 0 || target >= document.lesson.slides.length) return;
         const slides = [...document.lesson.slides];
-        slides.splice(index, 1);
-        slides.splice(target, 0, slide);
+        slides.splice(position, 1); slides.splice(target, 0, source);
         updateSlides(slides, document.content, 'Slide moved');
+        focusSlide.current = source.id;
         select(target);
-    };
-    const runSlideAction = (action: SlideAction) => {
-        if (action === 'delete') remove();
-        else if (action === 'add') openComponentPicker();
-        else move(action === 'up' ? -1 : 1);
     };
     const reorderSlide = (sourceId: string, targetId: string, after = false) => {
         const source = document.lesson.slides.find((item) => item.id === sourceId);
@@ -596,60 +595,23 @@ export function LessonSlides({
     );
     const presentation = editorPresentation(editing, preview, previewWidth, overview);
     const authoringTargets = editing ? { inspector, tree } : { inspector: null, tree: null };
+    const [sidebarControlsTarget, setSidebarControlsTarget] = useState<HTMLSpanElement | null>(null);
     const workspaceTools = (
         <div className="lesson-workspace-tools d-flex flex-wrap align-items-center gap-2">
-            <Button
-                variant="outline-primary"
-                size="sm"
-                type="button"
-                aria-pressed={preview}
-                disabled={validationIssues.length > 0}
-                onClick={() => {
-                    playback.pause();
-                    setContinuous(false);
-                    setPreview(!preview);
-                }}
-            >
-                {presentation.previewLabel}
-            </Button>
-            {preview && (
-                <ViewportSelect
-                    label="Preview width"
-                    value={previewWidth}
-                    onChange={setPreviewWidth}
-                />
-            )}
+            <span ref={setSidebarControlsTarget} />
+            <EditorPreviewToggle preview={preview} disabled={validationIssues.length > 0} onChange={next => {
+                playback.pause(); setContinuous(false); changePreview(next);
+            }} />
             {editing && (
-                <Dropdown>
-                    <Dropdown.Toggle variant="outline-secondary" size="sm">
-                        Templates
-                    </Dropdown.Toggle>
-                    <Dropdown.Menu>
-                        {SLIDE_TEMPLATES.map((template) => (
-                            <Dropdown.Item
-                                key={template.id}
-                                disabled={document.lesson.slides.length >= 100}
-                                as="button"
-                                type="button"
-                                onClick={() => addTemplate(template.id)}
-                            >
-                                <i className={`bi ${template.icon} me-2`} aria-hidden="true" />
-                                {template.label}
-                            </Dropdown.Item>
-                        ))}
-                        <CustomTemplateMenu
-                            slide={slide}
-                            content={data}
-                            full={document.lesson.slides.length >= 100}
-                            onInsert={insertCustom}
-                        />
-                    </Dropdown.Menu>
-                </Dropdown>
+                <EditorTemplateMenu items={SLIDE_TEMPLATES.map(template => ({id: template.id, label: template.label,
+                    icon: <i className={`bi ${template.icon}`} />, disabled: document.lesson.slides.length >= 100, onSelect: () => addTemplate(template.id)}))}>
+                    <CustomTemplateMenu slide={slide} content={data} full={document.lesson.slides.length >= 100} onInsert={insertCustom} />
+                </EditorTemplateMenu>
             )}
         </div>
     );
     return (
-        <section ref={root} className={presentation.lessonClass} aria-label="Lesson slides">
+        <section ref={root} className={presentation.lessonClass} data-preview={preview} aria-label="Lesson slides">
             {editing && copyId && (
                 <CopyComponentDialog
                     slides={document.lesson.slides}
@@ -660,16 +622,10 @@ export function LessonSlides({
             )}
             {!readOnly &&
                 (controlsTarget ? createPortal(workspaceTools, controlsTarget) : workspaceTools)}
-            <div className={presentation.columnsClass}>
+            <EditorSidebarLayout className={presentation.columnsClass} showRight={editing && !preview} controlsTarget={sidebarControlsTarget} siteTheme={siteTheme}>
                 <aside aria-label="Slides tree">
                     <output className="visually-hidden">{moveAnnouncement}</output>
-                    <Card as="details" open className="slide-tree-panel">
-                        <Card.Header
-                            as="summary"
-                            className="slide-tree-header d-flex justify-content-between align-items-center"
-                        >
-                            <span className="slide-tree-title">Slides</span>
-                            {!readOnly && (
+                    <EditorPanel title="Slides" fields={false} className="slide-tree-panel" actions={<>                            {!readOnly && (
                                 <Button
                                     variant="outline-secondary"
                                     size="sm"
@@ -688,19 +644,9 @@ export function LessonSlides({
                                 </Button>
                             )}
                             {editing && (
-                                <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="link"
-                                    className="slide-tree-add"
-                                    aria-label="Add slide"
-                                    disabled={document.lesson.slides.length >= 100}
-                                    onClick={add}
-                                >
-                                    <i className="bi bi-plus-lg" aria-hidden="true" />
-                                </Button>
+                                <EditorCollectionAdd label="Add slide" disabled={document.lesson.slides.length >= 100} onAdd={add} />
                             )}
-                        </Card.Header>
+                        </>}>
                         {overview ? (
                             <SlideOverview
                                 slides={document.lesson.slides}
@@ -713,7 +659,7 @@ export function LessonSlides({
                         ) : (
                             <ListGroup
                                 variant="flush"
-                                className="slide-tree-list"
+                                className="slide-tree-list editor-tree-list"
                                 role="region"
                                 aria-label="Slides and content"
                                 tabIndex={0}
@@ -721,15 +667,34 @@ export function LessonSlides({
                                 {document.lesson.slides.map((item, position) => (
                                     <div key={item.id}>
                                         <ReorderTarget
-                                            className={`list-group-item slide-tree-row${position === index ? ' selected' : ''}`}
+                                            className="slide-tree-row"
                                             type={SLIDE_DRAG_TYPE}
                                             label={`slide ${position + 1}`}
                                             onMove={(source, after) => {
                                                 if (editing) reorderSlide(source, item.id, after);
                                             }}
                                         >
-                                            {editing && (
-                                                <ReorderHandle
+                                            <EditorCollectionRow id={item.id} index={position}
+                                                title={document.content[item.id]?.root.props.title || item.title} selected={position === index}
+                                                current={position === index ? 'step' : undefined} expanded={editing ? position === index && expanded : undefined}
+                                                toggleLabel={`${position === index && expanded ? 'Collapse' : 'Expand'} slide ${position + 1}`}
+                                                onToggle={() => { if (position === index) setExpanded(value => !value); else select(position); }}
+                                                onSelect={() => select(position)} onKeyDown={(event) => {
+                                                    if (isContentEditingTarget(event.target)) return;
+                                                    const command = collectionEditingCommand(event, position, document.lesson.slides.length);
+                                                    if (!command || (!editing && command.kind !== 'select')) return;
+                                                    event.preventDefault(); event.stopPropagation();
+                                                    switch (command.kind) {
+                                                        case 'select': { focusSlide.current = document.lesson.slides[command.index].id; select(command.index); break; }
+                                                        case 'move': move(command.offset, position); break;
+                                                        case 'duplicate': duplicate(position); break;
+                                                        case 'delete': remove(position); break;
+                                                        case 'collapse': focusSlide.current = item.id; select(position); setExpanded(false); break;
+                                                        case 'expand': focusSlide.current = item.id; collectionFocus.current = position === index && expanded ? 'child' : 'row'; select(position); break;
+                                                        case 'edit': focusSlide.current = item.id; collectionFocus.current = 'inspector'; select(position); break;
+                                                    }
+                                                }}
+                                                handle={editing && <ReorderHandle
                                                     id={item.id}
                                                     label={`slide ${position + 1}`}
                                                     type={SLIDE_DRAG_TYPE}
@@ -745,99 +710,11 @@ export function LessonSlides({
                                                                 offset === 1,
                                                             );
                                                     }}
-                                                />
-                                            )}
-                                            {editing && (
-                                                <Button
-                                                    type="button"
-                                                    variant="link"
-                                                    className="text-body p-1"
-                                                    aria-label={`${position === index && expanded ? 'Collapse' : 'Expand'} slide ${position + 1}`}
-                                                    onClick={() => {
-                                                        if (position === index)
-                                                            setExpanded((value) => !value);
-                                                        else select(position);
-                                                    }}
-                                                >
-                                                    <i
-                                                        aria-hidden="true"
-                                                        className={`bi bi-chevron-${position === index && expanded ? 'down' : 'right'}`}
-                                                    />
-                                                </Button>
-                                            )}
-                                            <button
-                                                type="button"
-                                                className="slide-tree-select text-truncate"
-                                                data-outline-slide={item.id}
-                                                onKeyDown={(event) => {
-                                                    const next = slideTreeKeyIndex(
-                                                        event.key,
-                                                        position,
-                                                        document.lesson.slides.length,
-                                                    );
-                                                    if (next === undefined) return;
-                                                    const target = document.lesson.slides[next];
-                                                    if (target) {
-                                                        event.preventDefault();
-                                                        focusSlide.current = target.id;
-                                                        select(next);
-                                                    }
-                                                }}
-                                                aria-current={
-                                                    position === index ? 'step' : undefined
-                                                }
-                                                title={
-                                                    document.content[item.id]?.root.props.title ||
-                                                    item.title
-                                                }
-                                                onClick={() => select(position)}
-                                            >
-                                                {String(position + 1).padStart(2, '0')}{' '}
-                                                {document.content[item.id]?.root.props.title ||
-                                                    item.title}
-                                            </button>
-                                            {editing && position === index && (
-                                                <div className="slide-row-actions">
-                                                    <Button
-                                                        type="button"
-                                                        size="sm"
-                                                        variant="link"
-                                                        className="editor-icon-action"
-                                                        aria-label="Duplicate slide"
-                                                        title="Duplicate slide"
-                                                        disabled={
-                                                            document.lesson.slides.length >= 100
-                                                        }
-                                                        onClick={duplicate}
-                                                    >
-                                                        <EditorActionIcon action="duplicate" />
-                                                    </Button>
-                                                    {(['up', 'down', 'add', 'delete'] as const).map(
-                                                        (action) => (
-                                                            <Button
-                                                                type="button"
-                                                                key={action}
-                                                                size="sm"
-                                                                variant="link"
-                                                                className="editor-icon-action"
-                                                                aria-label={
-                                                                    SLIDE_ACTION_LABELS[action]
-                                                                }
-                                                                disabled={slideActionDisabled(
-                                                                    action,
-                                                                    index,
-                                                                    document.lesson.slides.length,
-                                                                )}
-                                                                onClick={() =>
-                                                                    runSlideAction(action)
-                                                                }
-                                                            >
-                                                                <EditorActionIcon action={action} />
-                                                            </Button>
-                                                        ),
-                                                    )}
-                                                </div>
-                                            )}
+                                                />} actions={editing && position === index && <CollectionRowActions className="slide-row-actions" index={index} count={document.lesson.slides.length} readOnly={!editing}
+                                                    duplicateDisabled={document.lesson.slides.length >= 100} addDisabled={false}
+                                                    labels={{ duplicate: 'Duplicate slide', up: 'Move up', down: 'Move down', add: 'Add element', delete: 'Remove slide' }}
+                                                    titles={{ duplicate: 'Duplicate slide', up: 'Move up', down: 'Move down', add: 'Add element', delete: 'Remove slide' }}
+                                                    onDuplicate={duplicate} onMove={move} onAdd={openComponentPicker} onDelete={remove} />} />
                                         </ReorderTarget>
                                         {position === index && expanded && editing && (
                                             <div
@@ -850,16 +727,9 @@ export function LessonSlides({
                                 ))}
                             </ListGroup>
                         )}
-                    </Card>
+                    </EditorPanel>
                     {editing && (
-                        <Card as="details" open className="mt-3" aria-label="Issues">
-                            <Card.Header as="summary">
-                                Issues (
-                                {validationIssues.length +
-                                    narrationWarnings.length +
-                                    advisoryIssues.length}
-                                )
-                            </Card.Header>
+                        <EditorIssuesPanel count={validationIssues.length + narrationWarnings.length + advisoryIssues.length}>
                             <ListGroup
                                 variant="flush"
                                 as="ul"
@@ -968,7 +838,7 @@ export function LessonSlides({
                                     </ListGroup.Item>
                                 ) : null}
                             </ListGroup>
-                        </Card>
+                        </EditorIssuesPanel>
                     )}
                 </aside>
                 <div className="lesson-slide-center">
@@ -991,6 +861,7 @@ export function LessonSlides({
                             )
                         }
                         previewViewport={previewWidth}
+                        onViewportChange={!readOnly && onChange ? setLocalPreviewWidth : undefined}
                         onCopyBlock={editing ? setCopyId : undefined}
                         onOverflowChange={(ids) =>
                             setOverflow((current) =>
@@ -1004,7 +875,7 @@ export function LessonSlides({
                         onCloseAdd={() => setAddOpen(false)}
                         data={data}
                         slideId={slide.id}
-                        onChange={(next, label) => {
+                        onChange={(next, label, group) => {
                             // The sole SlideAuthoringEditor producer calls only after validateSlideContent succeeds.
                             const validated = next as LessonSlideDocumentInput['content'][string];
                             const content = {
@@ -1025,7 +896,7 @@ export function LessonSlides({
                                         : item,
                                 ),
                                 content,
-                                label,
+                                label, group,
                             );
                         }}
                         properties={properties}
@@ -1125,7 +996,7 @@ export function LessonSlides({
                         playback={{
                             ...playback,
                             play: () => {
-                                if (!readOnly) setPreview(true);
+                                if (!readOnly) changePreview(true);
                                 if (continuous) playback.play();
                                 else {
                                     setRequestedIndex(0);
@@ -1139,8 +1010,8 @@ export function LessonSlides({
                         onVolume={setVolume}
                     />
                 </div>
-                {editing && <aside ref={setInspector} aria-label="Slide inspector" />}
-            </div>
+                {editing && <aside className="content-editor-inspector" ref={setInspector} aria-label="Slide inspector" />}
+            </EditorSidebarLayout>
             {eventsTarget && editing && createPortal(eventsEditor, eventsTarget)}
             <SpeechControls
                 settings={document.narration}

@@ -1,11 +1,13 @@
-import { Puck, createUsePuck, type Config } from '@puckeditor/core';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { canContainContentBlock } from '@signalsafe/content-editor-react/contentContainment';
+import type { Config } from '@puckeditor/core';
+import { ContentEditor } from '@signalsafe/content-editor-react/ContentEditor';
+import { useMemo, useState } from 'react';
 import {
     bootstrapBlockDefinition,
     isBootstrapBlock,
-} from './bootstrapRegistry';
-import { layoutParent } from './layout';
-import { canContainSlideBlock, validateSlideContent } from './slideDocument';
+} from '@signalsafe/content-editor-react/bootstrapRegistry';
+import { layoutParent } from '@signalsafe/content-editor-react/layout';
+import { validateSlideContent } from './slideDocument';
 import { zPuckSlideContentInput } from './contracts/zod.gen';
 import type {
     PuckSlideData,
@@ -95,7 +97,7 @@ export function fromCanvasData(data: PuckSlideSlotData): PuckSlideData | null {
             if (
                 content.length >= 100 ||
                 seen.has(block.props.id) ||
-                !canContainSlideBlock(parent?.type, block.type)
+                !canContainContentBlock(parent?.type, block.type)
             )
                 return false;
             seen.add(block.props.id);
@@ -138,64 +140,6 @@ export function fromCanvasData(data: PuckSlideSlotData): PuckSlideData | null {
     };
 }
 
-const useSlidePuck = createUsePuck<Config<SlideCanvasSlotComponents, SlideCanvasSlotRootProps>>();
-function CanvasStateBridge({
-    data,
-    selectedId,
-    onSelect,
-    rejectionRevision,
-}: Readonly<{
-    data: PuckSlideSlotData;
-    selectedId: string;
-    onSelect: (id: string) => void;
-    rejectionRevision: number;
-}>) {
-    const api = useSlidePuck((state) => state);
-    const { dispatch, selectedItem } = api;
-    const latest = useRef({ api, onSelect, selectedId });
-    latest.current = { api, onSelect, selectedId };
-    const engineId = selectedItem?.props.id ?? '';
-    const previousSelection = useRef(engineId);
-    const pendingSelection = useRef<string | undefined>(undefined);
-    const serialized = JSON.stringify(data);
-    const previous = useRef(serialized);
-    const previousRejection = useRef(rejectionRevision);
-    useEffect(() => {
-        if (previous.current === serialized && previousRejection.current === rejectionRevision)
-            return;
-        previousRejection.current = rejectionRevision;
-        previous.current = serialized;
-        pendingSelection.current = selectedId === '__simulator__' ? '' : selectedId;
-        dispatch({ type: 'setData', data, recordHistory: false });
-    }, [serialized, data, dispatch, selectedId, rejectionRevision]);
-    useEffect(() => {
-        const current = latest.current.api;
-        const selector = selectedId ? current.getSelectorForId(selectedId) : null;
-        // A newly inserted/duplicated item may not be in Puck's projection yet.
-        if (selectedId && selectedId !== '__simulator__' && !selector) return;
-        if (JSON.stringify(current.appState.ui.itemSelector) !== JSON.stringify(selector ?? null)) {
-            pendingSelection.current = selectedId === '__simulator__' ? '' : selectedId;
-            current.dispatch({
-                type: 'setUi',
-                ui: { itemSelector: selector ?? null },
-                recordHistory: false,
-            });
-        }
-    }, [selectedId, api.appState.data]);
-    useEffect(() => {
-        if (pendingSelection.current !== undefined) {
-            if (engineId !== pendingSelection.current) return;
-            pendingSelection.current = undefined;
-            previousSelection.current = engineId;
-            return;
-        }
-        if (previousSelection.current === engineId) return;
-        previousSelection.current = engineId;
-        if (!engineId && latest.current.selectedId === '__simulator__') return;
-        latest.current.onSelect(engineId);
-    }, [engineId]);
-    return null;
-}
 export function InteractiveSlideCanvas({
     data,
     selectedId,
@@ -212,12 +156,12 @@ export function InteractiveSlideCanvas({
     const [rejectionRevision, setRejectionRevision] = useState(0);
     const projected = useMemo(() => toCanvasData(data), [data]);
     return (
-        <Puck
+        <ContentEditor
             config={config}
             data={projected}
-            iframe={{ enabled: false }}
-            permissions={{ delete: false, duplicate: false, insert: false }}
-            overrides={{ actionBar: EmptyActionBar }}
+            selectedId={selectedId === '__simulator__' ? null : selectedId}
+            onSelect={onSelect}
+            rejectionRevision={rejectionRevision}
             onChange={(next) => {
                 const restored = fromCanvasData(next);
                 // Puck owns movement only; insertion/deletion belong to the authoring document.
@@ -235,18 +179,6 @@ export function InteractiveSlideCanvas({
                 )
                     setRejectionRevision((revision) => revision + 1);
             }}
-        >
-            <CanvasStateBridge
-                data={projected}
-                selectedId={selectedId}
-                onSelect={onSelect}
-                rejectionRevision={rejectionRevision}
-            />
-            <Puck.Preview />
-        </Puck>
+        />
     );
-}
-
-function EmptyActionBar() {
-    return <></>;
 }

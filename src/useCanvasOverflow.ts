@@ -50,7 +50,7 @@ export function useCanvasOverflow(
 function blockOverflows(element: HTMLElement, id: string): boolean {
     const node = Array.from(element.querySelectorAll<HTMLElement>('[data-block-id]'))
         .find((item) => item.dataset.blockId === id);
-    if (!node || node.querySelector('.lesson-inline-editor')) return false;
+    if (!node || node.querySelector('.content-inline-editor')) return false;
     const children = Array.from(node.children)
         .filter((item) => !item.classList.contains('lesson-canvas-tools'));
     return children.some((item) =>

@@ -1,3 +1,4 @@
+import { chooseCanvasWidth } from './canvasMenuTesting';
 import { useRef } from 'react';
 import { copyComponent } from '@signalsafe/lesson-editor-react/reusableContent';
 import { lessonQualityIssues } from '@signalsafe/lesson-editor-react/qualityIssues';
@@ -12,14 +13,14 @@ import { cleanup, fireEvent, render, screen, within, waitFor } from '@testing-li
 import { afterEach, expect, it, vi } from 'vitest';
 import { LessonDocumentEditor } from '@signalsafe/lesson-editor-react/LessonDocumentEditor';
 import { createSlideDocument, slideDocumentSchema } from '@signalsafe/lesson-editor-react/slideDocument';
-import { useSerializedHistory } from '@signalsafe/lesson-editor-react/useSerializedHistory';
+import { useContentHistory } from '@signalsafe/content-editor-react/useContentHistory';
 import { createSlideTemplate, SLIDE_TEMPLATES } from '@signalsafe/lesson-editor-react/slideTemplates';
-import { reorderBlocks } from '@signalsafe/lesson-editor-react/authoringActions';
+import { reorderBlocks } from '@signalsafe/content-editor-react/authoringActions';
 import { resizeColumns } from '@signalsafe/lesson-editor-react/CanvasLayoutTools';
 import { type LessonImageLibrary } from '@signalsafe/lesson-editor-react/ImageAssetPicker';
-import { BLOCK_DRAG_TYPE, SLIDE_DRAG_TYPE } from '@signalsafe/lesson-editor-react/ReorderHandle';
+import { BLOCK_DRAG_TYPE, SLIDE_DRAG_TYPE } from '@signalsafe/content-editor-react/ReorderHandle';
 
-vi.mock('@signalsafe/lesson-editor-react/MarkdownEditor', () => ({
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({
     MarkdownEditor: ({
         label,
         toolbarEnd,
@@ -49,7 +50,7 @@ afterEach(() => {
 function editor(initial = createSlideDocument(), library: LessonImageLibrary | null = null) {
     let raw = JSON.stringify(initial);
     function Editor() {
-        const history = useSerializedHistory(JSON.stringify(initial));
+        const history = useContentHistory(JSON.stringify(initial));
         raw = history.value;
         return (
             <>
@@ -275,7 +276,7 @@ it.each(SLIDE_TEMPLATES)('creates valid independent $label templates', ({ id }) 
     const ids = new Set(first.content.map((block) => block.props.id));
     expect(ids.size).toBe(first.content.length);
     expect(second.content.some((block) => ids.has(block.props.id))).toBe(false);
-    expect(first.root.props.simulator.visible).toBe(false);
+    expect(first.root.props.simulator.visible).toBe(id === 'simulator-activity');
 });
 
 it.each(['Title slide', 'Summary'])(
@@ -283,7 +284,7 @@ it.each(['Title slide', 'Summary'])(
     async (label) => {
         const state = editor();
         fireEvent.click(screen.getByRole('button', { name: 'Templates' }));
-        fireEvent.click(await screen.findByRole('button', { name: label }));
+        fireEvent.click(await screen.findByRole('menuitem', { name: label }));
         expect(state.document().lesson.slides).toHaveLength(2);
         expect(state.document().lesson.slides[1]?.title).toBe(label);
     }
@@ -423,7 +424,7 @@ it('clears the canvas immediately when the final item in a column is deleted', a
         );
     });
     expect(
-        document.querySelectorAll('.lesson-layout-column > [data-puck-dropzone]:empty')
+        document.querySelectorAll('.lesson-layout-column > .content-column-content[data-empty="true"][data-puck-dropzone]')
     ).toHaveLength(1);
 });
 
@@ -564,20 +565,16 @@ it('previews at explicit desktop, tablet and phone widths using the learner rend
     editor();
     fireEvent.click(screen.getByRole('button', { name: 'Preview' }));
     for (const [value, width] of [
-        ['desktop', '1024px'],
-        ['tablet', '768px'],
-        ['mobile', '375px'],
+        ['lg (992px)', '992px'],
+        ['md (768px)', '768px'],
+        ['xs (<576px)', '375px'],
     ]) {
-        fireEvent.change(screen.getByRole('combobox', { name: 'Preview width' }), {
-            target: { value },
-        });
+        chooseCanvasWidth(value ?? 'Available');
         expect(screen.getByRole('group', { name: 'Slide canvas' })).toHaveStyle({ width });
         expect(screen.getByRole('heading', { name: 'Slide 1' })).toBeInTheDocument();
     }
     fireEvent.click(screen.getByRole('button', { name: 'Back to editing' }));
-    fireEvent.change(screen.getByRole('combobox', { name: 'Canvas width' }), {
-        target: { value: 'tablet' },
-    });
+    chooseCanvasWidth('md (768px)');
     expect(screen.getByRole('group', { name: 'Slide canvas' })).toHaveStyle({ width: '768px' });
 });
 
@@ -659,6 +656,7 @@ it('reports image descriptions, desktop wrapping and out-of-slide timing as acti
     fireEvent.change(screen.getByRole('textbox', { name: /Alt text/ }), {
         target: { value: 'An informative image' },
     });
+    fireEvent.blur(screen.getByRole('textbox', { name: /Alt text/ }));
     expect(
         within(issues).queryByRole('button', { name: /Image description/ })
     ).not.toBeInTheDocument();
@@ -722,6 +720,8 @@ it('copies nested content to another slide with independent identities and undo'
     const state = editor(initial);
     const sourceId = initial.lesson.slides[0]?.id ?? '';
     fireEvent.click(screen.getByRole('button', { name: '1. Row' }));
+    expect(screen.getByRole('button', { name: 'Copy to slide…' })).toHaveTextContent('');
+    expect(screen.getByRole('button', { name: 'Copy to slide…' }).querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Copy to slide…' }));
     fireEvent.click(screen.getByRole('button', { name: 'Copy component' }));
     await waitFor(() => expect(state.document().content.destination.content).toHaveLength(7));

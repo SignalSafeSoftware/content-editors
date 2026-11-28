@@ -1,3 +1,4 @@
+import { pickerButton } from './pickerTesting';
 import { useState } from "react";
 import {
     cleanup,
@@ -12,20 +13,20 @@ import {
     createSlideDocument,
     slideDocumentSchema,
 } from "@signalsafe/lesson-editor-react/slideDocument";
-import { BootstrapBlockRenderer } from "@signalsafe/lesson-editor-react/BootstrapBlockRenderer";
+import { BootstrapBlockRenderer } from "@signalsafe/content-editor-react/BootstrapBlockRenderer";
 import {
     BOOTSTRAP_BLOCK_TYPES,
     bootstrapBlockDefinition,
     createBootstrapBlock,
-} from "@signalsafe/lesson-editor-react/bootstrapRegistry";
-import { zBootstrapBlock, zInteractionBlock } from "@signalsafe/lesson-editor-react/contracts/zod.gen";
+} from "@signalsafe/content-editor-react/bootstrapRegistry";
+import { zBootstrapBlock, zInteractionBlock, zSlideImage, zSlideRow, zSlideColumn } from "@signalsafe/lesson-editor-react/contracts/zod.gen";
 import { z } from "zod";
-const zPortableBootstrapBlock = z.union([zBootstrapBlock, zInteractionBlock]);
+const zPortableBootstrapBlock = z.union([zBootstrapBlock, zInteractionBlock, zSlideImage, zSlideRow, zSlideColumn]);
 afterEach(cleanup);
 it.each(BOOTSTRAP_BLOCK_TYPES)(
     "accepts every exposed %s property through the generated contract",
     (type) => {
-        const block = createBootstrapBlock(type, "block");
+        const block = createBootstrapBlock(type, "block", type === "Column" ? "row" : undefined);
         for (const field of bootstrapBlockDefinition(type).properties) {
             if (["text", "href", "src"].includes(field.name)) continue;
             const value =
@@ -113,8 +114,8 @@ it.each([
         );
     }
     const view = render(<Editor />);
-    fireEvent.click(screen.getByRole("button", { name: "Add component", exact: true }));
-    fireEvent.click(await screen.findByRole("button", { name: label, exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Add element", exact: true }));
+    fireEvent.click(pickerButton(label));
     const blocks = Object.values(
         slideDocumentSchema.parse(JSON.parse(saved)).content,
     ).flatMap((slide) => slide.content);

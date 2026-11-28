@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { LessonSlidePreview } from '../src/PuckSlideEditor';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import type { PuckSlideData } from '../src/slideCanvasTypes';
 afterEach(() => {
     cleanup();

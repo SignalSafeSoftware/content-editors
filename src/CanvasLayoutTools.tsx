@@ -10,6 +10,7 @@ export const CanvasToolsContext = createContext<{
     selectedId: string;
     change: (data: PuckSlideData, label: string) => void;
     inspectImage: () => void;
+    addContent?: (id: string) => void;
 } | null>(null);
 
 export function resizeColumns(

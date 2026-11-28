@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { LessonSlides } from '../src/LessonSlides';
 import { createSlideDocument } from '../src/slideDocument';
 import type { LessonSlideDocumentInput } from '../src/contracts/types.gen';
-vi.mock('../src/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
+vi.mock('@signalsafe/content-editor-react/MarkdownEditor', () => ({ MarkdownEditor: () => null }));
 vi.mock('../src/SlideSimulator', () => ({ SlideSimulator: () => null }));
 const speechDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'speechSynthesis');
 afterEach(() => {
@@ -52,7 +52,7 @@ it('routes narration timing warnings to their slide and persists narrator settin
         'aria-current',
         'step',
     );
-    fireEvent.click(screen.getByRole('tab', { name: 'Lesson settings' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Narration enabled' }));
     expect(saved.narration.enabled).toBe(false);
     expect(initial.narration.enabled).toBe(true);

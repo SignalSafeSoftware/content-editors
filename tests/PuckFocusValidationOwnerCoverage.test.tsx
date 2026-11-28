@@ -1,9 +1,10 @@
+import { pickerButton } from './pickerTesting';
 import { cleanup, fireEvent, render, screen, waitFor, act } from '@testing-library/react';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { PuckSlideEditor } from '../src/PuckSlideEditor';
 import { createSlideDocument } from '../src/slideDocument';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import type { PuckSlideData } from '../src/slideCanvasTypes';
 
 afterEach(cleanup);
@@ -94,10 +95,10 @@ it('finishes a queued image-tools focus request safely after the canvas tab unmo
     const image = view.container.querySelector('[data-block-id="image"]');
     if (!image) throw new Error('Missing image surface');
     fireEvent.keyDown(image, { key: 'F2' });
-    fireEvent.click(screen.getByRole('tab', { name: 'Advanced' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Source' }));
     await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
     expect(screen.queryByRole('group', { name: 'Slide canvas' })).not.toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Advanced' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Source' })).toHaveAttribute('aria-selected', 'true');
     expect(changed).not.toHaveBeenCalled();
 });
 it('keeps the saved component when real rich-text paste exceeds the generated text contract', async () => {
@@ -130,7 +131,7 @@ it('keeps the saved component when real rich-text paste exceeds the generated te
     expect(data.content[0]?.props).toMatchObject({ text: 'Saved heading' });
 });
 
-it('retains ordering diagnostics when a host replaces data while the Advanced tab is active', () => {
+it('retains ordering diagnostics when a host replaces data while the Source tab is active', () => {
     const data = sample();
     data.content = [
         createBootstrapBlock('Table', 'table'),
@@ -141,7 +142,7 @@ it('retains ordering diagnostics when a host replaces data while the Advanced ta
     const table = view.container.querySelector('[data-block-id="table"]');
     if (!table) throw new Error('Missing table');
     fireEvent.click(table);
-    fireEvent.click(screen.getByRole('tab', { name: 'Advanced' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Source' }));
     changed.mockClear();
     const invalid: PuckSlideData = {
         ...data,
@@ -155,7 +156,7 @@ it('retains ordering diagnostics when a host replaces data while the Advanced ta
         ],
     };
     view.rerender(editor(invalid, changed, undefined, true));
-    fireEvent.click(screen.getByRole('button', { name: 'Table head' }));
+    fireEvent.click(pickerButton('Table head'));
     expect(changed).not.toHaveBeenCalled();
     expect(
         screen

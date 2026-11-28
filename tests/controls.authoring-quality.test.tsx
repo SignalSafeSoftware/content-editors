@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { BootstrapProperties } from '../src/BootstrapProperties';
-import { createBootstrapBlock } from '../src/bootstrapRegistry';
+import { SlidePropertiesFixture } from './SlidePropertiesFixture';
+import { createBootstrapBlock } from '@signalsafe/content-editor-react/bootstrapRegistry';
 import { CanvasToolsContext, ColumnResizeHandle, resizeColumns } from '../src/CanvasLayoutTools';
 import { LessonDraftStatus } from '../src/LessonDraftStatus';
 import { SlideOverview } from '../src/SlideOverview';
@@ -24,7 +24,7 @@ it.each([
 ] as const)('retains the container width value for %s', (selected, expected) => {
     const change = vi.fn();
     render(
-        <BootstrapProperties
+        <SlidePropertiesFixture
             block={createBootstrapBlock('Container', 'container')}
             onChange={change}
         />
@@ -38,11 +38,11 @@ it.each([
 it('keeps incomplete property drafts and focused input identity across unrelated rerenders', () => {
     const block = createBootstrapBlock('Group', 'group');
     const change = vi.fn();
-    const { rerender } = render(<BootstrapProperties block={block} onChange={change} />);
+    const { rerender } = render(<SlidePropertiesFixture block={block} onChange={change} />);
     const input = screen.getByRole('textbox', { name: /min width/i });
     input.focus();
     fireEvent.change(input, { target: { value: '3' } });
-    rerender(<BootstrapProperties block={{ ...block }} onChange={change} />);
+    rerender(<SlidePropertiesFixture block={{ ...block }} onChange={change} />);
     expect(screen.getByRole('textbox', { name: /min width/i })).toBe(input);
     expect(input).toHaveFocus();
     expect(input).toHaveValue('3');
@@ -143,29 +143,26 @@ it('retains textarea empty values and line breaks', () => {
 });
 
 it.each([
-    { failed: true, saving: true, dirty: true, expected: 'Failure', role: 'alert' },
-    { failed: false, saving: true, dirty: true, expected: 'Saving… You can keep editing.', role: 'status' },
-    { failed: false, saving: false, dirty: true, expected: 'Unsaved changes', role: 'status' },
-] as const)('retains draft message priority: $expected', ({ failed, saving, dirty, expected, role }) => {
+    { saving: true, dirty: true },
+    { saving: false, dirty: true },
+    { saving: false, dirty: false },
+])('omits routine draft status for $saving/$dirty', ({ saving, dirty }) => {
     const savedAt = new Date('2026-01-01T12:00:00Z');
     const format = vi.spyOn(savedAt, 'toLocaleTimeString');
-    render(
-        <LessonDraftStatus state={{ failed, saving, dirty, failureMessage: 'Failure', savedAt }} />
+    const { container } = render(
+        <LessonDraftStatus state={{ failed: false, saving, dirty, failureMessage: '', savedAt }} />
     );
-    expect(screen.getByRole(role)).toHaveTextContent(expected);
+    expect(container).toBeEmptyDOMElement();
     expect(format).not.toHaveBeenCalled();
 });
 
-it('formats the last saved time only for a clean successful draft', () => {
-    const savedAt = new Date('2026-01-01T12:00:00Z');
-    vi.spyOn(savedAt, 'toLocaleTimeString').mockReturnValue('local time');
-    const state = { failed: false, failureMessage: '', saving: false, dirty: false, savedAt };
+it('retains draft failure alerts while normal save states remain silent', () => {
+    const state = { failed: true, failureMessage: 'Could not save draft', saving: true, dirty: true, savedAt: null };
     const { rerender } = render(<LessonDraftStatus state={state} />);
-    expect(screen.getByRole('status')).toHaveTextContent('Saved at local time');
-    rerender(<LessonDraftStatus state={{ ...state, savedAt: null }} />);
-    expect(screen.getByRole('status')).toHaveTextContent('No unsaved changes');
-    rerender(<LessonDraftStatus state={{ ...state, failed: true }} />);
-    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not save draft');
+    rerender(<LessonDraftStatus state={{ ...state, failed: false }} />);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
 });
 
 it('keeps resizing immutable, ignores invalid siblings and preserves left identity precedence', () => {

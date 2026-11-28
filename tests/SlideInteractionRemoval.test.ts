@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { removeBlockFamily } from '../src/authoringActions';
+import { removeBlockFamily } from '@signalsafe/content-editor-react/authoringActions';
 import { validateSlideContent } from '../src/slideDocument';
 import type { PuckSlideContentInput } from '../src/contracts/types.gen';
 it('keeps a slide valid when deleting a referenced tab and preserves other actions', () => {
