@@ -62,14 +62,14 @@ it('builds the complete portable package, removes obsolete output and fingerprin
         const sources = await filesIn(source);
         const emitted = await filesIn(output);
         const expected = sources.flatMap((filename) =>
-            /\.tsx?$/.test(filename)
+            /\.tsx?$/.test(filename) && !filename.endsWith(".d.ts")
                 ? [filename.replace(/\.tsx?$/, '.js'), filename.replace(/\.tsx?$/, '.d.ts')]
                 : [filename],
         );
         expect(new Set(emitted)).toEqual(new Set([...expected, 'source-manifest.json']));
         await Promise.all(
             sources
-                .filter((filename) => !/\.tsx?$/.test(filename))
+                .filter((filename) => !/\.tsx?$/.test(filename) || filename.endsWith(".d.ts"))
                 .map(async (filename) => {
                     expect(await readFile(path.join(output, filename))).toEqual(
                         await readFile(path.join(source, filename)),
@@ -124,6 +124,7 @@ it('builds nested source and assets without requiring a flat package layout', as
         await mkdir(path.join(fixture, 'scripts'));
         await writeFile(path.join(fixture, 'src/main.ts'), "import './styles.css'; export { value } from './nested/value';");
         await writeFile(path.join(fixture, 'src/nested/value.ts'), 'export const value = 1;');
+        await writeFile(path.join(fixture, 'src/styles.d.ts'), "declare module '*.css' {}");
         await writeFile(path.join(fixture, 'src/styles.css'), 'p { color: inherit; }');
         await writeFile(path.join(fixture, 'package.json'), '{"type":"module"}');
         await writeFile(path.join(fixture, 'scripts/build.mjs'), '// fixture build authority');

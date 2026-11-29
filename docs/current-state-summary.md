@@ -32,3 +32,11 @@ are separate results and must be verified after their workflows complete. The
 repository retains its private visibility; npm provenance is not generated from
 private GitHub repositories. Archive integrity and source commit receipts remain
 required. Do not claim hosted checks from local results.
+
+## Verified publication
+
+The repository rename and release migration merged through [PR #34](https://github.com/SignalSafeSoftware/slide-editor-react/pull/34), with all required checks and Sonar passing. The initial npm publication of `@signalsafe/slide-editor-react@0.1.0` succeeded. Its public registry tarball is byte-identical to the CI-verified archive (SHA-512 `kq8cbkcof65Bwzn3oVMvBpVaxWtMSVOrjbm0ML8H3ipV77f+wQvo3FLvfX80ppENCyo0xQgzpnROkfC8ZsQp5Q==`).
+
+The release tag is `slide-editor-v0.1.0`. The package-specific GitHub trusted publisher is bound to this repository and `release.yml`. The first version used authenticated bootstrap publication; later versions use the workflow. Repository visibility is preserved, so no npm provenance attestation is claimed for this private source repository.
+
+[Pages deployment 46209150587](https://github.com/SignalSafeSoftware/slide-editor-react/actions/runs/46209150587) succeeded. The public demo returned HTTP 200 and rendered the slide editor, playback controls and the updated GitHub, documentation and npm links. DeliveryPlus adopts the published registry archive only after this verification.

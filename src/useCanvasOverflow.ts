@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 
 /** Measure authored leaf content, not the intentionally scrollable viewport or device shell. */
 export function useCanvasOverflow(
@@ -9,7 +9,7 @@ export function useCanvasOverflow(
     onChange?: (ids: string[]) => void
 ) {
     const callback = useRef(onChange);
-    callback.current = onChange;
+    useLayoutEffect(() => { callback.current = onChange; }, [onChange]);
     useEffect(() => {
         const element = canvas.current;
         if (!enabled || !element) {
