@@ -1,0 +1,22 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
+import { viewportId, viewportWidth, ViewportSelect } from '../src/ResponsiveViewport';
+afterEach(cleanup);
+it('retains available, named and custom canvas widths without accepting invalid geometry', () => {
+    expect(viewportWidth('full')).toBeUndefined();
+    expect(viewportWidth('mobile')).toBe(375);
+    expect(viewportWidth('430')).toBe(430);
+    expect(viewportWidth('1')).toBeUndefined();
+    expect(viewportWidth('7681')).toBeUndefined();
+    expect(viewportWidth('240.5')).toBeUndefined();
+    expect(viewportId(null)).toBe('full');
+    expect(viewportId(375)).toBe('mobile');
+    expect(viewportId(430)).toBe('430');
+    const change = vi.fn();
+    const view = render(<ViewportSelect label="Canvas" value="430" onChange={change} />);
+    expect(screen.getByRole('option', { name: 'Custom (430px)' })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'mobile' } });
+    expect(change).toHaveBeenCalledWith('mobile');
+    view.rerender(<ViewportSelect label="Canvas" value="mobile" onChange={change} />);
+    expect(screen.queryByRole('option', { name: /Custom/ })).toBeNull();
+});

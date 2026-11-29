@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { ZodIssue } from 'zod';
-import { validationIssueRows } from '../src/validationIssueRows';
+import { validationIssueRows } from '@signalsafe/slide-editor-react/validationIssueRows';
 
 it('retains diagnostic identities through insertions and distinguishes identical repeated messages', () => {
     const original: ZodIssue = {

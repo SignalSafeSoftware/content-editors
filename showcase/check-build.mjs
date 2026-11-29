@@ -1,31 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
-import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-export async function checkLessonSite(directory) {
-    const root = path.resolve(directory);
-    const html = await readFile(path.join(root, 'index.html'), 'utf8');
-    assert.match(html, /<title>Lesson editor<\/title>/, 'Missing main-page title');
-    assert.match(html, /name="viewport"/, 'Missing responsive viewport');
-    assert.ok(!html.includes('%BASE_URL%'), 'Unresolved build base URL');
-    const references = [...html.matchAll(/(?:src|href)=["']([^"']+)["']/g)].map(match => match[1]);
-    const local = references.filter(reference => !/^(?:https?:|data:|#)/.test(reference));
-    assert.ok(local.some(reference => /\.js(?:\?|$)/.test(reference)), 'Missing JavaScript entry');
-    for (const reference of local) {
-        assert.ok(!reference.startsWith('/'), `Asset URL escapes a GitHub Pages project path: ${reference}`);
-        const file = path.resolve(root, decodeURIComponent(reference.split(/[?#]/)[0]));
-        assert.ok(file.startsWith(root + path.sep), `Asset escapes the site directory: ${reference}`);
-        assert.ok((await stat(file)).isFile(), `Missing built asset: ${reference}`);
-    }
-    for (const name of ['sandstone.min.css', 'bootstrap.min.css', 'flatly.min.css', 'darkly.min.css', 'litera.min.css', 'lux.min.css', 'minty.min.css', 'slate.min.css', 'superhero.min.css', 'cyborg.min.css']) {
-        const css = await readFile(path.join(root, name), 'utf8');
-        assert.match(css, /\.btn[\s{.:]/, `Missing Bootstrap component styles in ${name}`);
-    }
-    assert.ok((await readFile(path.join(root, 'THEME-LICENSE.txt'), 'utf8')).length > 0, 'Missing theme licenses');
-    return local;
+import path from 'node:path';
+const root = fileURLToPath(new URL('./dist/', import.meta.url));
+const html = await readFile(path.join(root, 'index.html'), 'utf8');
+assert.match(html, /<title>Slide editor<\/title>/);
+assert.match(html, /name="viewport"/);
+for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    assert.ok(match[1].startsWith('./'), `Nonportable asset URL: ${match[1]}`);
+    const asset = path.resolve(root, match[1]);
+    assert.ok(asset.startsWith(root));
+    assert.ok((await stat(asset)).isFile());
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-    await checkLessonSite(fileURLToPath(new URL('./dist/', import.meta.url)));
-    console.log('Lesson editor Pages assets and relative URLs verified.');
-}
+for (const font of ['bootstrap-icons.woff2', 'bootstrap-icons.woff']) assert.ok((await stat(path.join(root, 'fonts', font))).isFile());
+console.log('Standalone slide demo assets verified.');

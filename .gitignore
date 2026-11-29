@@ -1,21 +1,6 @@
 node_modules/
 dist/
 coverage/
+showcase/dist/
 *.tgz
-
-# Local content editor extraction candidate, retained for reproducible review.
-!/vendor/signalsafe-content-editor-react-0.1.1-composition.0.tgz
-
-!/vendor/signalsafe-content-editor-react-0.1.1-composition.6.tgz
-
-!/vendor/signalsafe-content-editor-react-0.1.1-composition.1.tgz
-
-!/vendor/signalsafe-content-editor-react-0.1.1-composition.2.tgz
-
-!/vendor/signalsafe-content-editor-react-0.1.1-composition.5.tgz
-
-!/vendor/signalsafe-content-editor-react-0.1.1-composition.7.tgz
-
-!/vendor/signalsafe-content-editor-react-0.1.1-composition.8.tgz
-
-!/vendor/signalsafe-content-editor-react-0.1.1-composition.171.tgz
+release.sha256
