@@ -1,9 +1,10 @@
-name: Lesson editor
+name: Slide editor
 on:
     push:
         branches: [main]
     pull_request:
     workflow_dispatch:
+    workflow_call:
 permissions:
     contents: read
 jobs:
@@ -16,15 +17,44 @@ jobs:
             - uses: actions/setup-node@v7
               with:
                   node-version: 24
+            - run: npm install --global npm@11.21.2 --ignore-scripts
             - run: corepack enable
             - run: corepack prepare yarn@1.22.22 --activate
             - run: yarn install --frozen-lockfile --ignore-scripts
+            - run: yarn check:boundaries
             - run: yarn typecheck
             - run: yarn lint
             - run: yarn test:coverage
             - run: yarn build
             - run: yarn showcase:build
-            - run: npm pack --ignore-scripts
+            - name: Pack verified slide release
+              run: |
+                  mkdir -p "$RUNNER_TEMP/release"
+                  npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/release" > "$RUNNER_TEMP/packed.json"
+                  node --input-type=module <<'NODE'
+                  import assert from 'node:assert/strict';
+                  import { readFileSync, writeFileSync } from 'node:fs';
+                  import { createHash } from 'node:crypto';
+                  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+                  const [packed] = JSON.parse(readFileSync(`${process.env.RUNNER_TEMP}/packed.json`, 'utf8'));
+                  assert.equal(pkg.name, '@signalsafe/slide-editor-react');
+                  assert.equal(packed.version, pkg.version);
+                  assert.equal(pkg.repository.url, 'git+https://github.com/SignalSafeSoftware/slide-editor-react.git');
+                  assert.equal(pkg.publishConfig.access, 'public');
+                  assert.equal(pkg.license, 'MIT');
+                  assert.ok(!pkg.private);
+                  const files = new Set(packed.files.map(file => file.path));
+                  for (const file of ['LICENSE', 'README.md', 'CHANGELOG.md', 'RELEASING.md', 'docs/README.md', 'docs/current-state-summary.md', 'dist/source-manifest.json']) assert.ok(files.has(file), `Missing release file: ${file}`);
+                  for (const target of Object.values(pkg.exports)) for (const file of typeof target === 'string' ? [target] : Object.values(target)) assert.ok(files.has(file.replace(/^\.\//, '')), `Missing export: ${file}`);
+                  const digest = createHash('sha256').update(readFileSync(`${process.env.RUNNER_TEMP}/release/${packed.filename}`)).digest('hex');
+                  writeFileSync(`${process.env.RUNNER_TEMP}/release/release.sha256`, `${digest}  ${packed.filename}\n`);
+                  NODE
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: npm-release
+                  path: ${{ runner.temp }}/release/
+                  if-no-files-found: error
+                  retention-days: 7
             - id: sonar
               uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8.5.0
               with:

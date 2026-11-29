@@ -2,7 +2,7 @@ import { useContentRuntime } from '@signalsafe/content-editor-react/ContentRunti
 import { act, cleanup, renderHook } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { SlideInteractionProvider } from '../src/SlideInteractions';
+import { SlideInteractionProvider } from '@signalsafe/slide-editor-react/SlideInteractions';
 
 afterEach(cleanup);
 
@@ -80,4 +80,18 @@ it('resets an empty session without requiring authored defaults or a navigation 
     resetKey = 1;
     rerender();
     expect(result.current.state).toEqual({});
+});
+it('exposes slide-boundary readiness independently from ordinary component actions', () => {
+    let allowed = false;
+    function Wrapper({ children }: Readonly<{ children: ReactNode }>) {
+        return <SlideInteractionProvider canNavigate={{ next: allowed, previous: allowed }}>{children}</SlideInteractionProvider>;
+    }
+    const { result, rerender } = renderHook(useContentRuntime, { wrapper: Wrapper });
+    expect(result.current.canExecute?.({ action: 'next-slide' })).toBe(false);
+    expect(result.current.canExecute?.({ action: 'previous-slide' })).toBe(false);
+    expect(result.current.canExecute?.({ action: 'toggle' })).toBe(true);
+    allowed = true;rerender();
+    expect(result.current.canExecute?.({ action: 'next-slide' })).toBe(true);
+    expect(result.current.canExecute?.({ action: 'previous-slide' })).toBe(true);
+    act(() => result.current.execute({ action: 'previous-slide' }));
 });

@@ -6,7 +6,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 const require = createRequire(import.meta.url);
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+export async function buildPackage(root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")) {
 const output = path.join(root, "dist");
 const FILE_CONCURRENCY = 8;
 await rm(output, { recursive: true, force: true });
@@ -105,3 +106,6 @@ await writeFile(
     JSON.stringify(fingerprints, null, 2) + "\n",
 );
 console.log("Built portable ESM and strict declarations.");
+
+}
+await buildPackage();
