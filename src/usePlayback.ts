@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 export function usePlayback(
     durationMs: number,
@@ -7,12 +7,29 @@ export function usePlayback(
     onComplete?: () => void
 ) {
     const [timeMs, setTimeMs] = useState(0);
-    const [playing, setPlaying] = useState(false);
+    const [requestedPlaying, setPlaying] = useState(false);
+    const [completed, setCompleted] = useState(false);
     const [speed, setSpeed] = useState(1);
-    const [revision, setRevision] = useState(0);
+    const [revision, setRevision] = useState(1);
+    const [context, setContext] = useState({ durationMs, slideId });
+    const contextChanged = !Object.is(context.durationMs, durationMs) || context.slideId !== slideId;
+    if (contextChanged) {
+        setContext({ durationMs, slideId });
+        setTimeMs(0);
+        setPlaying(false);
+        setCompleted(false);
+        setRevision(current => current + 1);
+    }
+    const playing = requestedPlaying && !completed;
+    if (!contextChanged && playing && timeMs >= durationMs && !narrationBusy) setCompleted(true);
     const complete = useRef(onComplete);
-    complete.current = onComplete;
+    const position = useRef({ timeMs, narrationBusy });
     const anchor = useRef<number | null>(null);
+    useLayoutEffect(() => {
+        complete.current = onComplete;
+        position.current = { timeMs, narrationBusy };
+    }, [onComplete, timeMs, narrationBusy]);
+    useLayoutEffect(() => { anchor.current = null; }, [slideId, durationMs]);
     const pause = useCallback(() => {
         setPlaying(false);
         anchor.current = null;
@@ -20,15 +37,13 @@ export function usePlayback(
     const seek = useCallback(
         (next: number) => {
             setPlaying(false);
+            setCompleted(false);
             setTimeMs(Math.max(0, Math.min(durationMs, next)));
             setRevision((current) => current + 1);
             anchor.current = null;
         },
         [durationMs]
     );
-    useEffect(() => {
-        seek(0);
-    }, [slideId, seek]);
     useEffect(() => {
         const visibility = () => {
             if (document.hidden) pause();
@@ -52,27 +67,14 @@ export function usePlayback(
         };
     }, [durationMs, playing, speed]);
     useEffect(() => {
-        if (playing && timeMs >= durationMs && !narrationBusy) {
-            pause();
-            complete.current?.();
-        }
-    }, [timeMs, durationMs, narrationBusy, playing, pause]);
-    const position = useRef({ timeMs, narrationBusy });
-    position.current = { timeMs, narrationBusy };
+        if (completed) complete.current?.();
+    }, [completed]);
     const play = useCallback(() => {
         if (position.current.timeMs >= durationMs && !position.current.narrationBusy) seek(0);
+        setCompleted(false);
         setPlaying(true);
     }, [durationMs, seek]);
-    return {
-        timeMs,
-        playing,
-        speed,
-        revision,
-        pause,
-        seek,
-        setSpeed,
-        play,
-    };
+    return { timeMs, playing, speed, revision, pause, seek, setSpeed, play };
 }
 
 /** Presentation state supplied to content renderers, including the shared narration volume. */

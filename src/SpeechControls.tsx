@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom';
-import { useEffect, useRef, useState, type MutableRefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react';
 import { narrationStart, type NarrationSegment } from './narration';
 
 function narrationStatus(supported: boolean, enabled: boolean, status: string): string {
@@ -87,7 +87,6 @@ function beginNarration(
     const fail = (message: string) => {
         if (current.current?.utterance !== next) return;
         current.current = null;
-        setSpokenText('');
         processed.current = nextIndex - 1;
         onBusyChange(false);
         const explanation = `Narration could not play: ${message}. Disable Narration to continue silently.`;
@@ -152,8 +151,16 @@ export function SpeechControls({
     const speechPaused = useRef(false);
     const processed = useRef(-1);
     const latestTime = useRef(timeMs);
-    latestTime.current = timeMs;
+    useLayoutEffect(() => { latestTime.current = timeMs; }, [timeMs]);
     const signature = JSON.stringify(segments);
+    const session = [contextKey, signature, segments, enabled, voice, speed, volume, supported, onBusyChange] as const;
+    const [previousSession, setPreviousSession] = useState(session);
+    if (session.some((value, index) => !Object.is(value, previousSession[index]))) {
+        setPreviousSession(session);
+        setSpokenText('');
+        setStatus('Ready');
+        setError('');
+    }
     useEffect(() => {
         if (!supported) return;
         const synth = window.speechSynthesis;
@@ -164,13 +171,10 @@ export function SpeechControls({
     }, [supported]);
     useEffect(() => {
         current.current = null;
-        setSpokenText('');
         speechPaused.current = false;
         processed.current = narrationStart(segments, latestTime.current) - 1;
         if (supported) window.speechSynthesis.cancel();
         onBusyChange(false);
-        setStatus('Ready');
-        setError('');
         return () => {
             current.current = null;
             if (supported) window.speechSynthesis.cancel();
