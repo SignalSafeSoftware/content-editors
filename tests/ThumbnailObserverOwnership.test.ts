@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { observeSlideThumbnail } from '../src/thumbnailObservers';
+import { observeSlideThumbnail } from '@signalsafe/slide-editor-react/thumbnailObservers';
 afterEach(() => vi.unstubAllGlobals());
 it('creates no observers for an absent element and remains inert without optional browser observers', () => {
     const resize = vi.fn(),

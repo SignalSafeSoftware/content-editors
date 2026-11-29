@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
-import { access, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { expect, it } from 'vitest';
@@ -55,7 +56,8 @@ it('builds the complete portable package, removes obsolete output and fingerprin
     await writeFile(obsolete, 'This stale artifact must not survive a clean build.');
     try {
         // Exercise the actual owning build under Vitest V8, including the real strict compiler.
-        await import('../scripts/build.mjs');
+        const { buildPackage } = await import('../scripts/build.mjs');
+        await buildPackage();
         await expect(access(obsolete)).rejects.toMatchObject({ code: 'ENOENT' });
         const sources = await filesIn(source);
         const emitted = await filesIn(output);
@@ -114,3 +116,25 @@ it('builds the complete portable package, removes obsolete output and fingerprin
         await rm(obsolete, { force: true });
     }
 }, 60000);
+
+it('builds nested source and assets without requiring a flat package layout', async () => {
+    const fixture = await mkdtemp(path.join(tmpdir(), 'slide-build-'));
+    try {
+        await mkdir(path.join(fixture, 'src/nested'), { recursive: true });
+        await mkdir(path.join(fixture, 'scripts'));
+        await writeFile(path.join(fixture, 'src/main.ts'), "import './styles.css'; export { value } from './nested/value';");
+        await writeFile(path.join(fixture, 'src/nested/value.ts'), 'export const value = 1;');
+        await writeFile(path.join(fixture, 'src/styles.css'), 'p { color: inherit; }');
+        await writeFile(path.join(fixture, 'package.json'), '{"type":"module"}');
+        await writeFile(path.join(fixture, 'scripts/build.mjs'), '// fixture build authority');
+        await writeFile(path.join(fixture, 'tsconfig.json'), JSON.stringify({ compilerOptions: {
+            target: 'ES2022', module: 'ESNext', moduleResolution: 'bundler', strict: true,
+            declaration: true, emitDeclarationOnly: true, outDir: 'dist', rootDir: 'src', types: [],
+        }, include: ['src/**/*.ts'] }));
+        const { buildPackage } = await import('../scripts/build.mjs');
+        await buildPackage(fixture);
+        expect(await readFile(path.join(fixture, 'dist/main.js'), 'utf8')).toContain("'./nested/value.js'");
+        expect(await readFile(path.join(fixture, 'dist/main.js'), 'utf8')).toContain("'./styles.css'");
+        expect(await readFile(path.join(fixture, 'dist/nested/value.d.ts'), 'utf8')).toContain('value');
+    } finally { await rm(fixture, { recursive: true, force: true }); }
+});

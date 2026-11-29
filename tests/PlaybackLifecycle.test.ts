@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { usePlayback } from '../src/usePlayback';
+import { usePlayback } from '@signalsafe/slide-editor-react/usePlayback';
 
 let nextFrame = 0;
 let frames: Map<number, FrameRequestCallback>;

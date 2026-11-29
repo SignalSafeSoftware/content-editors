@@ -1,37 +1,23 @@
-import type { EditorSiteTheme } from '@signalsafe/content-editor-react/EditorLayoutMenu';
-import { useSiteColorMode } from '@signalsafe/content-editor-react/ColorModeSelect';
-import { useSiteThemeStyles } from '@signalsafe/content-editor-react/useSiteThemeStyles';
-import { loadSiteTheme } from './siteTheme';
-import { EDITOR_THEMES, isEditorTheme, themeColorMode, themeStylesheet, type EditorTheme } from '@signalsafe/content-editor-react/editorThemes';
-import { useEffect, useState } from 'react';
-import { LessonEditor } from '@signalsafe/lesson-editor-react/LessonEditor';
-import { useContentHistory } from '@signalsafe/content-editor-react/useContentHistory';
-import { exampleDocument } from './fixtures';
+import { useState } from 'react';
+import { SlidePlayer } from '../src/SlidePlayer';
+import { SlideEditor } from '../src/SlideEditor';
+import type { Slide, SlideDeck } from '../src/deck';
+import { CanvasThemeProvider } from '@signalsafe/content-editor-react/CanvasTheme';
+import '@signalsafe/content-editor-react/styles.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import '../src/slide-editor.css';
 
-function Example({ empty, siteTheme }: Readonly<{ empty: boolean; siteTheme: EditorSiteTheme }>) {
-    const [initial] = useState(() => JSON.stringify(exampleDocument(empty), null, 2));
-    const history = useContentHistory(initial);
-    const [saved, setSaved] = useState(initial);
-    const [savedAt, setSavedAt] = useState<Date | null>(null);
-    const [message, setMessage] = useState('');
-    return <form aria-label="Lesson showcase" onSubmit={event => { event.preventDefault(); setMessage('Review this local example in Preview before saving.'); }}>
-        {message && <p role="status">{message}</p>}
-        <LessonEditor siteTheme={siteTheme} title={empty ? 'Empty lesson' : 'Lesson editor example'} text={history.value} onChange={history.change} history={history}
-            properties={<p className="m-0">This portable showcase uses the same lesson editor as DeliveryPlus. Changes stay in this example.</p>}
-            draftState={{ failed: false, failureMessage: '', saving: false, dirty: history.value !== saved, savedAt }}
-            workflow={{ saveDraft: () => { setSaved(history.value); setSavedAt(new Date()); }, cancel: () => { history.reset(saved); setMessage('Returned to the saved example.'); } }} />
-    </form>;
-}
+/** Independent synthetic consumer: no lesson API, learning policy or simulator provider. */
 export function App() {
-    const [theme, setTheme] = useState<EditorTheme>('Sandstone');
-    const [siteMode, setSiteMode] = useSiteColorMode('signalsafe.lesson-editor.site-color-mode');
-    useSiteThemeStyles(theme, loadSiteTheme, themeColorMode(theme), siteMode);
-    useEffect(() => {
-        const link = document.getElementById('showcase-theme');
-        if (link instanceof HTMLLinkElement) { link.media = 'not all'; link.href = `${new URL('.', document.baseURI).href}${themeStylesheet(theme)}`; }
-    }, [theme]);
-    return <>
-        <a className="visually-hidden-focusable" href="#showcase-main">Skip to lesson</a>
-        <main id="showcase-main" className="lesson-showcase-main"><Example empty={false} siteTheme={{themes: EDITOR_THEMES, theme, onThemeChange: value => { if (isEditorTheme(value)) setTheme(value); }, mode: siteMode, onModeChange: setSiteMode}} /></main>
-    </>;
+    const [preview, setPreview] = useState(false);
+    const [deck, change] = useState<SlideDeck<Slide, string>>({
+        slides: [{ id: 'intro', title: 'Introduction', durationMs: 10000, transition: 'fade' }],
+        content: { intro: 'A reusable slide presentation.' },
+    });
+    const create = () => ({ slide: { id: crypto.randomUUID(), title: `Slide ${deck.slides.length + 1}`, durationMs: 10000, transition: 'fade' as const }, content: '' });
+    return <CanvasThemeProvider><main className="p-3"><h1>Slide editor</h1><nav aria-label="Project links" className="d-flex flex-wrap gap-3 mb-3"><a href="https://github.com/SignalSafeSoftware/slide-editor-react">GitHub</a><a href="https://github.com/SignalSafeSoftware/slide-editor-react/blob/main/docs/README.md">Documentation</a><a href="https://www.npmjs.com/package/@signalsafe/slide-editor-react">npm</a></nav><button type="button" className="btn btn-outline-secondary mb-2" onClick={() => setPreview(value => !value)}>{preview ? 'Back to editing' : 'Preview'}</button>
+        {preview ? <SlidePlayer deck={deck} renderSlide={(slide, content) => <section className="p-3"><h2>{slide.title}</h2><p>{content}</p></section>} /> : <SlideEditor deck={deck} onChange={change} createSlide={create}
+            duplicateSlide={(slide, content) => ({ slide: { ...slide, id: crypto.randomUUID(), title: `${slide.title} (copy)` }, content })}
+            renderSlide={(slide, content, _time, update) => <section className="p-3"><h2>{slide.title}</h2><label>Slide content<textarea className="form-control" value={content} onChange={event => update(event.target.value)} /></label></section>} />}
+    </main></CanvasThemeProvider>;
 }

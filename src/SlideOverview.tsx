@@ -1,59 +1,45 @@
 import { collectionKeyIndex } from '@signalsafe/content-editor-react/collectionNavigation';
 import { useEffect, useRef, useState } from 'react';
-import type { LessonSlide, PuckSlideContentInput } from './contracts/types.gen';
-import { LessonSlidePreview } from './PuckSlideEditor';
+import type { ReactNode } from 'react';
+import type { Slide } from './deck';
 import { ReorderHandle, SLIDE_DRAG_TYPE } from '@signalsafe/content-editor-react/ReorderHandle';
 import { ReorderTarget } from '@signalsafe/content-editor-react/ReorderTarget';
 import { observeSlideThumbnail } from './thumbnailObservers';
 
-function SlideThumbnail({ content }: Readonly<{ content?: PuckSlideContentInput }>) {
+function SlideThumbnail({ children }: Readonly<{ children: ReactNode }>) {
     const ref = useRef<HTMLDivElement>(null);
     const [width, setWidth] = useState(160);
     const [visible, setVisible] = useState(typeof IntersectionObserver === 'undefined');
     useEffect(() => observeSlideThumbnail(ref.current, setWidth, () => setVisible(true)), []);
     return (
-        <div ref={ref} className="lesson-thumbnail" data-slide-thumbnail aria-hidden="true">
-            {visible && content && (
-                <div
-                    className="lesson-thumbnail-viewport lesson-slide"
-                    style={{ width: 1024, height: 576, transform: `scale(${width / 1024})` }}
-                >
-                    <LessonSlidePreview
-                        data={content}
-                        simulator={
-                            <div className="lesson-thumbnail-device">
-                                <i className="bi bi-phone" /> Simulator
-                            </div>
-                        }
-                    />
-                </div>
-            )}
+        <div ref={ref} className="slide-thumbnail" data-slide-thumbnail aria-hidden="true">
+            {visible && <div className="slide-thumbnail-viewport" style={{ width: 1024, height: 576, transform: `scale(${width / 1024})` }}>{children}</div>}
         </div>
     );
 }
-export function SlideOverview({
+export function SlideOverview<S extends Slide>({
     slides,
-    content,
+    renderThumbnail,
     selectedId,
     editing,
     onSelect,
     onReorder,
 }: Readonly<{
-    slides: readonly LessonSlide[];
-    content: Record<string, PuckSlideContentInput>;
+    slides: readonly S[];
+    renderThumbnail: (slide: S) => ReactNode;
     selectedId: string;
     editing: boolean;
     onSelect: (index: number) => void;
     onReorder: (source: string, target: string, after?: boolean) => void;
 }>) {
     return (
-        <section className="lesson-slide-overview p-2" aria-label="Slide overview">
+        <section className="slide-overview p-2" aria-label="Slide overview">
             {slides.map((slide, index) => (
                 <ReorderTarget
                     key={slide.id}
                     type={SLIDE_DRAG_TYPE}
                     label={`slide ${index + 1}`}
-                    className="lesson-overview-item"
+                    className="slide-overview-item"
                     onMove={(source, after) => {
                         if (editing) onReorder(source, slide.id, after);
                     }}
@@ -79,7 +65,7 @@ export function SlideOverview({
                         }}
                         data-slide-overview-select
                     >
-                        <SlideThumbnail content={content[slide.id]} />
+                        <SlideThumbnail>{renderThumbnail(slide)}</SlideThumbnail>
                         <span className="d-block text-truncate mt-1">
                             {index + 1}. {slide.title}
                         </span>

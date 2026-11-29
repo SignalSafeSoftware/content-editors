@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { useCanvasOverflow } from '../src/useCanvasOverflow';
+import { useCanvasOverflow } from '@signalsafe/slide-editor-react/useCanvasOverflow';
 afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
@@ -38,4 +38,26 @@ it('owns measurement resources even when its optional notification callback is o
     expect(frames.size).toBe(0);
     expect(disconnect).toHaveBeenCalledOnce();
     expect(remove).toHaveBeenCalledWith('load', expect.any(Function), true);
+});
+it('ignores missing and inline-editing blocks, tools, hidden leaves and structural containers', () => {
+    vi.stubGlobal('ResizeObserver', class { observe = vi.fn(); disconnect = vi.fn(); });
+    const element = document.createElement('div');
+    element.innerHTML = '<div data-block-id="text"><p id="overflow">Text</p><span data-slide-canvas-tools></span><span></span></div><div data-block-id="inline"><div class="content-inline-editor"></div></div>';
+    const node = element.querySelector<HTMLElement>('[data-block-id="text"]');
+    const leaf = element.querySelector<HTMLElement>('#overflow');
+    if (!node || !leaf) throw new Error('Missing geometry fixture');
+    vi.spyOn(node, 'clientWidth', 'get').mockReturnValue(100);
+    vi.spyOn(leaf, 'clientWidth', 'get').mockReturnValue(100);
+    vi.spyOn(leaf, 'scrollWidth', 'get').mockReturnValue(120);
+    const change = vi.fn();
+    let frame: FrameRequestCallback = () => {};
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { frame = callback; return 1; });
+    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    const canvas = { current: element as HTMLElement | null };
+    const blocks = ['Row', 'Column', 'text', 'inline', 'missing'].map(type => ({ type, props: { id: type } }));
+    let enabled = true;
+    const view = renderHook(() => useCanvasOverflow(canvas, blocks, enabled, 'full', change));
+    act(() => frame(0));expect(change).toHaveBeenLastCalledWith(['text']);
+    enabled = false;view.rerender();expect(change).toHaveBeenLastCalledWith([]);
+    canvas.current = null;enabled = true;view.rerender();expect(change).toHaveBeenLastCalledWith([]);
 });
