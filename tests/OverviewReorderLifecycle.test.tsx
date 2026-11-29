@@ -1,15 +1,12 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { SlideOverview } from '../src/SlideOverview';
-import { ReorderTarget } from '../src/ReorderTarget';
-import { ReorderHandle, SLIDE_DRAG_TYPE, reorderScope } from '../src/ReorderHandle';
-import { createSlideDocument } from '../src/slideDocument';
-import type { PuckSlideContentInput } from '../src/contracts/types.gen';
-vi.mock('../src/PuckSlideEditor', () => ({
-    LessonSlidePreview: ({ data }: { data: PuckSlideContentInput }) => (
-        <article>{data.root.props.title}</article>
-    ),
-}));
+import { SlideOverview } from '@signalsafe/slide-editor-react/SlideOverview';
+import { ReorderTarget } from '@signalsafe/content-editor-react/ReorderTarget';
+import { ReorderHandle, SLIDE_DRAG_TYPE, reorderScope } from '@signalsafe/content-editor-react/ReorderHandle';
+import type { Slide } from '../src/deck';
+const first: Slide = { id: 'first', title: 'First', durationMs: 1000, transition: 'none' };
+const createSlideDocument = () => ({ lesson: { slides: [first] } });
+
 afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
@@ -174,33 +171,33 @@ it('defers thumbnails until visible, resizes the preview and releases observers 
     const view = render(
         <SlideOverview
             slides={[slide]}
-            content={initial.content}
+            renderThumbnail={slide => <article>{slide.title}</article>}
             selectedId={slide.id}
             editing={false}
             onSelect={vi.fn()}
             onReorder={vi.fn()}
         />,
     );
-    const thumbnail = view.container.querySelector<HTMLElement>('.lesson-thumbnail');
+    const thumbnail = view.container.querySelector<HTMLElement>('.slide-thumbnail');
     if (!thumbnail) throw new Error('Missing thumbnail');
     expect(thumbnail).toHaveAttribute('inert');
-    expect(view.container.querySelector('.lesson-thumbnail-viewport')).not.toBeInTheDocument();
+    expect(view.container.querySelector('.slide-thumbnail-viewport')).not.toBeInTheDocument();
     const intersection = intersections[0],
         resize = resizes[0];
     if (!intersection || !resize) throw new Error('Missing observers');
     act(() => intersection.emit(false));
-    expect(view.container.querySelector('.lesson-thumbnail-viewport')).not.toBeInTheDocument();
+    expect(view.container.querySelector('.slide-thumbnail-viewport')).not.toBeInTheDocument();
     act(() => intersection.emit(true));
-    expect(view.container.querySelector('.lesson-thumbnail-viewport')).toHaveStyle({
+    expect(view.container.querySelector('.slide-thumbnail-viewport')).toHaveStyle({
         transform: `scale(${160 / 1024})`,
     });
     act(() => resize.emit());
-    expect(view.container.querySelector('.lesson-thumbnail-viewport')).toHaveStyle({
+    expect(view.container.querySelector('.slide-thumbnail-viewport')).toHaveStyle({
         transform: `scale(${160 / 1024})`,
     });
     vi.spyOn(thumbnail, 'clientWidth', 'get').mockReturnValue(320);
     act(() => resize.emit());
-    expect(view.container.querySelector('.lesson-thumbnail-viewport')).toHaveStyle({
+    expect(view.container.querySelector('.slide-thumbnail-viewport')).toHaveStyle({
         transform: 'scale(0.3125)',
     });
     view.unmount();
@@ -219,7 +216,7 @@ it('selects and reorders overview slides through supported keyboard and drop act
     const view = render(
         <SlideOverview
             slides={[first, second]}
-            content={initial.content}
+            renderThumbnail={slide => <article>{slide.title}</article>}
             selectedId={first.id}
             editing
             onSelect={select}
@@ -259,7 +256,7 @@ it('selects and reorders overview slides through supported keyboard and drop act
     view.rerender(
         <SlideOverview
             slides={[first, second]}
-            content={initial.content}
+            renderThumbnail={slide => <article>{slide.title}</article>}
             selectedId={first.id}
             editing={false}
             onSelect={select}

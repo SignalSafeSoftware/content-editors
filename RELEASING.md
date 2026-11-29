@@ -1,30 +1,44 @@
-# Releases
+# Releases and Pages
 
-## Current npm publishing: GitHub Actions OIDC
+Use Node 24 and Yarn 1.22.22. Run the established gates:
 
-The npm package `@signalsafe/lesson-editor-react` uses trusted publishing from
-`SignalSafeSoftware/lesson-editor-react`, workflow `ci.yml`. The connection permits
-`npm publish` and staged publishing; separate dist-tag management is not granted.
-Publishing jobs use GitHub-hosted runners, Node 24, npm 11.21.2 and scoped
-`id-token: write` permission. Reusable workflow callers also grant this permission.
-No `NPM_TOKEN` publishing secret or `npm whoami` precheck is required.
+```sh
+yarn install --frozen-lockfile --ignore-scripts
+yarn check:boundaries
+yarn typecheck
+yarn lint
+yarn test:coverage
+yarn build
+yarn showcase:build
+npm pack --ignore-scripts --dry-run
+```
 
-For this migration, release `0.2.3` with immutable tag `v0.2.3`
-after the migration PR and all required checks pass. Publish only through the
-workflow after merging the reviewed commit; do not move an existing release tag.
-Existing quality gates, package smoke checks and approved-archive checks remain
-required wherever configured. Python releases and dependency-install credentials
-are independent of this npm authentication change.
+Keep all four slide coverage thresholds at 100%. Check ESM, declarations, CSS,
+source fingerprints and shipped README, LICENSE, changelog and documentation.
+Keep lesson/learning/simulator dependencies and host HTTP contracts out of portable
+source. Validate packed consumers and actual host integration before adoption.
 
-Verify the GitHub publish job succeeds, npm serves the expected version/archive,
-and the package's trusted publisher status becomes validated. A newly saved
-connection must publish within npm's two-day validation window. Retain existing
-token access until OIDC publishing is verified; disabling token publishing and
-removing unused secrets is a separate follow-up. Never log credentials or OIDC tokens.
+## Review and publication
 
+Changes go through a pull request, Dependency review and the existing verify/Sonar
+gate. Preserve history, existing tag identities, repository visibility and required
+checks. The Pages workflow deploys checked synthetic demo assets from main using
+the GitHub Pages environment and OIDC permissions.
 
-## Initial migration attempt
+New slide releases use `slide-editor-vVERSION`; legacy `vVERSION` tags identify the
+predecessor package and must never be overwritten. A release tag must match the
+manifest version. The release workflow re-verifies, packs and checks the exact
+archive, stores its SHA-256 checksum, then publishes that archive to npm.
 
-The immutable `v0.2.2` workflow passed verification but failed before npm publication
-because its archive path omitted the explicit `./` prefix. Version 0.2.3 corrects
-that workflow path; the failed tag is retained and is not moved or reused.
+The first package publication requires authenticated npm maintainer access. After
+bootstrap, configure npm trusted publishing for organization `SignalSafeSoftware`,
+repository `slide-editor-react`, workflow `release.yml`, allowing publication.
+Trusted publishing is tied to the repository identity and exact workflow filename.
+The private repository visibility is preserved; do not assert public npm provenance
+for a private source repository. Never expose a token in logs or committed files.
+
+Verify the npm version, tarball integrity, source fingerprints and public demo after
+publication. Only then replace DeliveryPlus's local migration candidate with the
+exact registry version and integrity-pinned lockfile and remove its temporary local
+candidate exception. Run host package/source checks, lint/types, focused integration
+coverage and affected builds. Preserve unrelated uncommitted host work.

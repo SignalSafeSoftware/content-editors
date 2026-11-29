@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { SpeechControls } from '../src/SpeechControls';
+import { SpeechControls } from '@signalsafe/slide-editor-react/SpeechControls';
 
 class Utterance {
     constructor(public text: string) {}

@@ -1,4 +1,6 @@
 node_modules/
 dist/
 coverage/
+showcase/dist/
 *.tgz
+release.sha256

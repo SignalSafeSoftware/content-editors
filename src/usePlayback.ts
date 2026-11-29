@@ -74,3 +74,6 @@ export function usePlayback(
         play,
     };
 }
+
+/** Presentation state supplied to content renderers, including the shared narration volume. */
+export type SlidePlaybackState = ReturnType<typeof usePlayback> & Readonly<{ volume: number }>;

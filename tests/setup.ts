@@ -8,7 +8,7 @@ import { installOffsetParentFixture } from './offsetParentFixture';
 installOffsetParentFixture();
 
 vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { value: true, writable: true, configurable: true });
 
 function shouldSuppressConsoleLine(msg: string): boolean {
     if (msg.includes('The current testing environment is not configured to support act'))
