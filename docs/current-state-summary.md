@@ -1,6 +1,6 @@
 # slide-editor-react current state
 
-## Release 0.1.0
+## Initial release 0.1.0
 
 This is the first distribution under `@signalsafe/slide-editor-react`. Its predecessor
 repository history is retained; new releases use `slide-editor-v0.1.0` rather than
@@ -40,3 +40,7 @@ The repository rename and release migration merged through [PR #34](https://gith
 The release tag is `slide-editor-v0.1.0`. The package-specific GitHub trusted publisher is bound to this repository and `release.yml`. The first version used authenticated bootstrap publication; later versions use the workflow. Repository visibility is preserved, so no npm provenance attestation is claimed for this private source repository.
 
 [Pages deployment 46209150587](https://github.com/SignalSafeSoftware/slide-editor-react/actions/runs/46209150587) succeeded. The public demo returned HTTP 200 and rendered the slide editor, playback controls and the updated GitHub, documentation and npm links. DeliveryPlus adopts the published registry archive only after this verification.
+
+## Release 0.1.1
+
+The current patch release adopts Content Editor 0.1.5 and the merged dependency updates, including React Hooks 7 and TypeScript 6. Playback completion, narration sessions, seeking and visibility behavior remain covered by all 51 tests with 100% statements, branches, functions and lines. Strict types, lint, package boundaries and both portable and showcase builds pass. The release uses `slide-editor-v0.1.1`; DeliveryPlus validates the exact registry archive and source fingerprints before adoption.

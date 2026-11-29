@@ -1521,10 +1521,10 @@
     tinyglobby "^0.2.16"
     yaml "^2.9.0"
 
-"@puckeditor/core@0.24.1":
-  version "0.24.1"
-  resolved "https://registry.yarnpkg.com/@puckeditor/core/-/core-0.24.1.tgz#fb54664c7c2b10342f6f79766a2d81a9232a6e3f"
-  integrity sha512-H9U03fU6RPJaMePvfy82+89Kv85+3Jw1Q9iwCTbvYsQtJmKrzMTRNC8teYy5UdwcnuWWD2UrZcYkp3MP3y5JjA==
+"@puckeditor/core@0.24.2":
+  version "0.24.2"
+  resolved "https://registry.yarnpkg.com/@puckeditor/core/-/core-0.24.2.tgz#d349ccb44b9b85e84bcd2cbd9bda99ecfcdc6ef9"
+  integrity sha512-ysFYLYP3hSMn2c+b6RNW1uZeQhmyMww5H3iHgwK6qO77v6vcpRdaYeW2IrP7M8d54ItJuXhqehC7f83P3pn8Gg==
   dependencies:
     "@dnd-kit/abstract" "0.4.0"
     "@dnd-kit/dom" "0.4.0"
@@ -2079,19 +2079,19 @@
   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.68.8.tgz#e9e7864c78e992f533d468bbbbeaaa1b711f4347"
   integrity sha512-/W1LBsMeQAdiCuH3Z2gkRspl3mlxL+butknhq4vXjmxO45vuT08BqhehxDoE4YS+m6s9lhpq6M9/PjTEAg8PYw==
 
-"@signalsafe/api-philosophy@0.3.4":
-  version "0.3.4"
-  resolved "https://registry.npmjs.org/@signalsafe/api-philosophy/-/api-philosophy-0.3.4.tgz#f43e07ade73f762300a4ca26ff366317c0eccc22"
-  integrity sha512-xuZH9xdhPGbBVec/qYSH0Z3vb0fLhbiu0WPXp5q8Au/HqVWN2I5NGBXbX5wC+MR+OmpCwTBOmu0Tn+WN/ENi/w==
+"@signalsafe/api-philosophy@0.3.5":
+  version "0.3.5"
+  resolved "https://registry.yarnpkg.com/@signalsafe/api-philosophy/-/api-philosophy-0.3.5.tgz#2333fd4fb8d9feb947b2dcddbcad82bd06d5a3f7"
+  integrity sha512-3Q2GgWZHEyYfOZem6FG4BHTEDkJNIdxX1EvUnlIKc5M4EAu87rpv1G4bEcsa+us2t3x6gW6nTjOQQKSQ9NDxuQ==
 
-"@signalsafe/content-editor-react@0.1.4":
-  version "0.1.4"
-  resolved "https://registry.npmjs.org/@signalsafe/content-editor-react/-/content-editor-react-0.1.4.tgz#be38383bb56bbf4f061e013317490bc00d5f25c1"
-  integrity sha512-2nyL/md4l2HmyhVec5o1F7MDvkMzBDWHIy+HQ0SKsm9irMeGQAbZuQvQLrxP8qiagsFkvMz+VJfaez7MjxetXw==
+"@signalsafe/content-editor-react@0.1.5":
+  version "0.1.5"
+  resolved "https://registry.yarnpkg.com/@signalsafe/content-editor-react/-/content-editor-react-0.1.5.tgz#d1d52bb97a3a45038025bf1639ad87ce85f0fff1"
+  integrity sha512-ybDAiM10Ah8lomF3lw9NWxToFgc8yoQ00mhLM5XpdUVOoRJK71odFctup/qR/MExb5BjrmVXWYX8xPNBAJc5KQ==
   dependencies:
     "@mdxeditor/editor" "4.5.0"
-    "@puckeditor/core" "0.24.1"
-    "@signalsafe/api-philosophy" "0.3.4"
+    "@puckeditor/core" "0.24.2"
+    "@signalsafe/api-philosophy" "0.3.5"
     zod "4.6.7"
 
 "@swc/helpers@^0.5.0":
