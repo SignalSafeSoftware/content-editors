@@ -1,7 +1,8 @@
 # Changelog
 
-## @signalsafe/slide-editor-react 0.1.1
+## @signalsafe/slide-editor-react 0.1.2
 
+- Fix the npm publication archive path. The 0.1.1 tag is retained as an unpublished release attempt.
 - Preserve playback completion, narration sessions, seeking, visibility handling and overflow behavior under the React Hooks 7 rules.
 - Adopt Content Editor 0.1.5 and the merged dependency updates.
 - Support TypeScript 6 CSS declarations while retaining all four 100% coverage gates.
