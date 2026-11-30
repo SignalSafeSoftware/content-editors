@@ -42,3 +42,7 @@ publication. Only then replace DeliveryPlus's local migration candidate with the
 exact registry version and integrity-pinned lockfile and remove its temporary local
 candidate exception. Run host package/source checks, lint/types, focused integration
 coverage and affected builds. Preserve unrelated uncommitted host work.
+
+## Authorized 2026-11-29 release without deployment
+
+The current package release is authorized; publication remains conditional on its existing verify/release workflow and registry prerequisites. Main merge commit subjects include `[skip deploy]`. The Pages deploy job alone honors this marker; gallery builds, tests and artifact upload still run. Tag workflows publish the verified npm archive and do not trigger Pages. Normal future main pushes and explicit manual Pages runs retain their existing deployment policy. This release does not authorize a Pages or application deployment.

@@ -1,5 +1,9 @@
 # slide-editor-react current state
 
+## Version 0.1.3 — release authorized 2026-11-29
+
+The current source preserves the DeliveryPlus installed published runtime baseline and qualifies React 18.3.1 and 19.3.1. New lower dependencies use the already-consumed core 0.7.4, simulator theme 0.13.6 and editor theme 0.3.9 where applicable. The sealed archives identify the original review cohort. Publication was authorized on 2026-11-29; matching release workflows and verified registry archives establish availability. No deployment is included. Older dated release receipts below retain their original versions and publication context.
+
 ## Initial release 0.1.0
 
 This is the first distribution under `@signalsafe/slide-editor-react`. Its predecessor

@@ -1,3 +1,15 @@
+## Unreleased
+
+## 0.1.3 — authorized release (2026-11-29)
+
+Qualify React 18.3.1 and 19.3.1 without changing existing extraction behavior or coverage thresholds. Preserve the published 0.1.2 baseline and require the new content owner exports explicitly in the slide package.
+
+
+- Extract shared slide workspace state, collection controls, issue navigation and deck commands.
+- Add reusable destination selection, timeline intervals/markers and cursor overlay geometry.
+- Reuse the content owner's overflow measurement while preserving the slide API.
+- Support an explicit local-candidate TypeScript build configuration without changing release defaults.
+
 # Changelog
 
 ## @signalsafe/slide-editor-react 0.1.2
