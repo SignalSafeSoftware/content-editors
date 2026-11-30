@@ -10,7 +10,7 @@ export function SlideInteractionProvider({children, onNavigate, canNavigate, ...
     playbackActive?: boolean;
     onNavigate?: (direction: 'next' | 'previous') => void;
     canNavigate?: Readonly<{ next: boolean; previous: boolean }>;
-    blocks?: readonly Readonly<{ type?: string; props: Readonly<{ id: string; parentId?: string | null; eventKey?: string | null }> }>[];
+    blocks?: readonly Readonly<{ type?: string; props: Readonly<{ id: string; parentId?: string | null | undefined; eventKey?: string | null | undefined }> }>[];
     selectedId?: string;
 }>) {
     const handleAction = useCallback((action: ContentAction) => {

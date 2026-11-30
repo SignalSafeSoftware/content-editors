@@ -1,6 +1,6 @@
 {
     "name": "@signalsafe/slide-editor-react",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "type": "module",
     "description": "Reusable controlled slide decks, editing navigation, narration and presentation playback.",
     "license": "MIT",
@@ -77,6 +77,38 @@
         "./SlidePlayer": {
             "types": "./dist/SlidePlayer.d.ts",
             "import": "./dist/SlidePlayer.js"
+        },
+        "./useSlideWorkspace": {
+            "types": "./dist/useSlideWorkspace.d.ts",
+            "import": "./dist/useSlideWorkspace.js"
+        },
+        "./CopyComponentDialog": {
+            "types": "./dist/CopyComponentDialog.d.ts",
+            "import": "./dist/CopyComponentDialog.js"
+        },
+        "./SlideCollectionPanel": {
+            "types": "./dist/SlideCollectionPanel.d.ts",
+            "import": "./dist/SlideCollectionPanel.js"
+        },
+        "./SlideTimeline": {
+            "types": "./dist/SlideTimeline.d.ts",
+            "import": "./dist/SlideTimeline.js"
+        },
+        "./SlideIssuesPanel": {
+            "types": "./dist/SlideIssuesPanel.d.ts",
+            "import": "./dist/SlideIssuesPanel.js"
+        },
+        "./SlideWorkspace": {
+            "types": "./dist/SlideWorkspace.d.ts",
+            "import": "./dist/SlideWorkspace.js"
+        },
+        "./slideCommands": {
+            "types": "./dist/slideCommands.d.ts",
+            "import": "./dist/slideCommands.js"
+        },
+        "./CursorOverlay": {
+            "types": "./dist/CursorOverlay.d.ts",
+            "import": "./dist/CursorOverlay.js"
         }
     },
     "scripts": {
@@ -91,17 +123,17 @@
         "showcase:check": "node showcase/check-build.mjs"
     },
     "dependencies": {
-        "@signalsafe/content-editor-react": "0.1.5",
+        "@signalsafe/content-editor-react": "^0.1.6",
         "zod": "4.6.7"
     },
     "peerDependencies": {
         "bootstrap": "^5.3.3",
-        "react": "^18.3.1",
+        "react": "^18.3.1 || ^19.3.1",
         "react-bootstrap": "^2.10.2",
-        "react-dom": "^18.3.1"
+        "react-dom": "^18.3.1 || ^19.3.1"
     },
     "devDependencies": {
-        "@eslint/js": "^10.0.1",
+        "@eslint/js": "9.39.5",
         "@testing-library/dom": "^10.4.0",
         "@testing-library/jest-dom": "^8.0.0",
         "@testing-library/react": "^16.0.1",
@@ -136,5 +168,8 @@
     "bugs": {
         "url": "https://github.com/SignalSafeSoftware/slide-editor-react/issues"
     },
-    "packageManager": "yarn@1.22.22"
+    "packageManager": "yarn@1.22.22",
+    "engines": {
+        "node": ">=24"
+    }
 }

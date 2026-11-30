@@ -1,15 +1,17 @@
 # @signalsafe/slide-editor-react
 
+Version 0.1.3: React 18.3.1 and 19.3.1 are qualified with actual owner tests, strict declarations and packed consumers. Defining module imports and host-owned state/events remain unchanged. The published 0.1.2 baseline stays immutable. Publication was authorized on 2026-11-29; matching release workflows and verified registry archives establish availability. No deployment is included.
+
 [Documentation](docs/README.md) · [Current state](docs/current-state-summary.md) ·
 [Live demo](https://signalsafesoftware.github.io/slide-editor-react/) ·
 [npm](https://www.npmjs.com/package/@signalsafe/slide-editor-react) ·
 [GitHub](https://github.com/SignalSafeSoftware/slide-editor-react) · [MIT license](LICENSE)
 
-Reusable controlled slide editing and read-only presentation playback for React 18.
+Reusable controlled slide editing and read-only presentation playback for React 18.3.1 and 19.3.1.
 The package owns deck operations, outline/overview, playback clocks, speech controls,
 interaction sessions and responsive viewport primitives. Hosts supply typed content
-renderers, identifiers and persistence. Lesson contracts, metadata, publication,
-actor-scoped recovery and simulator/image service adapters belong to DeliveryPlus.
+renderers, identifiers and persistence. Domain packages supply lesson contracts, metadata and publication workflows. Hosts supply
+authorization, persistence and simulator/image services.
 
 ## Install
 
@@ -85,3 +87,26 @@ The repository retains its predecessor history and tags. New slide releases use
 DeliveryPlus retains the `deliveryplus-slides-v3` envelope and existing storage keys;
 this package does not rename persisted lesson JSON or provide old lesson API aliases.
 See [release procedure](RELEASING.md) and [migration boundaries](docs/README.md).
+
+## Composing a specialized workspace
+
+`SlideEditor` remains the ready-to-use controlled deck editor. Applications requiring
+custom inspectors, issue navigation or timeline tools can compose the same package-owned
+behavior through `useSlideWorkspace`, `SlideWorkspace` and `SlideCollectionPanel`.
+The controller owns selected-slide fallback, focus restoration, preview state,
+continuous playback and volume. The workspace owns sidebar layout and toolbar portals;
+collection rows own accessible keyboard navigation, overview and action presentation.
+
+`slideCommands` applies add, duplicate, remove, move and reorder operations to a typed
+`SlideDeck`. Callers supply identity/content factories, limits and the accepted-deck
+callback. A duplicate factory may return `undefined` to reject unavailable source content
+without modifying the deck. Persistence, document envelopes and authorization stay with
+callers. `CopyComponentDialog` accepts typed `{id,title}` destinations and `canCreate`;
+it does not impose an application-specific slide limit.
+
+`SlideIssuesPanel` renders issue descriptors with host-provided navigation callbacks.
+`SlideTimeline` renders interval descriptors and clock markers; callbacks own interval
+constraints and event interpretation. `CursorOverlay` measures visible anchor geometry,
+tracks clipping/resize/scroll/mutation changes, and animates generic cursor states.
+Applications supply the anchor resolver, readiness explanation and relevant mutation
+attributes. The package never resolves simulator records or persisted lesson fields.

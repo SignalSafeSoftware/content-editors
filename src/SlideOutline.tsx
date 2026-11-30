@@ -19,7 +19,7 @@ export function SlideOutline<S extends Slide>({ slides, selectedId, editing, exp
     actions?: (position: number) => ReactNode;
     children?: ReactNode;
 }>) {
-    return <ListGroup variant="flush" className="slide-tree-list editor-tree-list" role="region" aria-label="Slides and content" tabIndex={0}>
+    return <ListGroup data-content-collection-tree variant="flush" className="slide-tree-list editor-tree-list" role="region" aria-label="Slides and content" tabIndex={0}>
         {slides.map((slide, position) => <div key={slide.id}>
             <ReorderTarget className="slide-tree-row" type={SLIDE_DRAG_TYPE} label={`slide ${position + 1}`} onMove={(source, after) => { if (editing) onReorder(source, slide.id, after); }}>
                 <EditorCollectionRow id={slide.id} index={position} title={title?.(slide) || slide.title}

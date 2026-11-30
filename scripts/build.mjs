@@ -6,8 +6,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 const require = createRequire(import.meta.url);
+const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-export async function buildPackage(root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")) {
+export async function buildPackage(root = packageRoot, { tsconfig = (root === packageRoot && process.env.SLIDE_EDITOR_TSCONFIG) || path.join(root, "tsconfig.json") } = {}) {
 const output = path.join(root, "dist");
 const FILE_CONCURRENCY = 8;
 await rm(output, { recursive: true, force: true });
@@ -16,7 +17,7 @@ execFileSync(
     [
         require.resolve("typescript/bin/tsc"),
         "-p",
-        path.join(root, "tsconfig.json"),
+        tsconfig,
     ],
     { stdio: "inherit" },
 );
@@ -108,4 +109,4 @@ await writeFile(
 console.log("Built portable ESM and strict declarations.");
 
 }
-await buildPackage();
+await buildPackage(undefined, { tsconfig: process.argv.find(argument => argument.startsWith("--tsconfig="))?.slice("--tsconfig=".length) });
