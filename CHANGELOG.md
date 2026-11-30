@@ -1,5 +1,11 @@
 ## Unreleased
 
+## 0.1.5
+
+- Require `@signalsafe/content-editor-react` ^0.1.8 so consumers receive the corrected controlled-editor synchronization, stylesheet ownership and accessible controls.
+- Keep slide implementation, public declarations and CSS unchanged from 0.1.4. Refresh the package metadata fingerprint and normal dependency lock.
+- Remove legacy test console suppression so owner gates report actual runtime warnings; preserve the existing browser-layout and act fixtures.
+
 ## 0.1.4 — authorized release (2026-11-30)
 
 - Require Content Editor 0.1.7 so normal installations receive its validated editor input boundary.

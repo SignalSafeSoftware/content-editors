@@ -10,29 +10,6 @@ installOffsetParentFixture();
 vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
 Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { value: true, writable: true, configurable: true });
 
-function shouldSuppressConsoleLine(msg: string): boolean {
-    if (msg.includes('The current testing environment is not configured to support act'))
-        return true;
-    if (msg.includes('was not wrapped in act')) return true;
-    if (msg.includes('React Router Future Flag Warning')) return true;
-    if (msg.includes('⚠️ React Router')) return true;
-    return false;
-}
-
-const origError = console.error.bind(console);
-console.error = (...args: unknown[]) => {
-    const line = args.map((a) => (typeof a === 'string' ? a : String(a))).join(' ');
-    if (shouldSuppressConsoleLine(line)) return;
-    origError(...args);
-};
-
-const origWarn = console.warn.bind(console);
-console.warn = (...args: unknown[]) => {
-    const line = args.map((a) => (typeof a === 'string' ? a : String(a))).join(' ');
-    if (shouldSuppressConsoleLine(line)) return;
-    origWarn(...args);
-};
-
 Object.defineProperty(globalThis, 'matchMedia', {
     writable: true,
     value: (query: string) => ({
