@@ -1,5 +1,10 @@
 ## Unreleased
 
+## 0.1.4 — authorized release (2026-11-30)
+
+- Require Content Editor 0.1.7 so normal installations receive its validated editor input boundary.
+- Preserve existing runtime, declarations, styling and source implementation fingerprints; refresh the package metadata fingerprint.
+
 ## 0.1.3 — authorized release (2026-11-29)
 
 Qualify React 18.3.1 and 19.3.1 without changing existing extraction behavior or coverage thresholds. Preserve the published 0.1.2 baseline and require the new content owner exports explicitly in the slide package.
