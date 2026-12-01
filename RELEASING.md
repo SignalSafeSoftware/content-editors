@@ -10,6 +10,8 @@ yarn lint
 yarn test:coverage
 yarn build
 yarn showcase:build
+node node_modules/@playwright/test/cli.js install chromium
+yarn showcase:test
 npm pack --ignore-scripts --dry-run
 ```
 

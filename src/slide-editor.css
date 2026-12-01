@@ -12,7 +12,7 @@
     min-width: 0;
     max-width: 100%;
 }
-.slide-volume {
+.center-playback-footer .slide-volume {
     width: 5rem;
     max-width: 100%;
     margin: 0;
