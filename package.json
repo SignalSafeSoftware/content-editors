@@ -1,6 +1,6 @@
 {
     "name": "@signalsafe/slide-editor-react",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "type": "module",
     "description": "Reusable controlled slide decks, editing navigation, narration and presentation playback.",
     "license": "MIT",
@@ -120,10 +120,11 @@
         "check:boundaries": "node scripts/check-boundaries.mjs",
         "showcase:build": "tsc -p showcase/tsconfig.json && vite build --config showcase/vite.config.ts && node showcase/check-build.mjs",
         "showcase:preview": "vite preview --config showcase/vite.config.ts --host 127.0.0.1 --port 4190 --strictPort",
-        "showcase:check": "node showcase/check-build.mjs"
+        "showcase:check": "node showcase/check-build.mjs",
+        "showcase:test": "playwright test --config showcase/playwright.config.ts"
     },
     "dependencies": {
-        "@signalsafe/content-editor-react": "^0.1.9",
+        "@signalsafe/content-editor-react": "^0.1.10",
         "zod": "4.6.7"
     },
     "peerDependencies": {
@@ -133,6 +134,7 @@
         "react-dom": "^18.3.1 || ^19.3.1"
     },
     "devDependencies": {
+        "@playwright/test": "1.65.1",
         "@eslint/js": "9.39.5",
         "@testing-library/dom": "^10.4.0",
         "@testing-library/jest-dom": "^8.0.0",

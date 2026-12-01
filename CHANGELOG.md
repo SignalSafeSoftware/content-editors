@@ -1,5 +1,12 @@
 ## Unreleased
 
+## 0.1.7
+
+- Replace the outdated textarea demonstration with the actual shared slide workspace, collection tree, canvas, inspector, source editor, narration and playback controls.
+- Use the shared outlined command buttons, Canvas preferences dropdown and opt-in gallery theme/variant controls.
+- Keep playback volume compact under scoped site themes, and include narration and voice in the gallery's Save/Cancel and Undo/Redo history.
+- Require Content Editor ^0.1.10 and verify gallery functionality and command geometry in browser CI.
+
 ## 0.1.6
 
 - Remove the redundant interval time-range label and its extra timeline spacing while retaining accessible timing values and adjustable handles.
