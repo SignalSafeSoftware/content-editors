@@ -82,7 +82,7 @@ export function SlideCollectionPanel<S extends Slide>({ slides, workspace, readO
                                         case 'edit': requestSlideFocus(item.id, 'inspector'); select(position); break;
                                     }
                                 }} actions={position => editing && position === index && <CollectionRowActions className="slide-row-actions" index={index} count={slides.length} readOnly={!editing}
-                                    duplicateDisabled={!canAdd} addDisabled={false}
+                                    duplicateDisabled={!canAdd} addDisabled={false} showMove={false}
                                     labels={{ duplicate: 'Duplicate slide', up: 'Move up', down: 'Move down', add: 'Add element', delete: 'Remove slide' }}
                                     titles={{ duplicate: 'Duplicate slide', up: 'Move up', down: 'Move down', add: 'Add element', delete: 'Remove slide' }}
                                     onDuplicate={onDuplicate} onMove={onMove} onAdd={onAddContent} onDelete={onRemove} />}>

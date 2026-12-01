@@ -1,6 +1,6 @@
 {
     "name": "@signalsafe/slide-editor-react",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "type": "module",
     "description": "Reusable controlled slide decks, editing navigation, narration and presentation playback.",
     "license": "MIT",
@@ -123,7 +123,7 @@
         "showcase:check": "node showcase/check-build.mjs"
     },
     "dependencies": {
-        "@signalsafe/content-editor-react": "^0.1.8",
+        "@signalsafe/content-editor-react": "^0.1.9",
         "zod": "4.6.7"
     },
     "peerDependencies": {

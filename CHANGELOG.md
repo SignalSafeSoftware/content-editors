@@ -1,5 +1,12 @@
 ## Unreleased
 
+## 0.1.6
+
+- Remove the redundant interval time-range label and its extra timeline spacing while retaining accessible timing values and adjustable handles.
+- Keep learner playback separate from the shared host-bounded authoring layout with an explicit read-only workspace marker.
+- Move slide reordering controls into the shared grip menu, preserving drag and keyboard reordering without duplicate row actions.
+- Require Content Editor ^0.1.9 for the shared canvas controls, layout, accessible grip menu and editor lifecycle fixes.
+
 ## 0.1.5
 
 - Require `@signalsafe/content-editor-react` ^0.1.8 so consumers receive the corrected controlled-editor synchronization, stylesheet ownership and accessible controls.
