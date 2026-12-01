@@ -1,5 +1,10 @@
 ## Unreleased
 
+## 0.1.8
+
+- Remove the gallery navbar and move Repository, Documentation and npm links into the page footer.
+- Adopt Content Editor ^0.1.11 for the unified Bootswatch-style editor tab row.
+
 ## 0.1.7
 
 - Replace the outdated textarea demonstration with the actual shared slide workspace, collection tree, canvas, inspector, source editor, narration and playback controls.

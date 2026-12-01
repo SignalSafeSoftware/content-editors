@@ -25,6 +25,8 @@ test('the gallery composes the actual slide and content workspaces with inline e
     await ready(page);
     await expect(page.getByRole('complementary', { name: 'Slides tree' })).toBeVisible();
     await expect(page.getByRole('complementary', { name: 'Slide inspector' })).toBeVisible();
+    await expect(page.getByRole('banner')).toHaveCount(0);
+    for (const name of ['Canvas', 'Settings', 'Source']) await expect(page.getByRole('tab', { name, exact: true })).toHaveClass(/\bnav-link\b/);
     const toolbar = page.getByRole('toolbar', { name: 'Slide editor actions' });
     await expect(toolbar.locator('button:not(.btn-outline-secondary)')).toHaveCount(0);
     await page.getByRole('heading', { name: 'Build clear presentations', exact: true }).click();
@@ -42,6 +44,15 @@ test('the gallery composes the actual slide and content workspaces with inline e
     await expect(page.getByLabel('Canvas theme', { exact: true })).toHaveCount(0);
     await expect(page.getByText('Lesson settings', { exact: true })).toHaveCount(0);
     await page.getByRole('tab', { name: 'Canvas', exact: true }).click();
+    await geometry(page);
+    await page.getByRole('button', { name: 'Preview', exact: true }).click();
+    await expect(page.getByRole('group', { name: 'Slide canvas', exact: true })).toHaveAttribute('data-editing', 'false');
+    await expect(page.getByRole('textbox', { name: 'Edit heading on canvas', exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Back to editing', exact: true }).click();
+    const footer = page.locator('.gallery-footer');
+    await footer.scrollIntoViewIfNeeded();
+    for (const name of ['Repository', 'Documentation', 'npm']) await expect(footer.getByRole('link', { name, exact: true })).toBeInViewport();
+    await page.getByRole('toolbar', { name: 'Slide editor actions' }).scrollIntoViewIfNeeded();
     await geometry(page);
     await page.screenshot({ path: '/tmp/slide-editor-shared-gallery.png', fullPage: false });
 });
