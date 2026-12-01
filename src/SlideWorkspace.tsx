@@ -22,7 +22,7 @@ export function SlideWorkspace<S extends Slide>({ workspace, className, columnsC
     const [sidebarControlsTarget, setSidebarControlsTarget] = useState<HTMLSpanElement | null>(null);
     const { root, editing, preview, moveAnnouncement, setInspector } = workspace;
     const controls = <div className="lesson-workspace-tools d-flex flex-wrap align-items-center gap-2"><span ref={setSidebarControlsTarget} />{tools}</div>;
-    return <section ref={root} className={['slide-editor content-editor-shell', className].filter(Boolean).join(' ')} data-preview={preview} aria-label={label}>
+    return <section ref={root} className={['slide-editor content-editor-shell', className].filter(Boolean).join(' ')} data-preview={preview} data-read-only={readOnly} aria-label={label}>
         {!readOnly && (controlsTarget ? createPortal(controls, controlsTarget) : controls)}
         <EditorSidebarLayout className={columnsClassName} showRight={editing && !preview} controlsTarget={sidebarControlsTarget} siteTheme={siteTheme}>
             <aside aria-label="Slides tree"><output className="visually-hidden">{moveAnnouncement}</output>{collection}{issues}</aside>

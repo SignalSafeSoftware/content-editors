@@ -2081,10 +2081,10 @@
   optionalDependencies:
     typescript "5.9.3"
 
-"@signalsafe/content-editor-react@^0.1.8":
-  version "0.1.8"
-  resolved "https://registry.yarnpkg.com/@signalsafe/content-editor-react/-/content-editor-react-0.1.8.tgz#bd6c1a0bb626c42a04c687207e8ee04d6fe98906"
-  integrity sha512-mBSOoj2bgM0pDnYrKcdAsXQ7iwbaCpTkVTOyEonL8PhSlVPe0o9P7fQwgRr/9rMn2oX2FC1PCjM67J07ZCUYsw==
+"@signalsafe/content-editor-react@^0.1.9":
+  version "0.1.9"
+  resolved "https://registry.npmjs.org/@signalsafe/content-editor-react/-/content-editor-react-0.1.9.tgz#9f8595c8b9a835d65ebc6694635aee2f97654500"
+  integrity sha512-lph9ARQSRRZjoVDHFJ/ICRSqCkUTuZY7t7eSGm0XQA4NMSl7g0vu7lav8dIwlfQMJcAX/lRpc66lCpF/n6ZZXQ==
   dependencies:
     "@mdxeditor/editor" "4.5.0"
     "@puckeditor/core" "0.24.2"

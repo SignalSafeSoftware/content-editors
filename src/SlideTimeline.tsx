@@ -57,13 +57,8 @@ export function SlideTimeline({ intervals, events = [], timeMs, onSeek, duration
                 </select>
             )}
             <div className="lesson-timeline-active">
-                <div className="d-flex justify-content-end">
-                    <output className="text-nowrap small">
-                        {start}–{end}s
-                    </output>
-                </div>
                 <div
-                    className="lesson-time-track mt-3"
+                    className="lesson-time-track"
                     onPointerDown={(event) => {
                         if (
                             event.target instanceof Element &&
