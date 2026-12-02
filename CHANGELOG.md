@@ -1,3 +1,7 @@
+# slide-editor-react 0.1.9 — 2026-12-02
+
+Adopt the updated shared editor layout and toolbar slots; refresh the standalone gallery, status-bar links and JSON source experience.
+
 ## Unreleased
 
 ## 0.1.8

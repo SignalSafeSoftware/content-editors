@@ -26,6 +26,7 @@ test('the gallery composes the actual slide and content workspaces with inline e
     await expect(page.getByRole('complementary', { name: 'Slides tree' })).toBeVisible();
     await expect(page.getByRole('complementary', { name: 'Slide inspector' })).toBeVisible();
     await expect(page.getByRole('banner')).toHaveCount(0);
+    await expect(page.getByRole('group', { name: 'Issues', exact: true })).toContainText('No issues');
     for (const name of ['Canvas', 'Settings', 'Source']) await expect(page.getByRole('tab', { name, exact: true })).toHaveClass(/\bnav-link\b/);
     const toolbar = page.getByRole('toolbar', { name: 'Slide editor actions' });
     await expect(toolbar.locator('button:not(.btn-outline-secondary)')).toHaveCount(0);
@@ -33,15 +34,26 @@ test('the gallery composes the actual slide and content workspaces with inline e
     await page.getByRole('textbox', { name: 'Edit heading on canvas', exact: true }).fill('Edited on the canvas');
     await page.getByRole('button', { name: 'Done editing', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Edited on the canvas', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Canvas settings', exact: true }).click();
-    await page.getByLabel('Canvas theme', { exact: true }).selectOption('Flatly');
-    await page.getByLabel('Canvas variant', { exact: true }).selectOption('dark');
-    await page.getByLabel('Canvas width', { exact: true }).selectOption('375');
-    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'Canvas settings', exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Layout', exact: true }).click();
+    const layout = page.getByRole('menu', { name: 'Layout', exact: true });
+    await expect(layout.getByText('Site', { exact: true })).toBeVisible();
+    await expect(layout.getByText('Canvas', { exact: true }).first()).toBeVisible();
+    async function choose(trigger: string, menu: string, choice: string) {
+        const toggle = page.getByRole('button', { name: 'Layout', exact: true });
+        if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
+        await page.getByRole('menuitem', { name: trigger, exact: true }).click();
+        await page.getByRole('menu', { name: menu, exact: true }).getByRole('menuitemradio', { name: choice, exact: true }).click();
+        await page.keyboard.press('Escape');
+    }
+    await expect(page.getByRole('menuitem', { name: 'Site width', exact: true })).toHaveCount(0);
+    await choose('Canvas theme', 'Canvas theme', 'Flatly');
+    await choose('Canvas variant', 'Canvas variant', 'Dark');
+    await choose('Canvas width', 'Canvas width', 'xs (<576px)');
     await expect(page.getByRole('group', { name: 'Slide canvas', exact: true })).toHaveCSS('width', '375px');
     await page.getByRole('tab', { name: 'Settings', exact: true }).click();
     await expect(page.getByLabel('Narration enabled', { exact: true })).toBeVisible();
-    await expect(page.getByLabel('Canvas theme', { exact: true })).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Slide editor', exact: true }).getByLabel('Canvas theme', { exact: true })).toHaveCount(0);
     await expect(page.getByText('Lesson settings', { exact: true })).toHaveCount(0);
     await page.getByRole('tab', { name: 'Canvas', exact: true }).click();
     await geometry(page);
@@ -49,7 +61,10 @@ test('the gallery composes the actual slide and content workspaces with inline e
     await expect(page.getByRole('group', { name: 'Slide canvas', exact: true })).toHaveAttribute('data-editing', 'false');
     await expect(page.getByRole('textbox', { name: 'Edit heading on canvas', exact: true })).toHaveCount(0);
     await page.getByRole('button', { name: 'Back to editing', exact: true }).click();
-    const footer = page.locator('.gallery-footer');
+    const footer = page.locator('.editor-page-statusbar');
+    await expect(footer).toHaveCount(1);
+    await expect(page.locator('.gallery-footer')).toHaveCount(0);
+    await expect(footer.getByRole('navigation', { name: 'Component selection', exact: true })).toBeVisible();
     await footer.scrollIntoViewIfNeeded();
     for (const name of ['Repository', 'Documentation', 'npm']) await expect(footer.getByRole('link', { name, exact: true })).toBeInViewport();
     await page.getByRole('toolbar', { name: 'Slide editor actions' }).scrollIntoViewIfNeeded();
@@ -57,26 +72,15 @@ test('the gallery composes the actual slide and content workspaces with inline e
     await page.screenshot({ path: '/tmp/slide-editor-shared-gallery.png', fullPage: false });
 });
 
-test('source validation retains unfinished text and valid edits share history with the canvas', async ({ page }) => {
+test('Source uses the full JSON editor in read-only mode', async ({page}) => {
     await ready(page);
-    await page.getByRole('tab', { name: 'Source', exact: true }).click();
-    const editor = page.getByLabel('Slide content JSON', { exact: true });
-    const original = await editor.inputValue();
-    await editor.fill('{');
-    await expect(page.getByRole('alert')).toContainText('unfinished text is retained');
-    await expect(page.getByRole('button', { name: 'Save draft', exact: true })).toBeDisabled();
-    await page.getByRole('tab', { name: 'Canvas', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Build clear presentations', exact: true })).toBeVisible();
-    await page.getByRole('tab', { name: 'Source', exact: true }).click();
-    await expect(editor).toHaveValue('{');
-    await editor.fill(original.replace('Explain one idea at a time.', 'Edited in source.'));
-    await expect(page.getByRole('button', { name: 'Save draft', exact: true })).toBeEnabled();
-    await page.getByRole('tab', { name: 'Canvas', exact: true }).click();
-    await expect(page.getByText('Edited in source.', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Undo', exact: true }).click();
-    await expect(page.getByText('Explain one idea at a time.', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Redo', exact: true }).click();
-    await expect(page.getByText('Edited in source.', { exact: true })).toBeVisible();
+    await page.getByRole('tab', {name: 'Source', exact: true}).click();
+    const editor = page.getByRole('application', {name: 'Slide content JSON', exact: true});
+    await expect(editor.locator('.jsoneditor .ace_editor')).toBeVisible();
+    const before = await editor.locator('.ace_content').innerText();
+    await editor.locator('.ace_text-input').press('x');
+    await expect.poll(() => editor.locator('.ace_content').innerText()).toBe(before);
+    await expect(page.getByRole('toolbar', {name: 'Source actions'})).toHaveCount(0);
 });
 
 test('slide commands use the shared grip and preserve a saved sample across further edits', async ({ page }) => {
@@ -171,3 +175,26 @@ for (const theme of ['Sandstone', 'Bootstrap', 'Flatly', 'Darkly', 'Litera', 'Lu
         }
     });
 }
+
+test('long wide slide content exposes horizontal and vertical canvas scrollbars', async ({page}) => {
+    await ready(page);
+    await page.getByText('Explain one idea at a time.', {exact: true}).dblclick();
+    await page.locator('[contenteditable="true"]').fill('Long slide content. '.repeat(400));
+    await page.getByRole('tab', {name: 'Canvas', exact: true}).click();
+    await page.getByRole('button', {name: 'Layout', exact: true}).click();
+    await page.getByRole('menuitem', {name: 'Canvas width', exact: true}).click();
+    await page.getByRole('menu', {name: 'Canvas width', exact: true}).getByRole('menuitemradio', {name: 'xxl (1400px)', exact: true}).click();
+    await page.keyboard.press('Escape');
+    const canvas = page.getByRole('region', {name: 'Slide canvas scrolling', exact: true});
+    await expect.poll(() => canvas.evaluate(element => element.scrollWidth > element.clientWidth && element.scrollHeight > element.clientHeight)).toBe(true);
+    for (const axis of ['horizontal', 'vertical'] as const) {
+        const bar = page.getByRole('scrollbar', {name: `Canvas ${axis} scroll`, exact: true});
+        if (await bar.count()) {
+            await expect(bar).toBeVisible();
+            await bar.press('End');
+            await expect.poll(() => canvas.evaluate((element, direction) => direction === 'horizontal' ? element.scrollLeft : element.scrollTop, axis)).toBeGreaterThan(0);
+        } else {
+            expect(await canvas.evaluate((element, direction) => element instanceof HTMLElement ? (direction === 'horizontal' ? element.offsetHeight - element.clientHeight : element.offsetWidth - element.clientWidth) : 0, axis)).toBeGreaterThan(1);
+        }
+    }
+});

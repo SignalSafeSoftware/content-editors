@@ -17,12 +17,5 @@ export function App() {
     const siteTheme = useMemo(() => ({ themes: EDITOR_THEMES, theme, mode, onThemeChange: (next: string) => { if (isEditorTheme(next)) setTheme(next); }, onModeChange: setMode }), [theme, mode, setMode]);
     return <CanvasThemeProvider>
         <main className="slide-gallery"><SlideGallery siteTheme={siteTheme} /></main>
-        <footer className="gallery-footer border-top">
-            <nav aria-label="Project links" className="d-flex flex-wrap gap-3">
-                <a href="https://github.com/SignalSafeSoftware/slide-editor-react">Repository</a>
-                <a href="https://github.com/SignalSafeSoftware/slide-editor-react/blob/main/docs/README.md">Documentation</a>
-                <a href="https://www.npmjs.com/package/@signalsafe/slide-editor-react">npm</a>
-            </nav>
-        </footer>
     </CanvasThemeProvider>;
 }
