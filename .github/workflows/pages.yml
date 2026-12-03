@@ -24,7 +24,7 @@ jobs:
             - run: npm ci --ignore-scripts
             - run: npm run build
             - run: npm run lint
-            - run: npm test -- --maxWorkers=1
+            - run: npm exec -- vitest run --configLoader native --no-cache --maxWorkers=1
             - run: node node_modules/typescript/bin/tsc -p showcase/tsconfig.json
             - run: node node_modules/vite/bin/vite.js build --config showcase/vite.config.ts
             - run: node showcase/check-build.mjs
