@@ -1,8 +1,8 @@
 .slide-editor { min-height: 0; }
 .slide-tree-row { position: relative; }
 .slide-editor [data-slide-deck-current] { min-width: 0; }
-.center-playback-footer { flex: 0 0 auto; }
 .center-playback-footer {
+    flex: 0 0 auto;
     padding: 0.75rem;
     border-top: 1px solid var(--bs-border-color);
 }

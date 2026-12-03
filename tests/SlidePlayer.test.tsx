@@ -1,3 +1,4 @@
+import { expectRenderError } from './expectRenderError';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { SlidePlayer } from '../src/SlidePlayer';
@@ -42,6 +43,6 @@ it('supports controlled selection and narration gates while recovering a removed
     expect(screen.getByText('Retained')).toBeInTheDocument();
 });
 it('rejects an empty deck and mismatched content instead of silently dropping authored data', () => {
-    expect(() => render(<SlidePlayer deck={{ slides: [], content: {} }} renderSlide={() => null} />)).toThrow('Invalid slide identities');
-    expect(() => render(<SlidePlayer deck={{ slides: [one], content: {} }} renderSlide={() => null} />)).toThrow('Invalid slide identities');
+    expectRenderError(() => render(<SlidePlayer deck={{ slides: [], content: {} }} renderSlide={() => null} />), 'Invalid slide identities or content mapping.', 'SlidePlayer');
+    expectRenderError(() => render(<SlidePlayer deck={{ slides: [one], content: {} }} renderSlide={() => null} />), 'Invalid slide identities or content mapping.', 'SlidePlayer');
 });

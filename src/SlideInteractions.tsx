@@ -19,9 +19,11 @@ export function SlideInteractionProvider({children, onNavigate, canNavigate, ...
     }, [onNavigate]);
     const next = canNavigate?.next;
     const previous = canNavigate?.previous;
-    const canExecute = useCallback((action: ContentAction) =>
-        action.action === 'next-slide' ? next !== false :
-        action.action === 'previous-slide' ? previous !== false : true,
+    const canExecute = useCallback((action: ContentAction) => {
+        if (action.action === 'next-slide') return next !== false;
+        if (action.action === 'previous-slide') return previous !== false;
+        return true;
+    },
     [next, previous]);
     return <ContentInteractionProvider {...session} onAction={handleAction} canExecute={canExecute}>
         {children}
