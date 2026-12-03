@@ -1,6 +1,6 @@
 {
     "name": "@signalsafe/slide-editor-react",
-    "version": "0.1.9",
+    "version": "0.1.10",
     "type": "module",
     "description": "Reusable controlled slide decks, editing navigation, narration and presentation playback.",
     "license": "MIT",
@@ -124,7 +124,7 @@
         "showcase:test": "playwright test --config showcase/playwright.config.ts"
     },
     "dependencies": {
-        "@signalsafe/content-editor-react": "^0.1.12",
+        "@signalsafe/content-editor-react": "^0.1.13",
         "zod": "4.6.7"
     },
     "peerDependencies": {

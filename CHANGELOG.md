@@ -1,3 +1,7 @@
+## 0.1.10 — 2026-12-03
+
+Adopt content editor 0.1.13 so slide authoring uses the current shared Markdown controls and editor workspace.
+
 # slide-editor-react 0.1.9 — 2026-12-02
 
 Adopt the updated shared editor layout and toolbar slots; refresh the standalone gallery, status-bar links and JSON source experience.
