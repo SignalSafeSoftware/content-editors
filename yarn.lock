@@ -2089,9 +2089,9 @@
     typescript "5.9.3"
 
 "@signalsafe/content-editor-react@^0.1.13":
-  version "0.1.13"
-  resolved "https://registry.npmjs.org/@signalsafe/content-editor-react/-/content-editor-react-0.1.13.tgz#f1515e4fff8e4fa711b93f50ea15addbd6a6caa7"
-  integrity sha512-X7ZZV/cOh9cUgnLKzqCtmqyeM7HJ6DZWWsyAVYLuCEj71XDu3MsDpwARxf1zmCg9MWSI2bRr6EoXgIJXPNhLPg==
+  version "0.1.14"
+  resolved "https://registry.npmjs.org/@signalsafe/content-editor-react/-/content-editor-react-0.1.14.tgz#dc2e53619c0494c8ef22d06e8d0988134e1bae78"
+  integrity sha512-EoyuOI+Ju9puvmlHUj0KyKo3dbUg2xmorxwOBKILeWlOEambL/kzGYEiU5pzfqOJmQGFM452C7iprN/tbmKN5w==
   dependencies:
     "@mdxeditor/editor" "4.5.0"
     "@puckeditor/core" "0.24.2"
