@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useCallback, type ReactNode } from 'react';
 import { Button } from 'react-bootstrap';
 import { EditorPanel } from '@signalsafe/content-editor-react/EditorPanel';
 import { EditorCollectionAdd } from '@signalsafe/content-editor-react/EditorCollectionAdd';
@@ -28,6 +28,11 @@ export function SlideCollectionPanel<S extends Slide>({ slides, workspace, readO
     children?: ReactNode;
 }>) {
     const { index, expanded, setExpanded, overview, setOverview, select, requestSlideFocus, editing } = workspace;
+    const renderActions = useCallback((position: number) => editing && position === index && <CollectionRowActions className="slide-row-actions" index={index} count={slides.length} readOnly={!editing}
+                                    duplicateDisabled={!canAdd} addDisabled={false} showMove={false}
+                                    labels={{ duplicate: 'Duplicate slide', up: 'Move up', down: 'Move down', add: 'Add element', delete: 'Remove slide' }}
+                                    titles={{ duplicate: 'Duplicate slide', up: 'Move up', down: 'Move down', add: 'Add element', delete: 'Remove slide' }}
+                                    onDuplicate={onDuplicate} onMove={onMove} onAdd={onAddContent} onDelete={onRemove} />, [editing, index, slides.length, canAdd, onDuplicate, onMove, onAddContent, onRemove]);
     const slide = slides[index];
     if (!slide) throw new Error('A slide collection must contain a slide.');
     return (
@@ -81,11 +86,7 @@ export function SlideCollectionPanel<S extends Slide>({ slides, workspace, readO
                                         case 'expand': requestSlideFocus(item.id, position === index && expanded ? 'child' : 'row'); select(position); break;
                                         case 'edit': requestSlideFocus(item.id, 'inspector'); select(position); break;
                                     }
-                                }} actions={position => editing && position === index && <CollectionRowActions className="slide-row-actions" index={index} count={slides.length} readOnly={!editing}
-                                    duplicateDisabled={!canAdd} addDisabled={false} showMove={false}
-                                    labels={{ duplicate: 'Duplicate slide', up: 'Move up', down: 'Move down', add: 'Add element', delete: 'Remove slide' }}
-                                    titles={{ duplicate: 'Duplicate slide', up: 'Move up', down: 'Move down', add: 'Add element', delete: 'Remove slide' }}
-                                    onDuplicate={onDuplicate} onMove={onMove} onAdd={onAddContent} onDelete={onRemove} />}>
+                                }} actions={renderActions}>
                                 {children}
                             </SlideOutline>
                         )}

@@ -7,7 +7,7 @@ export function usePlayback(
     onComplete?: () => void
 ) {
     const [timeMs, setTimeMs] = useState(0);
-    const [requestedPlaying, setPlaying] = useState(false);
+    const [requestedPlaying, setRequestedPlaying] = useState(false);
     const [completed, setCompleted] = useState(false);
     const [speed, setSpeed] = useState(1);
     const [revision, setRevision] = useState(1);
@@ -16,7 +16,7 @@ export function usePlayback(
     if (contextChanged) {
         setContext({ durationMs, slideId });
         setTimeMs(0);
-        setPlaying(false);
+        setRequestedPlaying(false);
         setCompleted(false);
         setRevision(current => current + 1);
     }
@@ -31,12 +31,12 @@ export function usePlayback(
     }, [onComplete, timeMs, narrationBusy]);
     useLayoutEffect(() => { anchor.current = null; }, [slideId, durationMs]);
     const pause = useCallback(() => {
-        setPlaying(false);
+        setRequestedPlaying(false);
         anchor.current = null;
     }, []);
     const seek = useCallback(
         (next: number) => {
-            setPlaying(false);
+            setRequestedPlaying(false);
             setCompleted(false);
             setTimeMs(Math.max(0, Math.min(durationMs, next)));
             setRevision((current) => current + 1);
@@ -72,7 +72,7 @@ export function usePlayback(
     const play = useCallback(() => {
         if (position.current.timeMs >= durationMs && !position.current.narrationBusy) seek(0);
         setCompleted(false);
-        setPlaying(true);
+        setRequestedPlaying(true);
     }, [durationMs, seek]);
     return { timeMs, playing, speed, revision, pause, seek, setSpeed, play };
 }

@@ -8,7 +8,8 @@ export function useSlideWorkspace<S extends Slide>(slides: readonly S[], readOnl
     const [requestedIndex, setRequestedIndex] = useState(0);
     const [requestedId, setRequestedId] = useState(slides[0]?.id);
     const identityIndex = slides.findIndex(slide => slide.id === requestedId);
-    const index = options.selection === 'identity' ? Math.max(0, identityIndex) : slides[requestedIndex] ? requestedIndex : 0;
+    const fallbackIndex = slides[requestedIndex] ? requestedIndex : 0;
+    const index = options.selection === 'identity' ? Math.max(0, identityIndex) : fallbackIndex;
     const root = useRef<HTMLElement>(null);
     const focusSlide = useRef<string | undefined>(undefined);
     const collectionFocus = useRef<'row' | 'inspector' | 'child'>('row');

@@ -1,3 +1,4 @@
+import { expectRenderError } from './expectRenderError';
 import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useSlideWorkspace } from '../src/useSlideWorkspace';
@@ -124,7 +125,7 @@ it('restores requested inspector/child focus and plays the complete deck continu
 });
 it('rejects an empty collection and ignores edit-target keyboard shortcuts',()=>{
     function Empty(){const workspace=useSlideWorkspace([]);return <SlideCollectionPanel slides={[]} workspace={workspace} readOnly={false} canAdd renderThumbnail={()=>null} onAdd={vi.fn()} onDuplicate={vi.fn()} onMove={vi.fn()} onRemove={vi.fn()} onReorder={vi.fn()} onAddContent={vi.fn()}/>;}
-    expect(()=>render(<Empty/>)).toThrow('must contain a slide');
+    expectRenderError(() => render(<Empty/>), 'A slide collection must contain a slide.', 'SlideCollectionPanel');
     const {result}=renderHook(()=>useSlideWorkspace(slides));
     const view=render(<SlideCollectionPanel slides={slides} workspace={result.current} readOnly={false} canAdd renderThumbnail={()=>null} onAdd={vi.fn()} onDuplicate={vi.fn()} onMove={vi.fn()} onRemove={vi.fn()} onReorder={vi.fn()} onAddContent={vi.fn()}><input aria-label="Editing target"/></SlideCollectionPanel>);
     fireEvent.keyDown(screen.getByLabelText('Editing target'),{key:'Delete'});view.unmount();

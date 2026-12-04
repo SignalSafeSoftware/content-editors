@@ -15,24 +15,23 @@ jobs:
             contents: read
             pages: read
         runs-on: ubuntu-latest
+        timeout-minutes: 30
         steps:
             - uses: actions/checkout@v7
             - uses: actions/setup-node@v7
               with:
                   node-version: 24
-            - run: corepack enable
-            - run: corepack prepare yarn@1.22.22 --activate
-            - run: yarn install --frozen-lockfile --ignore-scripts
-            - run: yarn build
-            - run: yarn lint
-            - run: yarn vitest run --maxWorkers=1
+            - run: npm ci --ignore-scripts
+            - run: npm run build
+            - run: npm run lint
+            - run: node node_modules/vitest/vitest.mjs run --configLoader native --no-cache --maxWorkers=1
             - run: node node_modules/typescript/bin/tsc -p showcase/tsconfig.json
             - run: node node_modules/vite/bin/vite.js build --config showcase/vite.config.ts
             - run: node showcase/check-build.mjs
             - name: Install Chromium for gallery checks
               run: node node_modules/@playwright/test/cli.js install --with-deps chromium
             - name: Verify the shared slide authoring workspace
-              run: yarn showcase:test
+              run: npm run showcase:test
             - uses: actions/upload-artifact@v7
               if: failure()
               with:
@@ -47,6 +46,7 @@ jobs:
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !contains(github.event.head_commit.message, '[skip deploy]')
         needs: build
         runs-on: ubuntu-latest
+        timeout-minutes: 30
         permissions:
             pages: write
             id-token: write

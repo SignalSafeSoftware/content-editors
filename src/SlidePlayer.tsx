@@ -19,17 +19,17 @@ export function SlidePlayer<S extends Slide, C>({
     label?: string;
 }>) {
     replaceSlides(deck, deck.slides);
-    const [selected, select] = useState(deck.slides[0].id);
+    const [selected, setSelected] = useState(deck.slides[0].id);
     const [volume, setVolume] = useState(1);
     const requested = slideId ?? selected;
     const index = deck.slides.findIndex(slide => slide.id === requested);
-    const position = index < 0 ? 0 : index;
+    const position = Math.max(0, index);
     const slide = deck.slides[position];
     const playback = usePlayback(slide.durationMs, slide.id, narrationBusy, () => onComplete?.(slide));
     const navigate = (direction: 'previous' | 'next') => {
         const target = deck.slides[position + (direction === 'next' ? 1 : -1)];
         playback.pause();
-        select(target.id);
+        setSelected(target.id);
         onSlideChange?.(target.id);
     };
     const canNavigate = { previous: position > 0, next: position < deck.slides.length - 1 };

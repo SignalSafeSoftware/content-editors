@@ -1,3 +1,4 @@
+import { expectRenderError } from './expectRenderError';
 import { useState } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -29,7 +30,7 @@ it('prevents mutations in read-only mode and rejects empty presentations', () =>
     fireEvent.click(screen.getByRole('button', { name: 'Original' }));
     expect(change).not.toHaveBeenCalled();
     expect(screen.queryByRole('button', { name: 'Add slide' })).toBeNull();
-    expect(() => render(<SlideEditor deck={{ slides: [], content: {} }} renderSlide={() => null} />)).toThrow('must contain a slide');
+    expectRenderError(() => render(<SlideEditor deck={{ slides: [], content: {} }} renderSlide={() => null} />), 'A presentation must contain a slide.', 'SlideEditor');
 });
 it('selects and reorders through the outline and forwards volume changes', () => {
     const second = { ...first, id: 'two', title: 'Two' };
