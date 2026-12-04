@@ -1,17 +1,17 @@
 # Releases and Pages
 
-Use Node 24 and Yarn 1.22.22. Run the established gates:
+Use Node 24 and npm 11.21.2. Run the established gates:
 
 ```sh
-yarn install --frozen-lockfile --ignore-scripts
-yarn check:boundaries
-yarn typecheck
-yarn lint
-yarn test:coverage
-yarn build
-yarn showcase:build
+npm ci --ignore-scripts
+npm run check:boundaries
+npm run typecheck
+npm run lint
+npm run test:coverage
+npm run build
+npm run showcase:build
 node node_modules/@playwright/test/cli.js install chromium
-yarn showcase:test
+npm run showcase:test
 npm pack --ignore-scripts --dry-run
 ```
 
