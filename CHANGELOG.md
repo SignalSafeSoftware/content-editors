@@ -1,3 +1,7 @@
+## 0.1.11 — 2026-12-03
+
+Adopt content editor 0.1.16, with consistent panel scrolling and contrast. Enforce unexpected-console failures, bound CI jobs, and resolve Sonar findings while preserving editor behavior.
+
 ## 0.1.10 — 2026-12-03
 
 Adopt content editor 0.1.13 so slide authoring uses the current shared Markdown controls and editor workspace.
