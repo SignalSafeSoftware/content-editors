@@ -1,7 +1,7 @@
 # Slide editor documentation
 
 [Package guide](../README.md) · [Current state](current-state-summary.md) ·
-[Release procedure](../RELEASING.md) · [Live demo](https://signalsafesoftware.github.io/slide-editor-react/)
+[Release procedure](../RELEASING.md) · [Browser regression ownership](deliveryplus-regression-migration.md) · [Live demo](https://signalsafesoftware.github.io/slide-editor-react/)
 
 ## Owners
 
