@@ -124,7 +124,7 @@
         "showcase:test": "playwright test --config showcase/playwright.config.ts"
     },
     "dependencies": {
-        "@signalsafe/content-editor-react": "^0.1.16",
+        "@signalsafe/content-editor-react": "^0.1.17",
         "zod": "4.6.7"
     },
     "peerDependencies": {
