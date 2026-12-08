@@ -176,17 +176,41 @@ for (const theme of ['Sandstone', 'Bootstrap', 'Flatly', 'Darkly', 'Litera', 'Lu
     });
 }
 
-test('long wide slide content exposes horizontal and vertical canvas scrollbars', async ({page}) => {
+test('canvas scrollbars support dragging and reset the origin across every responsive width', async ({page}) => {
+    const diagnostics: string[] = [];
+    page.on('console', message => {
+        if (message.type() === 'warning' || message.type() === 'error') diagnostics.push(message.text());
+    });
+    page.on('pageerror', error => diagnostics.push(error.stack ?? error.message));
     await ready(page);
     await page.getByText('Explain one idea at a time.', {exact: true}).dblclick();
     await page.locator('[contenteditable="true"]').fill('Long slide content. '.repeat(400));
     await page.getByRole('tab', {name: 'Canvas', exact: true}).click();
-    await page.getByRole('button', {name: 'Layout', exact: true}).click();
-    await page.getByRole('menuitem', {name: 'Canvas width', exact: true}).click();
-    await page.getByRole('menu', {name: 'Canvas width', exact: true}).getByRole('menuitemradio', {name: 'xxl (1400px)', exact: true}).click();
-    await page.keyboard.press('Escape');
+    async function selectWidth(label: string) {
+        await page.getByRole('button', {name: 'Layout', exact: true}).click();
+        await page.getByRole('menuitem', {name: 'Canvas width', exact: true}).click();
+        await page.getByRole('menu', {name: 'Canvas width', exact: true}).getByRole('menuitemradio', {name: label, exact: true}).click();
+        await page.keyboard.press('Escape');
+    }
+    await selectWidth('xxl (1400px)');
     const canvas = page.getByRole('region', {name: 'Slide canvas scrolling', exact: true});
     await expect.poll(() => canvas.evaluate(element => element.scrollWidth > element.clientWidth && element.scrollHeight > element.clientHeight)).toBe(true);
+    await expect(canvas).toHaveAttribute('data-horizontal-overflow', 'true');
+    const horizontal = page.getByRole('scrollbar', {name: 'Canvas horizontal scroll', exact: true});
+    await expect(horizontal).toBeVisible();
+    await expect(horizontal).toHaveCSS('height', '14px');
+    await horizontal.press('End');
+    await expect.poll(() => canvas.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+    await horizontal.press('Home');
+    await expect.poll(() => canvas.evaluate(element => element.scrollLeft)).toBe(0);
+    const thumb = await horizontal.locator('.editor-canvas-horizontal-thumb').boundingBox();
+    const track = await horizontal.boundingBox();
+    if (!thumb || !track) throw new Error('Missing horizontal scrollbar geometry');
+    await page.mouse.move(thumb.x + thumb.width / 2, thumb.y + thumb.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(track.x + track.width - 2, thumb.y + thumb.height / 2);
+    await page.mouse.up();
+    await expect.poll(() => canvas.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
     for (const axis of ['horizontal', 'vertical'] as const) {
         const bar = page.getByRole('scrollbar', {name: `Canvas ${axis} scroll`, exact: true});
         if (await bar.count()) {
@@ -197,4 +221,17 @@ test('long wide slide content exposes horizontal and vertical canvas scrollbars'
             expect(await canvas.evaluate((element, direction) => element instanceof HTMLElement ? (direction === 'horizontal' ? element.offsetHeight - element.clientHeight : element.offsetWidth - element.clientWidth) : 0, axis)).toBeGreaterThan(1);
         }
     }
+    for (const label of ['md (768px)', 'xl (1200px)', 'xs (<576px)', 'sm (576px)', 'lg (992px)', 'xxl (1400px)', 'Available']) {
+        await selectWidth(label);
+        await expect.poll(() => canvas.evaluate(element => element.scrollLeft)).toBe(0);
+        const edges = await canvas.evaluate(element => {
+            const content = element.querySelector('.content-authoring-canvas');
+            if (!content) throw new Error('Missing slide content canvas');
+            return {content: content.getBoundingClientRect().left, viewport: element.getBoundingClientRect().left + element.clientLeft};
+        });
+        expect(Math.abs(edges.content - edges.viewport)).toBeLessThanOrEqual(1);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+        if (label !== 'Available') await canvas.evaluate(element => { element.scrollLeft = element.scrollWidth; });
+    }
+    expect(diagnostics).toEqual([]);
 });
