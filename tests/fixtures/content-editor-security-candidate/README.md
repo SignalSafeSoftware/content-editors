@@ -1,21 +1,17 @@
-# Gallery security candidate
+# Released Content Editor archive seal
 
-This separately named fixture is the unchanged normal Content Editor 0.1.19 npm
-archive from source commit `8ee7e63c528222782c78a15f174768690f600afb`. It requires
-MDXEditor 4.6.3. The 306 archive members and 154 source-manifest fingerprints are
-reviewed alongside its SHA-256 provenance. The historical
-`../content-editor-candidate/` archive and provenance remain byte-identical.
+This unchanged normal Content Editor 0.1.19 archive from source commit
+`8ee7e63c528222782c78a15f174768690f600afb` requires MDXEditor 4.6.3. The same
+306-member archive is now published in the official npm registry. Its SHA-256,
+154 source fingerprints and existing provenance remain unchanged. The older
+`../content-editor-candidate/` archive and provenance remain historical evidence.
 
-`showcase:prepare-cohort` derives a disposable locked cohort and performs a fresh
-`npm ci`, then installs that verified tree in the owning checkout. It verifies
-this archive, its installed bytes, unchanged package/lock authorities, host peers
-and unrelated installed package manifests. The only permitted change
-besides Content is MDXEditor 4.5.0 → 4.6.3; its dependency declarations must remain
-identical, and the other installed package manifests must remain unchanged.
-It does not verify the remote source commit independently. Run the normal
-published-lock checks before preparing this gallery-only cohort. Restore that
-graph with `npm ci --ignore-scripts`.
+`showcase:prepare-cohort` verifies the normal registry installation against this
+seal, the official locked URL/integrity, host peers and MDX security version. It
+performs no local archive install, temporary dependency override or authority
+mutation. Normal React 18/19 consumer checks likewise compare all installed
+Content and Slide archive bytes. Registry qualification does not independently
+fetch the declared historical source commit.
 
-This fixture is outside the npm files allowlist. Registry publication and adoption
-are separate prerequisites: the package manifest still declares its available
-compatible Content version and the lock selects the published release.
+This retained seal is outside the npm files allowlist. The package manifest now
+declares `^0.1.19`, and the normal registry lock selects that published release.

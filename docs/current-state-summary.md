@@ -2,7 +2,7 @@
 
 ## Current checkout maintenance
 
-The manifest version is 0.1.11. The implementation recorded in `evaluation.md` is unreleased source maintenance; local normal archives and coordinated gallery fixtures are candidates, not registry publication. Use Node 24, npm 11.21.2, TypeScript 6.0.3 and the committed npm lock. Follow `RELEASING.md` for current commands. The dated sections below retain historical release evidence and do not describe the current checkout.
+The manifest version is 0.1.11. The implementation recorded in `evaluation.md` is unreleased source maintenance; local normal archives and coordinated gallery fixtures are candidates, not registry publication. Use Node 24, npm 11.21.2, TypeScript 6.0.3 and the committed npm lock. Follow `RELEASING.md` for current commands. The runtime now adopts published Content Editor `^0.1.19` with MDXEditor 4.6.3. Gallery preparation verifies this normal registry installation against the retained approved archive seal; it no longer installs a local candidate. The dated sections below retain historical release evidence and do not describe the current checkout.
 
 
 ## Version 0.1.3 — release authorized 2026-11-29

@@ -2,7 +2,7 @@
 
 The required verification job now runs a complete `npm audit --package-lock-only`
 at `info` severity, explicitly including development, optional and peer paths.
-The lock contains 804 dependency records, including platform-specific optional
+The lock contains 783 dependency records, including platform-specific optional
 packages. This audit complements the private Sonar dependency inventory. Its
 current zero scanner findings do not close advisories absent from that service.
 The existing dependency-review job retains its high-severity PR comparison and
@@ -18,30 +18,42 @@ uses jsdom's supported range without an incompatible transitive override. Its
 locked closure also changes bcp-47, bcp-47-match, lru-cache and whatwg-url. The
 library's existing four-way 100% source/build coverage requirements remain intact.
 
-## Content release prerequisite and gallery qualification
+## Published Content release and gallery qualification
 
-The published-lock runtime still selects Content Editor 0.1.18 and MDXEditor 4.5.0.
-MDXEditor's [4.6.3 release](https://github.com/mdx-editor/editor/releases/tag/v4.6.3)
+The runtime now declares Content Editor `^0.1.19`; the normal registry lock selects
+0.1.19 and MDXEditor 4.6.3. The published Content archive is byte-identical to the
+approved SHA-256 below. MDXEditor's [4.6.3 release](https://github.com/mdx-editor/editor/releases/tag/v4.6.3)
 contains its [live HTML security fix](https://github.com/mdx-editor/editor/commit/6bc4b43caa2a8afd5fb39f5281999323e634ab8b).
-This runtime finding remains open until the reviewed Content release is published,
-the owning dependency declaration and lock are deliberately adopted, and the
-resulting actual registry install is qualified. A local fixture is not adoption.
+This is actual registry adoption; final Sonar risk status is verified separately.
 
-The separately named `tests/fixtures/content-editor-security-candidate/` contains
-the unchanged normal Content 0.1.19 archive from upstream source
+`tests/fixtures/content-editor-security-candidate/` retains the unchanged normal
+Content 0.1.19 archive from upstream source
 `8ee7e63c528222782c78a15f174768690f600afb`. Its SHA-256 is
 `b340f2d4aa06515a68f6c2a9d73aa1ab4835e1cae32c8599f12a49ffaf989a17`.
-The historical `content-editor-candidate` archive and provenance remain unchanged;
-that old archive still uses MDX 4.5.0 and is not the active gallery cohort.
+Both archive/provenance seals remain unchanged. The older `content-editor-candidate`
+archive still uses MDX 4.5.0 and remains inactive historical evidence.
 
-`showcase:prepare-cohort` verifies the new archive's 306 members and 154 source
-fingerprints. It derives a disposable lock that changes only Content and the
-reviewed MDX 4.6.3 record, then uses a fresh `npm ci`. The installed Content bytes,
-MDX version and unchanged dependency declarations, host peers and every other
-installed package manifest are checked. The original package and lock files are
-never edited. Preparation failures after replacing the installation restore the
-published graph and propagate restoration failures. `npm ci --ignore-scripts`
-restores the published installation after gallery checks.
+`showcase:prepare-cohort` now verifies the normal registry installation against
+all 306 approved archive members, 154 source fingerprints, the locked registry
+integrity, MDX security version and required host peers. It performs no install,
+file-archive override or authority mutation. Fresh React 18/19 consumer checks
+also compare every installed Slide and Content archive member, alongside exports,
+strict types, CSS and source fingerprints.
+
+## Reconciled tooling compatibility
+
+Current main's Vite 8.4.2 and Pages action upgrades are preserved. Its independent
+`@eslint/js` 10.0.1 bump is incompatible with direct ESLint 9 and the maintained
+`eslint-plugin-jsx-a11y` 6.10.2 peer range, which stops at ESLint 9. The peer-compatible
+ESLint 9.39.5 / `@eslint/js` 9.39.5 pair is retained without force/legacy peer
+resolution, removing accessibility checks, or weakening rules. A future ESLint
+major migration must include a supported accessibility plugin cohort.
+
+This compatibility repair does not establish upstream maintenance: the official
+[ESLint support policy](https://eslint.org/version-support/) marks ESLint 9 EOL
+since August 6, 2026. The existing ESLint 9 dependency therefore remains explicit
+maintenance debt pending an ESLint 10 compatible accessibility cohort. Do not
+label the retained pair maintained or dismiss that debt because lint passes.
 
 ## Context-specific dependency review
 
@@ -51,12 +63,12 @@ changed by this document, and no unreleased upstream fix is claimed.
 - **Picomatch 4.0.7:** active
   [CVE-2026-138148](https://github.com/advisories/GHSA-xf29-59h2-f9gj)
   concerns glob-based exclusions. Puck's CLI and Vite/Vitest consume it. Vite
-  6.4.6 also uses Picomatch for its security-relevant `fs.deny` filter; static glob
+  also uses Picomatch for its security-relevant `fs.deny` filter; static glob
   patterns alone do not establish non-exposure. The configured gallery checks run
   `vite preview` on `127.0.0.1:4190`, serving the trusted authored build. The gallery
   has no upload/import, FileReader, archive-write or untrusted-filename path into
-  that served filesystem. The fixture tool writes fixed manifest/lock names only
-  after digest/member/path checks. The actual browser graph excludes Picomatch
+  that served filesystem. The gallery fixture verifier reads only the sealed
+  archive and installed registry files after digest/member/path checks. The actual browser graph excludes Picomatch
   and the CLI; the theme loader indexes the fixed `../public/*.min.css` loader
   table. These facts support only this configured preview context. No released
   fix is identified. Re-review if server configuration, externally supplied file
