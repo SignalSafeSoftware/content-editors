@@ -21,6 +21,7 @@ jobs:
             - uses: actions/setup-node@v7
               with:
                   node-version: 24
+            - run: npm install --global npm@11.21.2 --ignore-scripts
             - run: npm ci --ignore-scripts
             - run: npm run build
             - run: npm run check:package

@@ -3,7 +3,8 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import tseslint from "typescript-eslint";
-export default tseslint.config(
+import { defineConfig } from "eslint/config";
+export default defineConfig(
     {
         ignores: [
             "dist/**",
@@ -15,7 +16,7 @@ export default tseslint.config(
         ],
     },
     {
-        files: ["scripts/**/*.mjs", "tests/**/*.mjs", "*.mjs"],
+        files: ["scripts/**/*.mjs", "showcase/tooling/**/*.mjs", "tests/**/*.mjs", "*.mjs"],
         extends: [js.configs.recommended],
         languageOptions: { globals: globals.node },
     },
