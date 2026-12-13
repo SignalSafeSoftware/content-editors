@@ -43,7 +43,7 @@ export function createSample(index: number) {
     const titles = ['Build clear presentations', 'Explain one idea', 'Make the next step clear'];
     const title = titles[index] ?? `Slide ${index + 1}`;
     const heading = createBlock('Heading', crypto.randomUUID());
-    if (!heading || heading.type !== 'Heading') throw new Error('Missing sample heading.');
+    if (heading?.type !== 'Heading') throw new Error('Missing sample heading.');
     heading.props.text = title;
     const paragraph = createBlock('Paragraph', crypto.randomUUID());
     if (!paragraph) throw new Error('Missing sample paragraph.');
