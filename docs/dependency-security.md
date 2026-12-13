@@ -125,3 +125,37 @@ actual Chromium suites, without inventing unit coverage for that host. Final
 private Sonar code, hotspot, dependency/license/malicious inventories and quality
 gate results must be checked for the revision being completed. Missing private
 API access is an unknown, not a verified zero.
+
+## Independent default-branch review
+
+A separate read-only reviewer checked all eight remaining default-branch records
+on merged source c9b076dbb7a44f6bce846630890a75ddff009828 on 2026-12-13.
+The decisions apply only to the exact current consumer paths described above.
+They are recorded individually in the provider; no Accepted waiver, suppression,
+exclusion or gate change is used.
+
+| Dependency / advisory | Independent conclusion |
+| --- | --- |
+| diff 5.2.2 / CVE-2026-147505 | Scoped Safe: affected patch application is not invoked; actual gallery retains comparison exports and removes applyPatches. |
+| flat 5.0.2 / CVE-2026-119051 | Scoped Safe: actual runtime/gallery closures do not import flat/Puck, with the exact Content boundary additionally guarding both Puck mount and updates. |
+| minimatch 3.1.5 / CVE-2026-118764 | Not applicable: the reviewed affected range starts at 7.0.0; actual 3.1.5 lacks firstPhasePreProcess and optimizationLevel. |
+| picomatch 4.0.7 / CVE-2026-138148 | Scoped Safe: the real Vite filesystem-deny sink is acknowledged; configured trusted loopback preview does not use that development loading guard. |
+| picomatch 4.0.7 / CVE-2026-112366 | Separately withdrawn as not a security issue; independent of the active record. |
+| uri-js 4.4.1 / CVE-2026-103387 | Scoped Safe: no schema/reference input reaches URI.parse mailto handling. |
+| uri-js 4.4.1 / CVE-2026-93690 | Scoped Safe: no document-controlled base/schema/reference reaches URI normalization. |
+| uri-js 4.4.1 / CVE-2026-93751 | Scoped Safe: no document URI is decoded into paths, headers or security authority. |
+
+The review traversed all 23 public runtime entries and 69 owned/SignalSafe modules
+without unresolved internal imports. It compared all 306 installed Content 0.1.19
+files against the approved published archive. The actual SlideGallery source
+passes only readOnly, ariaLabel, value and onChange to the exact editor adapter.
+Identical vendor/adapter hashes connect the independent no-schema JSONEditor
+probe to this consumer; the decision does not depend on readonly mode. URI.js
+remains embedded in the actual vendor asset and production-locked dependencies
+are not relabeled as development dependencies.
+
+Re-review new schema/options/global defaults, URI-to-path/header processing,
+patch application, unguarded Puck callers, untrusted filenames/archives/globs,
+serving or vendor changes, and compatible fixed releases. The complete vendor
+build SBOM limitation and ESLint 9 maintenance debt remain separate. This file is
+outside the package artifact allowlist; normal archive identity is unchanged.
