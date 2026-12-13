@@ -113,15 +113,17 @@
     },
     "scripts": {
         "build": "node scripts/build.mjs",
-        "typecheck": "tsc --noEmit",
+        "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tests.json && tsc --noEmit -p tsconfig.browser.json",
         "test": "vitest run --configLoader native --no-cache --maxWorkers=2",
         "lint": "eslint . --max-warnings 0",
         "test:coverage": "vitest run --configLoader native --no-cache --coverage --maxWorkers=1",
         "check:boundaries": "node scripts/check-boundaries.mjs",
-        "showcase:build": "tsc -p showcase/tsconfig.json && vite build --config showcase/vite.config.ts && node showcase/check-build.mjs",
-        "showcase:preview": "vite preview --config showcase/vite.config.ts --host 127.0.0.1 --port 4190 --strictPort",
-        "showcase:check": "node showcase/check-build.mjs",
-        "showcase:test": "playwright test --config showcase/playwright.config.ts"
+        "showcase:build": "tsc -p showcase/tsconfig.json && vite build --config showcase/tooling/vite.config.ts && node showcase/tooling/check-build.mjs",
+        "showcase:preview": "vite preview --config showcase/tooling/vite.config.ts --host 127.0.0.1 --port 4190 --strictPort",
+        "showcase:check": "node showcase/tooling/check-build.mjs",
+        "showcase:test": "playwright test --config tests/browser/playwright.config.ts",
+        "check:package": "node tests/package/check.mjs",
+        "showcase:prepare-cohort": "node tests/package/prepare-gallery-cohort.mjs"
     },
     "dependencies": {
         "@signalsafe/content-editor-react": "^0.1.17",

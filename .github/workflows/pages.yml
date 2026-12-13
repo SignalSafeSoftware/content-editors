@@ -23,11 +23,13 @@ jobs:
                   node-version: 24
             - run: npm ci --ignore-scripts
             - run: npm run build
+            - run: npm run check:package
             - run: npm run lint
             - run: node node_modules/vitest/vitest.mjs run --configLoader native --no-cache --maxWorkers=1
+            - run: npm run showcase:prepare-cohort
             - run: node node_modules/typescript/bin/tsc -p showcase/tsconfig.json
-            - run: node node_modules/vite/bin/vite.js build --config showcase/vite.config.ts
-            - run: node showcase/check-build.mjs
+            - run: node node_modules/vite/bin/vite.js build --config showcase/tooling/vite.config.ts
+            - run: node showcase/tooling/check-build.mjs
             - name: Install Chromium for gallery checks
               run: node node_modules/@playwright/test/cli.js install --with-deps chromium
             - name: Verify the shared slide authoring workspace

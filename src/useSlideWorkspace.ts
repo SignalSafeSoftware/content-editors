@@ -1,12 +1,45 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import type { Slide } from './deck';
 import { findOutlineElement } from '@signalsafe/content-editor-react/collectionNavigation';
 import { usePlayback } from './usePlayback';
 
+/** Stable state/actions shared by the workspace and its narrow consumers. */
+export interface SlideWorkspaceState<S extends Slide = Slide> {
+    index: number;
+    root: { readonly current: HTMLElement | null };
+    requestSlideFocus: (id: string, target?: 'row' | 'inspector' | 'child') => void;
+    moveAnnouncement: string;
+    setMoveAnnouncement: Dispatch<SetStateAction<string>>;
+    addOpen: boolean;
+    setAddOpen: Dispatch<SetStateAction<boolean>>;
+    preview: boolean;
+    changePreview: (value: boolean) => void;
+    overview: boolean;
+    setOverview: Dispatch<SetStateAction<boolean>>;
+    continuous: boolean;
+    setContinuous: Dispatch<SetStateAction<boolean>>;
+    selection: number;
+    expanded: boolean;
+    setExpanded: Dispatch<SetStateAction<boolean>>;
+    inspector: HTMLElement | null;
+    setInspector: Dispatch<SetStateAction<HTMLElement | null>>;
+    tree: HTMLElement | null;
+    setTree: Dispatch<SetStateAction<HTMLElement | null>>;
+    volume: number;
+    setVolume: Dispatch<SetStateAction<number>>;
+    setBusy: Dispatch<SetStateAction<boolean>>;
+    playback: ReturnType<typeof usePlayback>;
+    setRequestedIndex: Dispatch<SetStateAction<number>>;
+    setRequestedId: Dispatch<SetStateAction<S['id'] | undefined>>;
+    select: (position: number) => void;
+    openComponentPicker: () => void;
+    editing: boolean;
+}
+
 /** Selection, focus and continuous playback shared by slide-authoring workspaces. */
-export function useSlideWorkspace<S extends Slide>(slides: readonly S[], readOnly = false, onPreviewChange?: (preview: boolean) => void, options: Readonly<{ selection?: 'index' | 'identity'; advanceOnComplete?: boolean }> = {}) {
+export function useSlideWorkspace<S extends Slide>(slides: readonly S[], readOnly = false, onPreviewChange?: (preview: boolean) => void, options: Readonly<{ selection?: 'index' | 'identity'; advanceOnComplete?: boolean }> = {}): SlideWorkspaceState<S> {
     const [requestedIndex, setRequestedIndex] = useState(0);
-    const [requestedId, setRequestedId] = useState(slides[0]?.id);
+    const [requestedId, setRequestedId] = useState<S['id'] | undefined>(slides[0]?.id);
     const identityIndex = slides.findIndex(slide => slide.id === requestedId);
     const fallbackIndex = slides[requestedIndex] ? requestedIndex : 0;
     const index = options.selection === 'identity' ? Math.max(0, identityIndex) : fallbackIndex;

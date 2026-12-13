@@ -8,13 +8,13 @@ import { collectionEditingCommand } from '@signalsafe/content-editor-react/colle
 import { SlideOutline } from './SlideOutline';
 import { SlideOverview } from './SlideOverview';
 import type { Slide } from './deck';
-import type { useSlideWorkspace } from './useSlideWorkspace';
+import type { SlideWorkspaceState } from './useSlideWorkspace';
 
 /** Shared slide navigation and mutation controls; factories and policy stay with the caller. */
 export function SlideCollectionPanel<S extends Slide>({ slides, workspace, readOnly, canAdd, title, renderThumbnail,
     onAdd, onDuplicate, onMove, onRemove, onReorder, onAddContent, children }: Readonly<{
     slides: readonly S[];
-    workspace: ReturnType<typeof useSlideWorkspace<S>>;
+    workspace: Pick<SlideWorkspaceState<S>, 'index' | 'expanded' | 'setExpanded' | 'overview' | 'setOverview' | 'select' | 'requestSlideFocus' | 'editing'>;
     readOnly: boolean;
     canAdd: boolean;
     title?: (slide: S) => string;

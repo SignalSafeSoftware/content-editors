@@ -8,7 +8,11 @@ import ts from "typescript";
 const require = createRequire(import.meta.url);
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-export async function buildPackage(root = packageRoot, { tsconfig = (root === packageRoot && process.env.SLIDE_EDITOR_TSCONFIG) || path.join(root, "tsconfig.json") } = {}) {
+export async function buildPackage(root = packageRoot) {
+if (process.env.SLIDE_EDITOR_TSCONFIG || process.argv.some(argument => argument.startsWith("--tsconfig="))) {
+    throw new Error("Compiler overrides are unsupported: build with the fingerprinted package tsconfig.json.");
+}
+const tsconfig = path.join(root, "tsconfig.json");
 const output = path.join(root, "dist");
 const FILE_CONCURRENCY = 8;
 await rm(output, { recursive: true, force: true });
@@ -109,4 +113,4 @@ await writeFile(
 console.log("Built portable ESM and strict declarations.");
 
 }
-await buildPackage(undefined, { tsconfig: process.argv.find(argument => argument.startsWith("--tsconfig="))?.slice("--tsconfig=".length) });
+await buildPackage();

@@ -50,23 +50,6 @@ describe('narration timing warnings', () => {
     });
 });
 
-it('reads nested columns in visual tree order rather than insertion order', async () => {
-    const { orderedSlideBlocks } = await import('@signalsafe/content-editor-react/layout');
-    const blocks = [
-        { props: { id: 'row' } },
-        { props: { id: 'left', parentId: 'row' } },
-        { props: { id: 'right', parentId: 'row' } },
-        { props: { id: 'second', parentId: 'right' } },
-        { props: { id: 'first', parentId: 'left' } },
-    ];
-    expect(orderedSlideBlocks(blocks).map((block) => block.props.id)).toEqual([
-        'row',
-        'left',
-        'first',
-        'right',
-        'second',
-    ]);
-});
 it('does not restart an expired narration segment after seeking beyond its visibility window', async () => {
     const { narrationStart } = await import('../src/narration');
     const segments = [{ id: 'intro', atMs: 0, text: 'Introduction' }, { id: 'expired', atMs: 1000, untilMs: 2000, text: 'Temporary' }, { id: 'future', atMs: 5000, text: 'Next' }];

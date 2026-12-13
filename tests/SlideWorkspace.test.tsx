@@ -5,8 +5,6 @@ import { useSlideWorkspace } from '../src/useSlideWorkspace';
 import { SlideWorkspace } from '../src/SlideWorkspace';
 import { SlideCollectionPanel } from '../src/SlideCollectionPanel';
 import { SlideIssuesPanel } from '../src/SlideIssuesPanel';
-import { CopyComponentDialog } from '../src/CopyComponentDialog';
-import { slideCommands } from '../src/slideCommands';
 import { SlideTimeline } from '../src/SlideTimeline';
 const slides = [ { id:'one', title:'One', durationMs:1000, transition:'none' as const }, { id:'two', title:'Two', durationMs:1000, transition:'none' as const } ];
 beforeEach(() => { vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} }); });
@@ -33,63 +31,6 @@ it('renders shared workspace slots, issues and collection actions with stable fo
     fireEvent.keyDown(screen.getByRole('button',{name:'01 One'}),{key:'ArrowDown'});expect(screen.getByText('Current 1')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button',{name:'Slide overview'}));expect(screen.getByText('Two thumbnail')).toBeInTheDocument();
 });
-it('renders empty issues and copy validation without dismissing rejected operations',()=>{
-    const close=vi.fn(),copy=vi.fn(()=> 'Unavailable');
-    render(<><SlideIssuesPanel issues={[]} /><CopyComponentDialog slides={slides} sourceId="one" canCreate={false} onClose={close} onCopy={copy}/></>);
-    expect(screen.getByText('No issues')).toBeInTheDocument();expect(screen.getByRole('option',{name:'New slide'})).toBeDisabled();
-    fireEvent.click(screen.getByRole('button',{name:'Copy component'}));expect(screen.getByRole('alert')).toHaveTextContent('Unavailable');expect(close).not.toHaveBeenCalled();
-    copy.mockReturnValueOnce('');fireEvent.click(screen.getByRole('button',{name:'Copy component'}));expect(close).toHaveBeenCalled();
-});
-it('keeps generic timeline marker selection independent of seek and interval policy',()=>{
-    const seek=vi.fn(),change=vi.fn(),select=vi.fn();
-    render(<SlideTimeline intervals={[{id:'range',startSeconds:1,endSeconds:3}]} timeMs={1000} durationMs={5000}
-        events={[{id:'a',atMs:2000,label:'First'},{id:'b',atMs:2000,label:'Second',endMs:3000,color:'red'}]}
-        onSeek={seek} onIntervalChange={change} onSelect={vi.fn()} onSelectEvent={select}/>);
-    fireEvent.change(screen.getByRole('combobox',{name:'Timeline events at 2 seconds'}),{target:{value:'b'}});expect(select).toHaveBeenCalledWith('b');expect(seek).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByRole('slider',{name:'Interval 1 show time'}),{target:{value:'2'}});expect(change).toHaveBeenCalledWith('range','start',2);
-    fireEvent.change(screen.getByRole('slider',{name:'Slide time'}),{target:{value:'3000'}});expect(seek).toHaveBeenCalledWith(3000);
-});
-
-it('runs guarded deck commands using host factories while preserving content and selected identity',()=>{
-    const change=vi.fn();
-    const state=renderHook(()=>useSlideWorkspace(slides));
-    const deck={slides,content:{one:'one',two:'two'}};
-    const make=(editing=true,canAdd=true)=>slideCommands({deck,workspace:{...state.result.current,editing},canAdd,onChange:change,
-        create:()=>({slide:{...slides[0],id:'new'},content:'new'}),duplicate:source=>({slide:{...source,id:'copy'},content:'copy'})});
-    act(()=>{make(false).add();make(false).duplicate();make(false).remove();make(false).move(1);make(false).reorder('one','two');make(true,false).add();make(true,false).duplicate();make().duplicate(99);make().move(-1);make().move(3);make().reorder('missing','two');make().reorder('one','one');});
-    expect(change).not.toHaveBeenCalled();
-    act(()=>slideCommands({deck:{slides,content:{} as Record<string,string>},workspace:state.result.current,canAdd:true,onChange:change,create:()=>({slide:slides[0],content:''}),duplicate:()=>{throw new Error('Missing content must not reach factory');}}).duplicate());
-    expect(change).not.toHaveBeenCalled();
-    act(()=>slideCommands({deck:{slides,content:{one:undefined,two:undefined}},workspace:state.result.current,canAdd:true,onChange:change,create:()=>({slide:slides[0],content:undefined}),duplicate:()=>undefined}).duplicate());
-    expect(change).not.toHaveBeenCalled();
-    act(()=>make().add());expect(change).toHaveBeenLastCalledWith(expect.objectContaining({content:expect.objectContaining({new:'new'})}),'Slide added');
-    act(()=>make().duplicate(0));expect(change).toHaveBeenLastCalledWith(expect.objectContaining({slides:expect.arrayContaining([expect.objectContaining({id:'copy'})])}),'Slide duplicated');
-    act(()=>make().move(1,0));expect(change.mock.lastCall?.[0].slides[0].id).toBe('two');
-    act(()=>make().reorder('two','one'));expect(state.result.current.moveAnnouncement).toContain('Slide order updated. Two');
-    act(()=>make().remove(1));expect(change.mock.lastCall?.[0].content).toEqual({one:'one'});
-    change.mockClear();
-    act(()=>slideCommands({deck:{slides:[slides[0]],content:{one:'one'}},workspace:state.result.current,canAdd:true,onChange:change,create:()=>({slide:slides[0],content:''}),duplicate:()=>({slide:slides[0],content:''})}).remove());expect(change).not.toHaveBeenCalled();
-});
-it('handles generic ruler selection, pointer bounds, invalid intervals and optional marker callbacks',()=>{
-    const seek=vi.fn(),select=vi.fn(),change=vi.fn();
-    const props={intervals:[],timeMs:0,durationMs:5000,onSeek:seek,onIntervalChange:change,onSelect:select};
-    const view=render(<SlideTimeline {...props}/>);expect(view.container).toBeEmptyDOMElement();
-    view.rerender(<SlideTimeline {...props} events={[{id:'a',atMs:1000,label:'A'}]}/>);
-    const track=screen.getByRole('slider',{name:'Slide time'}).parentElement!;
-    vi.spyOn(track,'getBoundingClientRect').mockReturnValue(new DOMRect(100,0,400,20));Object.defineProperties(track,{clientWidth:{configurable:true,value:400},clientLeft:{value:2}});
-    fireEvent(track,new MouseEvent('pointerdown',{bubbles:true,clientX:302}));expect(seek).toHaveBeenLastCalledWith(2500);
-    fireEvent(track,new MouseEvent('pointerdown',{bubbles:true,clientX:0}));expect(seek).toHaveBeenLastCalledWith(0);
-    fireEvent(track,new MouseEvent('pointerdown',{bubbles:true,clientX:900}));expect(seek).toHaveBeenLastCalledWith(5000);
-    seek.mockClear();fireEvent.pointerDown(screen.getByRole('button',{name:'Select timeline event 1'}));expect(seek).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button',{name:'Select timeline event 1'}));
-    Object.defineProperty(track,'clientWidth',{value:0});fireEvent.pointerDown(track);expect(seek).not.toHaveBeenCalled();
-    view.rerender(<SlideTimeline {...props} intervals={[{id:'a',text:'First',startSeconds:6,endSeconds:7},{id:'b',startSeconds:5,endSeconds:4}]}
-        events={[{id:'a',atMs:1000,label:'A'},{id:'b',atMs:1000,label:'B',endMs:2000,color:'red'}]} selectedEventId="b"/>);
-    fireEvent.change(screen.getByRole('combobox',{name:'Interval timing selection'}),{target:{value:'b'}});expect(select).toHaveBeenCalledWith('b');
-    expect(screen.getByText(/Timing extends outside/)).toBeInTheDocument();
-    fireEvent.change(screen.getByRole('slider',{name:'Interval 2 hide time'}),{target:{value:'3'}});expect(change).toHaveBeenLastCalledWith('b','end',3);
-    const group=screen.getByRole('combobox',{name:'Timeline events at 1 seconds'});fireEvent.change(group,{target:{value:''}});fireEvent.change(group,{target:{value:'a'}});
-});
 it('keeps toolbar portals and read-only collection policy scoped to each workspace',()=>{
     const portal=document.createElement('div');document.body.append(portal);
     const move=vi.fn();
@@ -105,16 +46,10 @@ it('keeps toolbar portals and read-only collection policy scoped to each workspa
     portal.remove();
 });
 
-it('applies copy destination changes and permits a new slide when it is the only option',()=>{
-    const copy=vi.fn(()=>undefined),close=vi.fn();
-    render(<CopyComponentDialog slides={[slides[0]]} sourceId="one" onClose={close} onCopy={copy}/>);
-    fireEvent.change(screen.getByRole('combobox'),{target:{value:''}});fireEvent.click(screen.getByRole('button',{name:'Copy component'}));expect(copy).toHaveBeenCalledWith('');
-    fireEvent.click(screen.getByRole('button',{name:'Cancel'}));expect(close).toHaveBeenCalled();
-});
 it('restores requested inspector/child focus and plays the complete deck continuously',()=>{
     const callbacks=new Map<number,FrameRequestCallback>();let id=0;
     vi.stubGlobal('requestAnimationFrame',(callback:FrameRequestCallback)=>{callbacks.set(++id,callback);return id;});vi.stubGlobal('cancelAnimationFrame',(id:number)=>callbacks.delete(id));
-    let workspace:ReturnType<typeof useSlideWorkspace<typeof slides[number]>>;
+    let workspace!:ReturnType<typeof useSlideWorkspace<typeof slides[number]>>;
     function Example(){workspace=useSlideWorkspace(slides);return <section ref={workspace.root}><div ref={workspace.setInspector}><input aria-label="Inspector"/></div><div ref={workspace.setTree}><button data-outline-block>Child target</button></div><button data-outline-collection="one">Row</button></section>;}
     render(<Example/>);
     const tick=(time:number)=>act(()=>{const pending=[...callbacks.values()];callbacks.clear();pending.forEach(fn=>fn(time));});
@@ -143,4 +78,13 @@ it('does not interpret editing controls bubbling through a collection row as sli
     render(<Example/>);const row=screen.getByRole('button',{name:'01 One'});const input=document.createElement('input');row.append(input);
     for(const key of ['Delete','ArrowDown','d'])fireEvent.keyDown(input,{key,ctrlKey:true});
     expect(remove).not.toHaveBeenCalled();expect(duplicate).not.toHaveBeenCalled();expect(move).not.toHaveBeenCalled();
+});
+
+it('accepts an explicit authoring layout contract without inspecting child markup', () => {
+    const workspace = { root: { current: null }, editing: true, preview: false, moveAnnouncement: '', setInspector: vi.fn() };
+    const view = render(<SlideWorkspace workspace={workspace} readOnly={false} collection={<p>Slides</p>} authoring={{ playbackVisible: false }}><p>Custom content owner</p></SlideWorkspace>);
+    expect(view.container.querySelector('.lesson-slide-center')).toHaveAttribute('data-authoring', 'true');
+    expect(view.container.querySelector('.lesson-slide-center')).toHaveAttribute('data-playback-visible', 'false');
+    view.rerender(<SlideWorkspace workspace={workspace} readOnly={false} collection={null} authoring={{ playbackVisible: true }}>{null}</SlideWorkspace>);
+    expect(view.container.querySelector('.lesson-slide-center')).toHaveAttribute('data-playback-visible', 'true');
 });

@@ -4,7 +4,7 @@ import { reusableContentIssues } from '@signalsafe/content-editor-react/contentT
 import { createComponentPolicy } from '@signalsafe/content-editor-react/componentPolicy';
 import type { CanvasData } from '@signalsafe/content-editor-react/ContentAuthoringWorkspace';
 import type { ContentBlock } from '@signalsafe/content-editor-react/contentModel';
-import { createSlideDeckSchema, slideSchema } from '../src/deck';
+import { createSlideDeckSchema, slideSchema } from '@signalsafe/slide-editor-react/deck';
 
 export const CORE_TYPES = ['Heading', 'Paragraph'] as const;
 export const MAX_SLIDES = 20;

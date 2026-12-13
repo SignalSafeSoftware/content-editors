@@ -254,10 +254,10 @@
     border-radius: var(--bs-border-radius);
     background: var(--bs-body-bg);
 }
-.slide-editor .lesson-slide-center:has(.slide-authoring) {
+.slide-editor .lesson-slide-center[data-authoring="true"] {
     border: 0;
 }
-.slide-editor .lesson-slide-center:has(.slide-authoring) > .center-playback-footer {
+.slide-editor .lesson-slide-center[data-authoring="true"] > .center-playback-footer {
     border: 1px solid var(--bs-border-color);
     border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
 }
@@ -273,7 +273,7 @@
     gap: 0.75rem;
     min-width: 0;
 }
-.slide-editor .lesson-slide-center:has(.slide-authoring:not([data-active-tab='Canvas']))
+.slide-editor .lesson-slide-center[data-authoring="true"][data-playback-visible="false"]
     .center-playback-footer {
     display: none;
 }

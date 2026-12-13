@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Container } from 'react-bootstrap';
-import { ContentAuthoringWorkspace, type ContentCanvasRenderState } from '@signalsafe/content-editor-react/ContentAuthoringWorkspace';
+import { ContentAuthoringWorkspace, type ContentCanvasRenderState, type ContentWorkspaceTab } from '@signalsafe/content-editor-react/ContentAuthoringWorkspace';
 import { ContentCanvasRenderingProvider, ReadOnlyContentBlock } from '@signalsafe/content-editor-react/ContentCanvasRendering';
 import { ContentInteractionProvider } from '@signalsafe/content-editor-react/ContentInteractionProvider';
 import { EditorStatusBar } from '@signalsafe/content-editor-react/EditorStatusBar';
@@ -16,14 +16,14 @@ import { InspectorDraftProvider } from '@signalsafe/content-editor-react/Inspect
 import type { EditorSiteTheme } from '@signalsafe/content-editor-react/EditorLayoutMenu';
 import JsonTextEditor from '@signalsafe/content-editor-react/JsonTextEditor';
 import { useContentHistory } from '@signalsafe/content-editor-react/useContentHistory';
-import { SlideIssuesPanel } from '../src/SlideIssuesPanel';
-import { SlideWorkspace } from '../src/SlideWorkspace';
-import { SlideCollectionPanel } from '../src/SlideCollectionPanel';
-import { SlidePlaybackControls } from '../src/SlidePlaybackControls';
-import { SpeechControls } from '../src/SpeechControls';
-import { useSlideWorkspace } from '../src/useSlideWorkspace';
-import { slideCommands } from '../src/slideCommands';
-import { slideSchema } from '../src/deck';
+import { SlideIssuesPanel } from '@signalsafe/slide-editor-react/SlideIssuesPanel';
+import { SlideWorkspace } from '@signalsafe/slide-editor-react/SlideWorkspace';
+import { SlideCollectionPanel } from '@signalsafe/slide-editor-react/SlideCollectionPanel';
+import { SlidePlaybackControls } from '@signalsafe/slide-editor-react/SlidePlaybackControls';
+import { SpeechControls } from '@signalsafe/slide-editor-react/SpeechControls';
+import { useSlideWorkspace } from '@signalsafe/slide-editor-react/useSlideWorkspace';
+import { slideCommands } from '@signalsafe/slide-editor-react/slideCommands';
+import { slideSchema } from '@signalsafe/slide-editor-react/deck';
 import { CORE_TYPES, MAX_BLOCKS, MAX_SLIDES, createBlock, createDeck, createSample, duplicateContent, parseContent, policy, type GalleryContent, type GalleryDeck } from './model';
 
 type Root = GalleryContent['root']['props'];
@@ -52,6 +52,7 @@ const viewport = {
 /** A portable consumer composition: the owning packages supply every editing surface. */
 export function SlideGallery({ siteTheme }: Readonly<{ siteTheme: EditorSiteTheme }>) {
     const canvasTheme = useCanvasTheme();
+    const [activeTab, setActiveTab] = useState<ContentWorkspaceTab>('Canvas');
     const [initial] = useState<Presentation>(() => ({ deck: createDeck(), narration: { enabled: false, voice: '' } }));
     const history = useContentHistory<Presentation>(initial);
     const { deck, narration } = history.value;
@@ -63,11 +64,11 @@ export function SlideGallery({ siteTheme }: Readonly<{ siteTheme: EditorSiteThem
     const [narrationTarget, setNarrationTarget] = useState<HTMLDivElement | null>(null);
     const [saved, setSaved] = useState(initial);
     const [status, setStatus] = useState('Synthetic sample. Changes stay in this browser tab.');
-    function changeDeck(next: GalleryDeck, label: string) {
-        history.change({ ...history.value, deck: next }, label);
+    function changeDeck(next: GalleryDeck, label: string, group?: string) {
+        history.change({ ...history.value, deck: next }, label, group);
     }
-    function changeContent(next: GalleryContent, label = 'Slide content edited') {
-        changeDeck({ ...deck, slides: deck.slides.map(item => item.id === slide.id ? { ...item, title: next.root.props.title } : item), content: { ...deck.content, [slide.id]: next } }, label);
+    function changeContent(next: GalleryContent, label = 'Slide content edited', group?: string) {
+        changeDeck({ ...deck, slides: deck.slides.map(item => item.id === slide.id ? { ...item, title: next.root.props.title } : item), content: { ...deck.content, [slide.id]: next } }, label, group);
     }
     const commands = slideCommands({ deck, workspace, canAdd: deck.slides.length < MAX_SLIDES, onChange: changeDeck, create: createSample,
         duplicate: (item, data) => ({ slide: { ...item, id: crypto.randomUUID(), title: `${item.title} (copy)` }, content: duplicateContent(data, `${item.title} (copy)`) }) });
@@ -91,13 +92,13 @@ export function SlideGallery({ siteTheme }: Readonly<{ siteTheme: EditorSiteThem
                 onCancel={() => { history.reset(saved); playback.pause(); setStatus('Restored the last saved sample.'); }} />
         </EditorCommandBar>
         <output className="visually-hidden" aria-live="polite">{status}</output>
-        <SlideWorkspace workspace={workspace} label="Slide authoring workspace" readOnly={false} siteTheme={siteTheme} layoutCanvas controlsTarget={controls} columnsClassName="lesson-slides-columns content-editor-columns"
+        <SlideWorkspace workspace={workspace} label="Slide authoring workspace" readOnly={false} siteTheme={siteTheme} layoutCanvas authoring={{ playbackVisible: activeTab === 'Canvas' }} controlsTarget={controls} columnsClassName="lesson-slides-columns content-editor-columns"
             issues={<SlideIssuesPanel issues={[]} />}
             tools={<><EditorPreviewToggle preview={preview} onChange={changePreview} /><EditorTemplateMenu items={[{ id: 'sample-slide', label: 'Introduction slide', disabled: preview || deck.slides.length >= MAX_SLIDES, onSelect: commands.add }]} /></>}
             collection={<SlideCollectionPanel slides={deck.slides} workspace={workspace} readOnly={false} canAdd={deck.slides.length < MAX_SLIDES} renderThumbnail={item => <Canvas content={deck.content[item.id]} />} onAdd={commands.add} onDuplicate={commands.duplicate} onMove={commands.move} onRemove={commands.remove} onReorder={commands.reorder} onAddContent={workspace.openComponentPicker}>
                 <div ref={setTree} aria-label="Slide content" />
             </SlideCollectionPanel>}>
-            <ContentAuthoringWorkspace<Root, string> canvasMenu={false} data={content} slideId={slide.id} onChange={(next, label) => changeContent(next, label)} editing={editing} addOpen={workspace.addOpen} onCloseAdd={() => workspace.setAddOpen(false)} inspectorTarget={inspector} treeTarget={tree} slideSelectionKey={selection}
+            <ContentAuthoringWorkspace<Root, string> canvasMenu={false} onActiveTabChange={setActiveTab} data={content} slideId={slide.id} onChange={changeContent} editing={editing} addOpen={workspace.addOpen} onCloseAdd={() => workspace.setAddOpen(false)} inspectorTarget={inspector} treeTarget={tree} slideSelectionKey={selection}
                 previewViewport={canvasTheme?.width === null || canvasTheme?.width === undefined ? 'full' : String(canvasTheme.width)} onViewportChange={value => canvasTheme?.setWidth(value === 'full' ? null : Number(value))}
                 settings={timing} settingsTitle="Slide settings" settingsExtra={<section aria-label="Narration settings"><div ref={setNarrationTarget} /></section>} jsonEditor={sourceEditor}
                 validate={value => { const result = parseContent(value); return result.success ? { success: true } : result; }} parse={parseContent} policy={policy} coreTypes={CORE_TYPES} createBlock={createBlock} paletteLabel="Slides" actions={[]} maxBlocks={MAX_BLOCKS} titleField={{ type: 'text', label: 'Slide name' }} viewport={viewport}

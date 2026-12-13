@@ -6,7 +6,7 @@ import { EDITOR_THEMES, editorColorScheme, isEditorTheme, type EditorTheme } fro
 import { SlideGallery } from './SlideGallery';
 import { loadSiteTheme } from './siteTheme';
 import '@signalsafe/content-editor-react/styles.css';
-import '../src/slide-editor.css';
+import '@signalsafe/slide-editor-react/styles.css';
 import './showcase.css';
 
 /** Synthetic consumer composition; no lesson policies, learner API or simulator provider. */

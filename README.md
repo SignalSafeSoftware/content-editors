@@ -1,6 +1,6 @@
 # @signalsafe/slide-editor-react
 
-Version 0.1.3: React 18.3.1 and 19.3.1 are qualified with actual owner tests, strict declarations and packed consumers. Defining module imports and host-owned state/events remain unchanged. The published 0.1.2 baseline stays immutable. Publication was authorized on 2026-11-29; matching release workflows and verified registry archives establish availability. No deployment is included.
+The manifest currently identifies version 0.1.11. This checkout includes unreleased maintenance changes; merge or local verification does not establish npm publication. React 18.3.1 and 19.3.1 remain supported. Release archives and tags are immutable.
 
 [Documentation](docs/README.md) · [Current state](docs/current-state-summary.md) ·
 [Live demo](https://signalsafesoftware.github.io/slide-editor-react/) ·
@@ -78,9 +78,11 @@ Use explicit export subpaths; there is no wildcard forwarding API.
 
 ## Development and migration
 
-Use Node 24 and Yarn 1.22.22. Run `yarn check:boundaries`, `yarn typecheck`,
-`yarn lint`, `yarn test:coverage`, `yarn build` and `yarn showcase:build`.
-The independent demo contains synthetic string content and licensed icon assets.
+Use Node 24 and npm 11.21.2 with the committed package lock. Run `npm ci --ignore-scripts`,
+`npm run check:boundaries`, `npm run typecheck`, `npm run lint`, `npm run test:coverage`,
+`npm run build`, `npm run check:package`, `npm run showcase:build` and `npm run showcase:test`.
+TypeScript 6.0.3 checks production source and unit-test fixtures separately. The independent
+demo composes synthetic structured content and licensed vendor assets.
 
 The repository retains its predecessor history and tags. New slide releases use
 `slide-editor-vVERSION` tags so historical lesson-editor tags remain unchanged.
@@ -110,3 +112,21 @@ constraints and event interpretation. `CursorOverlay` measures visible anchor ge
 tracks clipping/resize/scroll/mutation changes, and animates generic cursor states.
 Applications supply the anchor resolver, readiness explanation and relevant mutation
 attributes. The package never resolves simulator records or persisted lesson fields.
+
+`SlideWorkspace` consumers accept only the state and actions they use through
+`SlideWorkspaceState` picks; custom controllers need no unrelated playback or portal fields.
+`slideCommands` binds immutable deck operations to accepted-deck, selection and focus callbacks.
+The gallery preserves the content workspace history group when forwarding changes.
+
+The public subpaths stay stable. Private narration synthesis and settings presentation
+live under `src/narration`; the demo app lives under `showcase/src`, browser checks under
+`tests/browser`, and unit tests beside their named component concerns under `tests`.
+Unit tests intentionally resolve package subpaths to source for source coverage;
+`check:package` separately verifies normal packed exports and strict consumer declarations.
+
+When composing ContentAuthoringWorkspace inside SlideWorkspace, observe the content
+workspace's optional `onActiveTabChange` callback and pass
+`authoring={{ playbackVisible: activeTab === 'Canvas' }}` to SlideWorkspace. Callers
+omitting `authoring` receive the generic bordered center and visible playback footer.
+Existing specialized hosts need this explicit migration before adopting a release;
+see the downstream receipt in the repository evaluation.

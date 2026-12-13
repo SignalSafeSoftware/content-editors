@@ -1,9 +1,9 @@
 import { insertSlide, removeSlide, reorderSlide, type Slide, type SlideDeck } from './deck';
-import type { useSlideWorkspace } from './useSlideWorkspace';
-/** Pure deck commands with host-supplied identity/content factories and mutation policy. */
+import type { SlideWorkspaceState } from './useSlideWorkspace';
+/** Bind immutable deck operations to host mutation policy and workspace selection/focus actions. */
 export function slideCommands<S extends Slide,C>({ deck, workspace, canAdd, onChange, create, duplicate: duplicateFactory }: Readonly<{
     deck: SlideDeck<S,C>;
-    workspace: ReturnType<typeof useSlideWorkspace<S>>;
+    workspace: Pick<SlideWorkspaceState<S>, 'index' | 'editing' | 'select' | 'requestSlideFocus' | 'setMoveAnnouncement'>;
     canAdd: boolean;
     onChange: (deck: SlideDeck<S,C>, label: string) => void;
     create: (index: number) => {slide:S;content:C};

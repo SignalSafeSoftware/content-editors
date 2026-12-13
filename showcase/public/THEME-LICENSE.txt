@@ -1,9 +1,9 @@
-Bootswatch Sandstone v5.3.8
+Bootswatch themes v5.3.8 (Cyborg, Darkly, Flatly, Litera, Lux, Minty, Sandstone, Slate, Superhero)
 Copyright (c) 2012-2025 Thomas Park
 Source: https://bootswatch.com/5/sandstone/bootstrap.min.css
 
-Bootstrap v5.3.8
-Copyright (c) 2011-2025 The Bootstrap Authors
+Bootstrap v5.3.9
+Copyright (c) 2011-2026 The Bootstrap Authors
 Source: https://getbootstrap.com/
 
 Both projects are licensed under the MIT License:

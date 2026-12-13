@@ -1,0 +1,12 @@
+import { SlideCollectionPanel } from '@signalsafe/slide-editor-react/SlideCollectionPanel';
+import { createRef } from 'react';
+import { SlideWorkspace } from '@signalsafe/slide-editor-react/SlideWorkspace';
+import { slideCommands } from '@signalsafe/slide-editor-react/slideCommands';
+import type { Slide } from '@signalsafe/slide-editor-react/deck';
+const slide: Slide = { id: 'one', title: 'One', durationMs: 1000, transition: 'none' };
+const minimalCommands = { index: 0, editing: true, select: (_position: number) => {}, requestSlideFocus: (_id: string) => {}, setMoveAnnouncement: (_value: React.SetStateAction<string>) => {} };
+slideCommands({ deck: { slides: [slide], content: { one: '' } }, workspace: minimalCommands, canAdd: true, onChange: () => {}, create: () => ({ slide, content: '' }), duplicate: () => ({ slide, content: '' }) });
+const minimalWorkspace = { root: createRef<HTMLElement>(), editing: true, preview: false, moveAnnouncement: '', setInspector: (_value: React.SetStateAction<HTMLElement | null>) => {} };
+<SlideWorkspace workspace={minimalWorkspace} readOnly={false} collection={<p>Collection</p>}><p>Canvas</p></SlideWorkspace>;
+const minimalCollection = { index: 0, expanded: true, setExpanded: (_value: React.SetStateAction<boolean>) => {}, overview: false, setOverview: (_value: React.SetStateAction<boolean>) => {}, select: (_position: number) => {}, requestSlideFocus: (_id: string) => {}, editing: true };
+<SlideCollectionPanel slides={[slide]} workspace={minimalCollection} readOnly={false} canAdd renderThumbnail={() => null} onAdd={() => {}} onDuplicate={() => {}} onMove={() => {}} onRemove={() => {}} onReorder={() => {}} onAddContent={() => {}} />;

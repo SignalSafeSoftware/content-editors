@@ -2,7 +2,7 @@ import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { CursorOverlay, visibleAnchorPoint, type CursorOverlayState } from '../src/CursorOverlay';
 afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();});
-function geometry(){vi.spyOn(HTMLElement.prototype,'getBoundingClientRect').mockImplementation(function(){const [x=0,y=0,w=100,h=100]=(this.dataset.rect??'0,0,100,100').split(',').map(Number);return new DOMRect(x,y,w,h);});}
+function geometry(){vi.spyOn(HTMLElement.prototype,'getBoundingClientRect').mockImplementation(function(this:HTMLElement){const [x=0,y=0,w=100,h=100]=(this.dataset.rect??'0,0,100,100').split(',').map(Number);return new DOMRect(x,y,w,h);});}
 const cursor:CursorOverlayState<string>={event:{id:'move',from:'a',to:'b',color:'red',rotationDegrees:10},progress:0.5,ringProgress:0.2};
 it('measures scaled clipped visible anchors and rejects hidden or zero-area targets',()=>{
     geometry();const canvas=document.createElement('div'),parent=document.createElement('div'),target=document.createElement('div');canvas.append(parent);parent.append(target);document.body.append(canvas);
@@ -43,7 +43,7 @@ it('remeasures changed anchor nodes and reports a missing origin independently o
     vi.stubGlobal('requestAnimationFrame',(fn:FrameRequestCallback)=>{fn(0);return 1;});vi.stubGlobal('cancelAnimationFrame',vi.fn());
     const resolve=(canvas:HTMLElement,id:string)=>canvas.querySelector<HTMLElement>(`[data-anchor="${id}"]`)??undefined;
     const view=render(<div><span data-anchor="a"/><span data-anchor="b"/><CursorOverlay cursor={cursor} contextKey="change" resolve={resolve} reason={anchor=>'Missing '+anchor} onIssue={issue}/></div>);
-    const origin=view.container.querySelector('[data-anchor="a"]')!;
+    const origin=view.container.querySelector<HTMLElement>('[data-anchor="a"]')!;
     await act(async()=>{origin.remove();});expect(unobserve).toHaveBeenCalledWith(origin);expect(issue).toHaveBeenLastCalledWith('Missing a');
     await act(async()=>{view.container.firstElementChild?.append(origin);origin.style.opacity='0.9';});
     act(()=>resize());expect(view.container.querySelector('.lesson-demo-cursor')).not.toBeNull();

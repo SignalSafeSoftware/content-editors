@@ -4,7 +4,7 @@ import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'src');
@@ -138,4 +138,14 @@ it('builds nested source and assets without requiring a flat package layout', as
         expect(await readFile(path.join(fixture, 'dist/main.js'), 'utf8')).toContain("'./styles.css'");
         expect(await readFile(path.join(fixture, 'dist/nested/value.d.ts'), 'utf8')).toContain('value');
     } finally { await rm(fixture, { recursive: true, force: true }); }
+});
+
+it('rejects hidden compiler authority overrides before replacing build artifacts', async () => {
+    const { buildPackage } = await import('../scripts/build.mjs');
+    vi.stubEnv('SLIDE_EDITOR_TSCONFIG', 'alternate.json');
+    try { await expect(buildPackage()).rejects.toThrow('Compiler overrides are unsupported'); }
+    finally { vi.unstubAllEnvs(); }
+    process.argv.push('--tsconfig=alternate.json');
+    try { await expect(buildPackage()).rejects.toThrow('Compiler overrides are unsupported'); }
+    finally { process.argv.pop(); }
 });

@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from './fixtures';
+import type { Page } from '@playwright/test';
 
 async function ready(page: Page) {
     await page.goto('/');
@@ -20,7 +21,7 @@ async function geometry(page: Page) {
     })).toBe(true);
 }
 
-test('the gallery composes the actual slide and content workspaces with inline editing and narration-only settings', async ({ page }) => {
+test('the gallery composes the actual slide and content workspaces with inline editing and narration-only settings', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await ready(page);
     await expect(page.getByRole('complementary', { name: 'Slides tree' })).toBeVisible();
@@ -69,7 +70,7 @@ test('the gallery composes the actual slide and content workspaces with inline e
     for (const name of ['Repository', 'Documentation', 'npm']) await expect(footer.getByRole('link', { name, exact: true })).toBeInViewport();
     await page.getByRole('toolbar', { name: 'Slide editor actions' }).scrollIntoViewIfNeeded();
     await geometry(page);
-    await page.screenshot({ path: '/tmp/slide-editor-shared-gallery.png', fullPage: false });
+    await page.screenshot({ path: testInfo.outputPath('shared-gallery.png'), fullPage: false });
 });
 
 test('Source uses the full JSON editor in read-only mode', async ({page}) => {
@@ -177,11 +178,6 @@ for (const theme of ['Sandstone', 'Bootstrap', 'Flatly', 'Darkly', 'Litera', 'Lu
 }
 
 test('canvas scrollbars support dragging and reset the origin across every responsive width', async ({page}) => {
-    const diagnostics: string[] = [];
-    page.on('console', message => {
-        if (message.type() === 'warning' || message.type() === 'error') diagnostics.push(message.text());
-    });
-    page.on('pageerror', error => diagnostics.push(error.stack ?? error.message));
     await ready(page);
     await page.getByText('Explain one idea at a time.', {exact: true}).dblclick();
     await page.locator('[contenteditable="true"]').fill('Long slide content. '.repeat(400));
@@ -233,5 +229,70 @@ test('canvas scrollbars support dragging and reset the origin across every respo
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
         if (label !== 'Available') await canvas.evaluate(element => { element.scrollLeft = element.scrollWidth; });
     }
-    expect(diagnostics).toEqual([]);
+});
+
+test('rapid edits coalesce within one field but undo separate components independently', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-13T12:00:00Z'));
+    await ready(page);
+    await page.getByRole('heading', { name: 'Build clear presentations', exact: true }).click();
+    const heading = page.getByRole('textbox', { name: 'Edit heading on canvas', exact: true });
+    await heading.fill('First heading draft');
+    await heading.fill('Final heading draft');
+    await page.getByRole('button', { name: 'Done editing', exact: true }).click();
+    await page.getByText('Explain one idea at a time.', { exact: true }).dblclick();
+    await page.locator('[contenteditable="true"]').fill('A separate paragraph edit');
+    await page.getByRole('tab', { name: 'Canvas', exact: true }).click();
+    const undo = page.getByRole('button', { name: 'Undo', exact: true });
+    await undo.click();
+    await expect(page.getByText('Explain one idea at a time.', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Final heading draft', exact: true })).toBeVisible();
+    await undo.click();
+    await expect(page.getByRole('heading', { name: 'Build clear presentations', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Redo', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Final heading draft', exact: true })).toBeVisible();
+});
+
+for (const width of [320, 430]) {
+    test(`authoring tabs explicitly control playback and retain child controls at ${width}px and 200% text`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 1200 });
+        await ready(page);
+        await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+        const center = page.locator('.lesson-slide-center');
+        const playback = page.locator('.center-playback-footer');
+        await expect(center).toHaveAttribute('data-authoring', 'true');
+        await expect(playback).toBeVisible();
+        for (const tab of ['Settings', 'Source']) {
+            await page.getByRole('tab', { name: tab, exact: true }).click();
+            await expect(center).toHaveAttribute('data-playback-visible', 'false');
+            await expect(playback).toBeHidden();
+        }
+        await page.getByRole('tab', { name: 'Canvas', exact: true }).click();
+        await expect(center).toHaveAttribute('data-playback-visible', 'true');
+        await expect(playback).toBeVisible();
+        await playback.scrollIntoViewIfNeeded();
+        const clipping = await playback.evaluate(footer => {
+            const bounds = footer.getBoundingClientRect();
+            return [...footer.querySelectorAll('button,input,select,output')].filter(child => {
+                const rect = child.getBoundingClientRect();
+                return rect.width <= 0 || rect.height <= 0 || rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.top < bounds.top - 1 || rect.bottom > bounds.bottom + 1;
+            }).map(child => child.getAttribute('aria-label') ?? child.tagName);
+        });
+        expect(clipping, 'Playback child controls remain within their visible footer').toEqual([]);
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    });
+}
+
+test('rapid container property edits undo separately by field', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-13T12:00:00Z'));
+    await ready(page);
+    const padding = page.getByRole('combobox', { name: 'Slide padding', exact: true });
+    const background = page.getByRole('combobox', { name: 'Slide background', exact: true });
+    await padding.selectOption('4');
+    await padding.selectOption('5');
+    await background.selectOption('primary');
+    await page.getByRole('button', { name: 'Undo', exact: true }).click();
+    await expect(padding).toHaveValue('5');
+    await expect(background).toHaveValue('body');
+    await page.getByRole('button', { name: 'Undo', exact: true }).click();
+    await expect(padding).toHaveValue('3');
 });

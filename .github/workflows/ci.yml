@@ -25,6 +25,8 @@ jobs:
             - run: npm run lint
             - run: npm run test:coverage
             - run: npm run build
+            - run: npm run check:package
+            - run: npm run showcase:prepare-cohort
             - run: npm run showcase:build
             - name: Pack verified slide release
               run: |

@@ -1,7 +1,7 @@
 # Slide editor documentation
 
 [Package guide](../README.md) · [Current state](current-state-summary.md) ·
-[Release procedure](../RELEASING.md) · [Browser regression ownership](deliveryplus-regression-migration.md) · [Live demo](https://signalsafesoftware.github.io/slide-editor-react/)
+[Release procedure](../RELEASING.md) · [Browser regression ownership](https://github.com/SignalSafeSoftware/slide-editor-react/blob/main/docs/deliveryplus-regression-migration.md) · [Live demo](https://signalsafesoftware.github.io/slide-editor-react/)
 
 ## Owners
 
@@ -32,10 +32,7 @@ the host. The historical lesson npm API is not forwarded by this package.
 
 ## Supported subpaths
 
-`SlideEditor`, `SlidePlayer`, `SlideOutline`, `SlideOverview`, `deck`, `usePlayback`,
-`SlidePlaybackControls`, `SpeechControls`, `narration`, `narrationDom`,
-`SlideInteractions`, `ResponsiveViewport`, `thumbnailObservers`, `useCanvasOverflow`,
-`validationIssueRows` and `styles.css`.
+`usePlayback`, `SlidePlaybackControls`, `SpeechControls`, `narrationDom`, `thumbnailObservers`, `useCanvasOverflow`, `SlideInteractions`, `ResponsiveViewport`, `validationIssueRows`, `narration`, `deck`, `SlideEditor`, `SlideOutline`, `SlideOverview`, `styles.css`, `SlidePlayer`, `useSlideWorkspace`, `CopyComponentDialog`, `SlideCollectionPanel`, `SlideTimeline`, `SlideIssuesPanel`, `SlideWorkspace`, `slideCommands`, `CursorOverlay`.
 
 The standalone demo is independent of DeliveryPlus and uses synthetic data. It
 exercises controlled editing and read-only player navigation. Real host persistence

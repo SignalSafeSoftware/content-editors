@@ -3,6 +3,7 @@ dist/
 coverage/
 showcase/dist/
 *.tgz
+!tests/fixtures/content-editor-candidate/signalsafe-content-editor-react-0.1.19.tgz
 release.sha256
 test-results/
 playwright-report/
