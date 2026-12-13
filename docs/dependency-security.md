@@ -1,0 +1,115 @@
+# Dependency review — December 13, 2026
+
+The required verification job now runs a complete `npm audit --package-lock-only`
+at `info` severity, explicitly including development, optional and peer paths.
+The lock contains 804 dependency records, including platform-specific optional
+packages. This audit complements the private Sonar dependency inventory. Its
+current zero scanner findings do not close advisories absent from that service.
+The existing dependency-review job retains its high-severity PR comparison and
+disabled license check. No prohibited-license policy or dedicated malicious
+package scanner was found; neither a successful audit nor license metadata is
+legal or malicious-package clearance.
+
+## Patched development DOM
+
+The maintained jsdom 31.2.0 parent selects Undici 8.14.1, the complete fix version
+identified for the thirteen Sonar advisories against the old 8.13.1. The update
+uses jsdom's supported range without an incompatible transitive override. Its
+locked closure also changes bcp-47, bcp-47-match, lru-cache and whatwg-url. The
+library's existing four-way 100% source/build coverage requirements remain intact.
+
+## Content release prerequisite and gallery qualification
+
+The published-lock runtime still selects Content Editor 0.1.18 and MDXEditor 4.5.0.
+MDXEditor's [4.6.3 release](https://github.com/mdx-editor/editor/releases/tag/v4.6.3)
+contains its [live HTML security fix](https://github.com/mdx-editor/editor/commit/6bc4b43caa2a8afd5fb39f5281999323e634ab8b).
+This runtime finding remains open until the reviewed Content release is published,
+the owning dependency declaration and lock are deliberately adopted, and the
+resulting actual registry install is qualified. A local fixture is not adoption.
+
+The separately named `tests/fixtures/content-editor-security-candidate/` contains
+the unchanged normal Content 0.1.19 archive from upstream source
+`8ee7e63c528222782c78a15f174768690f600afb`. Its SHA-256 is
+`b340f2d4aa06515a68f6c2a9d73aa1ab4835e1cae32c8599f12a49ffaf989a17`.
+The historical `content-editor-candidate` archive and provenance remain unchanged;
+that old archive still uses MDX 4.5.0 and is not the active gallery cohort.
+
+`showcase:prepare-cohort` verifies the new archive's 306 members and 154 source
+fingerprints. It derives a disposable lock that changes only Content and the
+reviewed MDX 4.6.3 record, then uses a fresh `npm ci`. The installed Content bytes,
+MDX version and unchanged dependency declarations, host peers and every other
+installed package manifest are checked. The original package and lock files are
+never edited. Preparation failures after replacing the installation restore the
+published graph and propagate restoration failures. `npm ci --ignore-scripts`
+restores the published installation after gallery checks.
+
+## Context-specific dependency review
+
+These are evidence for independent, version-specific review. No Sonar status is
+changed by this document, and no unreleased upstream fix is claimed.
+
+- **Picomatch 4.0.7:** active
+  [CVE-2026-138148](https://github.com/advisories/GHSA-xf29-59h2-f9gj)
+  concerns glob-based exclusions. Puck's CLI and Vite/Vitest consume it. Vite
+  6.4.6 also uses Picomatch for its security-relevant `fs.deny` filter; static glob
+  patterns alone do not establish non-exposure. The configured gallery checks run
+  `vite preview` on `127.0.0.1:4190`, serving the trusted authored build. The gallery
+  has no upload/import, FileReader, archive-write or untrusted-filename path into
+  that served filesystem. The fixture tool writes fixed manifest/lock names only
+  after digest/member/path checks. The actual browser graph excludes Picomatch
+  and the CLI; the theme loader indexes the fixed `../public/*.min.css` loader
+  table. These facts support only this configured preview context. No released
+  fix is identified. Re-review if server configuration, externally supplied file
+  names, uploads/imports or filesystem writes change; do not extrapolate to other
+  Vite hosts or treat development scope as sufficient mitigation.
+  The distinct [CVE-2026-112366](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
+  was withdrawn; that does not dispose of the active advisory.
+- **diff 5.2.2:** the [upstream patch-application advisory](https://github.com/kpdecker/jsdiff/pull/740)
+  affects `applyPatches`, with no identified released fix. The real gallery build
+  retains comparison code but removes `applyPatches`; unidiff is absent. This is
+  a reachable-API distinction, not a claim that installed diff is patched.
+- **flat 5.0.2:** Puck retains the [sparse-array expansion issue](https://github.com/hughsk/flat/issues/195).
+  The installed Content boundary rejects ambiguous dotted/numeric nested paths
+  and sparse arrays before mounting Puck and before controlled updates. The
+  gallery's authored document model supplies component data through that boundary.
+  Review both entry paths and upstream regression coverage; development scope
+  alone does not make this runtime dependency safe.
+- **URI.js 4.4.1:** the [mailto](https://github.com/advisories/GHSA-cw9r-3wqp-32hm),
+  [dot-segment](https://github.com/advisories/GHSA-ffpj-9hx9-929p) and
+  [UTF-8](https://github.com/advisories/GHSA-7g43-p94j-qr58) advisories have no
+  identified released fix. ESLint/Ajv use trusted tool schemas. The npm module is
+  absent from gallery chunks, but the separate JSONEditor 9.10.0 vendor asset
+  embeds the same version. `JsonTextEditor` supplies neither `schema` nor
+  `schemaRefs`, exposes neither as an option, and passes authored document text
+  to `setText`. The gallery's Source view is read-only. Re-review if schemas or
+  runtime URI-processing APIs become user-controlled.
+- **Minimatch:** installed 3.1.5 is outside the affected `>=7 <11.0.1` range for
+  [CVE-2026-118764](https://github.com/advisories/GHSA-g3hv-75wg-m249). Installed
+  11.0.10 is the fixed release for
+  [CVE-2026-141514](https://github.com/advisories/GHSA-3924-r96c-gp9w).
+
+## Retained assets and licenses
+
+All 21 vendor asset seals remain unchanged. The inventory includes Bootstrap CSS
+5.3.9, Bootswatch themes 5.3.8, Bootstrap Icons 1.13.2, and JSONEditor 9.10.0 with
+its embedded browser dependencies. CSS/font assets are not executable npm modules;
+their source attribution and license files remain part of the build check.
+The historical npm fixture is preserved as evidence, not loaded by the gallery.
+
+The runtime closure includes `@signalsafe/api-philosophy@0.3.7` with `UNLICENSED`
+metadata; the owning package's license decision remains a separate prerequisite
+for any clearance claim. `format@0.2.2` lacks a lockfile license field but its
+installed manifest supplies an MIT licenses entry. No policy has been invented or
+disabled to make either record pass.
+
+## Analysis ownership
+
+Sonar now includes owned showcase TypeScript, Node tools, root configuration and
+CI files. Vitest and test-only TypeScript configurations are classified as test
+inputs. Licensed minified vendor files and binary historical fixtures are
+separately inventoried rather than presented as first-party source. The existing
+library/build source coverage remains 100%; showcase behavior is exercised by the
+actual Chromium suites, without inventing unit coverage for that host. Final
+private Sonar code, hotspot, dependency/license/malicious inventories and quality
+gate results must be checked for the revision being completed. Missing private
+API access is an unknown, not a verified zero.

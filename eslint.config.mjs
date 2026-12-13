@@ -15,7 +15,7 @@ export default tseslint.config(
         ],
     },
     {
-        files: ["scripts/**/*.mjs", "tests/**/*.mjs", "*.mjs"],
+        files: ["scripts/**/*.mjs", "showcase/tooling/**/*.mjs", "tests/**/*.mjs", "*.mjs"],
         extends: [js.configs.recommended],
         languageOptions: { globals: globals.node },
     },

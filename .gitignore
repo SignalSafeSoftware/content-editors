@@ -7,3 +7,5 @@ showcase/dist/
 release.sha256
 test-results/
 playwright-report/
+!tests/fixtures/content-editor-security-candidate/signalsafe-content-editor-react-0.1.19-mdx4.6.3.tgz
+.gallery-cohort-*/

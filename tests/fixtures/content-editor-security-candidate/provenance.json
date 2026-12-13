@@ -1,0 +1,16 @@
+{
+  "package": "@signalsafe/content-editor-react",
+  "version": "0.1.19",
+  "sourceRepository": "https://github.com/SignalSafeSoftware/content-editor-react",
+  "sourceCommit": "8ee7e63c528222782c78a15f174768690f600afb",
+  "archive": "signalsafe-content-editor-react-0.1.19-mdx4.6.3.tgz",
+  "sha256": "b340f2d4aa06515a68f6c2a9d73aa1ab4835e1cae32c8599f12a49ffaf989a17",
+  "memberCount": 306,
+  "fingerprintedInputCount": 154,
+  "securityDependency": {
+    "package": "@mdxeditor/editor",
+    "version": "4.6.3",
+    "resolved": "https://registry.npmjs.org/@mdxeditor/editor/-/editor-4.6.3.tgz",
+    "integrity": "sha512-Uj8ZUpzLtuAx96RK9RXz+3/BJDN1io7sNVgung1wR9gG1awsYJhhjr6jzhQUWXKkoMPaolWCTmlIwNo79mc0BQ=="
+  }
+}

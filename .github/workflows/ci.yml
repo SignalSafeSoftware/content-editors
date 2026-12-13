@@ -20,6 +20,8 @@ jobs:
                   node-version: 24
             - run: npm install --global npm@11.21.2 --ignore-scripts
             - run: npm ci --ignore-scripts
+            - name: Audit every locked dependency at all severities
+              run: npm audit --package-lock-only --include=dev --include=optional --include=peer --audit-level=info
             - run: npm run check:boundaries
             - run: npm run typecheck
             - run: npm run lint
