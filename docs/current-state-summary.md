@@ -2,7 +2,7 @@
 
 ## Current checkout maintenance
 
-The manifest version is 0.1.11. The implementation recorded in `evaluation.md` is unreleased source maintenance; local normal archives and coordinated gallery fixtures are candidates, not registry publication. Use Node 24, npm 11.21.2, TypeScript 6.0.3 and the committed npm lock. Follow `RELEASING.md` for current commands. The dated sections below retain historical release evidence and do not describe the current checkout.
+The manifest version is 0.1.11. The implementation recorded in `evaluation.md` is unreleased source maintenance; local normal archives and coordinated gallery fixtures are candidates, not registry publication. Use Node 24, npm 11.21.2, TypeScript 6.0.3 and the committed npm lock. Follow `RELEASING.md` for current commands. The runtime now adopts published Content Editor `^0.1.19` with MDXEditor 4.6.3. Gallery preparation verifies this normal registry installation against the retained approved archive seal; it no longer installs a local candidate. The dated sections below retain historical release evidence and do not describe the current checkout.
 
 
 ## Version 0.1.3 — release authorized 2026-11-29
@@ -55,3 +55,20 @@ The release tag is `slide-editor-v0.1.0`. The package-specific GitHub trusted pu
 The current patch release adopts Content Editor 0.1.5 and the merged dependency updates, including React Hooks 7 and TypeScript 6. Playback completion, narration sessions, seeking and visibility behavior remain covered by all 51 tests with 100% statements, branches, functions and lines. Strict types, lint, package boundaries and both portable and showcase builds pass. The release uses `slide-editor-v0.1.2`; DeliveryPlus validates the exact registry archive and source fingerprints before adoption.
 
 The 0.1.1 verification passed, but npm interpreted its workflow archive path as a GitHub shorthand and publication failed before upload. The tag is preserved; 0.1.2 fixes the path and carries the same tested runtime changes.
+
+## Complete source and Sonar verification
+
+`npm run test:coverage` requires 100% statements, branches, functions and lines
+for each eligible authored runtime, build, lint and showcase module. Showcase
+composition, site-theme asset loaders, HTML mounting and standalone build-integrity
+checks participate in the same LCOV import as the reusable package. A 100%
+runtime-only result does not establish complete overall Sonar coverage.
+
+The required Slide editor CI job tests the shared Sonar verifier and then checks
+the exact scanner analysis and checkout revision. Completion requires zero
+Open/Confirmed/Accepted code issues, explicit zero overall/new dependency-risk
+counts, fully reviewed hotspots, and zero uncovered overall/new lines and
+conditions. Missing evidence fails verification; a passing quality gate alone
+does not pass this check. The job retains its machine-readable result as an
+artifact. Existing package consumers, browser gallery checks and full dependency
+audits remain required.

@@ -3,11 +3,13 @@ import type { Slide } from './deck';
 import { findOutlineElement } from '@signalsafe/content-editor-react/collectionNavigation';
 import { usePlayback } from './usePlayback';
 
+type SlideFocusTarget = 'row' | 'inspector' | 'child';
+
 /** Stable state/actions shared by the workspace and its narrow consumers. */
 export interface SlideWorkspaceState<S extends Slide = Slide> {
     index: number;
     root: { readonly current: HTMLElement | null };
-    requestSlideFocus: (id: string, target?: 'row' | 'inspector' | 'child') => void;
+    requestSlideFocus: (id: string, target?: SlideFocusTarget) => void;
     moveAnnouncement: string;
     setMoveAnnouncement: Dispatch<SetStateAction<string>>;
     addOpen: boolean;
@@ -45,7 +47,7 @@ export function useSlideWorkspace<S extends Slide>(slides: readonly S[], readOnl
     const index = options.selection === 'identity' ? Math.max(0, identityIndex) : fallbackIndex;
     const root = useRef<HTMLElement>(null);
     const focusSlide = useRef<string | undefined>(undefined);
-    const collectionFocus = useRef<'row' | 'inspector' | 'child'>('row');
+    const collectionFocus = useRef<SlideFocusTarget>('row');
     const [moveAnnouncement, setMoveAnnouncement] = useState('');
     const [addOpen, setAddOpen] = useState(false);
     const [preview, setPreview] = useState(false);
@@ -90,7 +92,7 @@ export function useSlideWorkspace<S extends Slide>(slides: readonly S[], readOnl
         setRequestedIndex(position); setExpanded(true); setSelection(value => value + 1);
     };
     const openComponentPicker = () => { playback.pause(); setExpanded(true); setAddOpen(true); };
-    const requestSlideFocus = (id: string, target: 'row' | 'inspector' | 'child' = 'row') => {
+    const requestSlideFocus = (id: string, target: SlideFocusTarget = 'row') => {
         focusSlide.current = id; collectionFocus.current = target;
     };
     return { index, root, requestSlideFocus, moveAnnouncement, setMoveAnnouncement,

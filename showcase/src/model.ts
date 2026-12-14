@@ -31,10 +31,16 @@ export const deckSchema = createSlideDeckSchema(slideSchema, contentSchema).supe
 });
 export type GalleryDeck = z.infer<typeof deckSchema>;
 
+function createHeading(id: string, text = 'A clear heading') {
+    return { type: 'Heading' as const, props: { id, text, level: 2 as const } };
+}
+function createParagraph(id: string) {
+    return { type: 'Paragraph' as const, props: { id, text: 'Explain one idea at a time.' } };
+}
 export function createBlock(type: string, id: string): ContentBlock | undefined {
     switch (type) {
-        case 'Heading': return { type, props: { id, text: 'A clear heading', level: 2 } };
-        case 'Paragraph': return { type, props: { id, text: 'Explain one idea at a time.' } };
+        case 'Heading': return createHeading(id);
+        case 'Paragraph': return createParagraph(id);
         default: return undefined;
     }
 }
@@ -42,11 +48,8 @@ export function createSample(index: number) {
     const id = crypto.randomUUID();
     const titles = ['Build clear presentations', 'Explain one idea', 'Make the next step clear'];
     const title = titles[index] ?? `Slide ${index + 1}`;
-    const heading = createBlock('Heading', crypto.randomUUID());
-    if (!heading || heading.type !== 'Heading') throw new Error('Missing sample heading.');
-    heading.props.text = title;
-    const paragraph = createBlock('Paragraph', crypto.randomUUID());
-    if (!paragraph) throw new Error('Missing sample paragraph.');
+    const heading = createHeading(crypto.randomUUID(), title);
+    const paragraph = createParagraph(crypto.randomUUID());
     return {
         slide: { id, title, durationMs: 12000, transition: 'fade' as const },
         content: contentSchema.parse({ root: { props: { title, container: { fluid: true, padding: 3, background: 'body' } } }, content: [heading, paragraph] }),
