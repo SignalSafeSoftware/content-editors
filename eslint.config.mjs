@@ -4,7 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import tseslint from "typescript-eslint";
 import { defineConfig } from "eslint/config";
-export default defineConfig(
+const configuration = defineConfig(
     {
         ignores: [
             "dist/**",
@@ -46,3 +46,5 @@ export default defineConfig(
         },
     },
 );
+
+export default configuration;
