@@ -4,7 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const directory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export async function checkGalleryBuild(directory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')) {
 const root = path.join(directory, 'dist');
 const manifest = JSON.parse(await readFile(path.join(directory, 'vendor-manifest.json'), 'utf8'));
 const html = await readFile(path.join(root, 'index.html'), 'utf8');
@@ -37,3 +37,6 @@ for (const license of ['THEME-LICENSE.txt', 'BOOTSTRAP-ICONS-LICENSE', 'EDITOR-L
     assert.ok(Object.hasOwn(manifest.sha256, license), `Untracked license: ${license}`);
 }
 console.log(`Standalone slide demo verified: ${Object.keys(manifest.sha256).length} vendor assets and transitive CSS references.`);
+
+}
+await checkGalleryBuild();
