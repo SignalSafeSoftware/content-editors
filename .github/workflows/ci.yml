@@ -58,12 +58,49 @@ jobs:
                   path: ${{ runner.temp }}/release/
                   if-no-files-found: error
                   retention-days: 7
+            - name: Verify shared Sonar enforcement with complete Python coverage
+              env:
+                  COVERAGE_FILE: ${{ runner.temp }}/sonar-policy.coverage
+              run: |
+                  python3 -m venv "$RUNNER_TEMP/sonar-policy"
+                  "$RUNNER_TEMP/sonar-policy/bin/python" -m pip install --require-hashes -r .codex/skills/sonar-code-audit/requirements.txt
+                  "$RUNNER_TEMP/sonar-policy/bin/python" -m coverage run --rcfile=/dev/null --branch --source=.codex/skills/sonar-code-audit/scripts --omit='*/test_verify_sonar.py' -m unittest discover -s .codex/skills/sonar-code-audit/scripts -p test_verify_sonar.py
+                  "$RUNNER_TEMP/sonar-policy/bin/python" -m coverage report --rcfile=/dev/null --fail-under=100
+                  "$RUNNER_TEMP/sonar-policy/bin/python" -m coverage xml --rcfile=/dev/null -o coverage/shared-sonar.xml
+            - name: Record the analyzed checkout revision
+              id: revision
+              run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             - id: sonar
               uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
               with:
-                  args: -Dsonar.qualitygate.wait=true
+                  args: -Dsonar.qualitygate.wait=true -Dsonar.scm.revision=${{ steps.revision.outputs.sha }}
               env:
                   SONAR_TOKEN: ${{ secrets.PACKAGES_SONAR_TOKEN }}
+
+            - name: Enforce zero findings and complete Sonar coverage
+              if: success()
+              env:
+                  SONAR_TOKEN: ${{ secrets.PACKAGES_SONAR_TOKEN }}
+                  SONAR_PR: ${{ github.event.pull_request.number }}
+                  SONAR_BRANCH: ${{ github.ref_name }}
+                  SONAR_REVISION: ${{ steps.revision.outputs.sha }}
+                  SONAR_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+              run: |
+                  if [ -n "$SONAR_PR" ]; then
+                      python3 .codex/skills/sonar-code-audit/scripts/verify_sonar.py --project SignalSafeSoftware_lesson-editor-react --pull-request "$SONAR_PR" --revision "$SONAR_REVISION" --default-branch "$SONAR_DEFAULT_BRANCH"
+                  else
+                      python3 .codex/skills/sonar-code-audit/scripts/verify_sonar.py --project SignalSafeSoftware_lesson-editor-react --branch "$SONAR_BRANCH" --revision "$SONAR_REVISION" --default-branch "$SONAR_DEFAULT_BRANCH"
+                  fi
+            - name: Preserve Sonar completion evidence
+              if: always()
+              uses: actions/upload-artifact@v7
+              with:
+                  name: sonar-verification-${{ github.sha }}
+                  path: |
+                      sonar-verification.json
+                      coverage/lcov.info
+                      coverage/shared-sonar.xml
+                  if-no-files-found: warn
 
             - name: Report failed Sonar gate conditions
               if: failure() && steps.sonar.outcome == 'failure'

@@ -1,10 +1,13 @@
+// @vitest-environment node
 import { createHash } from 'node:crypto';
 import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
-import { expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import { build } from 'vite';
+import galleryConfig from '../showcase/tooling/vite.config';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'src');
@@ -148,4 +151,67 @@ it('rejects hidden compiler authority overrides before replacing build artifacts
     process.argv.push('--tsconfig=alternate.json');
     try { await expect(buildPackage()).rejects.toThrow('Compiler overrides are unsupported'); }
     finally { process.argv.pop(); }
+});
+
+const directory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../showcase');
+let checkGalleryBuild;
+let fixture;
+let manifest;
+const html = '<title>Slide editor</title><meta name="viewport" content="width=device-width"><link href="./theme.css?version=1"><script src="./main.js#entry"></script>';
+
+beforeAll(async () => {
+    expect(path.resolve(galleryConfig.root)).toBe(directory);
+    expect(galleryConfig.base).toBe('./');
+    await import('../scripts/build.mjs');
+    await build({ ...galleryConfig, configFile: false, logLevel: 'error' });
+    ({ checkGalleryBuild } = await import('../showcase/tooling/check-build.mjs'));
+    fixture = await mkdtemp(path.join(tmpdir(), 'slide-gallery-build-'));
+    await mkdir(path.join(fixture, 'public/jsoneditor'), { recursive: true });
+    await mkdir(path.join(fixture, 'dist/jsoneditor'), { recursive: true });
+    const assets = {
+        'main.js': 'document.title = "Slide editor";',
+        'theme.css': 'body{background:url(./asset.svg?version=1)} i{background:url(data:image/svg+xml,x)} a{background:url(https://example.com/external.svg)}',
+        'asset.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>',
+        'THEME-LICENSE.txt': 'theme license',
+        'BOOTSTRAP-ICONS-LICENSE': 'icons license',
+        'EDITOR-LICENSE.txt': 'editor license',
+        'jsoneditor/LICENSE': 'JSON editor license',
+    };
+    manifest = { sha256: Object.fromEntries(Object.entries(assets).map(([name, value]) => [name, createHash('sha256').update(value).digest('hex')])) };
+    await writeFile(path.join(fixture, 'vendor-manifest.json'), JSON.stringify(manifest));
+    await writeFile(path.join(fixture, 'dist/index.html'), html);
+    await Promise.all(Object.entries(assets).flatMap(([name, value]) => ['public', 'dist'].map(location => writeFile(path.join(fixture, location, name), value))));
+}, 90000);
+afterAll(async () => { if (fixture) await rm(fixture, { recursive: true, force: true }); });
+
+it('verifies the real standalone build and portable CSS dependencies without inspecting external data URLs', async () => {
+    await expect(checkGalleryBuild()).resolves.toBeUndefined();
+    await expect(checkGalleryBuild(fixture)).resolves.toBeUndefined();
+    expect(await readFile(path.join(directory, 'dist/index.html'), 'utf8')).toContain('<title>Slide editor</title>');
+});
+
+it.each([
+    ['<title>Other</title><meta name="viewport">', /Slide editor/],
+    ['<title>Slide editor</title>', /viewport/],
+    [html.replace('./main.js#entry', 'https://example.com/main.js'), /Nonportable asset URL/],
+    [html.replace('./main.js#entry', './../escape.js'), /Asset escapes gallery/],
+    [html.replace('./main.js#entry', './absent.js'), /ENOENT/],
+    [html.replace('./main.js#entry', './jsoneditor'), /Missing referenced asset/],
+])('rejects an invalid gallery HTML asset contract: %s', async (invalid, diagnostic) => {
+    await writeFile(path.join(fixture, 'dist/index.html'), invalid);
+    try { await expect(checkGalleryBuild(fixture)).rejects.toThrow(diagnostic); }
+    finally { await writeFile(path.join(fixture, 'dist/index.html'), html); }
+});
+
+it('rejects changed vendor bytes and an untracked required license', async () => {
+    const asset = path.join(fixture, 'dist/main.js');
+    const original = await readFile(asset);
+    await writeFile(asset, 'modified vendor bytes');
+    try { await expect(checkGalleryBuild(fixture)).rejects.toThrow('vendor integrity'); }
+    finally { await writeFile(asset, original); }
+    const { 'EDITOR-LICENSE.txt': ignored, ...remaining } = manifest.sha256;
+    expect(ignored).toEqual(expect.any(String));
+    await writeFile(path.join(fixture, 'vendor-manifest.json'), JSON.stringify({ sha256: remaining }));
+    try { await expect(checkGalleryBuild(fixture)).rejects.toThrow('Untracked license: EDITOR-LICENSE.txt'); }
+    finally { await writeFile(path.join(fixture, 'vendor-manifest.json'), JSON.stringify(manifest)); }
 });
