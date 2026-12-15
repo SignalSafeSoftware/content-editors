@@ -4,7 +4,7 @@ import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:f
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import { parseSync, Visitor } from 'oxc-parser';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import { build } from 'vite';
 import galleryConfig from '../showcase/tooling/vite.config';
@@ -25,31 +25,17 @@ async function filesIn(directory) {
 
 function relativeModules(filename, text) {
     const references = [];
-    const tree = ts.createSourceFile(filename, text, ts.ScriptTarget.Latest, true);
-    const visit = (node) => {
-        if (
-            (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-            node.moduleSpecifier &&
-            ts.isStringLiteral(node.moduleSpecifier)
-        ) {
-            references.push(node.moduleSpecifier.text);
-        } else if (
-            ts.isImportTypeNode(node) &&
-            ts.isLiteralTypeNode(node.argument) &&
-            ts.isStringLiteral(node.argument.literal)
-        ) {
-            references.push(node.argument.literal.text);
-        } else if (
-            ts.isCallExpression(node) &&
-            node.expression.kind === ts.SyntaxKind.ImportKeyword &&
-            node.arguments[0] &&
-            ts.isStringLiteral(node.arguments[0])
-        ) {
-            references.push(node.arguments[0].text);
-        }
-        ts.forEachChild(node, visit);
-    };
-    visit(tree);
+    const tree = parseSync(filename, text);
+    if (tree.errors.length) throw new SyntaxError(tree.errors[0].message);
+    new Visitor({
+        ImportDeclaration(node) { references.push(node.source.value); },
+        ExportNamedDeclaration(node) { if (node.source) references.push(node.source.value); },
+        ExportAllDeclaration(node) { references.push(node.source.value); },
+        TSImportType(node) { references.push(node.source.value); },
+        ImportExpression(node) {
+            if (node.source.type === 'Literal' && typeof node.source.value === 'string') references.push(node.source.value);
+        },
+    }).visit(tree.program);
     return references.filter((reference) => reference.startsWith('.'));
 }
 
@@ -133,7 +119,7 @@ it('builds nested source and assets without requiring a flat package layout', as
         await writeFile(path.join(fixture, 'scripts/build.mjs'), '// fixture build authority');
         await writeFile(path.join(fixture, 'tsconfig.json'), JSON.stringify({ compilerOptions: {
             target: 'ES2022', module: 'ESNext', moduleResolution: 'bundler', strict: true,
-            declaration: true, emitDeclarationOnly: true, outDir: 'dist', rootDir: 'src', types: [],
+            declaration: true, outDir: 'dist', rootDir: 'src', types: [],
         }, include: ['src/**/*.ts'] }));
         const { buildPackage } = await import('../scripts/build.mjs');
         await buildPackage(fixture);

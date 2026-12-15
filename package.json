@@ -115,7 +115,7 @@
         "build": "node scripts/build.mjs",
         "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tests.json && tsc --noEmit -p tsconfig.browser.json",
         "test": "vitest run --configLoader native --no-cache --maxWorkers=2",
-        "lint": "eslint . --max-warnings 0",
+        "lint": "eslint . --max-warnings 0 && oxlint --deny-warnings --report-unused-disable-directives .",
         "test:coverage": "vitest run --configLoader native --no-cache --coverage --maxWorkers=1",
         "check:boundaries": "node scripts/check-boundaries.mjs",
         "showcase:build": "tsc -p showcase/tsconfig.json && vite build --config showcase/tooling/vite.config.ts && node showcase/tooling/check-build.mjs",
@@ -156,10 +156,13 @@
         "react-bootstrap": "^2.10.2",
         "react-dom": "^18.3.1",
         "typescript": "7.0.2",
-        "typescript-eslint": "^8.74.0",
         "vite": "^8.4.2",
         "vitest": "5.1.2",
-        "vitest-fail-on-console": "0.10.1"
+        "vitest-fail-on-console": "0.10.1",
+        "@babel/core": "8.1.7",
+        "@babel/eslint-parser": "8.1.7",
+        "oxlint": "1.98.0",
+        "oxc-parser": "0.163.0"
     },
     "publishConfig": {
         "access": "public",

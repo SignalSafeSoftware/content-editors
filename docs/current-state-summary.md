@@ -72,3 +72,9 @@ conditions. Missing evidence fails verification; a passing quality gate alone
 does not pass this check. The job retains its machine-readable result as an
 artifact. Existing package consumers, browser gallery checks and full dependency
 audits remain required.
+
+## TypeScript tooling
+
+TypeScript 7 performs strict checking and emits both JavaScript and declarations through its public package executable. Build and installed-consumer tooling read the compiler's declared `bin.tsc` entry rather than relying on an unexported subpath. The emitted-module portability test uses Oxc's maintained TypeScript parser instead of the removed compiler JavaScript API.
+
+ESLint 9 keeps its existing JavaScript, React Hooks and JSX accessibility rules. Babel parses TypeScript/JSX syntax for those checks; the explicit Oxlint TypeScript rules preserve the previous recommended syntax checks and unused-variable options. Type checking remains owned by the actual compiler. No dependency peer override or warning suppression enables the migration. Compiler and parser/lint updates are grouped for future qualification.
