@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import compiler from "typescript/package.json" with { type: "json" };
 const require = createRequire(import.meta.url);
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -19,7 +19,7 @@ await rm(output, { recursive: true, force: true });
 execFileSync(
     process.execPath,
     [
-        require.resolve("typescript/bin/tsc"),
+        path.join(path.dirname(require.resolve("typescript/package.json")), compiler.bin.tsc),
         "-p",
         tsconfig,
     ],
@@ -66,20 +66,8 @@ await mapFiles(entries, async ({ input, relative, directory }) => {
     } else {
         await mkdir(path.dirname(destination), { recursive: true });
         if (/\.tsx?$/.test(relative) && !relative.endsWith(".d.ts")) {
-            const source = await readFile(input, "utf8");
-            const result = ts.transpileModule(source, {
-                fileName: input,
-                compilerOptions: {
-                    target: ts.ScriptTarget.ES2022,
-                    module: ts.ModuleKind.ESNext,
-                    jsx: ts.JsxEmit.ReactJSX,
-                    isolatedModules: true,
-                },
-            });
-            await writeFile(
-                destination.replace(/\.tsx?$/, ".js"),
-                extension(result.outputText),
-            );
+            const javascript = destination.replace(/\.tsx?$/, ".js");
+            await writeFile(javascript, extension(await readFile(javascript, "utf8")));
             const declaration = destination.replace(/\.tsx?$/, ".d.ts");
             await writeFile(
                 declaration,

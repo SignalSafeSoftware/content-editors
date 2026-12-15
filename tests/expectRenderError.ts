@@ -1,4 +1,5 @@
 import { expect, vi } from 'vitest';
+import { version } from 'react';
 
 /** Assert only the deliberately exercised React boundary diagnostic. */
 export function expectRenderError(action: () => void, message: string, component: string) {
@@ -11,7 +12,8 @@ export function expectRenderError(action: () => void, message: string, component
     window.addEventListener('error', expectedFailure);
     try {
         expect(action).toThrow(message);
-        expect(reported).toHaveBeenCalled();
+        if (version.startsWith('19.')) expect(reported).not.toHaveBeenCalled();
+        else expect(reported).toHaveBeenCalled();
         for (const [diagnostic] of reported.mock.calls) {
             if (diagnostic instanceof Error) expect(diagnostic.message).toBe(message);
             else expect(diagnostic).toEqual(expect.stringContaining(`The above error occurred in the <${component}> component:`));

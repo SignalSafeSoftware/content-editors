@@ -57,7 +57,8 @@ try {
         const fixture = await readFile(path.join(root, 'tests/package/consumer.tsx'), 'utf8');
         await writeFile(path.join(consumer, 'consumer.tsx'), specifiers.map((name, i) => `import * as module${i} from ${JSON.stringify(name)}; void module${i};`).join('\n') + '\n' + fixture);
         await writeFile(path.join(consumer, 'tsconfig.json'), JSON.stringify({ compilerOptions: { strict: true, noEmit: true, skipLibCheck: false, target: 'ES2022', module: 'NodeNext', moduleResolution: 'NodeNext', jsx: 'react-jsx', types: ['react', 'react-dom'] }, include: ['consumer.tsx'] }));
-        execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'tsconfig.json'], { cwd: consumer, stdio: 'inherit' });
+        const compiler = JSON.parse(await readFile(path.join(consumer, 'node_modules/typescript/package.json'), 'utf8'));
+        execFileSync(process.execPath, [path.join(consumer, 'node_modules/typescript', compiler.bin.tsc), '-p', 'tsconfig.json'], { cwd: consumer, stdio: 'inherit' });
         console.log(`Verified all ${members} Slide and ${contentMembers} Content installed archive members. Content ${dependencies['@signalsafe/content-editor-react']} resolved from its normal registry dependency. (${profile.label})`);
         console.log(`Verified normal installed archive ${packed.filename} (${profile.label}): ${specifiers.length} runtime/type subpaths, CSS, fingerprints and narrow controller composition.`);
     }
