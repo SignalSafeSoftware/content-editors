@@ -10,24 +10,22 @@ import configuration from '../eslint.config.mjs';
 
 const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: configuration });
 
-it('preserves direct-owner imports and accessible authored JSX', async () => {
+it('preserves direct-owner imports', async () => {
     const [forwarding] = await eslint.lintText("export { value } from './owner';", { filePath: 'src/lint-policy-fixture.ts' });
     expect(forwarding.messages.map(message => message.ruleId)).toContain('no-restricted-syntax');
-    const [image] = await eslint.lintText('export const picture = <img src="photo.png" />;', { filePath: 'src/lint-policy-fixture.tsx' });
-    expect(image.messages.map(message => message.ruleId)).toContain('jsx-a11y/alt-text');
 });
 
-it('retains TypeScript rules through the native syntax-aware linter', () => {
+it('enforces TypeScript and accessible JSX through the native syntax-aware linter', () => {
     const directory = mkdtempSync(path.join(tmpdir(), 'slide-lint-policy-'));
     try {
         const filename = path.join(directory, 'fixture.tsx');
         const configuration = fileURLToPath(new URL('../.oxlintrc.json', import.meta.url));
         const executable = fileURLToPath(new URL('../node_modules/oxlint/bin/oxlint', import.meta.url));
-        writeFileSync(filename, 'export const weak: any = 1; const unused = 2;');
+        writeFileSync(filename, 'export const weak: any = 1; const unused = 2; export const picture = <img src="photo.png" />;');
         const invalid = spawnSync(process.execPath, [executable, '-c', configuration, '--format=json', filename], { encoding: 'utf8' });
         expect(invalid.status).toBe(1);
         expect(JSON.parse(invalid.stdout).diagnostics.map(message => message.code)).toEqual(expect.arrayContaining([
-            'typescript(no-explicit-any)', 'eslint(no-unused-vars)',
+            'typescript(no-explicit-any)', 'eslint(no-unused-vars)', 'jsx-a11y(alt-text)',
         ]));
         writeFileSync(filename, 'export interface Item { title: string } export const item = { title: "Slide" };');
         const valid = spawnSync(process.execPath, [executable, '-c', configuration, filename], { encoding: 'utf8' });
