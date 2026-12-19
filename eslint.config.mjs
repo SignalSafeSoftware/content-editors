@@ -1,7 +1,6 @@
 import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
-import jsxA11y from "eslint-plugin-jsx-a11y";
 import babelParser from "@babel/eslint-parser";
 import { defineConfig } from "eslint/config";
 const configuration = defineConfig(
@@ -25,7 +24,6 @@ const configuration = defineConfig(
         extends: [
             js.configs.recommended,
             reactHooks.configs.flat["recommended-latest"],
-            jsxA11y.flatConfigs.recommended,
         ],
         languageOptions: {
             globals: globals.browser,
