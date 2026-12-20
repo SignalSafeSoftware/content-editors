@@ -17,3 +17,14 @@ updates:
       default-days: 7
     schedule:
       interval: weekly
+    # Preserve both publishers' React 18 development baseline. The separate
+    # React 19 jobs verify the newer cohort without replacing the lower bound.
+    ignore:
+      - dependency-name: react
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react-dom
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
