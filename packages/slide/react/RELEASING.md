@@ -1,5 +1,10 @@
 # Releases and Pages
 
+Content Editors only verifies this package. Follow the [workspace instructions](README.md#development-and-migration)
+here. The procedures below apply to the standalone Slide Editor repository.
+
+## Standalone verification
+
 Use Node 24 and npm 11.21.2. Run the established gates:
 
 ```sh

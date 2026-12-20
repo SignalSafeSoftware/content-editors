@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+.coverage
+coverage/
+artifacts/
+.DS_Store
+/.yarn/install-state.gz
+
+/.scannerwork/
+/sonar-verification.json

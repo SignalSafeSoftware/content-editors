@@ -5,7 +5,7 @@ const configuration = defineConfig({
     root: fileURLToPath(new URL('..', import.meta.url)),
     base: './',
     plugins: [react()],
-    resolve: { dedupe: ['react', 'react-dom'] },
+    resolve: { dedupe: ['react', 'react-dom', 'react-bootstrap'] },
     build: {
         rolldownOptions: {
             output: {

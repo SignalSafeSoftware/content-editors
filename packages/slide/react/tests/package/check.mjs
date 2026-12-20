@@ -5,40 +5,51 @@ import { mkdtemp, readFile, writeFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { page, hostVersions } from './prepare-gallery-cohort.mjs';
+import { metadata as contentRelease, verifyRetainedContent } from './verify-retained-content.mjs';
 import { verifyInstalledArchive } from './verify-installed-archive.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const manifest = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
-const contentFixture = path.join(root, 'tests/fixtures/content-editor-security-candidate');
-const contentRelease = JSON.parse(await readFile(path.join(contentFixture, 'provenance.json'), 'utf8'));
-const contentArchive = path.join(contentFixture, contentRelease.archive);
-assert.equal(createHash('sha256').update(await readFile(contentArchive)).digest('hex'), contentRelease.sha256, 'Approved Content release identity');
+const authorities = [path.join(root, 'package.json'), path.join(page, 'package.json'), path.resolve(root, '../../../yarn.lock')];
+const before = await Promise.all(authorities.map(file => readFile(file)));
+const manifest = JSON.parse(before[0].toString());
 const temporary = await mkdtemp(path.join(tmpdir(), 'slide-editor-consumer-'));
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 function run(args, cwd) {
     return execFileSync(npm, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
 }
 try {
-    const packed = JSON.parse(run(['pack', '--ignore-scripts', '--json', '--pack-destination', temporary], root))[0];
+    const pack = cwd => JSON.parse(run(['pack', '--ignore-scripts', '--json', '--pack-destination', temporary], cwd))[0];
+    const packed = pack(root);
     const archive = path.join(temporary, packed.filename);
-    const lock = JSON.parse(await readFile(path.join(root, 'package-lock.json'), 'utf8'));
-    assert.equal(lock.packages[`node_modules/${contentRelease.package}`].version, contentRelease.version);
-    assert.equal(lock.packages[`node_modules/${contentRelease.package}`].integrity, `sha512-${createHash('sha512').update(await readFile(contentArchive)).digest('base64')}`);
-    const peers = ['react', 'react-dom', 'react-bootstrap', 'bootstrap', '@types/react', '@types/react-dom', 'typescript', '@signalsafe/content-editor-react'];
-    const dependencies = Object.fromEntries(peers.map(name => [name, lock.packages[`node_modules/${name}`].version]));
-    dependencies[manifest.name] = archive;
+    const pageArchive = path.join(temporary, pack(page).filename);
+    const dependencies = { [manifest.name]: archive };
+    for (const name of ['react', 'react-dom', 'react-bootstrap', 'bootstrap', '@types/react', '@types/react-dom', 'typescript']) {
+        dependencies[name] = hostVersions[name];
+    }
+    assert.equal(dependencies.react, '18.3.1');
     const profiles = [
         { label: 'React 18.3.1', versions: {} },
         { label: 'React 19.3.1', versions: { react: '19.3.1', 'react-dom': '19.3.1', '@types/react': '19.3.0', '@types/react-dom': '19.3.0' } },
     ];
-    for (const profile of profiles) {
+    // Explicit peer roots stop npm selecting React DOM 19 for the older Puck tree on React 18.
+    const registryPeers = { '@dnd-kit/react': '0.4.0', '@radix-ui/react-popover': '1.3.1', '@tanstack/react-virtual': '3.14.29', '@tiptap/react': '3.35.1', 'react-hotkeys-hook': '4.6.2' };
+    const combinations = profiles.flatMap(profile => [contentRelease.version, pageArchive].map(content => ({ ...profile, content })));
+    for (const profile of combinations) {
         const consumer = await mkdtemp(path.join(temporary, 'profile-'));
-        await writeFile(path.join(consumer, 'package.json'), JSON.stringify({ type: 'module', private: true, dependencies: { ...dependencies, ...profile.versions } }));
-        run(['install', '--ignore-scripts', '--prefer-offline', '--no-audit', '--no-fund'], consumer);
+        const peers = profile.content === contentRelease.version ? registryPeers : {};
+        await writeFile(path.join(consumer, 'package.json'), JSON.stringify({ type: 'module', private: true, dependencies: { ...dependencies, ...profile.versions, ...peers, [contentRelease.package]: profile.content } }));
+        run(['install', '--ignore-scripts', '--prefer-offline', '--strict-peer-deps', '--engine-strict', '--no-fund'], consumer);
+        run(['audit', '--include=dev', '--include=peer', '--include=optional', '--audit-level=info'], consumer);
         const installed = path.join(consumer, 'node_modules/@signalsafe/slide-editor-react');
         const members = await verifyInstalledArchive(archive, installed);
-        const contentMembers = await verifyInstalledArchive(contentArchive, path.join(consumer, 'node_modules', contentRelease.package));
-        assert.equal(contentMembers, contentRelease.memberCount, 'Approved Content member count');
+        const contentMembers = profile.content === pageArchive
+            ? await verifyInstalledArchive(pageArchive, path.join(consumer, 'node_modules', contentRelease.package))
+            : await verifyRetainedContent(consumer, manifest.dependencies[contentRelease.package]);
+        const lock = JSON.parse(await readFile(path.join(consumer, 'package-lock.json'), 'utf8'));
+        const paths = Object.keys(lock.packages);
+        assert.equal(paths.filter(key => key.endsWith(`node_modules/${contentRelease.package}`)).length, 1, 'Expected one Page Editor installation');
+        if (profile.content === pageArchive) assert.ok(!paths.some(key => /node_modules\/(?:@puckeditor\/core|flat)$/.test(key)), 'Standalone slides must install without Puck or flat');
         const fingerprints = JSON.parse(await readFile(path.join(installed, 'dist/source-manifest.json'), 'utf8'));
         for (const [name, expected] of Object.entries(fingerprints)) {
             assert.equal(createHash('sha256').update(await readFile(path.join(root, name))).digest('hex'), expected, `Fingerprint ${name}`);
@@ -59,9 +70,10 @@ try {
         await writeFile(path.join(consumer, 'tsconfig.json'), JSON.stringify({ compilerOptions: { strict: true, noEmit: true, skipLibCheck: false, target: 'ES2022', module: 'NodeNext', moduleResolution: 'NodeNext', jsx: 'react-jsx', types: ['react', 'react-dom'] }, include: ['consumer.tsx'] }));
         const compiler = JSON.parse(await readFile(path.join(consumer, 'node_modules/typescript/package.json'), 'utf8'));
         execFileSync(process.execPath, [path.join(consumer, 'node_modules/typescript', compiler.bin.tsc), '-p', 'tsconfig.json'], { cwd: consumer, stdio: 'inherit' });
-        console.log(`Verified all ${members} Slide and ${contentMembers} Content installed archive members. Content ${dependencies['@signalsafe/content-editor-react']} resolved from its normal registry dependency. (${profile.label})`);
+        console.log(`Verified all ${members} Slide and ${contentMembers} Content installed archive members. ${profile.content === pageArchive ? 'Local Page archive' : 'Sealed registry release'} (${profile.label})`);
         console.log(`Verified normal installed archive ${packed.filename} (${profile.label}): ${specifiers.length} runtime/type subpaths, CSS, fingerprints and narrow controller composition.`);
     }
+    for (const [index, file] of authorities.entries()) assert.ok(before[index].equals(await readFile(file)), `${file} changed during package verification`);
 } finally {
     await rm(temporary, { recursive: true, force: true });
 }

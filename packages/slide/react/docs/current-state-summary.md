@@ -2,8 +2,12 @@
 
 ## Current checkout maintenance
 
-The manifest version is 0.1.13. The implementation recorded in `evaluation.md` is unreleased source maintenance; local normal archives and coordinated gallery fixtures are candidates, not registry publication. Use Node 24, npm 11.21.2, TypeScript 7.0.2 and the committed npm lock. Follow `RELEASING.md` for current commands. The runtime supports Content Editor `^0.1.19 || ^0.2.0`. Gallery preparation verifies the pinned 0.1.19 registry installation against the approved archive seal. The dated sections below retain historical release evidence and do not describe the current checkout.
-
+The workspace keeps the 0.1.13 manifest and the public Content Editor range
+`^0.1.19 || ^0.2.0`. The gallery uses Page Editor from the Yarn workspace.
+The installed package checks verify the sealed 0.1.19 registry release and its
+MDX 4.6.3 dependency separately from the local archives. The standalone repository
+retains publishing authority. See the [workspace instructions](../README.md#development-and-migration)
+and treat the dated records below as historical evidence.
 
 ## Version 0.1.3 — release authorized 2026-11-29
 

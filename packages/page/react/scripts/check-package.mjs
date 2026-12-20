@@ -11,7 +11,6 @@ export function checkPackage() {
     const destination = realpathSync(mkdtempSync(path.join(tmpdir(), 'content-package-consumer-')));
     try {
         const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
-        const lock = JSON.parse(readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
         const run = (command, args, cwd = destination) => execFileSync(command, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
         const [archive] = JSON.parse(run('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', destination], root));
         const packedFiles = new Set(archive.files.map(file => file.path));
@@ -19,14 +18,24 @@ export function checkPackage() {
         for (const target of Object.values(pkg.exports)) {
             for (const filename of typeof target === 'string' ? [target] : [target.types, target.import]) assert(packedFiles.has(filename.slice(2)), `Missing export target ${filename}`);
         }
-        const dependencies = Object.fromEntries([...Object.keys(pkg.peerDependencies), 'typescript', 'vite', '@types/react', '@types/react-dom', '@types/node'].map(name => [name, lock.packages[`node_modules/${name}`].version]));
+        // Pin the consumer peers and tools to the versions installed from the workspace lock.
+        // Resolve Puck's React peers at the consumer root so npm cannot select React DOM 19 for React 18.
+        const pins = [
+            ...Object.keys(pkg.peerDependencies), 'typescript', 'vite', '@types/react', '@types/react-dom', '@types/node',
+            '@dnd-kit/react', '@radix-ui/react-popover', '@tanstack/react-virtual', '@tiptap/react',
+            'react-hotkeys-hook', 'use-debounce', 'zustand',
+        ];
+        const dependencies = Object.fromEntries(pins.map(name => [
+            name, JSON.parse(readFileSync(path.join(root, 'node_modules', name, 'package.json'), 'utf8')).version,
+        ]));
         const consumer = { private: true, type: 'module', dependencies: { ...dependencies, [pkg.name]: `file:${path.join(destination, archive.filename)}` } };
         writeFileSync(path.join(destination, 'package.json'), JSON.stringify(consumer));
-        // Qualify the package against the owner's immutable dependency graph, not mutable registry metadata.
-        lock.packages[''] = { dependencies: consumer.dependencies };
-        lock.packages[`node_modules/${pkg.name}`] = { version: pkg.version, resolved: consumer.dependencies[pkg.name], integrity: archive.integrity, dependencies: pkg.dependencies, peerDependencies: pkg.peerDependencies, peerDependenciesMeta: pkg.peerDependenciesMeta, engines: pkg.engines };
-        writeFileSync(path.join(destination, 'package-lock.json'), JSON.stringify(lock));
-        run('npm', ['ci', '--ignore-scripts', '--strict-peer-deps', '--engine-strict', '--no-audit', '--no-fund']);
+        const flags = ['--ignore-scripts', '--strict-peer-deps', '--engine-strict', '--no-fund'];
+        run('npm', ['install', '--package-lock-only', ...flags]);
+        const lock = JSON.parse(readFileSync(path.join(destination, 'package-lock.json'), 'utf8'));
+        assert.equal(lock.packages[`node_modules/${pkg.name}`].integrity, archive.integrity);
+        run('npm', ['ci', ...flags]);
+        run('npm', ['audit', '--audit-level=info', '--include=dev', '--include=optional', '--include=peer']);
         assert.equal(realpathSync(path.join(destination, 'node_modules', pkg.name)), path.join(destination, 'node_modules', pkg.name));
         const imports = modules.map(([specifier], index) => `import * as module${index} from '${pkg.name}${specifier.slice(1)}';\nconsole.log(Object.keys(module${index}));`).join('\n');
         writeFileSync(path.join(destination, 'consumer.tsx'), `${imports}\nimport '${pkg.name}/styles.css';\nimport '${pkg.name}/JsonEditor.css';\nimport {createBootstrapBlock} from '${pkg.name}/bootstrapRegistry';\nimport {BootstrapBlockRenderer} from '${pkg.name}/BootstrapBlockRenderer';\nimport type {ContentWorkspaceTab} from '${pkg.name}/ContentAuthoringWorkspace';\nconst tab: ContentWorkspaceTab = 'Canvas';\nconsole.log(tab, <BootstrapBlockRenderer block={createBootstrapBlock('Text','packed-text')}/>);\n`);

@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { assertGalleryCohortVersion } from './cohort-policy.mjs';
+import { verifyInstalledArchive } from './verify-installed-archive.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const fixture = path.join(root, 'tests/fixtures/content-editor-security-candidate');
+export const metadata = JSON.parse(await readFile(path.join(fixture, 'provenance.json'), 'utf8'));
+assert.match(metadata.sourceCommit, /^[a-f0-9]{40}$/);
+assert.equal(metadata.sourceRepository, 'https://github.com/SignalSafeSoftware/content-editor-react');
+assert.equal(metadata.package, '@signalsafe/content-editor-react');
+assert.equal(path.basename(metadata.archive), metadata.archive, 'Archive must be local to the fixture');
+const archive = path.join(fixture, metadata.archive);
+const digest = value => createHash('sha256').update(value).digest('hex');
+assert.equal(digest(await readFile(archive)), metadata.sha256, 'Candidate archive integrity');
+const tar = args => execFileSync('tar', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const packaged = JSON.parse(tar(['-xOf', archive, 'package/package.json']));
+assert.equal(packaged.name, metadata.package);
+assert.equal(packaged.version, metadata.version);
+assert.equal(packaged.license, 'MIT');
+assert.ok(!packaged.private);
+const authorities = JSON.parse(tar(['-xOf', archive, 'package/dist/source-manifest.json']));
+assert.ok(Object.keys(authorities).some(name => name.startsWith('src/')), 'Normal archive source fingerprints');
+assert.equal(Object.keys(authorities).length, metadata.fingerprintedInputCount, 'Reviewed source fingerprint count');
+assert.equal(packaged.dependencies['@mdxeditor/editor'], '4.6.3', 'Reviewed MDX security minimum');
+
+export async function verifyRetainedContent(consumer, declaredRange) {
+    assertGalleryCohortVersion(declaredRange, packaged.version);
+    const locked = JSON.parse(await readFile(path.join(consumer, 'package-lock.json'), 'utf8'));
+    const record = locked.packages[`node_modules/${metadata.package}`];
+    assert.equal(record.version, metadata.version, 'Consumer must use the sealed registry release');
+    assert.equal(record.resolved, 'https://registry.npmjs.org/@signalsafe/content-editor-react/-/content-editor-react-0.1.19.tgz', 'Content must resolve from the official registry');
+    assert.equal(record.integrity, `sha512-${createHash('sha512').update(await readFile(archive)).digest('base64')}`, 'Registry release must match the approved archive');
+    assert.deepEqual(record.dependencies, packaged.dependencies, 'Locked Content dependency declarations changed');
+    assert.deepEqual(record.peerDependencies, packaged.peerDependencies, 'Locked Content peer requirements changed');
+    const security = metadata.securityDependency;
+    const securityRecord = locked.packages[`node_modules/${security.package}`];
+    assert.equal(securityRecord.version, security.version);
+    assert.equal(securityRecord.resolved, security.resolved);
+    assert.equal(securityRecord.integrity, security.integrity);
+    const securityInstalled = JSON.parse(await readFile(path.join(consumer, 'node_modules', security.package, 'package.json'), 'utf8'));
+    assert.equal(securityInstalled.version, securityRecord.version, 'Installed MDX must match the locked security patch');
+    assert.deepEqual(securityInstalled.dependencies, securityRecord.dependencies, 'Installed MDX dependency declarations changed');
+    const members = await verifyInstalledArchive(archive, path.join(consumer, 'node_modules', metadata.package));
+    assert.equal(members, metadata.memberCount, 'Reviewed archive member count');
+    return members;
+}

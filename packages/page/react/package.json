@@ -17,11 +17,9 @@
     "scripts": {
         "build": "node scripts/build.mjs",
         "typecheck": "tsc --noEmit",
-        "pretest": "npm run build",
-        "test": "vitest run",
+        "test": "yarn build && vitest run",
         "lint": "eslint . --max-warnings 0 && oxlint --deny-warnings --report-unused-disable-directives .",
-        "pretest:coverage": "npm run build",
-        "test:coverage": "vitest run --coverage",
+        "test:coverage": "yarn test --coverage",
         "test:coverage:merge": "vitest --merge-reports=.vitest/peer-reports --coverage --coverage.thresholds.100 --coverage.thresholds.perFile",
         "showcase:build": "tsc -p showcase/tsconfig.json && vite build --config showcase/vite.config.ts && node showcase/check-build.mjs",
         "showcase:preview": "vite preview --config showcase/vite.config.ts --host 127.0.0.1 --port 4186 --strictPort",
@@ -29,12 +27,12 @@
         "reference:update": "node showcase/reference/convert.mjs",
         "showcase:check": "node showcase/check-build.mjs",
         "showcase:test": "playwright test --config tests/browser/playwright.config.ts",
-        "showcase:contrast:check": "npm run build && vitest run tests/tooling/ContrastMatrix.test.mjs --maxWorkers=1 && node showcase/check-contrast-matrix.mjs",
+        "showcase:contrast:check": "yarn build && vitest run tests/tooling/ContrastMatrix.test.mjs --maxWorkers=1 && node showcase/check-contrast-matrix.mjs",
         "showcase:contrast:results": "node showcase/check-contrast-matrix.mjs --results test-results/results.json",
-        "typecheck:tests": "npm run build && tsc -p tsconfig.tests.json --noEmit",
+        "typecheck:tests": "yarn build && tsc -p tsconfig.tests.json --noEmit",
         "themes:check": "node scripts/canvas-themes.mjs",
         "themes:generate": "node scripts/canvas-themes.mjs --write",
-        "package:check": "npm run build && node scripts/check-package.mjs"
+        "package:check": "yarn build && node scripts/check-package.mjs"
     },
     "peerDependencies": {
         "@puckeditor/core": "0.24.3",
@@ -53,6 +51,7 @@
         "@babel/eslint-parser": "8.1.8",
         "@eslint/js": "10.0.1",
         "@playwright/test": "1.66.0",
+        "@popperjs/core": "2.11.8",
         "@puckeditor/core": "0.24.3",
         "@testing-library/dom": "^10.4.0",
         "@testing-library/jest-dom": "^8.0.0",
@@ -62,6 +61,7 @@
         "@types/react-dom": "^18.2.22",
         "@vitejs/plugin-react": "^6.3.1",
         "@vitest/coverage-v8": "5.1.2",
+        "@vitest/utils": "5.1.2",
         "bootstrap": "^5.3.3",
         "esbuild": "0.28.2",
         "eslint": "10.17.0",
@@ -685,7 +685,6 @@
     "bugs": {
         "url": "https://github.com/SignalSafeSoftware/content-editor-react/issues"
     },
-    "packageManager": "npm@11.21.2",
     "engines": {
         "node": ">=24"
     }

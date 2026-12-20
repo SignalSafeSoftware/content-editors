@@ -78,13 +78,16 @@ Use explicit export subpaths; there is no wildcard forwarding API.
 
 ## Development and migration
 
-Use Node 24 and npm 11.21.2 with the committed package lock. Run `npm ci --ignore-scripts`,
-`npm run check:boundaries`, `npm run typecheck`, `npm run lint`, `npm run test:coverage`,
-`npm run build`, `npm run check:package`, `npm run showcase:build` and `npm run showcase:test`.
-TypeScript 6.0.3 checks production source and unit-test fixtures separately. The independent
-demo composes synthetic structured content and licensed vendor assets.
+Use Node 24 and run `yarn install --immutable` and `yarn build:workspaces`
+from the Content Editors root. In this workspace run `yarn check:boundaries`,
+`yarn typecheck`, `yarn lint`, `yarn test:coverage`, `yarn check:package`,
+`yarn showcase:build` and `yarn showcase:test` with Chromium installed.
+The gallery uses the sibling Page Editor workspace. Isolated npm 11.21.2
+consumers verify both the packed workspace pair and the sealed registry
+baseline on React 18 and 19.
 
-The repository retains its predecessor history and tags. New slide releases use
+The standalone Slide Editor repository still owns releases and Pages.
+New slide releases use
 `slide-editor-vVERSION` tags so historical lesson-editor tags remain unchanged.
 DeliveryPlus retains the `deliveryplus-slides-v3` envelope and existing storage keys;
 this package does not rename persisted lesson JSON or provide old lesson API aliases.

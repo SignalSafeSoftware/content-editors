@@ -14,13 +14,15 @@ it.each([
     { cli: true, runnerTemp: false },
     { cli: true, runnerTemp: true },
 ])('replaces only the supported peer cohort, isolates scheduler and proves all source/locked graph inputs remain unchanged (CLI=$cli, RUNNER_TEMP=$runnerTemp)',async ({ cli, runnerTemp })=>{
-    const root=mkdtempSync(join(tmpdir(),'react-cohort-test-'));const log=vi.spyOn(console,'log').mockImplementation(()=>{});
+    const workspace=mkdtempSync(join(tmpdir(),'react-cohort-test-'));
+    const root=join(workspace,'packages/page/react');
+    const log=vi.spyOn(console,'log').mockImplementation(()=>{});
     const runnerDirectory=mkdtempSync(join(tmpdir(),'react-runner-temp-test-'));
     vi.stubEnv('RUNNER_TEMP', runnerTemp ? runnerDirectory : undefined);
     const expectedInstallParent=realpathSync(runnerTemp ? runnerDirectory : tmpdir());
     try {
         for(const directory of ['src/nested','scripts','tests','showcase','assets'])write(root,`${directory}/input.txt`,'retained');
-        write(root,'package.json','{}');write(root,'package-lock.json','{}');
+        write(root,'package.json','{}');write(workspace,'package.json','{}');write(workspace,'yarn.lock','');
         for(const name of ['react','react-dom','scheduler','retained'])write(root,`node_modules/${name}/package.json`,JSON.stringify({name,version:'original'}));
         symlinkSync(join(root,'node_modules/retained/package.json'),join(root,'node_modules/ignored-link'));
         const before=readFileSync(join(root,'node_modules/scheduler/package.json'),'utf8');
@@ -44,7 +46,7 @@ it.each([
         expect(receipt.peers.map(peer=>peer.name)).toEqual(['react','react-dom','scheduler']);
         expect(receipt.unrelatedGraphPreserved).toBe(true);expect(receipt.sourceTestsAndManifestsPreserved).toBe(true);
         expect(readFileSync(join(root,'node_modules/scheduler/package.json'),'utf8')).toBe(before);
-    } finally {vi.unstubAllEnvs();execution.install=null;log.mockRestore();rmSync(root,{recursive:true,force:true});rmSync(runnerDirectory,{recursive:true,force:true});}
+    } finally {vi.unstubAllEnvs();execution.install=null;log.mockRestore();rmSync(workspace,{recursive:true,force:true});rmSync(runnerDirectory,{recursive:true,force:true});}
 });
 
 it('orders filenames and cohort keys by raw code units, preserving Unicode distinctions and equal values', () => {

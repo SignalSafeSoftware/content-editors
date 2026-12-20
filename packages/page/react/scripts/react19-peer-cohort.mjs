@@ -24,7 +24,7 @@ const files = directory => readdirSync(directory, { withFileTypes: true }).flatM
 }).sort(compareCodeUnits);
 const digest = path => createHash('sha256').update(readFileSync(path)).digest('hex');
 const hashes = paths => paths.map(path => [path, digest(path)]);
-const inputs = () => hashes(['package.json', 'package-lock.json', ...['src','scripts','tests','showcase','assets'].flatMap(directory => files(join(root,directory)))].map(filename => resolve(root,filename)));
+const inputs = () => hashes(['package.json', '../../../package.json', '../../../yarn.lock', ...['src','scripts','tests','showcase','assets'].flatMap(directory => files(join(root,directory)))].map(filename => resolve(root,filename)));
 const unrelatedGraph = () => hashes(files(join(root,'node_modules')).filter(path => basename(path) === 'package.json'
     && !path.startsWith(join(root,'node_modules/react') + sep) && !path.startsWith(join(root,'node_modules/react-dom') + sep)));
 const originalInputs = inputs();

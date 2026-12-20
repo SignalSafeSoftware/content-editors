@@ -1,0 +1,249 @@
+name: Editor verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  peers:
+    name: Page Editor on React ${{ matrix.react }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        react: [18, 19]
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-packages
+      - name: Check types, lint and themes
+        if: matrix.react == 18
+        working-directory: packages/page/react
+        run: |
+          yarn typecheck
+          yarn typecheck:tests
+          yarn lint
+          yarn themes:check
+      - name: Install React 19 in this disposable checkout
+        if: matrix.react == 19
+        working-directory: packages/page/react
+        run: node scripts/react19-peer-cohort.mjs
+      - name: Run the full Page Editor suite
+        working-directory: packages/page/react
+        env:
+          VITEST_BLOB_LABEL: react${{ matrix.react }}
+        run: yarn test:coverage --reporter=default --reporter=blob --outputFile.blob=".vitest/peer-reports/$VITEST_BLOB_LABEL.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: peer-${{ matrix.react }}
+          path: packages/page/react/.vitest/peer-reports/react${{ matrix.react }}.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  preview:
+    name: Page Editor package and gallery
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      checksum: ${{ steps.archive.outputs.checksum }}
+    steps:
+      - *checkout
+      - uses: ./.github/actions/setup-packages
+      - name: Verify the packed consumer, examples and contrast inventory
+        working-directory: packages/page/react
+        run: |
+          yarn build
+          yarn showcase:build
+          yarn reference:check
+          node scripts/check-package.mjs
+          node showcase/check-contrast-matrix.mjs
+      - name: Seal the browser inputs
+        id: archive
+        working-directory: packages/page/react
+        run: |
+          tar -cf editor.tar dist showcase/dist
+          echo "checksum=$(sha256sum editor.tar)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: preview
+          path: packages/page/react/editor.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  browsers:
+    name: Page Editor browser tests (${{ matrix.shard }}/4)
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - *checkout
+      - uses: ./.github/actions/setup-packages
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: preview
+          path: ${{ runner.temp }}/preview
+          skip-decompress: true
+      - name: Check the shared build and install Chromium
+        working-directory: packages/page/react
+        env:
+          CHECKSUM: ${{ needs.preview.outputs.checksum }}
+        run: |
+          python3 -m zipfile -e "$RUNNER_TEMP/preview/"* .
+          echo "$CHECKSUM" | sha256sum --check --strict
+          tar -xf editor.tar
+          node node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Run browser shard
+        id: browser
+        working-directory: packages/page/react
+        run: node showcase/run-ci-shard.mjs --shard=${{ matrix.shard }}/4
+      - name: Verify every scheduled contrast case
+        if: ${{ !cancelled() && (steps.browser.outcome == 'success' || steps.browser.outcome == 'failure') }}
+        working-directory: packages/page/react
+        run: yarn showcase:contrast:results --ci-shard=${{ matrix.shard }}/4
+
+  slide:
+    name: Slide Editor with retained and workspace Page Editor
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - *checkout
+      - uses: ./.github/actions/setup-packages
+      - run: yarn workspace @signalsafe/content-editor-react build
+      - name: Verify boundaries, sources and installed consumers
+        working-directory: packages/slide/react
+        run: |
+          yarn check:boundaries
+          yarn typecheck
+          yarn lint
+          yarn test:coverage
+          yarn build
+          yarn check:package
+      - name: Exercise gallery in Chromium
+        working-directory: packages/slide/react
+        run: |
+          yarn showcase:prepare-cohort
+          yarn showcase:build
+          node node_modules/@playwright/test/cli.js install --with-deps chromium
+          yarn showcase:test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: slide
+          path: packages/slide/react/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 1
+
+  verify:
+    name: Combined coverage, dependency audit and SonarCloud
+    needs: [peers, slide]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RUN_SONAR: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-packages
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+      - name: Verify publisher snapshots and all locked versions
+        run: |
+          python -m pip install --only-binary :all: --require-hashes -r .codex/skills/sonar-code-audit/requirements.txt
+          bash tests/upstream-policies.sh
+          yarn audit:dependencies
+          node --experimental-test-coverage --test-coverage-include=scripts/workspaces.mjs --test-coverage-include=scripts/audit-dependencies.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/audit.lcov --test tests/workspaces.test.mjs tests/audit-dependencies.test.mjs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: peer-*
+          path: ${{ runner.temp }}/blobs
+          skip-decompress: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: slide
+          path: ${{ runner.temp }}/slide
+          skip-decompress: true
+      - name: Require both peer reports and complete per-file coverage
+        working-directory: packages/page/react
+        run: |
+          for peer in 18 19; do
+            python3 -m zipfile -e "$RUNNER_TEMP/blobs/peer-$peer/"* .vitest/peer-reports
+            test -s ".vitest/peer-reports/react$peer.json"
+          done
+          yarn test:coverage:merge
+          yarn build
+      - name: Reconcile native reports with all owned sources
+        run: |
+          python3 -m zipfile -e "$RUNNER_TEMP/slide/"* packages/slide/react/coverage
+          bash tests/native-inventory.sh
+      - name: Verify and install SonarScanner CLI
+        if: env.RUN_SONAR == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d "$RUNNER_TEMP/sonar.XXXXXXXX")"
+          export GNUPGHOME="$PWD"
+          release=8.5.0.16571-linux-x64
+          host=https://binaries.sonarsource.com
+          archive="$host/Distribution/sonar-scanner-cli/sonar-scanner-cli-$release.zip"
+          curl --proto '=https' --fail --fail-early --show-error --silent --location --retry 3 \
+            "$host/sonarsource-public.key" -o signer.asc \
+            "$archive" -o scanner.zip \
+            "$archive.asc" -o scanner.zip.asc
+          # Pin the exact SonarSource certificate and scanner before trusting either.
+          echo 'd2b620160090fba4fcf4d65476feecd130cc4eca8aca4e312deb6e6d09770179  signer.asc' | sha256sum --check -
+          echo '62a200079f5ed38682e59ce5fb507f75b7a3c8dd672cfaf647be15a2406422cd  scanner.zip' | sha256sum --check -
+          gpg --batch --import signer.asc
+          gpg --batch --trusted-key 1DB198F93525EC1A --verify scanner.zip.asc scanner.zip
+          unzip -q scanner.zip
+          echo "$PWD/sonar-scanner-$release/bin" >> "$GITHUB_PATH"
+      - name: Scan the complete trusted branch revision
+        id: scan
+        if: env.RUN_SONAR == 'true'
+        run: sonar-scanner -Dsonar.projectBaseDir=. -Dsonar.scm.revision="$GITHUB_SHA"
+        env:
+          SONAR_HOST_URL: https://sonarcloud.io
+          SONAR_TOKEN: ${{ secrets.PACKAGES_SONAR_TOKEN }}
+      - name: Require current Sonar inventories and coverage
+        id: inventory
+        if: ${{ !cancelled() && env.RUN_SONAR == 'true' && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
+        env:
+          SONAR_TOKEN: ${{ secrets.PACKAGES_SONAR_TOKEN }}
+          SONAR_READ_TOKEN: ${{ secrets.SONAR_READ_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          project=$(sed -n 's/^sonar.projectKey=//p' sonar-project.properties)
+          python .codex/skills/sonar-code-audit/scripts/verify_sonar.py \
+            --project "$project" --branch "$GITHUB_REF_NAME" --default-branch "$DEFAULT_BRANCH" --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always() && github.event.repository.private && (steps.inventory.outcome == 'success' || steps.inventory.outcome == 'failure')
+        with:
+          name: sonar-completion-${{ github.run_id }}-${{ github.run_attempt }}
+          path: sonar-verification.json
+          if-no-files-found: error
+          retention-days: 7
+
+  complete:
+    name: Required migration checks
+    if: always()
+    needs: [peers, preview, browsers, slide, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every verification job
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: jq -e 'length == 5 and all(. == "success")' <<< "$RESULTS"
