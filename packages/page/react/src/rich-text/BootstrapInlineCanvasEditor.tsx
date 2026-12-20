@@ -31,7 +31,7 @@ export function BootstrapInlineCanvasEditor({ text, format, onChange, onClose }:
         }
     }, [text, source]);
     return (
-        <div role="presentation" className="content-inline-editor" data-puck-overlay-portal="true"
+        <div role="none" className="content-inline-editor" data-puck-overlay-portal="true"
             onPointerDown={(event) => event.stopPropagation()}
             onClick={(event) => event.stopPropagation()}
             onKeyDownCapture={(event) => {

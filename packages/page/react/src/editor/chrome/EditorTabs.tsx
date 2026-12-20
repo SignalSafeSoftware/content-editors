@@ -44,7 +44,7 @@ export function EditorTabs<T extends string>({ id, label, items, value, onChange
                 aria-controls={typeof panelId === 'function' ? panelId(name, index) : panelId ?? `${id}-panel-${name}`} aria-selected={value === name}
                 tabIndex={value === name ? 0 : -1} className={`nav-link${value === name ? ' active' : ''}`}
                 onKeyDown={event => key(event, index)} onClick={() => onChange(name)}>{getLabel ? getLabel(name) : name}</button>;
-            return close ? <div key={name} role="presentation" className={`nav-link editor-closable-tab${value === name ? ' active' : ''}`}>
+            return close ? <div key={name} className={`nav-link editor-closable-tab${value === name ? ' active' : ''}`}>
                 {tab}<button type="button" className="editor-tab-close" aria-label={close} title={close} onClick={() => onClose?.(name)}>×</button>
             </div> : tab;
         })}

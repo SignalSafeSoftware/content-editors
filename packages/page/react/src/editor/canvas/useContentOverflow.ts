@@ -51,8 +51,7 @@ function blockOverflows(element: HTMLElement, id: string): boolean {
     const node = Array.from(element.querySelectorAll<HTMLElement>('[data-block-id]'))
         .find((item) => item.dataset.blockId === id);
     if (!node || node.querySelector('.content-inline-editor')) return false;
-    const children = Array.from(node.children)
-        .filter((item) => !item.hasAttribute('data-slide-canvas-tools'));
+    const children = Array.from(node.querySelectorAll(':scope > :not([data-slide-canvas-tools])'));
     return children.some((item) =>
         item.clientWidth > 0 &&
         item.scrollWidth > Math.min(item.clientWidth, node.clientWidth) + 2

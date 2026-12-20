@@ -21,7 +21,9 @@ function inlineMarkup(element) {
     clone.querySelectorAll('button').forEach(node => node.remove());
     for (const node of clone.querySelectorAll('*')) {
         if (!inlineTags.has(node.localName)) { node.replaceWith(...node.childNodes); continue; }
-        for (const attr of [...node.attributes]) {if (!['title', 'class', 'href', 'lang', 'dir'].includes(attr.name)) {node.removeAttribute(attr.name);}}
+        for (const name of node.getAttributeNames()) {
+            if (!['title', 'class', 'href', 'lang', 'dir'].includes(name)) node.removeAttribute(name);
+        }
     }
     return clone.innerHTML.replace(/\s+/g, ' ').trim();
 }

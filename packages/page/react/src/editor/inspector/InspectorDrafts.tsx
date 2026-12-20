@@ -30,7 +30,9 @@ export function useCommitInspectorDrafts() {
         for (const edit of drafts.values()) {
             if (!edit.valid) { edit.field.focus(); return false; }
         }
-        for (const id of [...drafts.keys()]) {
+        // A synchronous commit can unregister fields and register new drafts.
+        const pendingIds = [...drafts.keys()];
+        for (const id of pendingIds) {
             const edit = drafts.get(id);
             if (!edit) continue;
             flushSync(edit.commit);

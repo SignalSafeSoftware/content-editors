@@ -26,7 +26,7 @@ it('preserves every reference prose emphasis, code, abbreviation, citation and s
     expect(toast.props).toMatchObject({title:'Bootstrap',subtitle:'11 mins ago'});
 });
 it('keeps a mixed inline run in one editable text component while preserving component siblings', () => {
-    const blocks = convertSandstone('<section class="bs-docs-section"><h1>Sample</h1><div><strong>Bold</strong> text <code>code</code>, <abbr title="attribute">attr</abbr> and <a href="#">link</a>.<span class="badge bg-primary">Badge</span><p>Next paragraph.</p></div></section>').blocks;
+    const blocks = convertSandstone('<section class="bs-docs-section"><h1>Sample</h1><div><strong>Bold</strong> text <code>code</code>, <abbr data-old="1" style="display:none" title="attribute">attr</abbr> and <a href="#">link</a>.<span class="badge bg-primary">Badge</span><p>Next paragraph.</p></div></section>').blocks;
     const prose = blocks.find(block => block.type === 'Text' && block.props.text.includes('<strong>'));
     expect(prose.props).toMatchObject({format:'html',text:'<strong>Bold</strong> text <code>code</code>, <abbr title="attribute">attr</abbr> and <a href="#">link</a>.'});
     expect(blocks.filter(block => block.props.parentId === prose.props.parentId).map(block => block.type)).toEqual(['Text','Badge','Text']);

@@ -16,7 +16,6 @@ export function InlineCanvasEditor({
 }>) {
     return (
         <fieldset
-
             aria-label="Inline text editor"
             tabIndex={-1}
             className="content-inline-editor"
@@ -32,7 +31,7 @@ export function InlineCanvasEditor({
                 }
             }}
         >
-            <div role="presentation" onClick={(event) => event.stopPropagation()}>
+            <div role="none" onClick={(event) => event.stopPropagation()}>
             <MarkdownEditor
                 toolbarEnd={
                     <button
