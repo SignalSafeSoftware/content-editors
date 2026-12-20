@@ -16,7 +16,7 @@ Use Node 24 with Corepack, Yarn 4.19.0 and npm 11.21.2 for consumer checks and a
 ```sh
 corepack enable
 yarn install --immutable --mode=skip-build
-yarn audit:dependencies
+npm run audit:dependencies
 yarn build:workspaces
 yarn workspace @signalsafe/content-editor-react test:coverage
 yarn workspace @signalsafe/slide-editor-react test:coverage
