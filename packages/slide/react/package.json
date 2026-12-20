@@ -1,0 +1,182 @@
+{
+    "name": "@signalsafe/slide-editor-react",
+    "version": "0.1.13",
+    "type": "module",
+    "description": "Reusable controlled slide decks, editing navigation, narration and presentation playback.",
+    "license": "MIT",
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE",
+        "CHANGELOG.md",
+        "RELEASING.md",
+        "docs/README.md",
+        "docs/current-state-summary.md"
+    ],
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "exports": {
+        "./usePlayback": {
+            "types": "./dist/usePlayback.d.ts",
+            "import": "./dist/usePlayback.js"
+        },
+        "./SlidePlaybackControls": {
+            "types": "./dist/SlidePlaybackControls.d.ts",
+            "import": "./dist/SlidePlaybackControls.js"
+        },
+        "./SpeechControls": {
+            "types": "./dist/SpeechControls.d.ts",
+            "import": "./dist/SpeechControls.js"
+        },
+        "./narrationDom": {
+            "types": "./dist/narrationDom.d.ts",
+            "import": "./dist/narrationDom.js"
+        },
+        "./thumbnailObservers": {
+            "types": "./dist/thumbnailObservers.d.ts",
+            "import": "./dist/thumbnailObservers.js"
+        },
+        "./useCanvasOverflow": {
+            "types": "./dist/useCanvasOverflow.d.ts",
+            "import": "./dist/useCanvasOverflow.js"
+        },
+        "./SlideInteractions": {
+            "types": "./dist/SlideInteractions.d.ts",
+            "import": "./dist/SlideInteractions.js"
+        },
+        "./ResponsiveViewport": {
+            "types": "./dist/ResponsiveViewport.d.ts",
+            "import": "./dist/ResponsiveViewport.js"
+        },
+        "./validationIssueRows": {
+            "types": "./dist/validationIssueRows.d.ts",
+            "import": "./dist/validationIssueRows.js"
+        },
+        "./narration": {
+            "types": "./dist/narration.d.ts",
+            "import": "./dist/narration.js"
+        },
+        "./deck": {
+            "types": "./dist/deck.d.ts",
+            "import": "./dist/deck.js"
+        },
+        "./SlideEditor": {
+            "types": "./dist/SlideEditor.d.ts",
+            "import": "./dist/SlideEditor.js"
+        },
+        "./SlideOutline": {
+            "types": "./dist/SlideOutline.d.ts",
+            "import": "./dist/SlideOutline.js"
+        },
+        "./SlideOverview": {
+            "types": "./dist/SlideOverview.d.ts",
+            "import": "./dist/SlideOverview.js"
+        },
+        "./styles.css": "./dist/slide-editor.css",
+        "./SlidePlayer": {
+            "types": "./dist/SlidePlayer.d.ts",
+            "import": "./dist/SlidePlayer.js"
+        },
+        "./useSlideWorkspace": {
+            "types": "./dist/useSlideWorkspace.d.ts",
+            "import": "./dist/useSlideWorkspace.js"
+        },
+        "./CopyComponentDialog": {
+            "types": "./dist/CopyComponentDialog.d.ts",
+            "import": "./dist/CopyComponentDialog.js"
+        },
+        "./SlideCollectionPanel": {
+            "types": "./dist/SlideCollectionPanel.d.ts",
+            "import": "./dist/SlideCollectionPanel.js"
+        },
+        "./SlideTimeline": {
+            "types": "./dist/SlideTimeline.d.ts",
+            "import": "./dist/SlideTimeline.js"
+        },
+        "./SlideIssuesPanel": {
+            "types": "./dist/SlideIssuesPanel.d.ts",
+            "import": "./dist/SlideIssuesPanel.js"
+        },
+        "./SlideWorkspace": {
+            "types": "./dist/SlideWorkspace.d.ts",
+            "import": "./dist/SlideWorkspace.js"
+        },
+        "./slideCommands": {
+            "types": "./dist/slideCommands.d.ts",
+            "import": "./dist/slideCommands.js"
+        },
+        "./CursorOverlay": {
+            "types": "./dist/CursorOverlay.d.ts",
+            "import": "./dist/CursorOverlay.js"
+        }
+    },
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tests.json && tsc --noEmit -p tsconfig.browser.json",
+        "test": "vitest run --configLoader native --no-cache --maxWorkers=2",
+        "lint": "eslint . --max-warnings 0 && oxlint --deny-warnings --report-unused-disable-directives .",
+        "test:coverage": "vitest run --configLoader native --no-cache --coverage --maxWorkers=1",
+        "check:boundaries": "node scripts/check-boundaries.mjs",
+        "showcase:build": "tsc -p showcase/tsconfig.json && vite build --config showcase/tooling/vite.config.ts && node showcase/tooling/check-build.mjs",
+        "showcase:preview": "vite preview --config showcase/tooling/vite.config.ts --host 127.0.0.1 --port 4190 --strictPort",
+        "showcase:check": "node showcase/tooling/check-build.mjs",
+        "showcase:test": "playwright test --config tests/browser/playwright.config.ts",
+        "check:package": "node tests/package/check.mjs",
+        "showcase:prepare-cohort": "node tests/package/prepare-gallery-cohort.mjs"
+    },
+    "dependencies": {
+        "@signalsafe/content-editor-react": "^0.1.19 || ^0.2.0",
+        "zod": "4.6.7"
+    },
+    "peerDependencies": {
+        "bootstrap": "^5.3.3",
+        "react": "^18.3.1 || ^19.3.1",
+        "react-bootstrap": "^2.10.2",
+        "react-dom": "^18.3.1 || ^19.3.1"
+    },
+    "devDependencies": {
+        "@playwright/test": "1.66.0",
+        "@eslint/js": "10.0.1",
+        "@testing-library/dom": "^10.4.0",
+        "@testing-library/jest-dom": "^8.0.0",
+        "@testing-library/react": "^16.0.1",
+        "@types/node": "^26.6.11",
+        "@types/react": "^18.2.66",
+        "@types/react-dom": "^18.2.22",
+        "@vitejs/plugin-react": "^6.3.1",
+        "@vitest/coverage-v8": "5.1.2",
+        "bootstrap": "^5.3.3",
+        "eslint": "^10.17.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "globals": "^17.14.0",
+        "jsdom": "31.3.0",
+        "react": "^18.3.1",
+        "react-bootstrap": "^2.10.2",
+        "react-dom": "^18.3.1",
+        "typescript": "7.0.2",
+        "vite": "^8.4.2",
+        "vitest": "5.1.2",
+        "vitest-fail-on-console": "0.10.1",
+        "@babel/core": "8.1.8",
+        "@babel/eslint-parser": "8.1.8",
+        "oxlint": "1.98.0",
+        "oxc-parser": "0.163.0"
+    },
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/SignalSafeSoftware/slide-editor-react.git"
+    },
+    "homepage": "https://signalsafesoftware.github.io/slide-editor-react/",
+    "bugs": {
+        "url": "https://github.com/SignalSafeSoftware/slide-editor-react/issues"
+    },
+    "packageManager": "npm@11.21.2",
+    "engines": {
+        "node": ">=24"
+    }
+}

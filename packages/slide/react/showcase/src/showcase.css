@@ -1,0 +1,7 @@
+body { margin: 0; }
+.slide-gallery { --editor-status-inset: 1.5rem; padding: 1rem 1.5rem 0; }
+.slide-gallery > .content-editor-toolbar { margin-top: 0; }
+.slide-gallery .editor-page-statusbar { display: flex; flex-wrap: wrap; align-items: center; border-top: 1px solid var(--bs-border-color); }
+.slide-gallery .editor-page-statusbar > .editor-selection-toolbar { flex: 1 1 16rem; border-top: 0; }
+.gallery-project-links { padding: .25rem .5rem; font-size: .75rem; }
+.slide-gallery .editor-canvas-scroll { scrollbar-gutter: auto; }

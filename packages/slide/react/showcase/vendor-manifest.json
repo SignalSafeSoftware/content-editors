@@ -1,0 +1,26 @@
+{
+  "source": "Existing licensed content-editor gallery assets; retained byte-for-byte except corrected attribution notice. Hash changes require deliberate review.",
+  "sha256": {
+    "BOOTSTRAP-ICONS-LICENSE": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969",
+    "EDITOR-LICENSE.txt": "8975d1abc22eea289998e7adbe44c6d1df3c4a4a6eb13ba262c4c5edd5c62b17",
+    "THEME-LICENSE.txt": "ee5417d1b2f7d3249e509a31fcb9e500ec2d35a7e8865f9aadcd317abf08f06b",
+    "bootstrap-icons.min.css": "79c99c1a1e0e937f808a58165728b7ed00800f02ef5efcfcd10dfe71464e675d",
+    "bootstrap.min.css": "9caac977a0af0c2229abd397eee3345899c4020da2a1a0b711c1cc543fe3719d",
+    "cyborg.min.css": "7dae5ae7d54db45154811906011b20a895a42131c075b59020d02d65f4e3a513",
+    "darkly.min.css": "a8ad973473c2d1dd38be99901c46f4e7474311eaf3d6d3ed104662c331fd3c50",
+    "flatly.min.css": "86d5cf565a9767acd314482ee14b8d91afaa7b44cd0d4c7cb72873ed4551496d",
+    "fonts/bootstrap-icons.woff": "24929e8a44da027588f833d4e82240ee734bd65bf962b08b0545af58a9ce80fa",
+    "fonts/bootstrap-icons.woff2": "2b7689746f87e0beeae25338bc021dd2515c2f6f003f3d3d064d878d380b2150",
+    "jsoneditor/LICENSE": "1509904280a272780fd69c04b858f512cf216f8e3464a0dd98d8f34416feced9",
+    "jsoneditor/README.md": "1a4f0835d6b23cabf411954f49bed58b699ee28fe41408e62a225d8650533d1e",
+    "jsoneditor/img/jsoneditor-icons.svg": "45c98bf0ee865dac9104d0bf659253b9d9c7ba2dd43e45f55544855750cfd01e",
+    "jsoneditor/jsoneditor.min.css": "e34f2693bae73ce287ade0b428679fc92ca7104ddd8c9f172ee8043508a2afa6",
+    "jsoneditor/jsoneditor.min.js": "66f6d2e34cce842cf44c60e19ba131f34b45bf516c92bd1c67ba9cc9f8d598f0",
+    "litera.min.css": "11c89e13d3d20b3e19449e1b0fd34cb1afd7b73df5d588c60eebe1cbb10ea58f",
+    "lux.min.css": "a19ccfd691b34f63ff755126537d95ceeb48f92e7658757dd5fd71741da0e82b",
+    "minty.min.css": "bc7c667a59247054463ec3982ea7746f86f433fd0c5d8b976ded71f204dadbf2",
+    "sandstone.min.css": "05b86c3a7fef0df5874fd856c683ec09cb17dceeab36da061ebd1667796fea79",
+    "slate.min.css": "3b948e51bdceaaaa394ecdb4e0eb878dd8c8b81891aefcb1562b51f657a32349",
+    "superhero.min.css": "d422bc92f0addf370f1a419d381514dad81d3678ff8806f36d1330a78927c1f4"
+  }
+}

@@ -1,0 +1,298 @@
+.slide-editor { min-height: 0; }
+.slide-tree-row { position: relative; }
+.slide-editor [data-slide-deck-current] { min-width: 0; }
+.center-playback-footer {
+    flex: 0 0 auto;
+    padding: 0.75rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+.slide-playback-actions,
+.slide-playback-status,
+.slide-playback-status .form-select {
+    min-width: 0;
+    max-width: 100%;
+}
+.center-playback-footer .slide-volume {
+    width: 5rem;
+    max-width: 100%;
+    margin: 0;
+}
+
+.slide-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem;
+    max-height: 70vh;
+    overflow: auto;
+}
+.slide-overview-item {
+    min-width: 0;
+}
+.slide-overview-item > .lesson-reorder-handle {
+    position: absolute;
+    right: 0.25rem;
+    bottom: 0.25rem;
+}
+.slide-overview-item > button {
+    text-transform: none;
+}
+.slide-thumbnail {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+    contain: strict;
+}
+.slide-thumbnail-viewport {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
+    text-transform: none;
+    font: var(--bs-body-font-size) / var(--bs-body-line-height) var(--bs-body-font-family);
+    color: var(--bs-body-color);
+}
+
+/* Shared slide ruler and event markers. */
+
+.lesson-callout-timeline {
+    background: var(--bs-body-bg);
+}
+
+.lesson-time-track {
+    position: relative;
+    height: 2rem;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+}
+
+.lesson-time-window {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--bs-primary-bg-subtle);
+    border-inline: 2px solid var(--bs-primary);
+    pointer-events: none;
+}
+
+.lesson-time-range {
+    position: absolute;
+    inset: 0 auto 0 calc(var(--lesson-time-thumb-size, 1rem) / -2);
+    width: calc(100% + var(--lesson-time-thumb-size, 1rem));
+    margin: 0;
+    background: transparent;
+    pointer-events: none;
+    appearance: none;
+}
+
+.lesson-time-range::-webkit-slider-runnable-track {
+    background: transparent;
+}
+
+.lesson-time-range::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--lesson-time-thumb-size, 1rem);
+    height: 1.75rem;
+    border: 2px solid var(--bs-body-bg);
+    border-radius: 0.25rem;
+    background: var(--bs-primary);
+    cursor: ew-resize;
+    pointer-events: auto;
+}
+
+.lesson-time-range::-moz-range-track {
+    background: transparent;
+}
+
+.lesson-time-range::-moz-range-thumb {
+    width: var(--lesson-time-thumb-size, 1rem);
+    height: 1.75rem;
+    border: 2px solid var(--bs-body-bg);
+    border-radius: 0.25rem;
+    background: var(--bs-primary);
+    cursor: ew-resize;
+    pointer-events: auto;
+}
+
+.lesson-time-range:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 3px;
+}
+
+.lesson-time-start {
+    z-index: 1;
+}
+
+.lesson-time-end {
+    z-index: 2;
+}
+
+/* One shared scale: round playback marker above the callout's rectangular bounds. */
+.lesson-time-playhead {
+    z-index: 3;
+    top: -0.6rem;
+    bottom: auto;
+    height: 1rem;
+}
+
+.lesson-time-playhead::-webkit-slider-thumb {
+    width: var(--lesson-time-thumb-size, 1rem);
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--bs-dark);
+    cursor: ew-resize;
+}
+
+.lesson-time-playhead::-moz-range-thumb {
+    width: var(--lesson-time-thumb-size, 1rem);
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--bs-dark);
+    cursor: ew-resize;
+}
+
+.lesson-time-cursor {
+    position: absolute;
+    transform: translateX(-50%);
+    top: 0;
+    bottom: 0;
+    border-left: 2px solid var(--bs-dark);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.lesson-time-playhead:focus-visible {
+    outline: none;
+}
+
+.lesson-time-playhead:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+}
+
+.lesson-time-playhead:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+}
+
+.lesson-timeline-event {
+    position: absolute;
+    z-index: 3;
+    top: -1.1rem;
+    width: 1rem;
+    height: 1rem;
+    padding: 0;
+    border: 2px solid var(--bs-body-bg);
+    border-radius: 50%;
+    background: var(--bs-info);
+    transform: translateX(-50%);
+}
+
+.lesson-timeline-event[aria-pressed='true'] {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 1px;
+}
+
+.lesson-timeline-motion {
+    position: absolute;
+    bottom: 0;
+    height: 0.25rem;
+    pointer-events: none;
+}
+
+
+/* Same-time events share one exact clock position and remain individually selectable. */
+.lesson-timeline-event-group {
+    position: absolute;
+    z-index: 4;
+    top: -2.25rem;
+    width: 5rem;
+    min-height: 0;
+    padding-block: 0.1rem;
+    font-size: 0.75rem;
+    transform: translateX(-50%);
+}
+
+.lesson-timeline-event-group[data-selected='true'] {
+    border-color: var(--bs-primary);
+}
+
+/* Shared cursor overlay. */
+
+.lesson-demo-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.lesson-demo-cursor {
+    position: absolute;
+    transform-origin: 1px 1px;
+    line-height: 0;
+}
+
+.lesson-demo-click {
+    position: absolute;
+    border: 3px solid currentColor;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.lesson-slides-columns {
+    display: grid;
+    align-items: start;
+}
+.lesson-slides-columns > *,
+.lesson-slide-center {
+    min-width: 0;
+}
+.slide-editor .lesson-slide-center {
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-body-bg);
+}
+.slide-editor .lesson-slide-center[data-authoring="true"] {
+    border: 0;
+}
+.slide-editor .lesson-slide-center[data-authoring="true"] > .center-playback-footer {
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
+}
+.slide-editor .slide-settings label {
+    display: block;
+    margin: 0;
+}
+.slide-editor .slide-settings label > :is(input, select) {
+    margin-top: 0.25rem;
+}
+.slide-editor .slide-settings {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+}
+.slide-editor .lesson-slide-center[data-authoring="true"][data-playback-visible="false"]
+    .center-playback-footer {
+    display: none;
+}
+.slide-editor .narration-settings {
+    border: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+.slide-editor .narration-settings label {
+    min-width: 0;
+}
+.slide-editor .narration-settings .editor-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.slide-editor .narration-settings legend {
+    font-size: 1rem;
+    font-weight: 600;
+}

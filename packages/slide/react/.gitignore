@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+showcase/dist/
+*.tgz
+!tests/fixtures/content-editor-candidate/signalsafe-content-editor-react-0.1.19.tgz
+release.sha256
+test-results/
+playwright-report/
+!tests/fixtures/content-editor-security-candidate/signalsafe-content-editor-react-0.1.19-mdx4.6.3.tgz
+.gallery-cohort-*/
+
+# Shared Sonar verifier bytecode and generated result.
+.codex/skills/sonar-code-audit/scripts/__pycache__/
+/sonar-verification.json

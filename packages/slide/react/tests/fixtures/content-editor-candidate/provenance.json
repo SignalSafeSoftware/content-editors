@@ -1,0 +1,8 @@
+{
+  "package": "@signalsafe/content-editor-react",
+  "version": "0.1.19",
+  "sourceRepository": "https://github.com/SignalSafeSoftware/content-editor-react",
+  "sourceCommit": "26cf518927be870d42919c68e3e2ac08ccf761f9",
+  "archive": "signalsafe-content-editor-react-0.1.19.tgz",
+  "sha256": "256cc0e0ee4a1af1e3778299baece77b9962d32d4ffc148da2c109b20f240ed9"
+}
