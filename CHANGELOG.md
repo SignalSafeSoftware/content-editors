@@ -1,3 +1,7 @@
+## 0.1.12
+
+Allow hosts to share Content Editor React 0.2.x without installing Puck. Keep support for the 0.1.19 and later 0.1.x releases.
+
 ## 0.1.11 — 2026-12-03
 
 Adopt content editor 0.1.17, with consistent panel scrolling and contrast. Enforce unexpected-console failures, bound CI jobs, and resolve Sonar findings while preserving editor behavior.

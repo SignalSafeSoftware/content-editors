@@ -14,4 +14,4 @@ Content and Slide archive bytes. Registry qualification does not independently
 fetch the declared historical source commit.
 
 This retained seal is outside the npm files allowlist. The package manifest now
-declares `^0.1.19`, and the normal registry lock selects that published release.
+declares `^0.1.19 || ^0.2.0`, and the normal registry lock selects that published release.
