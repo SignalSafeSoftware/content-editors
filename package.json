@@ -1,6 +1,6 @@
 {
     "name": "@signalsafe/slide-editor-react",
-    "version": "0.1.12",
+    "version": "0.1.13",
     "type": "module",
     "description": "Reusable controlled slide decks, editing navigation, narration and presentation playback.",
     "license": "MIT",

@@ -1,6 +1,6 @@
 # @signalsafe/slide-editor-react
 
-The manifest currently identifies version 0.1.12. This checkout includes unreleased maintenance changes; merge or local verification does not establish npm publication. React 18.3.1 and 19.3.1 remain supported. Release archives and tags are immutable.
+The manifest currently identifies version 0.1.13. This checkout includes unreleased maintenance changes; merge or local verification does not establish npm publication. React 18.3.1 and 19.3.1 remain supported. Release archives and tags are immutable.
 
 [Documentation](docs/README.md) · [Current state](docs/current-state-summary.md) ·
 [Live demo](https://signalsafesoftware.github.io/slide-editor-react/) ·

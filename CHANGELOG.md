@@ -1,4 +1,8 @@
-## 0.1.12
+## 0.1.13
+
+Ship the shared Content Editor compatibility update with corrected Sonar verification for release tags. Include the slide narration and speech controls from main.
+
+## 0.1.12 (reserved, unpublished)
 
 Allow hosts to share Content Editor React 0.2.x without installing Puck. Keep support for the 0.1.19 and later 0.1.x releases.
 
