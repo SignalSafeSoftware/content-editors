@@ -21,6 +21,29 @@ async function focusByKeyboard(page: Page, selector: string) {
     await expect(target).toHaveCSS('outline-style','solid');
     expect(await target.evaluate(node=>parseFloat(getComputedStyle(node).outlineWidth))).toBeGreaterThanOrEqual(2);
 }
+
+// History changes the document independently of the site palette. Keep the
+// visual states, keyboard focus and footer geometry in the full matrix below.
+for (const editor of overlayEditors) test(`${editor.name}: undo and redo restore the imported document from the command bar`, async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 1000 });
+    await page.goto(editor.url);
+    await page.getByRole('button', { name: 'Save draft', exact: true }).click();
+    await appendFixture(page, fixture, true);
+    const command = page.locator('.content-editor-toolbar');
+    const undo = command.getByRole('button', { name: 'Undo', exact: true });
+    const redo = command.getByRole('button', { name: 'Redo', exact: true });
+    const imported = page.locator(`.content-authoring-canvas [data-block-id="${id(5)}"]`);
+    await expect(imported).toHaveCount(1);
+    await expect(redo).toBeDisabled();
+    await undo.click();
+    await expect(imported).toHaveCount(0);
+    await expect(redo).toBeEnabled();
+    await redo.click();
+    await expect(imported).toHaveCount(1);
+    await expect(undo).toBeEnabled();
+    await expect(redo).toBeDisabled();
+});
+
 for (const theme of EDITOR_THEMES) for (const mode of ['Light','Dark']) test(`${theme} ${mode}: compact commands and page footers remain usable at all six widths`,async({page},info)=>{
     test.setTimeout(180000);
     await page.setViewportSize({width:1600,height:1000});
@@ -76,10 +99,6 @@ for (const theme of EDITOR_THEMES) for (const mode of ['Light','Dark']) test(`${
         await expect(command.getByRole('button',{name:'Redo',exact:true})).toBeDisabled();
         expect(await command.getByRole('button',{name:'Redo',exact:true}).evaluate(node=>Number(getComputedStyle(node).opacity))).toBeLessThan(1);
         await focusByKeyboard(page,'.content-editor-toolbar button[aria-label="Undo"]');
-        await command.getByRole('button',{name:'Undo',exact:true}).click();
-        await expect(page.locator(`.content-authoring-canvas [data-block-id="${id(5)}"]`)).toHaveCount(0);
-        await command.getByRole('button',{name:'Redo',exact:true}).click();
-        await expect(page.locator(`.content-authoring-canvas [data-block-id="${id(5)}"]`)).toHaveCount(1);
         const status=page.locator('.editor-canvas-statusbar');
         const footer=page.locator('.editor-page-statusbar');
         const scroll=page.locator('.editor-canvas-scroll');

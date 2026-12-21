@@ -5,7 +5,7 @@ import { BOOTSTRAP_BLOCK_TYPES, type BootstrapBlock } from "../../../src/blocks/
 import { componentGuideBatches, componentGuideFixture } from '../../fixtures/component-guides.js';
 import { selectCanvasChoice } from '../support/canvas-menu.js';
 import { selectCanvasWidth } from '../support/canvas-width.js';
-import { inspectComponentGuides } from '../support/component-guide-inspection.js';
+import { inspectComponentGuides, type GuideBlockTypes } from '../support/component-guide-inspection.js';
 import { appendFixture, readEditorSource } from '../support/editor-fixtures.js';
 import { selectSiteChoice } from '../support/site-menu.js';
 import { test } from '../support/test.js';
@@ -66,11 +66,11 @@ async function selectionFrame(page: Page, block: BootstrapBlock) {
     await clearSelection(page);
     return frame;
 }
-async function checkOpenSurfaces(page: Page, batch: readonly BootstrapBlock[]) {
+async function checkOpenSurfaces(page: Page, types: GuideBlockTypes) {
     const canvas = page.locator('.content-authoring-canvas');
     const check = async () => {
         await page.mouse.move(0, 0);
-        const result = await canvas.evaluate(inspectComponentGuides, batch);
+        const result = await canvas.evaluate(inspectComponentGuides, {types, includeSnapshot: false});
         expect(result.missingControls).toEqual([]);
         expect(result.missingTexts).toEqual([]);
     };
@@ -98,7 +98,10 @@ async function previewBehavior(page: Page, batch: readonly BootstrapBlock[]) {
     const canvas=page.locator('.content-authoring-canvas');
     await expect(canvas.locator('[data-content-edit-guide],[data-content-edit-guide-root],[data-content-edit-static],.content-empty-component')).toHaveCount(0);
     expect(await canvas.locator('[data-block-id]').evaluateAll(nodes=>nodes.filter(node=>['dashed','dotted'].includes(getComputedStyle(node).outlineStyle)).length)).toBe(0);
-    for (const spinner of await canvas.locator('.spinner-border,.spinner-grow').all()) expect(await spinner.evaluate(node=>getComputedStyle(node).animationName)).not.toBe('none');
+    const animations = await canvas.locator('.spinner-border,.spinner-grow').evaluateAll(
+        nodes => nodes.map(node => getComputedStyle(node).animationName)
+    );
+    expect(animations).not.toContain('none');
     for (const block of batch.filter(item=>item.type==='Carousel')) {
         const carousel=canvas.locator(`[data-block-id="${block.props.id}"]`);
         const active=carousel.locator('.carousel-item:not([hidden])');
@@ -112,38 +115,62 @@ async function previewBehavior(page: Page, batch: readonly BootstrapBlock[]) {
     await page.getByRole('button',{name:'Back to editing',exact:true}).click();
 }
 
+// Each page owns its input devices and DOM. Wait for both even on failure so
+// no keyboard or pointer action is still running when Playwright tears down.
+async function inspectBothPages<T>(pages: readonly [Page, Page], inspect: (host: Page) => Promise<T>) {
+    const results = await Promise.allSettled(pages.map(inspect));
+    return results.map(result => {
+        if (result.status === 'rejected') throw result.reason;
+        return result.value;
+    });
+}
+
 for (const theme of EDITOR_THEMES) for (const mode of ['light','dark'] as const) test(`${theme} ${mode}: complete catalog edit guides are independent of site appearance at six sizes`,async({page,context},info)=>{
     test.setTimeout(240000);
     expect(new Set(componentGuideFixture.map(block=>block.type))).toEqual(new Set(BOOTSTRAP_BLOCK_TYPES));
-    const alternate=await context.newPage(); const pages=[page,alternate];
+    const pages = [page, await context.newPage()] as const;
+    const siteThemes = [theme, theme === 'Sandstone' ? 'Darkly' : 'Sandstone'];
+    // Keep startup and imports ordered because the two pages share draft and preference storage.
     for (const [index,host] of pages.entries()) {
         await host.setViewportSize({width:1600,height:1000}); await host.goto('http://127.0.0.1:4286');
-        await selectSiteChoice(host,index===0?theme:(theme==='Sandstone'?'Darkly':'Sandstone'));
+        await selectSiteChoice(host,siteThemes[index]);
         await selectCanvasChoice(host,'Theme',theme);
         await selectCanvasChoice(host,'Variant',mode==='dark'?'Dark':'Light');
     }
+    for (const [index, host] of pages.entries()) {
+        await expect(host.locator('style[data-site-theme]')).toHaveAttribute('data-site-theme', siteThemes[index]);
+        const canvas = host.locator('.content-authoring-canvas');
+        await expect(canvas).toHaveAttribute('data-canvas-theme', theme);
+        await expect(canvas).toHaveAttribute('data-bs-theme', mode);
+    }
     for (const [batchIndex,batch] of componentGuideBatches.entries()) {
+        const types = Object.fromEntries(batch.map(block => [block.props.id, block.type]));
+        const layoutBlocks = batch.filter(item => item.type === 'Row' || item.type === 'Column');
         const original: unknown[]=[];
-        for (const host of pages) { await appendFixture(host,batch,true); original.push(await readEditorSource(host)); }
+        for (const host of pages) original.push(await appendFixture(host,batch,true));
         for (const width of overlayWidths) {
-            const snapshots=[];
-            for (const host of pages) {
+            const [primary, alternate] = await inspectBothPages(pages, async host => {
                 await selectCanvasWidth(host,width); await resetTabs(host,batch);
-                const result=await host.locator('.content-authoring-canvas').evaluate(inspectComponentGuides,batch);
+                const result=await host.locator('.content-authoring-canvas').evaluate(inspectComponentGuides, {types, includeSnapshot: true});
                 expect(result.missingControls).toEqual([]); expect(result.missingTexts).toEqual([]);
-                expect(result.overlaps).toEqual([]); expect(result.movingGuides).toEqual([]);
-                expect(result.signatures).toHaveLength(batch.length);
-                expect(result.markers.every(marker=>marker.outline==='dashed'&&marker.width==='1px')).toBe(true);
-                snapshots.push(result);
-                await inspectFocus(host); await checkOpenSurfaces(host,batch);
+                const {snapshot} = result;
+                if (!snapshot) throw new Error('Missing component guide snapshot');
+                expect(snapshot.overlaps).toEqual([]); expect(snapshot.movingGuides).toEqual([]);
+                expect(snapshot.signatures).toHaveLength(batch.length);
+                expect(snapshot.markers.every(marker=>marker.outline==='dashed'&&marker.width==='1px')).toBe(true);
+                await inspectFocus(host); await checkOpenSurfaces(host,types);
+                return snapshot;
+            });
+            expect(alternate.signatures).toEqual(primary.signatures);
+            expect(alternate.markers).toEqual(primary.markers);
+            expect(alternate.emptySurfaces).toEqual(primary.emptySurfaces);
+            for (const block of layoutBlocks) {
+                const [frame, otherFrame] = await inspectBothPages(pages, host => selectionFrame(host, block));
+                expect(otherFrame).toEqual(frame);
             }
-            expect(snapshots[1].signatures).toEqual(snapshots[0].signatures);
-            expect(snapshots[1].markers).toEqual(snapshots[0].markers);
-            expect(snapshots[1].emptySurfaces).toEqual(snapshots[0].emptySurfaces);
-            for (const block of batch.filter(item=>item.type==='Row'||item.type==='Column')) expect(await selectionFrame(alternate,block)).toEqual(await selectionFrame(page,block));
         }
         for (const [index,host] of pages.entries()) { await previewBehavior(host,batch); expect(await readEditorSource(host)).toEqual(original[index]); }
         await info.attach(`catalog-${batchIndex}`,{body:JSON.stringify({theme,mode,types:batch.map(block=>block.type),widths:overlayWidths}),contentType:'application/json'});
     }
-    await alternate.close();
+    await pages[1].close();
 });

@@ -2,11 +2,11 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { overlayEditors } from '../support/overlay-browser.js';
 import { EDITOR_THEMES } from "../../../src/appearance/editorThemes";
 import { EDITOR_VIEWPORT_PRESETS } from "../../../src/editor/chrome/EditorViewportSelect";
-import { openCanvasSettings, selectCanvasChoice } from '../support/canvas-menu.js';
+import { applyCanvasChoice, openCanvasSettings } from '../support/canvas-menu.js';
 import { selectCanvasWidth } from '../support/canvas-width.js';
 import { expectReadableControlIcon } from '../support/control-icons.js';
 import { appendFixture } from '../support/editor-fixtures.js';
-import { selectSiteChoice } from '../support/site-menu.js';
+import { applySiteChoice, selectSiteChoice } from '../support/site-menu.js';
 import { test } from '../support/test.js';
 import { expectReadableText } from '../support/text-contrast.js';
 
@@ -24,24 +24,19 @@ async function controlStates(page: Page, control: Locator, reverseTabOrder = fal
     });
     await test.step('keyboard focus', async () => {
         await control.focus();
-        await control.press(reverseTabOrder ? 'Shift+Tab' : 'Tab');
+        await page.keyboard.press(reverseTabOrder ? 'Shift+Tab' : 'Tab');
         await page.keyboard.press(reverseTabOrder ? 'Tab' : 'Shift+Tab');
         await expect(control).toBeFocused();
-        await expect(control).toHaveJSProperty('disabled', false);
-        await expect
-            .poll(() => control.evaluate((node) => node.matches(':focus-visible')))
-            .toBe(true);
-        await expect
-            .poll(() =>
-                control.evaluate((node) => {
-                    const css = getComputedStyle(node);
-                    return (
-                        (css.outlineStyle !== 'none' && parseFloat(css.outlineWidth) > 0) ||
-                        css.boxShadow !== 'none'
-                    );
-                })
-            )
-            .toBe(true);
+        // Observe enablement, keyboard focus and its indicator on the same rendered control.
+        await expect.poll(() => control.evaluate(node => {
+            const css = getComputedStyle(node);
+            return {
+                enabled: 'disabled' in node && node.disabled === false,
+                focusVisible: node.matches(':focus-visible'),
+                indicator: (css.outlineStyle !== 'none' && parseFloat(css.outlineWidth) > 0) ||
+                    css.boxShadow !== 'none',
+            };
+        })).toEqual({ enabled: true, focusVisible: true, indicator: true });
         await readable(control);
     });
 }
@@ -49,7 +44,7 @@ async function controlStates(page: Page, control: Locator, reverseTabOrder = fal
 for (const editor of overlayEditors)
     for (const theme of EDITOR_THEMES)
         for (const mode of ['Light', 'Dark'] as const)
-            for (const { width } of EDITOR_VIEWPORT_PRESETS) {
+            for (const { width, label } of EDITOR_VIEWPORT_PRESETS) {
                 test(
                     `${editor.name}: ${theme} ${mode} ${width}px contrast states`,
                     {
@@ -83,12 +78,16 @@ for (const editor of overlayEditors)
                             true
                         );
                         await selectSiteChoice(page, theme);
-                        await selectSiteChoice(page, mode);
-                        await selectCanvasChoice(page, 'Theme', theme);
-                        await selectCanvasChoice(page, 'Variant', mode);
+                        // The dropdown step below reopens the variant menu and checks its radio and icon.
+                        await applySiteChoice(page, mode);
+                        await expect(page.locator('style[data-site-theme]')).toHaveAttribute('data-site-theme', theme);
+                        await expect(page.locator('html')).toHaveAttribute('data-bs-theme', mode.toLowerCase());
+                        await applyCanvasChoice(page, 'Theme', theme);
+                        await applyCanvasChoice(page, 'Variant', mode);
                         await selectCanvasWidth(page, width);
                         const canvas = page.locator('.content-authoring-canvas');
                         await expect(canvas).toHaveAttribute('data-canvas-theme', theme);
+                        await expect(canvas).toHaveAttribute('data-bs-theme', mode.toLowerCase());
                         await expect
                             .poll(() =>
                                 canvas.evaluate((node) =>
@@ -110,9 +109,12 @@ for (const editor of overlayEditors)
                         });
 
                         await test.step('property fields', async () => {
+                            const expected = { Theme: theme, Variant: mode, Width: label };
                             for (const section of ['Theme','Variant','Width'] as const) {
                                 const settings=await openCanvasSettings(page,section);
                                 const choice=settings.getByRole('menuitemradio',{checked:true});
+                                await expect(choice).toHaveAccessibleName(expected[section]);
+                                await expect(choice).toHaveAttribute('aria-checked', 'true');
                                 // Tab past the final radio choice dismisses its native menu.
                                 // Move inward before returning so keyboard focus is measured on a mounted choice.
                                 const reverseTabOrder=await choice.evaluate(node=>{
@@ -213,13 +215,14 @@ for (const editor of overlayEditors)
                             await variant.click();
                             const selected = root
                                 .getByRole('menu', { name: 'Variant', exact: true })
-                                .getByRole('menuitemradio', { name: mode, checked: true });
+                                .getByRole('menuitemradio', { name: mode, exact: true, checked: true });
+                            await expect(selected).toHaveAttribute('aria-checked', 'true');
                             await expect(selected.locator('.editor-menu-check svg')).toHaveCount(1);
                             await readable(selected);
                             await selected.hover();
                             await readable(selected);
                             await selected.focus();
-                            await selected.press(mode === 'Dark' ? 'Home' : 'End');
+                            await page.keyboard.press(mode === 'Dark' ? 'Home' : 'End');
                             await page.keyboard.press(mode === 'Dark' ? 'End' : 'Home');
                             await expect(selected).toBeFocused();
                             await readable(selected);

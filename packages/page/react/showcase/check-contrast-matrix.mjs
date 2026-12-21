@@ -91,34 +91,35 @@ export function verifyContrastMatrix(report) {
 function contrastCases(report) {
     return specs(report.suites).filter((spec) => basename(spec.file) === 'property-control-contrast.spec.ts');
 }
-/** Compare execution with the cases Playwright scheduled for this exact CI shard. */
-export function verifyContrastResults(report, scheduled) {
-    const expected = new Set(contrastCases(scheduled).map((spec) => spec.id));
-    const actual = contrastCases(report);
+function verifyExecution(actual, scheduled) {
+    const expected = new Set(scheduled.map((spec) => spec.id));
     assert.equal(
         actual.length,
         expected.size,
-        'Scheduled contrast cases are missing from the execution report.'
+        'Scheduled browser cases are missing from the execution report.'
     );
     for (const spec of actual) {
         assert(
             expected.delete(spec.id),
-            `Unexpected or duplicate executed contrast case: ${spec.title}`
+            `Unexpected or duplicate executed browser case: ${spec.title}`
         );
         assert.equal(spec.tests.length, 1, `Expected one executed Chromium case: ${spec.title}`);
         const test = spec.tests[0];
         assert.equal(
             test.expectedStatus,
             'passed',
-            `Contrast case was marked inactive: ${spec.title}`
+            `Browser case was marked inactive: ${spec.title}`
         );
         assert(
-            test.results.length > 0 && test.results.every((result) => result.status === 'passed'),
-            `Contrast case did not execute successfully: ${spec.title}`
+            test.results.length === 1 && test.results[0].status === 'passed',
+            `Browser case did not execute successfully exactly once: ${spec.title}`
         );
     }
-    assert.equal(expected.size, 0, 'Not every scheduled contrast case executed.');
+    assert.equal(expected.size, 0, 'Not every scheduled browser case executed.');
     return actual.length;
+}
+export function verifyContrastResults(report, scheduled) {
+    return verifyExecution(contrastCases(report), contrastCases(scheduled));
 }
 export function readContrastReport(filename) {
     const allowed = resolve(directory, '../test-results/results.json');
@@ -135,12 +136,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const shardLabel = values['ci-shard'] ?? values.shard;
     if (values.results) {
         const report = readContrastReport(values.results);
-        const count = verifyContrastResults(
-            report,
-            values['ci-shard']
-                ? selectCIShard(discoverContrastMatrix({ fullSuite: true }), values['ci-shard']).scheduled
-                : discoverContrastMatrix({ fullSuite: true, shard: values.shard })
-        );
+        const scheduled = values['ci-shard']
+            ? selectCIShard(discoverContrastMatrix({ fullSuite: true }), values['ci-shard']).scheduled
+            : discoverContrastMatrix({ fullSuite: true, shard: values.shard });
+        const count = verifyContrastResults(report, scheduled);
+        if (values['ci-shard']) {
+            const total = verifyExecution(specs(report.suites), specs(scheduled.suites));
+            console.log(`Verified all ${total} browser cases on shard ${shardLabel}.`);
+        }
         const shardSuffix = shardLabel ? ' on shard ' + shardLabel : '';
         console.log(
             `Verified successful execution of all ${count} scheduled contrast cases${shardSuffix}.`

@@ -1,13 +1,13 @@
 import { expect, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { EDITOR_THEMES } from '../../../src/appearance/editorThemes';
+import { EDITOR_VIEWPORT_PRESETS } from '../../../src/editor/chrome/EditorViewportSelect';
 import { readReferenceBlocks } from '../../support/reference-fixture.js';
 import { selectCanvasChoice } from '../support/canvas-menu.js';
 import { selectCanvasWidth } from '../support/canvas-width.js';
 import { appendFixture } from '../support/editor-fixtures.js';
 import { selectSiteChoice } from '../support/site-menu.js';
 import { test } from '../support/test.js';
-const themes=['Sandstone','Bootstrap','Flatly','Darkly','Litera','Lux','Minty','Slate','Superhero','Cyborg'] as const;
-const widths=[375,576,768,992,1200,1400] as const;
 async function navbarBlocks() {
  const raw=await readReferenceBlocks();
  const end=raw.findIndex((block,index)=>index>0&&!block.props.parentId);
@@ -29,7 +29,7 @@ async function navbars(page:Page,selector:string) {
   return {background:css.backgroundColor,brand:style('.navbar-brand'),toggle:style('.navbar-toggler'),collapse:style('.navbar-collapse'),link:style('.nav-link'),input:style('input'),search:style('.navbar-collapse .btn'),icon:getComputedStyle(node.querySelector('.navbar-toggler-icon')??node).backgroundImage};
  }));
 }
-for(const theme of themes)test(`${theme}: the editor retains the native Bootswatch palette and navbar breakpoints`,async({page,context})=>{
+for(const theme of EDITOR_THEMES)test(`${theme}: the editor retains the native Bootswatch palette and navbar breakpoints`,async({page,context})=>{
  test.setTimeout(90000);
  const native=await context.newPage();
  const markup=await readFile(new URL("../../../showcase/reference/navbars.html",import.meta.url),'utf8');
@@ -74,7 +74,7 @@ for(const theme of themes)test(`${theme}: the editor retains the native Bootswat
    await expect(tab.locator('style[data-site-theme]')).toHaveAttribute('data-site-theme',siteTheme);
    expect(await palette(tab,'.content-authoring-canvas')).toEqual(expectedPalette);
   }
- for(const width of widths) {
+ for(const { width } of EDITOR_VIEWPORT_PRESETS) {
   await native.setViewportSize({width,height:1000});const expected=await navbars(native,'.navbar');
   for(const tab of [page]) {
    await selectCanvasWidth(tab,width);

@@ -4,6 +4,9 @@ inputs:
   fetch-depth:
     description: Set to zero for publisher ancestry and Sonar history
     default: '1'
+  playwright:
+    description: Pull the pinned browser image during dependency installation
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -34,8 +37,17 @@ runs:
         test "$(npm --version)" = 11.21.2
     - name: Install both editors
       shell: bash
+      env:
+        PLAYWRIGHT: ${{ inputs.playwright }}
       run: |
         set -euo pipefail
+        if [[ "$PLAYWRIGHT" == true ]]; then
+          bash tests/run-playwright.sh --pull &
+          pull_pid=$!
+        fi
         corepack enable
         test "$(yarn --version)" = 4.19.0
         yarn install --immutable --mode=skip-build
+        if [[ "$PLAYWRIGHT" == true ]]; then
+          wait "$pull_pid"
+        fi

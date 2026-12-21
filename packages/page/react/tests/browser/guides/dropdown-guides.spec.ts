@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { EDITOR_THEMES } from '../../../src/appearance/editorThemes';
 import { overlayEditors, overlayWidths } from '../support/overlay-browser.js';
 import { selectCanvasChoice } from '../support/canvas-menu.js';
 import { selectCanvasWidth } from '../support/canvas-width.js';
@@ -26,7 +27,7 @@ const fixture = [
     {type:'Text',props:{id:id(16),parentId:id(15),text:'Ordinary dropdown wrapper',element:'p',format:'plain'}},
     ...[1,2,5,8,10,12].map((owner,n)=>({type:'DropdownItem',props:{id:id(20+n),parentId:id(owner),text:`Choice ${n+1}`}})),
 ];
-for (const editor of overlayEditors) for (const theme of ['Sandstone','Darkly']) test(`${editor.name}: ${theme} dropdown editing guides follow visible controls at every width`, async ({page}) => {
+for (const editor of overlayEditors) for (const theme of EDITOR_THEMES) test(`${editor.name}: ${theme} dropdown editing guides follow visible controls at every width`, async ({page}) => {
     test.setTimeout(90000);
     await page.setViewportSize({width:1600,height:1000});
     await page.goto(editor.url);

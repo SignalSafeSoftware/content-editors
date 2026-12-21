@@ -9,7 +9,7 @@ export default defineConfig({
     timeout: 30000,
     use: { browserName: 'chromium', baseURL: 'http://127.0.0.1:4190', trace: 'retain-on-failure' },
     webServer: {
-        command: 'yarn showcase:preview',
+        command: 'node --run showcase:preview',
         url: 'http://127.0.0.1:4190',
         reuseExistingServer: !process.env.CI,
     },

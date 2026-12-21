@@ -24,10 +24,12 @@ export async function appendFixture(page: Page, family: readonly {type:string;pr
         name:'browser-fixture.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(payload)),
     });
     const expectedIds=blockIds(payload.pages[0]?.blocks ?? []);
+    let imported: unknown;
     await expect.poll(async()=>{
-        const imported=await readEditorSource(page);
+        imported=await readEditorSource(page);
         return isFixtureDocument(imported) ? blockIds(imported.pages[0]?.blocks ?? []) : [];
     }).toEqual(expectedIds);
+    return imported;
 }
 
 export async function readEditorSource(page: Page): Promise<unknown> {

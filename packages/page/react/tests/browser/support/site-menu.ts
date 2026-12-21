@@ -6,10 +6,13 @@ async function openSiteChoice(page: Page, choice: string) {
     await page.getByRole('menu',{name:'Layout',exact:true}).getByRole('menuitem',{name:section,exact:true}).click();
     return page.getByRole('menu',{name:section,exact:true}).getByRole('menuitemradio',{name:choice,exact:true});
 }
-export async function selectSiteChoice(page: Page, choice: string) {
+export async function applySiteChoice(page: Page, choice: string) {
     await (await openSiteChoice(page,choice)).click();
     await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
     await expect(page.getByRole('menu',{name:'Layout',exact:true})).toBeHidden();
+}
+export async function selectSiteChoice(page: Page, choice: string) {
+    await applySiteChoice(page,choice);
     await expectSiteChoice(page,choice);
 }
 export async function expectSiteChoice(page: Page, choice: string) {

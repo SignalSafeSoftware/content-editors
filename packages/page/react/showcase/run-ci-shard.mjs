@@ -10,13 +10,13 @@ import { selectCIShard } from './ci-shards.mjs';
 
 const { values } = parseArgs({ options: { shard: { type: 'string' } } });
 assert(values.shard, 'A CI shard is required.');
-const { list, scheduled } = selectCIShard(discoverContrastMatrix({ fullSuite: true }), values.shard);
+const { list, scheduled, estimatedSeconds } = selectCIShard(discoverContrastMatrix({ fullSuite: true }), values.shard);
 const temporary = mkdtempSync(join(tmpdir(), 'editor-ci-shard-'));
 let status;
 try {
     const path = join(temporary, 'tests.txt');
     writeFileSync(path, list);
-    console.log(`CI shard ${values.shard}: ${scheduled.suites[0].specs.length} cases.`);
+    console.log(`CI shard ${values.shard}: ${scheduled.suites[0].specs.length} cases, estimated ${estimatedSeconds}s of tests.`);
     const result = spawnSync(process.execPath, [
         fileURLToPath(new URL('../node_modules/@playwright/test/cli.js', import.meta.url)),
         'test', '--config=' + fileURLToPath(new URL('../tests/browser/playwright.config.ts', import.meta.url)), `--test-list=${path}`,

@@ -80,22 +80,26 @@ jobs:
           retention-days: 1
 
   browsers:
-    name: Page Editor browser tests (${{ matrix.shard }}/4)
+    name: Page Editor browser tests (${{ matrix.shard }}/${{ strategy.job-total }})
     needs: preview
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      BROWSER_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
     steps:
       - uses: $/.github/actions/setup-packages
+        with:
+          playwright: 'true'
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: preview
           path: ${{ runner.temp }}/preview
           skip-decompress: true
-      - name: Check the shared build and install Chromium
+      - name: Check the shared build
         working-directory: packages/page/react
         env:
           CHECKSUM: ${{ needs.preview.outputs.checksum }}
@@ -103,15 +107,14 @@ jobs:
           python3 -m zipfile -e "$RUNNER_TEMP/preview/"* .
           echo "$CHECKSUM" | sha256sum --check --strict
           tar -xf editor.tar
-          node node_modules/@playwright/test/cli.js install --with-deps chromium
       - name: Run browser shard
         id: browser
         working-directory: packages/page/react
-        run: node showcase/run-ci-shard.mjs --shard=${{ matrix.shard }}/4
-      - name: Verify every scheduled contrast case
+        run: bash "$GITHUB_WORKSPACE/tests/run-playwright.sh" showcase/run-ci-shard.mjs --shard="$BROWSER_SHARD"
+      - name: Verify every scheduled browser case including contrast
         if: ${{ !cancelled() && (steps.browser.outcome == 'success' || steps.browser.outcome == 'failure') }}
         working-directory: packages/page/react
-        run: yarn showcase:contrast:results --ci-shard=${{ matrix.shard }}/4
+        run: yarn showcase:contrast:results --ci-shard="$BROWSER_SHARD"
 
   slide:
     name: Slide Editor with retained and workspace Page Editor
@@ -121,6 +124,7 @@ jobs:
       - uses: $/.github/actions/setup-packages
         with:
           fetch-depth: 0
+          playwright: 'true'
       - run: yarn workspace @signalsafe/content-editor-react build
       - name: Verify boundaries, sources and installed consumers
         working-directory: packages/slide/react
@@ -148,8 +152,7 @@ jobs:
         run: |
           yarn showcase:prepare-cohort
           yarn showcase:build
-          node node_modules/@playwright/test/cli.js install --with-deps chromium
-          yarn showcase:test
+          bash "$GITHUB_WORKSPACE/tests/run-playwright.sh" --run showcase:test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: slide

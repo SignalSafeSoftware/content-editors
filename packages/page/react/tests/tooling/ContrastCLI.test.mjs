@@ -90,6 +90,15 @@ it('checks the exact balanced CI selection rather than assuming native contiguou
     expect(console.log).toHaveBeenCalledWith(expect.stringContaining('30 scheduled contrast cases on shard 1/4'));
 });
 
+it('rejects a missing non-contrast case even when every scheduled contrast case passed', async () => {
+    const complete = inventory();
+    complete.suites[0].specs.push({ ...complete.suites[0].specs[0], file: 'editor.spec.ts', id: 'editor' });
+    const { execFileSync } = await import('node:child_process');
+    execFileSync.mockImplementationOnce(() => JSON.stringify(complete));
+    process.argv = [process.execPath, scriptPath('check-contrast-matrix.mjs'), '--results', 'test-results/results.json', '--ci-shard', '1/1'];
+    await expect(import('../../showcase/check-contrast-matrix.mjs')).rejects.toThrow('missing from the execution report');
+});
+
 it.each([{ status: 0 }, { status: 7 }, { status: null }])('preserves the browser child status $status and removes its temporary test list', async child => {
     io.child = child;
     process.argv = [process.execPath, scriptPath('run-ci-shard.mjs'), '--shard', '1/4'];

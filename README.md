@@ -23,7 +23,22 @@ yarn workspace @signalsafe/slide-editor-react test:coverage
 yarn workspace @signalsafe/slide-editor-react check:package
 ```
 
-The [verification workflow](.github/workflows/ci.yml) includes both React peers, types, lint, packed packages, Chromium galleries, all four contrast shards and complete native coverage. Run the Page Editor React 19 cohort in a disposable checkout because it replaces the installed runtime for that job. The merged coverage check requires both peer reports. Slide Editor tests both the sealed historical Page Editor fixture and the current workspace archive on React 18 and 19.
+The [verification workflow](.github/workflows/ci.yml) includes both React peers, types, lint, packed packages, Chromium galleries and complete native coverage. Run the Page Editor React 19 cohort in a disposable checkout because it replaces the installed runtime for that job. The merged coverage check requires both peer reports. Slide Editor tests both the sealed historical Page Editor fixture and the current workspace archive on React 18 and 19.
+
+This workspace runs the Page Editor browser suite in eight parallel shards against one verified gallery build. Every discovered case must pass exactly once. All ten themes, both variants and all six widths are required for the 120 contrast cases, with 15 per shard.
+
+The [shard selector](packages/page/react/showcase/ci-shards.mjs) spreads each file evenly across the runners and assigns its longest cases to the least loaded shards first. Renamed or new cases use their file estimate, with a nine-second fallback. To refresh the estimates, use successful Playwright logs. Scale case times by the run's median contrast duration divided by the shard's median contrast duration to account for runner speed. Take median times by file and title across runs, retaining individual estimates that differ from the file median by at least four seconds. Timings affect placement only.
+
+Both gallery jobs pull the [pinned Playwright image](tests/run-playwright.sh) during the immutable Yarn install. Only the browser commands run in the container, using the runner's Node 24 and the image's preinstalled Chromium, libraries and fonts. When upgrading Playwright, update the two workspace versions together and verify the matching Microsoft image tag and digest in the launcher.
+
+To reproduce the first shard from `packages/page/react` after installing Chromium and its system dependencies, run
+
+```sh
+yarn build
+yarn showcase:build
+node showcase/run-ci-shard.mjs --shard=1/8
+yarn showcase:contrast:results --ci-shard=1/8
+```
 
 Keep one root lockfile. The version-specific entries in [.yarnrc.yml](.yarnrc.yml) supply missing providers for MDXEditor, Puck and Tiptap. Recheck and remove each entry when its upstream declares the providers. npm exercises independent installations outside the workspace. The lock audit includes development, optional and platform-specific packages.
 

@@ -6,7 +6,7 @@ import { selectCanvasWidth } from '../support/canvas-width.js';
 import { openPanelsMenu } from '../support/panels-menu.js';
 import { selectSiteChoice } from '../support/site-menu.js';
 import { test } from '../support/test.js';
-import { expectReadableText } from '../support/text-contrast.js';
+import { expectReadableMenuChoices, expectReadableText } from '../support/text-contrast.js';
 
 async function expectToggleStates(toggle: Locator) {
     await expectReadableText(toggle);
@@ -28,7 +28,9 @@ async function expectMenuStates(item: Locator) {
     await expectReadableText(item);
 }
 
-async function expectSubmenu(page: Page, menuName: 'Layout', section: string) {
+const choiceCounts = { Theme: EDITOR_THEMES.length, Variant: 2, Width: overlayWidths.length + 1 };
+
+async function expectSubmenu(page: Page, menuName: 'Layout', section: keyof typeof choiceCounts) {
     const toggle = page.getByRole('button', {name: menuName, exact: true});
     await expectToggleStates(toggle);
     await toggle.click();
@@ -40,17 +42,11 @@ async function expectSubmenu(page: Page, menuName: 'Layout', section: string) {
     await owner.press('ArrowRight');
     const submenu = root.getByRole('menu', {name: section, exact: true});
     await expectUnclipped(submenu);
-    if (section === 'Theme') await expect(submenu.getByRole('menuitemradio')).toHaveCount(EDITOR_THEMES.length);
-    if (section === 'Width') await expect(submenu.getByRole('menuitemradio')).toHaveCount(overlayWidths.length + 1);
-    if (section === 'Variant') await expect(submenu.getByRole('menuitemradio')).toHaveCount(2);
     const selected = submenu.getByRole('menuitemradio', {checked: true});
     await expect(selected).toHaveCount(1);
     await expect(selected.locator('.editor-menu-check svg')).toHaveCount(1);
     // Read every option, then cover hover and keyboard focus on the selected option.
-    for (const choice of await submenu.getByRole('menuitemradio').all()) {
-        await choice.scrollIntoViewIfNeeded();
-        await expectReadableText(choice);
-    }
+    await expectReadableMenuChoices(submenu, choiceCounts[section]);
     await expectMenuStates(selected);
     await selected.press('Escape');
     await expect(submenu).toBeHidden();
@@ -72,7 +68,9 @@ for (const editor of overlayEditors) for (const theme of EDITOR_THEMES) {
                 await selectCanvasWidth(page, width);
                 for (const section of ['Theme','Variant','Width'] as const) {
                     const fields=await openCanvasSettings(page,section);
-                    for (const field of await fields.getByRole('menuitemradio').all()) {
+                    const choices = fields.getByRole('menuitemradio');
+                    await expect(choices).toHaveCount(choiceCounts[section]);
+                    for (const field of await choices.all()) {
                         await expectReadableText(field); await field.focus(); await expect(field).toBeFocused();
                     }
                     await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
@@ -100,7 +98,7 @@ for (const editor of overlayEditors) for (const theme of EDITOR_THEMES) {
                     for (const item of await data.getByRole('menuitem').all()) await expectMenuStates(item);
                     await page.keyboard.press('Escape');
                 }
-                for (const section of ['Theme', 'Variant']) await expectSubmenu(page, 'Layout', section);
+                for (const section of ['Theme', 'Variant'] as const) await expectSubmenu(page, 'Layout', section);
                 const toggle = page.locator('.content-authoring-canvas .dropdown-toggle');
                 await expectToggleStates(toggle);
                 await toggle.press('ArrowDown');
