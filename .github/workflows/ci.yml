@@ -5,6 +5,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      package:
+        description: Rehearse one release or both. All consumer and quality checks still run.
+        type: choice
+        default: all
+        options: [all, content-editor-react, slide-editor-react]
 permissions:
   contents: read
 
@@ -113,6 +119,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: $/.github/actions/setup-packages
+        with:
+          fetch-depth: 0
       - run: yarn workspace @signalsafe/content-editor-react build
       - name: Verify boundaries, sources and installed consumers
         working-directory: packages/slide/react
@@ -122,7 +130,19 @@ jobs:
           yarn lint
           yarn test:coverage
           yarn build
-          yarn check:package
+          mkdir -p "$GITHUB_WORKSPACE/coverage"
+          EDITOR_EVIDENCE="$GITHUB_WORKSPACE/coverage/consumers.json" yarn check:package
+      - name: Verify the release order and seal the tested archives without publishing
+        shell: bash
+        env:
+          TARGET: ${{ inputs.package }}
+        run: bash tests/rehearse-release.sh "$TARGET" | tee coverage/rehearsal.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rehearsal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: coverage/rehearsal.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Exercise gallery in Chromium
         working-directory: packages/slide/react
         run: |
@@ -160,7 +180,7 @@ jobs:
           python -m pip install --only-binary :all: --require-hashes -r .codex/skills/sonar-code-audit/requirements.txt
           bash tests/upstream-policies.sh
           npm run audit:dependencies
-          node --experimental-test-coverage --test-coverage-include=scripts/workspaces.mjs --test-coverage-include=scripts/audit-dependencies.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/audit.lcov --test tests/workspaces.test.mjs tests/audit-dependencies.test.mjs
+          node --experimental-test-coverage --test-coverage-include=scripts/rehearse.mjs --test-coverage-include=scripts/workspaces.mjs --test-coverage-include=scripts/audit-dependencies.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/audit.lcov --test tests/rehearse.test.mjs tests/workspaces.test.mjs tests/audit-dependencies.test.mjs
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: peer-*

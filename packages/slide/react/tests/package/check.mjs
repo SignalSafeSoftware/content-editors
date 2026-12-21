@@ -22,7 +22,8 @@ try {
     const pack = cwd => JSON.parse(run(['pack', '--ignore-scripts', '--json', '--pack-destination', temporary], cwd))[0];
     const packed = pack(root);
     const archive = path.join(temporary, packed.filename);
-    const pageArchive = path.join(temporary, pack(page).filename);
+    const packedPage = pack(page);
+    const pageArchive = path.join(temporary, packedPage.filename);
     const dependencies = { [manifest.name]: archive };
     for (const name of ['react', 'react-dom', 'react-bootstrap', 'bootstrap', '@types/react', '@types/react-dom', 'typescript']) {
         dependencies[name] = hostVersions[name];
@@ -74,6 +75,19 @@ try {
         console.log(`Verified normal installed archive ${packed.filename} (${profile.label}): ${specifiers.length} runtime/type subpaths, CSS, fingerprints and narrow controller composition.`);
     }
     for (const [index, file] of authorities.entries()) assert.ok(before[index].equals(await readFile(file)), `${file} changed during package verification`);
+    // Seal the two archives exercised by the consumers before disposing of them.
+    if (process.env.EDITOR_EVIDENCE) {
+        const candidates = {};
+        for (const { filename, integrity } of [packedPage, packed]) {
+            const file = path.join(temporary, filename);
+            const bytes = await readFile(file);
+            assert.equal('sha512-' + createHash('sha512').update(bytes).digest('base64'), integrity);
+            const pkg = JSON.parse(execFileSync('tar', ['-xOf', file, 'package/package.json'], { encoding: 'utf8' }));
+            candidates[pkg.name] = { pkg, filename, integrity, sha256: createHash('sha256').update(bytes).digest('hex') };
+        }
+        const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+        await writeFile(process.env.EDITOR_EVIDENCE, JSON.stringify({ revision, candidates }), { flag: 'wx' });
+    }
 } finally {
     await rm(temporary, { recursive: true, force: true });
 }

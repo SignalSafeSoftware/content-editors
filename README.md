@@ -34,3 +34,25 @@ This repository verifies changes only. Standalone release guides and publication
 Main runs the private SonarCloud analysis and verifies the inventory for the exact commit. Pull requests run package and coverage checks without Sonar credentials. For pre-merge analysis, review the exact branch and temporarily allow it in the `sonar-verification` environment before manually dispatching the workflow. Remove that branch rule after verification. Keep only main permanently allowed.
 
 The scan uses `PACKAGES_SONAR_TOKEN`. The inventory step also needs `SONAR_READ_TOKEN` with private project Browse access in that protected environment. Rotate it before expiry and prefer a dedicated reader. Keep detailed analysis artifacts private.
+
+## Release rehearsal
+
+Every verification checks both archives installed by the Slide Editor consumers on React 18 and 19. The default plan orders Page before Slide. The manual package selector limits only the receipt. A Slide-only rehearsal checks its Page range against the published baseline. All jobs still run.
+
+After building both packages in a clean checkout, reproduce the receipt from the root with the pinned tools. Use a fresh evidence path for each run. The consumer check refuses to overwrite it.
+
+```sh
+mkdir -p coverage
+EDITOR_EVIDENCE="$PWD/coverage/consumers.json" yarn workspace @signalsafe/slide-editor-react check:package
+bash tests/rehearse-release.sh
+bash tests/rehearse-release.sh content-editor-react
+bash tests/rehearse-release.sh slide-editor-react
+```
+
+The private seven-day receipt records the checkout revision, proposed package-scoped tags, dependencies, registry status and SHA-256 and SHA-512 seals of the tested archives. On a pull request the checkout is the GitHub test merge. Use the main receipt for the landed revision. Always check the complete workflow result separately. A receipt cannot authorize publication, including when a version is unpublished.
+
+### Before any publisher change
+
+1. Reconcile [registry integrity and versions](docs/release-baseline.json) with npm, [source commits](upstreams.json), publisher runs and public provenance. The original tags are `v0.2.0` for Page and `slide-editor-v0.1.13` for Slide. Both versions are occupied. Slide's [successful publisher run](https://github.com/SignalSafeSoftware/slide-editor-react/actions/runs/50656872384) and matching tag do not establish public npm provenance. Verify that evidence independently before handoff.
+2. Require a clean inventory, reviewed source disclosure, fresh authenticated npm grants, exact OIDC workflow identity and final versions. Verify the immutable archives with installed hosts. Preserve one publisher per package and keep existing gallery deployments in service.
+3. Transfer only after explicit approval. Verify registry integrity, provenance, host installs and gallery routes after each switch. Stop on a mismatch. Disable the new path before restoring the original publisher and gallery deployment. Restore host pins to the verified baseline. Correct a published defect with a new version and leave existing tags and versions intact.

@@ -1,0 +1,10 @@
+{
+    "content-editor-react": {
+        "version": "0.2.0",
+        "integrity": "sha512-UbPDwGaJB9JftltOMVTA4o3XwDvP4ahRVGgzsuljKI//t2Vc0VCGYVJ5ulZNAkGR02XO02a7rtsLuGUcw6hOQw=="
+    },
+    "slide-editor-react": {
+        "version": "0.1.13",
+        "integrity": "sha512-1XOUocXaloa1j5RBY4eMIn7gsXDgUB8vP8HoGjoKohAfi/0XBjC3Ktid92YJc/apZPAJFccok9PPWXe5K1fxOA=="
+    }
+}
