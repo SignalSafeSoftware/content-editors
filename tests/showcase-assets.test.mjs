@@ -1,14 +1,21 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import test from 'node:test';
 
 test('prepare the standalone JSON editor, reuse it offline and reject changed bytes', (t) => {
-    const directory = mkdtempSync(join(tmpdir(), 'showcase-json-'));
-    t.after(() => rmSync(directory, { recursive: true, force: true }));
-    const prepare = () => execFileSync(process.execPath, ['scripts/showcase-assets.mjs', directory], { stdio: 'pipe' });
+    const root = mkdtempSync(join(tmpdir(), 'showcase-json-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const script = resolve('scripts/showcase-assets.mjs');
+    const run = (...args) => execFileSync(process.execPath, [script, ...args], {
+        cwd: root, env: { ...process.env, PATH: root }, stdio: 'pipe',
+    });
+    assert.throws(() => run('page', '../outside'), /Expected one gallery name/);
+    assert.throws(() => run('../outside'), /Expected page or slide/);
+    const directory = join(root, 'assets/public/jsoneditor');
+    const prepare = () => run('page');
     prepare();
     const editor = join(directory, 'jsoneditor-minimalist.min.js');
     assert.doesNotMatch(readFileSync(editor, 'utf8'), /URI\.js v4\.4\.1|removeDotSegments|pctDecChars/);
@@ -16,6 +23,11 @@ test('prepare the standalone JSON editor, reuse it offline and reject changed by
     rmSync(worker);
     prepare();
     assert.deepEqual(readFileSync(worker), readFileSync('node_modules/ace-builds/src-min-noconflict/worker-json.js'));
+    const slide = join(root, 'showcase/public/jsoneditor');
+    mkdirSync(slide, { recursive: true });
+    copyFileSync(editor, join(slide, 'jsoneditor-minimalist.min.js'));
+    run('slide');
+    assert.deepEqual(readFileSync(join(slide, 'ace/worker-json.js')), readFileSync(worker));
     writeFileSync(editor, 'changed');
     assert.throws(prepare, /Invalid minimalist JSONEditor asset/);
 });
