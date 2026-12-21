@@ -1,8 +1,8 @@
 # Verification
 
-Use Node 24 or newer and the checked-in npm lockfile. Install with `npm ci --ignore-scripts --engine-strict`. No host checkout or borrowed node_modules is required.
+Use Node 24 and Yarn 4. Run `yarn install --immutable --mode=skip-build` at the workspace root, then run the package commands from `packages/page/react`.
 
-Run source types (`npm run typecheck`), strict test and browser fixture types (`npm run typecheck:tests`), lint (`npm run lint`), unit coverage (`npm run test:coverage`), showcase (`npm run showcase:build`), reference drift (`npm run reference:check`), local theme integrity/drift (`npm run themes:check`) and installed archive consumption (`npm run package:check`). The installed consumer uses the owner's immutable dependency graph, installs the normal npm archive into an isolated directory, compiles every public module/declaration import with strict/exact optional contracts, and builds all JavaScript and both CSS exports without source aliases. Dependency declaration internals use the consumer's standard skipLibCheck setting; project imports and representative typed calls are checked.
+Run source types (`yarn typecheck`), strict test and browser fixture types (`yarn typecheck:tests`), lint (`yarn lint`), unit coverage (`yarn test:coverage`), showcase (`yarn showcase:build`), reference drift (`yarn reference:check`), local theme integrity/drift (`yarn themes:check`) and installed archive consumption (`yarn package:check`). The installed consumer uses the owner's immutable dependency graph, installs the normal npm archive into an isolated directory, compiles every public module/declaration import with strict/exact optional contracts, and builds all JavaScript and both CSS exports without source aliases. Dependency declaration internals use the consumer's standard skipLibCheck setting; project imports and representative typed calls are checked.
 
 The test tsconfig preserves source strictness, exact optional properties and unused checks. It disables declaration emission because tests are not published declaration authorities. Positive fixtures declare canonical required values; malformed JavaScript boundary fixtures remain explicit boundary tests.
 
@@ -13,19 +13,15 @@ graph and rejects syntax errors before reporting boundaries. Runtime dependency
 traversal still distinguishes type-only, mixed, namespace, deferred and dynamic
 imports, and rejects forwarding exports and source escapes.
 
-`npm run lint` runs ESLint 10 and Oxlint. ESLint retains its recommended JavaScript
-checks, the React Hooks recommended-latest configuration and forwarding-export
-guard. Babel parses TypeScript/JSX syntax for those syntax-based checks; it does
-not supply TypeScript semantic rules. The explicit native configuration in
-`.oxlintrc.json` retains all 31 active JSX accessibility rules and the TypeScript
-recommended checks with their previous options. Oxlint's TypeScript-aware core
-rules own unused variables, unused expressions and array constructors; the native
-TypeScript plugin owns the other TypeScript checks. Existing TypeScript compiler
-responsibilities and generated/vendor ownership remain unchanged. The compiler
-and lint dependencies form one Dependabot group so future major updates are
-qualified together. Policy regressions exercise invalid accessibility, explicit
-`any`, unused variables, conditional Hooks and forwarding exports through the
-actual configured tools.
+`yarn lint` runs Oxlint first. The shared `oxlint.base.json` owns common
+JavaScript, TypeScript, JSX accessibility and React rules. Each editor’s
+`.oxlintrc.json` sets its own file exclusions. TypeScript still checks types.
+
+ESLint checks the remaining gaps, including environment-specific globals,
+React Compiler configuration and gating, and forwarding exports. Import from
+the owning module directly. Local named exports are allowed. Both lint
+steps fail on warnings. When migrating another rule, test an allowed case
+and a prohibited case against both configurations before removing the old check.
 
 The Vite 8 browser-boundary regression checks the actual rendered dependency
 code and exports. A control build that preserves the dependency's public exports
@@ -41,9 +37,9 @@ palette and navbar geometry against the original local theme stylesheet across
 all ten themes, both site themes and six canvas widths. Keep those exact
 comparisons when changing the build toolchain.
 
-Theme inputs live under `assets/public`; `assets/theme-integrity.json` locks CSS content and its license. Ordinary build checks the generated scoped stylesheet and never writes tracked source. Intentional changes use `npm run themes:generate`, followed by `npm run themes:check`, build, unit and relevant theme browser tests. Review source integrity metadata and notices together. Bootstrap/Bootswatch assets and THEME-LICENSE both identify 5.3.8.
+Theme inputs live under `assets/public`; `assets/theme-integrity.json` locks CSS content and its license. Ordinary build checks the generated scoped stylesheet and never writes tracked source. Intentional changes use `yarn themes:generate`, followed by `yarn themes:check`, build, unit and relevant theme browser tests. Review source integrity metadata and notices together. Bootstrap/Bootswatch assets and THEME-LICENSE both identify 5.3.8.
 
-`tests/browser/playwright.config.ts` discovers recursively. `npm run showcase:test` runs the browser suite. Existing Editor browser regressions (1–4), build, prepare and verify job names remain protected producers. The balanced shard selector and contrast checker require the actual scheduled cases to execute successfully; inventory discovery is not execution evidence. Keep both React 18/19 coverage producers and the combined per-file 100% coverage gate.
+`tests/browser/playwright.config.ts` discovers recursively. `yarn showcase:test` runs the browser suite. Existing Editor browser regressions (1–4), build, prepare and verify job names remain protected producers. The balanced shard selector and contrast checker require the actual scheduled cases to execute successfully; inventory discovery is not execution evidence. Keep both React 18/19 coverage producers and the combined per-file 100% coverage gate.
 
 Generated contracts retain `src/contracts/types.gen.ts`, `zod.gen.ts` and `semantics.gen.ts`. The authorized canonical host generator is DeliveryPlus `frontend/scripts/lesson-editor-contracts.mjs`; root coordination runs `--check --ecosystem <cohort-root>` with `EDITOR_LOCAL_ARTIFACTS` for explicit local-source qualification. Immutable published-contract checks are separate. A package source fingerprint does not replace generator drift checks. Do not clone a host or edit generated files merely to move folders.
 

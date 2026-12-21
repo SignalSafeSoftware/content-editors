@@ -18,7 +18,7 @@
         "build": "node scripts/build.mjs",
         "typecheck": "tsc --noEmit",
         "test": "yarn showcase:assets && yarn build && vitest run",
-        "lint": "eslint . --max-warnings 0 && oxlint --deny-warnings --report-unused-disable-directives .",
+        "lint": "oxlint --deny-warnings --report-unused-disable-directives . && eslint . --max-warnings 0",
         "test:coverage": "yarn test --coverage",
         "test:coverage:merge": "vitest --merge-reports=.vitest/peer-reports --coverage --coverage.thresholds.100 --coverage.thresholds.perFile",
         "showcase:assets": "node ../../../scripts/showcase-assets.mjs page",
@@ -50,7 +50,6 @@
     "devDependencies": {
         "@babel/core": "8.1.8",
         "@babel/eslint-parser": "8.1.8",
-        "@eslint/js": "10.0.1",
         "@playwright/test": "1.66.0",
         "@popperjs/core": "2.11.8",
         "@puckeditor/core": "0.24.3",

@@ -20,13 +20,23 @@ it('enforces native accessibility and TypeScript rules while allowing Node build
     try {
         const filename = path.join(directory, 'fixture.tsx');
         writeFileSync(filename, 'export const picture = <img src="photo.png" />; export const weak: any = 1; const unused = 2;');
+        const hooks = path.join(directory, 'hooks.tsx');
+        const toolFile = path.join(directory, 'tool.mjs');
+        writeFileSync(hooks, "import {useState} from 'react'; export function Component({enabled}: {enabled: boolean}) { if (enabled) useState(0); return null; }");
+        writeFileSync(toolFile, 'debugger; export function run(_unused) { return 1; }');
         const invalid = spawnSync(process.execPath, [
             fileURLToPath(new URL('../../node_modules/oxlint/bin/oxlint', import.meta.url)),
             '-c', fileURLToPath(new URL('../../.oxlintrc.json', import.meta.url)),
-            '--format=json', filename,
+            '--format=json', filename, hooks, toolFile,
         ], { encoding: 'utf8' });
         expect(invalid.status).toBe(1);
-        expect(JSON.parse(invalid.stdout).diagnostics.map(message => message.code)).toEqual(expect.arrayContaining([
+        const { diagnostics } = JSON.parse(invalid.stdout);
+        const codesFor = file => diagnostics
+            .filter(message => path.basename(message.filename) === path.basename(file))
+            .map(message => message.code);
+        expect(codesFor(hooks)).toContain('react-hooks(rules-of-hooks)');
+        expect(codesFor(toolFile)).toEqual(expect.arrayContaining(['eslint(no-debugger)', 'eslint(no-unused-vars)']));
+        expect(codesFor(filename)).toEqual(expect.arrayContaining([
             'jsx-a11y(alt-text)', 'typescript(no-explicit-any)', 'eslint(no-unused-vars)',
         ]));
         writeFileSync(filename, 'export interface Picture { caption: string } export const picture = <img alt="A caption" src="photo.png" />;');
@@ -40,9 +50,9 @@ it('enforces native accessibility and TypeScript rules while allowing Node build
     expect(tool.messages).toEqual([]);
 });
 
-it('retains React Hooks checks through the supported TypeScript syntax parser', async () => {
-    const [invalid] = await eslint.lintText("import {useState} from 'react'; export function Component({enabled}: {enabled: boolean}) { if (enabled) useState(0); return null; }", { filePath: 'src/lint-hooks-fixture.tsx' });
-    expect(invalid.messages.map(message => message.ruleId)).toContain('react-hooks/rules-of-hooks');
+it('keeps the official compiler check for cascading updates', async () => {
+    const [invalid] = await eslint.lintText("import {useState, useEffect} from 'react'; export function Component({title}: {title: string}) { const [, setTitle] = useState(''); useEffect(() => { setTitle(title); }, [title]); return null; }", { filePath: 'src/lint-effects-fixture.tsx' });
+    expect(invalid.messages.map(message => message.ruleId)).toContain('react-hooks/set-state-in-effect');
 });
 
 it('keeps generated contracts and retained vendor assets under their existing owners', async () => {

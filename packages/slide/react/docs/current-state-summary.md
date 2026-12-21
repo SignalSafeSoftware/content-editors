@@ -81,6 +81,6 @@ audits remain required.
 
 TypeScript 7 performs strict checking and emits both JavaScript and declarations through its public package executable. Build and installed-consumer tooling read the compiler's declared `bin.tsc` entry rather than relying on an unexported subpath. The emitted-module portability test uses Oxc's maintained TypeScript parser instead of the removed compiler JavaScript API.
 
-ESLint 9 keeps its existing JavaScript, React Hooks and JSX accessibility rules. Babel parses TypeScript/JSX syntax for those checks; the explicit Oxlint TypeScript rules preserve the previous recommended syntax checks and unused-variable options. Type checking remains owned by the actual compiler. No dependency peer override or warning suppression enables the migration. Compiler and parser/lint updates are grouped for future qualification.
+Run `yarn lint` from the Slide Editor workspace. Oxlint checks JavaScript, TypeScript, JSX accessibility and React rules using the same base configuration as Page Editor. ESLint handles remaining checks such as environment-specific globals, React Compiler configuration and forwarding exports. Both steps fail on warnings. TypeScript owns type checking.
 
 The same full runtime suite is qualified under React 18 and 19. Deliberate invalid-deck render tests retain exact thrown-error assertions and verify each React version's diagnostic contract: React 18 logs its component error, while React 19's `act` path rethrows the error without the duplicate console log. Unexpected warnings and errors still fail the suite.

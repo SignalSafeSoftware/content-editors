@@ -1122,18 +1122,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eslint/js@npm:10.0.1":
-  version: 10.0.1
-  resolution: "@eslint/js@npm:10.0.1"
-  peerDependencies:
-    eslint: ^10.0.0
-  peerDependenciesMeta:
-    eslint:
-      optional: true
-  checksum: 10c0/9f3fcaf71ba7fdf65d82e8faad6ecfe97e11801cc3c362b306a88ea1ed1344ae0d35330dddb0e8ad18f010f6687a70b75491b9e01c8af57acd7987cee6b3ec6c
-  languageName: node
-  linkType: hard
-
 "@eslint/object-schema@npm:^3.0.5":
   version: 3.0.5
   resolution: "@eslint/object-schema@npm:3.0.5"
@@ -3409,7 +3397,6 @@ __metadata:
   dependencies:
     "@babel/core": "npm:8.1.8"
     "@babel/eslint-parser": "npm:8.1.8"
-    "@eslint/js": "npm:10.0.1"
     "@mdxeditor/editor": "npm:4.6.4"
     "@playwright/test": "npm:1.66.0"
     "@popperjs/core": "npm:2.11.8"
@@ -3473,7 +3460,6 @@ __metadata:
   dependencies:
     "@babel/core": "npm:8.1.8"
     "@babel/eslint-parser": "npm:8.1.8"
-    "@eslint/js": "npm:10.0.1"
     "@playwright/test": "npm:1.66.0"
     "@popperjs/core": "npm:2.11.8"
     "@signalsafe/content-editor-react": "npm:^0.1.19 || ^0.2.0"

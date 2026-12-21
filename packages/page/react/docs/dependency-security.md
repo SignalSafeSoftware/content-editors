@@ -75,7 +75,7 @@ or uses glob matching as an authorization control.
 
 ## uri-js: CVE-2026-103387, CVE-2026-93690, CVE-2026-93751
 
-The locked path is ESLint 9.39.5 → Ajv 6.15.0 → uri-js 4.4.1, a development-only
+The workspace lock resolves ESLint 10.17.0 → Ajv 6.15.0 → uri-js 4.4.1, a development-only
 dependency. The advisories describe an exception in the
 [mailto handler](https://github.com/advisories/GHSA-cw9r-3wqp-32hm),
 [dot-segment processing denial of service](https://github.com/advisories/GHSA-ffpj-9hx9-929p),
@@ -98,6 +98,8 @@ https://github.com/advisories/GHSA-fc5q-39xc-vjpf
 
 ## minimatch: CVE-2026-118764 and CVE-2026-141514
 
-The final lock contains development-only minimatch 3.1.5 through ESLint and minimatch 11.0.10 through `@typescript-eslint/typescript-estree`. [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) identifies the glob-parts amplification affected range as `>=7.0.0 <11.0.1`; 3.1.5 is outside that range and does not implement `firstPhasePreProcess` or `secondPhasePreProcess`, the two affected methods. The existing version-specific Safe disposition remains applicable without a major override.
-
-[GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w) affects `>=11.0.6 <=11.0.9` and lists 11.0.10 as fixed. The installed 11.0.10 version matches that fix; 3.1.5 is also outside this advisory's range. These packages consume repository-owned lint/type configuration, not editor documents. No Sonar risk status is changed by this documentation.
+The workspace lock now resolves minimatch 11.0.19. The earlier review of
+3.1.5 and 11.0.10 applied to the standalone package lock. See
+[GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+and [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w)
+when reviewing a new resolution.
