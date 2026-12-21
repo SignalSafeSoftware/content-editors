@@ -1,8 +1,30 @@
 // @vitest-environment node
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
 import { build } from 'vite';
+import consumerConfig from '../../scripts/consumer.vite.mjs';
+
+it('preserves the client boundary only on the packed consumer chunk that needs it', async () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'client-boundary-'));
+    try {
+        const input = path.join(root, 'entry.js');
+        writeFileSync(input, `console.log("use client"); import('./lazy.mjs');`);
+        writeFileSync(path.join(root, 'lazy.mjs'), "import './client.mjs';");
+        writeFileSync(path.join(root, 'client.mjs'), '"use client"; console.log("client code");');
+        const config = consumerConfig();
+        config.build.write = false;
+        config.build.rolldownOptions.input = input;
+        const { output } = await build({ ...config, root, configFile: false });
+        const chunks = output.filter(item => item.type === 'chunk');
+        expect(chunks.find(chunk => chunk.isDynamicEntry).code).toMatch(/^"use client";/);
+        expect(chunks.find(chunk => chunk.isEntry).code).not.toMatch(/^"use client";/);
+    } finally {
+        rmSync(root, { recursive: true, force: true });
+    }
+});
 
 it('keeps production builds project-relative and deduplicates the two React peers', async () => {
     const { default: config } = await import('../../showcase/vite.config');
