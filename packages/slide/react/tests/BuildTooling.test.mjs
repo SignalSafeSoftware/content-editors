@@ -152,8 +152,8 @@ beforeAll(async () => {
     await build({ ...galleryConfig, configFile: false, logLevel: 'error' });
     ({ checkGalleryBuild } = await import('../showcase/tooling/check-build.mjs'));
     fixture = await mkdtemp(path.join(tmpdir(), 'slide-gallery-build-'));
-    await mkdir(path.join(fixture, 'public/jsoneditor'), { recursive: true });
-    await mkdir(path.join(fixture, 'dist/jsoneditor'), { recursive: true });
+    await mkdir(path.join(fixture, 'public/jsoneditor/ace'), { recursive: true });
+    await mkdir(path.join(fixture, 'dist/jsoneditor/ace'), { recursive: true });
     const assets = {
         'main.js': 'document.title = "Slide editor";',
         'theme.css': 'body{background:url(./asset.svg?version=1)} i{background:url(data:image/svg+xml,x)} a{background:url(https://example.com/external.svg)}',
@@ -162,6 +162,7 @@ beforeAll(async () => {
         'BOOTSTRAP-ICONS-LICENSE': 'icons license',
         'EDITOR-LICENSE.txt': 'editor license',
         'jsoneditor/LICENSE': 'JSON editor license',
+        'jsoneditor/ace/LICENSE': 'Ace license',
     };
     manifest = { sha256: Object.fromEntries(Object.entries(assets).map(([name, value]) => [name, createHash('sha256').update(value).digest('hex')])) };
     await writeFile(path.join(fixture, 'vendor-manifest.json'), JSON.stringify(manifest));

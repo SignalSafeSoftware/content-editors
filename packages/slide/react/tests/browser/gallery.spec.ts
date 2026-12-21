@@ -73,7 +73,7 @@ test('the gallery composes the actual slide and content workspaces with inline e
     await page.screenshot({ path: testInfo.outputPath('shared-gallery.png'), fullPage: false });
 });
 
-test('Source uses the full JSON editor in read-only mode', async ({page}) => {
+test('Source uses Ace in read-only mode', async ({page}) => {
     await ready(page);
     await page.getByRole('tab', {name: 'Source', exact: true}).click();
     const editor = page.getByRole('application', {name: 'Slide content JSON', exact: true});

@@ -47,6 +47,6 @@ it('retains React Hooks checks through the supported TypeScript syntax parser', 
 
 it('keeps generated contracts and retained vendor assets under their existing owners', async () => {
     expect(await eslint.isPathIgnored('src/contracts/types.gen.ts')).toBe(true);
-    expect(await eslint.isPathIgnored('assets/public/jsoneditor/jsoneditor.min.js')).toBe(true);
+    expect(await eslint.isPathIgnored('assets/public/jsoneditor/jsoneditor-minimalist.min.js')).toBe(true);
     expect(await eslint.isPathIgnored('src/editor/chrome/EditorTabs.tsx')).toBe(false);
 });

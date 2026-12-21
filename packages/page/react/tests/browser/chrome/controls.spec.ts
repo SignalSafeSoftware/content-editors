@@ -113,7 +113,7 @@ for (const key of ['Enter', 'ArrowDown']) {
     });
 }
 
-test('Source uses the full JSON editor in read-only mode', async ({page}) => {
+test('Source uses Ace in read-only mode', async ({page}) => {
     await page.goto('/');
     await page.getByRole('tab', {name: 'Source', exact: true}).click();
     const editor = page.getByRole('application', {name: 'Component JSON', exact: true});

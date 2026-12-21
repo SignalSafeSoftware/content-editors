@@ -86,7 +86,7 @@ Ajv's `lib/compile/resolve.js` calls URI parsing/resolution while compiling
 schema identifiers and references. Here those schemas belong to the locked
 ESLint toolchain and plugins; lint configuration is checked-in executable code.
 Imported page JSON is validated by the package's generated Zod validators and
-does not become an Ajv schema or URI reference. The Rollup module-graph test verifies the npm uri-js path is absent from generated application chunks. The separately loaded, unchanged `assets/public/jsoneditor/jsoneditor.min.js` asset also embeds URI.js 4.4.1; that vendor bundle is outside Rollup's module inventory. `JsonTextEditor` does not pass `schema` or `schemaRefs`, exposes neither in its constructor options, and passes imported document text only through `setText`. The same no-untrusted-schema boundary therefore needs to be included in the version-specific review of this additional browser path. This is a trusted-schema/no-schema context, not a general claim that uri-js can safely parse attacker-controlled URIs.
+does not become an Ajv schema or URI reference. The Rollup module-graph test verifies the npm uri-js path is absent from generated application chunks. The standalone galleries now load the checksum-verified JSONEditor 9.10.0 minimalist distribution with local Ace assets. The minimalist script omits the bundled Ajv and uri-js implementation. Host-supplied runtimes remain the host’s responsibility. The ESLint path is still open.
 Re-review if application data is ever compiled as a schema or these APIs become
 part of runtime URL processing.
 

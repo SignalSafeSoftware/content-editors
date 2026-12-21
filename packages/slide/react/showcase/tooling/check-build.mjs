@@ -33,7 +33,7 @@ await Promise.all(Object.entries(manifest.sha256).map(async ([name, expected]) =
         }));
     }
 }));
-for (const license of ['THEME-LICENSE.txt', 'BOOTSTRAP-ICONS-LICENSE', 'EDITOR-LICENSE.txt', 'jsoneditor/LICENSE']) {
+for (const license of ['THEME-LICENSE.txt', 'BOOTSTRAP-ICONS-LICENSE', 'EDITOR-LICENSE.txt', 'jsoneditor/LICENSE', 'jsoneditor/ace/LICENSE']) {
     assert.ok(Object.hasOwn(manifest.sha256, license), `Untracked license: ${license}`);
 }
 console.log(`Standalone slide demo verified: ${Object.keys(manifest.sha256).length} vendor assets and transitive CSS references.`);

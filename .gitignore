@@ -8,3 +8,9 @@ artifacts/
 
 /.scannerwork/
 /sonar-verification.json
+
+# Reproduced by showcase:assets
+/packages/page/react/assets/public/jsoneditor/jsoneditor-minimalist.min.js
+/packages/page/react/assets/public/jsoneditor/ace/
+/packages/slide/react/showcase/public/jsoneditor/jsoneditor-minimalist.min.js
+/packages/slide/react/showcase/public/jsoneditor/ace/
