@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, writeFile, rm, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -75,18 +75,21 @@ try {
         console.log(`Verified normal installed archive ${packed.filename} (${profile.label}): ${specifiers.length} runtime/type subpaths, CSS, fingerprints and narrow controller composition.`);
     }
     for (const [index, file] of authorities.entries()) assert.ok(before[index].equals(await readFile(file)), `${file} changed during package verification`);
-    // Seal the two archives exercised by the consumers before disposing of them.
+    // Retain only the exact bytes exercised by the consumers for the local rehearsal.
     if (process.env.EDITOR_EVIDENCE) {
         const candidates = {};
-        for (const { filename, integrity } of [packedPage, packed]) {
+        const directory = process.env.EDITOR_EVIDENCE + '.archives';
+        await mkdir(directory, { mode: 0o700 });
+        for (const { name, filename, integrity } of [packedPage, packed]) {
             const file = path.join(temporary, filename);
             const bytes = await readFile(file);
             assert.equal('sha512-' + createHash('sha512').update(bytes).digest('base64'), integrity);
-            const pkg = JSON.parse(execFileSync('tar', ['-xOf', file, 'package/package.json'], { encoding: 'utf8' }));
-            candidates[pkg.name] = { pkg, filename, integrity, sha256: createHash('sha256').update(bytes).digest('hex') };
+            await writeFile(path.join(directory, filename), bytes, { flag: 'wx' });
+            candidates[name] = { filename, integrity, sha256: createHash('sha256').update(bytes).digest('hex') };
         }
         const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
-        await writeFile(process.env.EDITOR_EVIDENCE, JSON.stringify({ revision, candidates }), { flag: 'wx' });
+        const { GITHUB_RUN_ID: runId, GITHUB_RUN_ATTEMPT: runAttempt } = process.env;
+        await writeFile(process.env.EDITOR_EVIDENCE, JSON.stringify({ revision, runId, runAttempt, candidates }), { flag: 'wx' });
     }
 } finally {
     await rm(temporary, { recursive: true, force: true });

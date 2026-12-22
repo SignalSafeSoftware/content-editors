@@ -3,6 +3,11 @@
 set -euo pipefail
 revision=$(git rev-parse HEAD)
 test "$revision" = "${GITHUB_SHA:-$revision}"
+if [[ "${GITHUB_ACTIONS:-}" == true ]]; then
+  test -n "$GITHUB_SHA"
+  [[ "$GITHUB_RUN_ID" =~ ^[1-9][0-9]*$ && "$GITHUB_RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]] || exit 1
+  jq -e '.repository.private == true and .repository.fork == false and .repository.full_name == "SignalSafeSoftware/content-editors"' "$GITHUB_EVENT_PATH" > /dev/null
+fi
 git tag --list > coverage/tags.txt
 node scripts/workspaces.mjs | jq -r 'keys[]' > coverage/owners.txt
 while read -r slug; do
@@ -17,6 +22,9 @@ import { rehearse } from './scripts/rehearse.mjs';
 
 const receipt = rehearse({
     revision: process.env.REVISION,
+    runId: process.env.GITHUB_RUN_ID,
+    runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+    directory: 'coverage/consumers.json.archives',
     target: process.env.TARGET,
     evidence: read('coverage/consumers.json'),
     registry: Object.fromEntries(Object.keys(paths).map(slug => [slug, read('coverage/' + slug + '.registry.json')])),

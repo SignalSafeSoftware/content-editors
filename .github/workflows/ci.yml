@@ -146,11 +146,19 @@ jobs:
           TARGET: ${{ inputs.package }}
         run: bash tests/rehearse-release.sh "$TARGET" | tee coverage/rehearsal.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        id: receipt
         with:
           name: rehearsal-${{ github.run_id }}-${{ github.run_attempt }}
           path: coverage/rehearsal.json
           if-no-files-found: error
           retention-days: 7
+      - name: Record the private rehearsal receipt
+        env:
+          ARTIFACT_ID: ${{ steps.receipt.outputs.artifact-id }}
+          DIGEST: ${{ steps.receipt.outputs.artifact-digest }}
+        run: |
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ && "$DIGEST" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          printf 'Rehearsal receipt %s (SHA-256 %s). Publication disabled.\n' "$ARTIFACT_ID" "$DIGEST" >> "$GITHUB_STEP_SUMMARY"
       - name: Exercise gallery in Chromium
         working-directory: packages/slide/react
         run: |
