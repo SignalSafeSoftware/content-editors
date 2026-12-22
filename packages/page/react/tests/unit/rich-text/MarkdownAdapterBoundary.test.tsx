@@ -1,113 +1,45 @@
-import { lexicalTheme, type MDXEditorMethods, type MDXEditorProps } from '@mdxeditor/editor';
+import { $isLinkNode } from '@lexical/link';
 import { BootstrapInlineCanvasEditor } from '@signalsafe/content-editor-react/BootstrapInlineCanvasEditor';
 import { InlineCanvasEditor } from '@signalsafe/content-editor-react/InlineCanvasEditor';
 import { MarkdownEditor } from '@signalsafe/content-editor-react/MarkdownEditor';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-const adapter = vi.hoisted<{
-    current: MDXEditorProps | undefined;
-    html: string;
-    focus: ReturnType<typeof vi.fn<MDXEditorMethods['focus']>>;
-}>(() => ({ current: undefined, html: '<strong>Updated</strong><script>unsafe()</script>', focus: vi.fn<MDXEditorMethods['focus']>() }));
-vi.mock('@mdxeditor/editor', async (importOriginal) => {
-    const actual = await importOriginal<typeof import('@mdxeditor/editor')>();
-    const { forwardRef, useImperativeHandle, useRef } = await import('react');
-    return {
-        ...actual,
-        MDXEditor: forwardRef<MDXEditorMethods, MDXEditorProps>((props, ref) => {
-            adapter.current = props;
-            const markdown = useRef(props.markdown);
-            useImperativeHandle(
-                ref,
-                () => ({
-                    getMarkdown: () => markdown.current,
-                    setMarkdown: (next) => {
-                        markdown.current = next;
-                    },
-                    insertMarkdown: (next) => {
-                        markdown.current += next;
-                    },
-                    focus: adapter.focus,
-                    getContentEditableHTML: () => adapter.html,
-                    getSelectionMarkdown: () => '',
-                }),
-                [],
-            );
-            return (
-                <textarea
-                    aria-label="External MDX adapter"
-                    readOnly={props.readOnly}
-                    defaultValue={props.markdown}
-                    onChange={(event) => {
-                        markdown.current = event.target.value;
-                        props.onChange?.(event.target.value, false);
-                    }}
-                />
-            );
-        }),
-    };
-});
-afterEach(() => {
-    cleanup();
-    vi.restoreAllMocks();
-    adapter.focus.mockClear();
-    adapter.html = '<strong>Updated</strong><script>unsafe()</script>';
-});
-function current() {
-    if (!adapter.current) throw new Error('Missing MDX boundary');
-    return adapter.current;
+import { $createParagraphNode, $createTextNode, $getRoot, $isElementNode, getNearestEditorFromDOMNode } from 'lexical';
+
+afterEach(cleanup);
+
+function changeText(text: string) {
+    const editor = getNearestEditorFromDOMNode(screen.getByRole('textbox'));
+    if (!editor) throw new Error('Editor did not mount');
+    act(() => editor.update(() => {
+        $getRoot().clear().append($createParagraphNode().append($createTextNode(text).toggleFormat('bold')));
+    }, { discrete: true }));
 }
-it('ignores initial normalization and disabled edits, translates interpolation values and emits requested HTML', () => {
-    const change = vi.fn(),
-        html = vi.fn();
-    const view = render(
-        <MarkdownEditor
-            label="Author prose"
-            markdown="Original"
-            onChange={change}
-            onHtmlChange={html}
-        />,
-    );
-    act(() => current().onChange?.('Normalized', true));
-    expect(change).not.toHaveBeenCalled();
-    expect(current().translation?.('contentArea.editableMarkdown', 'Default')).toBe('Author prose');
-    expect(
-        current().translation?.('other', 'Hello {{name}} {{count}} {{keep}}', {
-            name: 'World',
-            count: 2,
-            keep: false,
-        }),
-    ).toBe('Hello World 2 {{keep}}');
-    expect(current().translation?.('other', 'No values')).toBe('No values');
-    fireEvent.change(screen.getByRole('textbox', { name: 'External MDX adapter' }), {
-        target: { value: 'Edited' },
-    });
-    expect(change).toHaveBeenCalledExactlyOnceWith('Edited');
-    expect(html).toHaveBeenCalledWith('<strong>Updated</strong><script>unsafe()</script>');
-    view.rerender(
-        <MarkdownEditor
-            label="Author prose"
-            markdown="External undo"
-            disabled
-            onChange={change}
-            onHtmlChange={html}
-        />,
-    );
-    act(() => current().onChange?.('Disabled event', false));
-    expect(change).toHaveBeenCalledTimes(1);
+
+it('ignores initial normalization and disabled edits and emits requested semantic HTML', () => {
+    const props = { label: 'Author prose', markdown: 'Original', onChange: vi.fn(), onHtmlChange: vi.fn() };
+    const view = render(<MarkdownEditor {...props} />);
+    expect(screen.getByRole('textbox', { name: props.label }).textContent).toBe('Original');
+    expect(props.onChange).not.toHaveBeenCalled();
+    changeText('Edited');
+    expect(props.onChange).toHaveBeenCalledExactlyOnceWith('**Edited**');
+    expect(props.onHtmlChange.mock.calls[0]?.[0]).toContain('<strong>');
+    view.rerender(<MarkdownEditor {...props} markdown="External undo" disabled />);
+    changeText('Disabled event');
+    expect(props.onChange).toHaveBeenCalledTimes(1);
 });
-it('keeps queued post-unmount notifications safe when the external editor ref has been released', () => {
-    const change = vi.fn(),
-        html = vi.fn();
-    const view = render(
-        <MarkdownEditor label="Queued" markdown="" onChange={change} onHtmlChange={html} />,
-    );
-    const notification = current().onChange;
+
+it('detaches change listeners on unmount', () => {
+    const change = vi.fn(), html = vi.fn();
+    const view = render(<MarkdownEditor label="Queued" markdown="" onChange={change} onHtmlChange={html} />);
+    const editor = getNearestEditorFromDOMNode(screen.getByRole('textbox'));
+    if (!editor) throw new Error('Editor did not mount');
     view.unmount();
-    act(() => notification?.('Queued value', false));
-    expect(change).toHaveBeenCalledWith('Queued value');
+    act(() => editor.update(() => { $getRoot().clear().append($createParagraphNode()); }, { discrete: true }));
+    expect(change).not.toHaveBeenCalled();
     expect(html).not.toHaveBeenCalled();
 });
+
 it('preserves inline sanitation and external undo while keeping pointer and Escape actions inside the editor', () => {
     const changed = vi.fn(),
         closed = vi.fn(),
@@ -122,11 +54,11 @@ it('preserves inline sanitation and external undo while keeping pointer and Esca
             />
         </div>,
     );
-    const textbox = screen.getByRole('textbox', { name: 'External MDX adapter' });
+    const textbox = screen.getByRole('textbox');
     fireEvent.pointerDown(textbox);
     expect(pointer).not.toHaveBeenCalled();
-    fireEvent.change(textbox, { target: { value: 'New prose' } });
-    expect(changed).toHaveBeenCalledWith('<strong>Updated</strong>');
+    changeText('<script>unsafe()</script>');
+    expect(changed.mock.calls[0]?.[0]).toContain('&lt;script&gt;');
     view.rerender(
         <BootstrapInlineCanvasEditor
             text="External replacement"
@@ -176,7 +108,7 @@ it('resynchronizes external bootstrap text and preserves explicit inline heading
             onClose={close}
         />,
     );
-    expect(current().markdown).toBe('First');
+    expect(screen.getByRole('textbox').textContent).toBe('First');
     view.rerender(
         <BootstrapInlineCanvasEditor
             text="External **undo**"
@@ -185,7 +117,7 @@ it('resynchronizes external bootstrap text and preserves explicit inline heading
             onClose={close}
         />,
     );
-    expect(current().markdown).toBe(String.raw`External \*\*undo\*\*`);
+    expect(screen.getByRole('textbox').textContent).toBe('External **undo**');
     expect(change).not.toHaveBeenCalled();
     view.rerender(
         <InlineCanvasEditor
@@ -222,15 +154,67 @@ it('lets ordinary typing keys propagate from the inline editor', () => {
     }
 });
 
-it('emits portable semantic underline and strike markup from Lexical formatting classes', () => {
+it('emits portable semantic underline and strike markup', () => {
     const changed=vi.fn();
-    adapter.html=`<span class="${lexicalTheme.text?.underlineStrikethrough}">Both</span><span class="${lexicalTheme.text?.underline}">Under</span><span class="${lexicalTheme.text?.strikethrough}">Strike</span><span>Plain</span>`;
     render(<MarkdownEditor label="Formatted" markdown="" onChange={vi.fn()} onHtmlChange={changed} />);
-    fireEvent.change(screen.getByRole('textbox'),{target:{value:'Formatted text'}});
+    const editor = getNearestEditorFromDOMNode(screen.getByRole('textbox'));
+    if (!editor) throw new Error('Editor did not mount');
+    act(() => editor.update(() => {
+        $getRoot().clear().append($createParagraphNode().append(
+            $createTextNode('Both').toggleFormat('underline').toggleFormat('strikethrough'),
+            $createTextNode('Under').toggleFormat('underline'),
+            $createTextNode('Strike').toggleFormat('strikethrough'),
+        ));
+    }, { discrete: true }));
     const html=changed.mock.calls[0]?.[0];
     if(typeof html!=='string') throw new Error('Missing HTML change');
     const output=new DOMParser().parseFromString(html,'text/html');
-    expect(output.querySelector('s u')?.textContent).toBe('Both');
+    expect(output.querySelector('s u, u s')?.textContent,html).toBe('Both');
     expect([...output.querySelectorAll('u')].map(node=>node.textContent)).toContain('Under');
     expect([...output.querySelectorAll('s')].map(node=>node.textContent)).toContain('Strike');
+});
+
+it('keeps approved semantic elements through editing and strips unsupported attributes', () => {
+    const emit = vi.fn();
+    render(<MarkdownEditor label="Glossary" markdown={'<abbr title="Web" onclick="ignored()">WWW</abbr> <small class="text-body-secondary">note</small> <cite>Source</cite> <span lang="de">Hallo</span> <span>plain</span> <strong lang="es">Hola</strong> <a href="#link" class="alert-link" target="_blank" title="Learn">Learn</a> <a href="#plain">Plain</a> <a class="alert-link" href="javascript:bad()">Unsafe</a> <a class="alert-link" href="relative">Relative</a>'}
+        onChange={vi.fn()} onHtmlChange={emit} />);
+    const field = screen.getByRole('textbox');
+    const editor = getNearestEditorFromDOMNode(field);
+    if (!editor) throw new Error('Editor did not mount');
+    act(() => editor.update(() => {
+        const root = $getRoot().getFirstChildOrThrow();
+        if (!$isElementNode(root)) throw new Error('Expected a paragraph');
+        const link = root.getChildren().find($isLinkNode);
+        if (!link) throw new Error('Expected an editable link');
+        link.setURL('#changed');
+        root.append($createTextNode('!'));
+    }, { discrete: true }));
+    const result = new DOMParser().parseFromString(emit.mock.calls[0]?.[0], 'text/html');
+    expect(result.querySelector('abbr')?.title).toBe('Web');
+    expect(result.querySelector('small')?.className).toBe('text-body-secondary');
+    expect(result.querySelector('cite')?.textContent).toBe('Source');
+    expect(result.querySelector('span[lang=de]')?.textContent).toBe('Hallo');
+    expect(result.querySelector('strong[lang=es]')?.textContent).toBe('Hola');
+    expect(result.querySelector('a.alert-link[href="#changed"][title=Learn]')?.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(result.querySelectorAll('a')).toHaveLength(2);
+    expect(result.body.textContent).toContain('Unsafe');
+    expect(result.querySelector('a[href="#plain"]')?.textContent).toBe('Plain');
+    expect(result.querySelector('[onclick]')).toBeNull();
+});
+
+it('validates serialized inline markup before updating the editable DOM', () => {
+    render(<MarkdownEditor label="Restore" markdown="<cite>Sample</cite>" onChange={vi.fn()} onHtmlChange={vi.fn()} />);
+    const field = screen.getByRole('textbox');
+    const editor = getNearestEditorFromDOMNode(field);
+    if (!editor) throw new Error('Editor missing');
+    const restore = (inline: string) => act(() => editor.update(() => {
+        const node = $getRoot().getAllTextNodes()[0].getParentOrThrow();
+        node.updateFromJSON({...node.exportJSON(), $: { inline }});
+    }, { discrete: true }));
+    restore('<abbr title="Updated" onclick="bad()"></abbr>');
+    expect(field.querySelector('abbr')?.title).toBe('Updated');
+    expect(field.querySelector('[onclick]')).toBeNull();
+    restore('<script>bad()</script>');
+    expect(field.querySelector('script, abbr')).toBeNull();
+    expect(field.textContent).toBe('Sample');
 });

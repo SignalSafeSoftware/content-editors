@@ -1,5 +1,14 @@
 # Dependency security review — 2026-12-03
 
+## Lexical migration — 2026-12-22
+
+Page Editor now uses Lexical directly. Removing MDXEditor eliminated the transitive
+diff 5.2.2 dependency associated with CVE-2026-147505 from the workspace lockfile.
+`DependencyBoundaries.test.mjs` checks the production showcase for Lexical and
+rejects MDXEditor, diff and unidiff. Inline HTML still goes through the shared
+allowlist at import and export. The earlier dependency reviews below describe
+the previous editor.
+
 ## Review update — 2026-12-13
 
 The runtime dependency is now MDXEditor 4.6.3. Its [maintainer security fix](https://github.com/mdx-editor/editor/commit/6bc4b43caa2a8afd5fb39f5281999323e634ab8b), shipped in [4.6.3](https://github.com/mdx-editor/editor/releases/tag/v4.6.3), sanitizes HTML in the live editor view and makes unsafe elements inert by default. This package keeps that default; it does not opt into `allowedUnsafeHtmlTags`. Exported markdown remains authored data, so the existing display sanitizers and inline HTML boundary remain necessary. No package API or generated contract changes are required.
@@ -21,20 +30,7 @@ GitHub advisory database. Keep the actual affected API and installed dependency
 path in each review decision rather than treating every installed version as
 either exploitable or patched.
 
-## diff: CVE-2026-147505
-
-MDXEditor retains diff 5.2.2 through unidiff and uvu. The current upstream advisory
-also affects the latest diff 9.0.0 release and offers no fixed version. A forced
-major override is not a remediation.
-
-The affected API is `applyPatches`. unidiff's implementation calls `diffLines`,
-and the browser-reachable uvu diagnostics use comparison APIs. Neither calls the
-affected patch-application API. `DependencyBoundaries.test.mjs` builds the actual
-showcase browser entry and checks Rollup's rendered/removed exports: the diff
-comparison module is present, `applyPatches` is explicitly removed, and unidiff is
-absent. This test fails if a future import makes patch application reachable.
-
-The same production graph excludes the Puck command-line application, picomatch,
+The production graph excludes the Puck command-line application, picomatch,
 uri-js and undici. Their installed development/CLI paths do not become browser
 APIs merely because a scanner inventories them as transitive dependencies.
 Build/test tooling still requires its own advisory review. In particular,

@@ -1,55 +1,43 @@
 import { createElement } from 'react';
-import { act, cleanup, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { MarkdownEditor } from "../../../src/rich-text/MarkdownEditor";
+import { cleanup, render, screen } from '@testing-library/react';
+import { beforeEach, afterEach, expect, it, vi } from 'vitest';
+import { MarkdownEditor } from '../../../src/rich-text/MarkdownEditor';
 
-const adapter = vi.hoisted(() => ({ toolbar: undefined, available: true, focus: vi.fn() }));
-vi.mock('@mdxeditor/editor', async () => {
-    const { createElement, Fragment, forwardRef, useImperativeHandle } = await import('react');
-    const control = label => () => createElement('button', { type: 'button' }, label);
-    const plugin = () => ({});
-    return {
-        lexicalTheme: { text: {} },
-        MDXEditor: forwardRef((props, ref) => {
-            useImperativeHandle(ref, () => adapter.available ? {
-                focus: adapter.focus, getMarkdown: () => props.markdown, setMarkdown: () => {}, getContentEditableHTML: () => '',
-            } : null);
-            return createElement(Fragment, null, createElement('textarea', { className: props.className, 'aria-label': 'Editor', readOnly: true, value: props.markdown }), createElement(adapter.toolbar));
-        }),
-        UndoRedo: control('History'), BlockTypeSelect: control('Block style'), BoldItalicUnderlineToggles: control('Inline style'),
-        CodeToggle: control('Code'), ListsToggle: control('Lists'), CreateLink: control('Link'),
-        headingsPlugin: plugin, listsPlugin: plugin, quotePlugin: plugin, linkPlugin: plugin,
-        linkDialogPlugin: plugin, tablePlugin: plugin, thematicBreakPlugin: plugin,
-        codeBlockPlugin: plugin, codeMirrorPlugin: plugin, markdownShortcutPlugin: plugin,
-        toolbarPlugin: options => { adapter.toolbar = options.toolbarContents; return {}; },
-    };
-});
-
-const initialResizeObserver = globalThis.ResizeObserver;
-beforeEach(() => vi.stubGlobal('ResizeObserver', initialResizeObserver));
-afterEach(() => { cleanup(); adapter.available = true; adapter.focus.mockReset(); vi.unstubAllGlobals(); });
+const observer = globalThis.ResizeObserver;
+beforeEach(() => vi.stubGlobal('ResizeObserver', observer));
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 it('keeps inline controls while omitting block, list and link actions for a minimal editor', () => {
     const view = render(createElement(MarkdownEditor, { label: 'Description', markdown: 'Text', minimal: true, showLinkControl: false, onChange: vi.fn() }));
-    expect(screen.getByRole('button', { name: 'Inline style' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Code' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Block style' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Lists' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Link' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Bold' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Inline code' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Block type' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Numbered list' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Create link' })).toBeNull();
     view.unmount();
 });
-it('tolerates a focus request after the external handle becomes unavailable', () => {
-    let frame = () => {};
-    vi.stubGlobal('requestAnimationFrame', callback => { frame = callback; return 1; });
-    vi.stubGlobal('cancelAnimationFrame', vi.fn());
-    adapter.available = false;
+it('cancels pending focus on unmount', () => {
+    const cancel = vi.fn();
+    vi.stubGlobal('requestAnimationFrame', () => 42);
+    vi.stubGlobal('cancelAnimationFrame', cancel);
     const view = render(createElement(MarkdownEditor, { label: 'Description', markdown: '', focusOnMount: true, onChange: vi.fn() }));
-    act(() => frame(0));
-    expect(adapter.focus).not.toHaveBeenCalled();
     view.unmount();
+    expect(cancel).toHaveBeenCalledWith(42);
 });
 
 it('inherits the canvas palette for its rich-text editing surface', async () => {
     const { CanvasThemeProvider } = await import("../../../src/appearance/CanvasTheme");
     const view = render(createElement(CanvasThemeProvider, null, createElement(MarkdownEditor, { label: 'Description', markdown: 'Text', onChange: vi.fn() })));
     expect(view.container.querySelector('.canvas-palette-Sandstone.canvas-mode-light')).toBeInTheDocument();
+});
+
+it('keeps toolbar contrast observation inside the editor instead of scanning every body mutation', () => {
+    const observe = vi.spyOn(globalThis.MutationObserver.prototype, 'observe');
+    try {
+        const view = render(createElement(MarkdownEditor, { label: 'Notes', markdown: 'Text', onChange: vi.fn() }));
+        const targets = observe.mock.calls.map(([target]) => target);
+        expect(targets).toContain(view.container.querySelector('.content-text-field'));
+        expect(targets).not.toContain(view.container.ownerDocument.body);
+    } finally {
+        observe.mockRestore();
+    }
 });

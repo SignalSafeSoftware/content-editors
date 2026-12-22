@@ -20,7 +20,7 @@
     flex-wrap: wrap;
 }
 
-.content-text-toolbar > div {
+.content-text-toolbar > fieldset {
     min-width: 0;
     max-width: 100%;
 }
@@ -411,8 +411,7 @@
     overscroll-behavior: contain;
 }
 
-/* MDXEditor mounts its menus in a body portal; both roots share this class. */
-.content-text-editor.mdxeditor,
+/* Only host-provided portals opt in to the legacy theme variables. */
 .content-text-editor.mdxeditor-popup-container {
     color: var(--bs-body-color);
     font-family: var(--bs-body-font-family);

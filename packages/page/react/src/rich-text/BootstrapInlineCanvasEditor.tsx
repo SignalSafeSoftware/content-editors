@@ -21,7 +21,9 @@ export function BootstrapInlineCanvasEditor({ text, format, onChange, onClose }:
     onChange: (text: string) => void;
     onClose: () => void;
 }>) {
-    const source = format === 'html' ? sanitizeBootstrapHtml(text) : text.replace(/[\\`*_[\]<>]/g, String.raw`\$&`);
+    // Make the canvas format explicit even for entity-only HTML or literal Markdown.
+    const content = format === 'html' ? text : text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const source = '<span>' + content + '</span>';
     const [markdown, setMarkdown] = useState(source);
     const emitted = useRef(text);
     useEffect(() => {
@@ -35,7 +37,7 @@ export function BootstrapInlineCanvasEditor({ text, format, onChange, onClose }:
             onPointerDown={(event) => event.stopPropagation()}
             onClick={(event) => event.stopPropagation()}
             onKeyDownCapture={(event) => {
-                if (event.key === 'Escape') {
+                if (event.key === 'Escape' && !(event.target instanceof Element && event.target.closest('[data-lexical-link], .content-text-toolbar .dropdown.show'))) {
                     event.preventDefault();
                     event.stopPropagation();
                     onClose();

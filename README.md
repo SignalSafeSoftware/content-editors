@@ -43,7 +43,7 @@ node showcase/run-ci-shard.mjs --shard=1/8
 yarn showcase:contrast:results --ci-shard=1/8
 ```
 
-Keep one root lockfile. The version-specific entries in [.yarnrc.yml](.yarnrc.yml) supply missing providers for MDXEditor, Puck and Tiptap. Recheck and remove each entry when its upstream declares the providers. npm exercises independent installations outside the workspace. The lock audit includes development, optional and platform-specific packages.
+Keep one root lockfile. The version-specific entries in [.yarnrc.yml](.yarnrc.yml) supply missing providers for Puck and Tiptap. Recheck and remove each entry when its upstream declares the providers. npm exercises independent installations outside the workspace. The lock audit includes development, optional and platform-specific packages.
 
 ## Release boundary
 

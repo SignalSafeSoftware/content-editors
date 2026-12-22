@@ -129,6 +129,11 @@ markup/URL checks. Plain text stays literal, executable content is rejected and 
 normalization does not emit an authored edit. Import `styles.css` for the shared text
 styles; the embedding application supplies Bootstrap CSS and its surrounding layout.
 
+The Lexical editor reads and writes Markdown. Code blocks support syntax highlighting,
+Tab to indent and Shift+Tab to outdent. Press Escape then Tab to leave a code block.
+The lightweight code blocks omit CodeMirror search, folding, line numbers, multiple
+cursors and automatic bracket pairing.
+
 ## Slide and lesson integration
 
 The reusable [slide-editor-react](https://github.com/SignalSafeSoftware/slide-editor-react)

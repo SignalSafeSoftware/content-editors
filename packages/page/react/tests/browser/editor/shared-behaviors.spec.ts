@@ -273,9 +273,9 @@ for (const editor of editors) {
   const inline = page.locator('.content-inline-editor');
   await expect(inline).toBeVisible();
   await inline.locator('[contenteditable=true]').first().press('ControlOrMeta+a');
-  await inline.getByRole('radio',{name:'Inline code format',exact:true}).click();
+  await inline.getByRole('button',{name:'Inline code',exact:true,pressed:false}).click();
   await expect(inline.locator('[contenteditable=true] code')).toHaveText(editor.heading);
-  await inline.getByRole('radio',{name:'Remove code format',exact:true}).click();
+  await inline.getByRole('button',{name:'Inline code',exact:true,pressed:true}).click();
   await expect(inline.locator('[contenteditable=true] code')).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Edit text',exact:true})).toHaveCount(0);
   await expect(page.getByRole('combobox',{name:'Move to',exact:true})).toHaveCount(0);

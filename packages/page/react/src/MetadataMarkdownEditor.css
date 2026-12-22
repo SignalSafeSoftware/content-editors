@@ -15,7 +15,7 @@
     flex-wrap: wrap;
 }
 
-.content-metadata-toolbar > div {
+.content-metadata-toolbar > fieldset {
     min-width: 0;
     max-width: 100%;
 }

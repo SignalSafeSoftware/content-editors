@@ -29,8 +29,8 @@ for(const [editor,url] of [['content','http://127.0.0.1:4286']] as const) test(`
  const lightCanvas=await palette();expect(lightCanvas.bg).toBe('rgb(255, 255, 255)');
  await canvas.getByRole('heading').first().click();
  await page.getByRole('combobox',{name:'Block type',exact:true}).click();
- await expect(page.getByRole('listbox')).toHaveCSS('color',lightCanvas.fg);
- await expect(page.getByRole('listbox')).toHaveCSS('background-color',lightCanvas.bg);
+ await expect(page.getByRole('listbox',{name:'Block type',exact:true})).toHaveCSS('color',lightCanvas.fg);
+ await expect(page.getByRole('listbox',{name:'Block type',exact:true})).toHaveCSS('background-color',lightCanvas.bg);
  await page.getByRole('option',{name:'Paragraph',exact:true}).click();
  await page.getByRole('button',{name:'Done editing',exact:true}).click();
 });

@@ -38,14 +38,9 @@ export default defineConfig({
             reporter: ['text', 'json', 'json-summary', 'lcov'],
             thresholds: { statements: 90, branches: 90, functions: 100, lines: 95 },
         },
-        css: { include: [/content-editor\.css/] },
+        css: { include: [/(?:content-editor|lexicalField)\.css$/] },
         globals: true,
         include: ['tests/**/*.test.{ts,tsx,mjs}'],
         setupFiles: ['tests/support/setup.ts'],
-        server: {
-            deps: {
-                inline: ['@mdxeditor/editor'],
-            },
-        },
     },
 });

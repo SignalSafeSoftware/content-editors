@@ -1,0 +1,10 @@
+.lexical-placeholder { position: absolute; inset: .75rem; pointer-events: none; color: var(--bs-secondary-color); }
+.lexical-both { text-decoration: underline line-through; }
+.lexical-inline-code, .lexical-code { color: var(--bs-body-color); font-family: var(--bs-font-monospace); background: var(--bs-tertiary-bg); border-radius: .25rem; }
+.content-text-content .lexical-code { display: block; tab-size: 2; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; padding: .75rem; }
+.lexical-checklist { padding-inline-start: 0; }
+.lexical-checklist > li[role="checkbox"] { list-style: none; }
+.lexical-checklist > li[role="checkbox"]::before { content: '☐'; margin-inline-end: .375em; }
+.lexical-checklist > li[aria-checked="true"]::before { content: '☑'; }
+:is(.content-text-content, .content-metadata-content):focus-visible { outline: 2px solid var(--bs-primary); outline-offset: -2px; }
+:is(.content-text-content, .content-metadata-content) > :last-child { margin-bottom: 0; }

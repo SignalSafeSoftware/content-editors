@@ -33,6 +33,10 @@ it('renders Markdown, loads replacement values, and preserves unchanged text', a
         />,
     );
     await waitFor(() => expect(screen.getByText('Loaded description')).toBeInTheDocument());
+    const field = screen.getByRole('textbox', {name:'Description'});
+    expect(field).toHaveAttribute('aria-readonly', 'true');
+    expect(field).toHaveAttribute('aria-multiline', 'true');
+    expect(field.tabIndex).toBe(0);
     expect(screen.getByText('Loaded description').closest('[contenteditable]')).toHaveAttribute(
         'contenteditable',
         'false',

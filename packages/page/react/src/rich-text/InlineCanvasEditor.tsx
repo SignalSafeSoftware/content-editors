@@ -24,7 +24,7 @@ export function InlineCanvasEditor({
             data-puck-overlay-portal="true"
             onPointerDown={(event) => event.stopPropagation()}
             onKeyDownCapture={(event) => {
-                if (event.key === 'Escape') {
+                if (event.key === 'Escape' && !(event.target instanceof Element && event.target.closest('[data-lexical-link], .content-text-toolbar .dropdown.show'))) {
                     event.preventDefault();
                     event.stopPropagation();
                     onClose();
