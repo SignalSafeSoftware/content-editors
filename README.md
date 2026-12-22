@@ -74,3 +74,35 @@ Hosted runs require this private repository and bind the consumer evidence to th
 1. Reconcile [registry integrity and versions](docs/release-baseline.json) with npm, [source commits](upstreams.json), publisher runs and public provenance. The original tags are `v0.2.0` for Page and `slide-editor-v0.1.13` for Slide. Both versions are occupied. Slide's [successful publisher run](https://github.com/SignalSafeSoftware/slide-editor-react/actions/runs/50656872384) and matching tag do not establish public npm provenance. Verify that evidence independently before handoff.
 2. Require a clean inventory, reviewed source disclosure, fresh authenticated npm grants, exact OIDC workflow identity and final versions. Verify the immutable archives with installed hosts. Preserve one publisher per package and keep existing gallery deployments in service.
 3. Transfer only after explicit approval. Verify registry integrity, provenance, host installs and gallery routes after each switch. Stop on a mismatch. Disable the new path before restoring the original publisher and gallery deployment. Restore host pins to the verified baseline. Correct a published defect with a new version and leave existing tags and versions intact.
+
+## Label-controlled Yarn 4 releases (paused)
+
+1. Apply exactly one release label to a same-repository version PR. Use an unused
+   version. A label alone cannot start a release.
+2. Merge the PR. While its merge is the tip of protected `main`, the release
+   owner (`denverprogrammer`, GitHub ID `13615806`) starts the existing verification
+   workflow on `main`. Choose **release_approval** from the table and enter the
+   exact **release_candidate**, for example `@signalsafe/example@1.2.3-beta.0`.
+   Leave any package filter at its default. This single dispatch approves that
+   revision and version, including when the owner authored the PR.
+3. After the complete checks and Sonar inventory pass, the release job verifies
+   the current PR label, channel, version, revision and same-attempt receipt. A
+   rerun cannot reuse approval. Start a new run if anything changes.
+
+| PR label | Version | Approval | Registry tag |
+| --- | --- | --- | --- |
+| `release:alpha` | `X.Y.Z-alpha.N` | prerelease | `alpha` |
+| `release:beta` | `X.Y.Z-beta.N` | prerelease | `beta` |
+| `release:next` | `X.Y.Z-next.N` or `X.Y.Z-rc.N` | prerelease | `next` |
+| `release:stable` | `X.Y.Z` | production | `latest` |
+
+Ordinary verification uses **none** and a blank candidate. It compares offline
+`yarn npm publish --dry-run` output with the consumer-tested archive, normalizing
+only JSON formatting in the manifest. It can test occupied versions. The approved
+dry run rejects them and repeats verification on the selected archive. Independent
+consumer checks still use npm. Python distributions are outside the Yarn workflow.
+
+Production requires a fresh dispatch for the stable version. No label enables
+registry writes. Live publishing requires a separately reviewed change with
+current publisher inventory, trusted authentication, verified provenance and all
+release checks. There is no publish switch, token fallback or OIDC write permission.
