@@ -30,7 +30,6 @@ jobs:
         working-directory: packages/page/react
         run: |
           yarn typecheck
-          yarn typecheck:tests
           yarn lint
           yarn themes:check
       - name: Install React 19 in this disposable checkout
@@ -42,6 +41,11 @@ jobs:
         env:
           VITEST_BLOB_LABEL: react${{ matrix.react }}
         run: yarn test:coverage --reporter=default --reporter=blob --outputFile.blob=".vitest/peer-reports/$VITEST_BLOB_LABEL.json"
+      # The coverage command already built this peer's public declarations.
+      - name: Typecheck tests against the tested Page Editor build
+        if: matrix.react == 18
+        working-directory: packages/page/react
+        run: yarn tsc -p tsconfig.tests.json --noEmit
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: peer-${{ matrix.react }}
