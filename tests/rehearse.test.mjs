@@ -24,7 +24,10 @@ function inputs(t, target = 'all') {
         registry[slug] = { latest: version, integrity, versions: [version] };
         const filename = 'signalsafe-' + slug + '-' + pkg.version + '.tgz';
         writeFileSync(join(directory, 'package/package.json'), JSON.stringify(pkg));
-        const archive = execFileSync('tar', ['-czf', '-', 'package/package.json'], { cwd: directory });
+        const archive = execFileSync('/usr/bin/tar', ['-czf', '-', 'package/package.json'], {
+            cwd: directory,
+            env: { PATH: '/usr/bin:/bin' },
+        });
         writeFileSync(join(directory, filename), archive);
         candidates[pkg.name] = {
             filename,

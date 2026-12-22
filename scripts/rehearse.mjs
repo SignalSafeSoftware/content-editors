@@ -15,7 +15,10 @@ function checkCandidate({ filename, integrity, sha256 }, pkg, directory) {
     const input = readFileSync(join(directory, filename));
     assert.equal(createHash('sha256').update(input).digest('hex'), sha256, 'Archive digest changed');
     assert.equal('sha512-' + createHash('sha512').update(input).digest('base64'), integrity, 'Archive integrity changed');
-    const manifest = execFileSync('tar', ['-xzOf', '-', 'package/package.json'], { input, encoding: 'utf8' });
+    const manifest = execFileSync('/usr/bin/tar', ['-xzOf', '-', 'package/package.json'], {
+        input, encoding: 'utf8',
+        env: { PATH: '/usr/bin:/bin' },
+    });
     assert.deepEqual(JSON.parse(manifest), pkg, 'Packed manifest differs from workspace');
     return { filename, integrity, sha256 };
 }
