@@ -161,7 +161,7 @@ jobs:
           retention-days: 1
 
   verify:
-    name: Combined coverage, dependency audit and SonarCloud
+    name: Combined coverage and dependency audit
     needs: [peers, slide]
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -183,7 +183,11 @@ jobs:
           python -m pip install --only-binary :all: --require-hashes -r .codex/skills/sonar-code-audit/requirements.txt
           bash tests/upstream-policies.sh
           npm run audit:dependencies
-          node --experimental-test-coverage --test-coverage-include=scripts/showcase-assets.mjs --test-coverage-include=scripts/rehearse.mjs --test-coverage-include=scripts/workspaces.mjs --test-coverage-include=scripts/audit-dependencies.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/audit.lcov --test tests/showcase-assets.test.mjs tests/rehearse.test.mjs tests/workspaces.test.mjs tests/audit-dependencies.test.mjs
+          yarn lint:tooling
+          for script in scripts/*.mjs; do
+            test -f "tests/$(basename "$script" .mjs).test.mjs" || { echo "Missing tests for $script" >&2; exit 1; }
+          done
+          node --experimental-test-coverage --test-coverage-include='scripts/*.mjs' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/audit.lcov --test tests/*.test.mjs
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: peer-*
@@ -207,6 +211,9 @@ jobs:
         run: |
           python3 -m zipfile -e "$RUNNER_TEMP/slide/"* packages/slide/react/coverage
           bash tests/native-inventory.sh
+      - name: Report deferred SonarCloud verification
+        if: env.RUN_SONAR != 'true'
+        run: echo 'SonarCloud scan and independent inventory skipped for this event. Verify both on the matching main revision before release.' >> "$GITHUB_STEP_SUMMARY"
       - name: Verify and install SonarScanner CLI
         if: env.RUN_SONAR == 'true'
         shell: bash

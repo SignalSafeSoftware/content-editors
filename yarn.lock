@@ -3449,6 +3449,7 @@ __metadata:
   resolution: "@signalsafe/content-editors@workspace:."
   dependencies:
     ace-builds: "npm:1.45.2"
+    oxlint: "npm:1.98.0"
     semver: "npm:7.8.6"
     yaml: "npm:^2.8.2"
   languageName: unknown
