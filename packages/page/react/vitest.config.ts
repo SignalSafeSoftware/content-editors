@@ -30,7 +30,7 @@ export default defineConfig({
         // Keep transform capacity available alongside isolated test workers on CI.
         maxWorkers: Math.min(4, Math.ceil(availableParallelism() * 0.75)),
         coverage: {
-            include: ['src/**/*.{ts,tsx}', 'scripts/**/*.mjs', 'showcase/**/*.{ts,tsx,mjs}', 'eslint.config.mjs'],
+            include: ['src/**/*.{ts,tsx}', 'scripts/**/*.mjs', 'showcase/**/*.{ts,tsx,mjs}', 'oxlint.config.ts'],
             exclude: [
                 '**/*.d.ts',
                 '**/*.test.*', '**/*.spec.*',

@@ -115,7 +115,7 @@
         "build": "node scripts/build.mjs",
         "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tests.json && tsc --noEmit -p tsconfig.browser.json",
         "test": "yarn showcase:assets && vitest run --configLoader native --no-cache --maxWorkers=2",
-        "lint": "oxlint --deny-warnings --report-unused-disable-directives . && eslint . --max-warnings 0",
+        "lint": "oxlint --deny-warnings --report-unused-disable-directives .",
         "test:coverage": "yarn showcase:assets && vitest run --configLoader native --no-cache --coverage --maxWorkers=1",
         "check:boundaries": "node scripts/check-boundaries.mjs",
         "showcase:assets": "node ../../../scripts/showcase-assets.mjs slide",
@@ -137,8 +137,6 @@
         "react-dom": "^18.3.1 || ^19.3.1"
     },
     "devDependencies": {
-        "@babel/core": "8.1.8",
-        "@babel/eslint-parser": "8.1.8",
         "@playwright/test": "1.66.0",
         "@popperjs/core": "2.11.8",
         "@testing-library/dom": "^10.4.0",
@@ -151,9 +149,6 @@
         "@vitest/coverage-v8": "5.1.2",
         "@vitest/utils": "5.1.2",
         "bootstrap": "^5.3.3",
-        "eslint": "^10.17.0",
-        "eslint-plugin-react-hooks": "^7.1.1",
-        "globals": "^17.14.0",
         "jsdom": "31.3.0",
         "oxc-parser": "0.163.0",
         "oxlint": "1.98.0",

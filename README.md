@@ -24,7 +24,7 @@ yarn workspace @signalsafe/slide-editor-react test:coverage
 yarn workspace @signalsafe/slide-editor-react check:package
 ```
 
-Both workspaces run [Oxlint](oxlint.base.json) first. Their local configurations own generated and vendor exclusions. ESLint checks the [remaining React and export rules](eslint.rules.json) and environment-specific globals. Keep the official React effect check for synchronization with the external JSON editor. Each workspace tests both linters in its lint policy suite.
+Both workspaces use [Oxlint](oxlint.base.json) with [shared editor rules](scripts/editor-lint.mjs). Each workspace owns its file exclusions and tests the lint policy. React Compiler validates its own configuration and gating directives. Warnings fail the check.
 
 The [verification workflow](.github/workflows/ci.yml) includes both React peers, types, lint, packed packages, Chromium galleries and complete native coverage. Run the Page Editor React 19 cohort in a disposable checkout because it replaces the installed runtime for that job. The merged coverage check requires both peer reports. Slide Editor tests both the sealed historical Page Editor fixture and the current workspace archive on React 18 and 19.
 

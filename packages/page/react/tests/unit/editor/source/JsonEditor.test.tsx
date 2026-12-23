@@ -1,5 +1,6 @@
-import { cleanup, render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import { act, cleanup, render, screen } from '@testing-library/react';
+import { createRef, StrictMode, useLayoutEffect } from 'react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import JsonEditor, { type JsonEditorHandle } from "../../../../src/editor/source/JsonViewer";
 
@@ -78,15 +79,86 @@ describe('JsonEditor', () => {
         globalThis.requestAnimationFrame = originalRequestAnimationFrame;
     });
 
-    it('falls back when constructor throws', () => {
+    it('clears fallback errors when the host changes the JSON value', () => {
+        let reportError: () => void;
         class ThrowingEditor {
-            constructor() {
+            constructor(_host: HTMLElement, options: { onError: () => void }) {
+                reportError = options.onError;
+                reportError();
                 throw new Error('boom');
             }
         }
         (globalThis as { JSONEditor?: unknown }).JSONEditor = ThrowingEditor;
-        render(<JsonEditor value={{ a: 1 }} />);
-        expect(screen.getAllByRole('textbox')[0]).toBeDefined();
+        const first = { a: 1 };
+        const { rerender } = render(<JsonEditor value={first} />);
+        const fallback = screen.getByRole('textbox');
+        expect(fallback).not.toHaveAttribute('aria-invalid');
+        act(() => reportError());
+        expect(fallback).toHaveAttribute('aria-invalid', 'true');
+        rerender(<JsonEditor value={{ a: 2 }} />);
+        expect(fallback).not.toHaveAttribute('aria-describedby');
+        rerender(<JsonEditor value={first} />);
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('uses a runtime installed by the host layout effect', () => {
+        const runtime = globalThis as { JSONEditor?: unknown };
+        runtime.JSONEditor = undefined;
+        const update = vi.fn();
+        class Editor {
+            set = vi.fn();
+            update = update;
+            destroy = vi.fn();
+        }
+        function Host() {
+            useLayoutEffect(() => { runtime.JSONEditor = Editor; }, []);
+            return <JsonEditor value={{ a: 1 }} />;
+        }
+        render(<Host />);
+        expect(screen.getByRole('application', { name: 'JSON editor' })).toBeDefined();
+        expect(update).toHaveBeenCalledWith({ a: 1 });
+    });
+
+    it('disposes the editor when resize setup fails', () => {
+        const destroy = vi.fn();
+        class Editor {
+            set = vi.fn();
+            destroy = destroy;
+        }
+        (globalThis as { JSONEditor?: unknown }).JSONEditor = Editor;
+        const original = globalThis.ResizeObserver;
+        try {
+            vi.spyOn(globalThis, 'ResizeObserver').mockImplementationOnce(function () {
+                throw new Error('Resize unavailable');
+            });
+            const view = render(<JsonEditor value={{ a: 1 }} />);
+            expect(screen.getByRole('textbox')).toBeDisabled();
+            view.unmount();
+            expect(destroy).toHaveBeenCalledTimes(1);
+        } finally {
+            globalThis.ResizeObserver = original;
+        }
+    });
+
+    it('owns one live editor per connected container in Strict Mode and none on the server', () => {
+        const create = vi.fn();
+        const destroy = vi.fn();
+        class Editor {
+            constructor() { create(); }
+            set = vi.fn();
+            destroy = destroy;
+        }
+        (globalThis as { JSONEditor?: unknown }).JSONEditor = Editor;
+        const viewer = (a: number) => <StrictMode><JsonEditor value={{ a }} /></StrictMode>;
+        expect(renderToString(viewer(1))).toContain('role="application"');
+        expect(create).not.toHaveBeenCalled();
+        const { rerender, unmount } = render(viewer(1));
+        const count = create.mock.calls.length;
+        expect(count - destroy.mock.calls.length).toBe(1);
+        rerender(viewer(2));
+        expect(create).toHaveBeenCalledTimes(count);
+        unmount();
+        expect(destroy).toHaveBeenCalledTimes(count);
     });
 
     it('uses set when update is unavailable and when update throws', () => {

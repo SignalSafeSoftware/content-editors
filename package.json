@@ -12,7 +12,10 @@
         "audit:dependencies": "node scripts/audit-dependencies.mjs"
     },
     "devDependencies": {
+        "@babel/core": "8.1.8",
         "ace-builds": "1.45.2",
+        "babel-plugin-react-compiler": "1.0.0",
+        "globals": "17.15.0",
         "oxlint": "1.98.0",
         "semver": "7.8.6",
         "yaml": "^2.8.2"

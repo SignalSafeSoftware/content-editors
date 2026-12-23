@@ -18,7 +18,7 @@
         "build": "node scripts/build.mjs",
         "typecheck": "tsc --noEmit",
         "test": "yarn showcase:assets && yarn build && vitest run",
-        "lint": "oxlint --deny-warnings --report-unused-disable-directives . && eslint . --max-warnings 0",
+        "lint": "oxlint --deny-warnings --report-unused-disable-directives .",
         "test:coverage": "yarn test --coverage",
         "test:coverage:merge": "vitest --merge-reports=.vitest/peer-reports --coverage --coverage.thresholds.100 --coverage.thresholds.perFile",
         "showcase:assets": "node ../../../scripts/showcase-assets.mjs page",
@@ -48,8 +48,6 @@
         }
     },
     "devDependencies": {
-        "@babel/core": "8.1.8",
-        "@babel/eslint-parser": "8.1.8",
         "@playwright/test": "1.66.0",
         "@popperjs/core": "2.11.8",
         "@puckeditor/core": "0.24.3",
@@ -64,9 +62,6 @@
         "@vitest/utils": "5.1.2",
         "bootstrap": "^5.3.3",
         "esbuild": "0.28.2",
-        "eslint": "10.17.0",
-        "eslint-plugin-react-hooks": "^7.1.1",
-        "globals": "^17.14.0",
         "jsdom": "31.3.0",
         "oxc-parser": "0.163.0",
         "oxlint": "1.98.0",

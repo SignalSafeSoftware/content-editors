@@ -13,15 +13,15 @@ graph and rejects syntax errors before reporting boundaries. Runtime dependency
 traversal still distinguishes type-only, mixed, namespace, deferred and dynamic
 imports, and rejects forwarding exports and source escapes.
 
-`yarn lint` runs Oxlint first. The shared `oxlint.base.json` owns common
-JavaScript, TypeScript, JSX accessibility and React rules. Each editor’s
-`.oxlintrc.json` sets its own file exclusions. TypeScript still checks types.
+`yarn lint` runs Oxlint and fails on warnings. The shared `oxlint.base.json`
+owns JavaScript, TypeScript, JSX accessibility and React rules. Each editor's
+`oxlint.config.ts` supplies its exclusions and Node tooling paths. TypeScript checks types.
 
-ESLint checks the remaining gaps, including environment-specific globals,
-React Compiler configuration and gating, and forwarding exports. Import from
-the owning module directly. Local named exports are allowed. Both lint
-steps fail on warnings. When migrating another rule, test an allowed case
-and a prohibited case against both configurations before removing the old check.
+The shared editor rules check browser and Node globals, state updates in effects
+and forwarding exports. Import from the owning module directly. Local named
+exports are allowed. React Compiler validates configuration and gating with
+code generation disabled. Exercise both valid and invalid cases through the
+Oxlint CLI when changing these checks.
 
 The Vite 8 browser-boundary regression checks the actual rendered dependency
 code and exports. A control build that preserves the dependency's public exports

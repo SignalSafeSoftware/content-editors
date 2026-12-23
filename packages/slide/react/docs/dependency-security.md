@@ -1,12 +1,11 @@
 # Dependency review
 
-## Workspace update — December 21, 2026
+## Workspace update — December 23, 2026
 
-Oxlint now owns the shared lint rules. The remaining ESLint checks use
-ESLint 10.17.0, which still brings in Ajv 6.15.0 and uri-js 4.4.1 as
-development dependencies. The gallery now uses the minimalist JSONEditor
-distribution with Ace. The lockfile details, bundled assets and advisory
-decisions below describe the earlier standalone release only.
+Oxlint and React Compiler now cover the editor checks. Removing ESLint removed
+the Ajv 6 and uri-js path from the workspace lockfile. The gallery uses the
+minimalist JSONEditor distribution with Ace. The review below describes the
+earlier standalone release only.
 
 ## Standalone review — December 13, 2026
 

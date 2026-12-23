@@ -2,9 +2,10 @@
  * Reusable read-only JSON display using the host-supplied JSONEditor runtime.
  * Falls back to a disabled textarea when the library is not available.
  */
-import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState, useSyncExternalStore } from 'react';
 import { Form } from 'react-bootstrap';
 
+import { createExternalSnapshot } from '../../internal/externalSnapshot';
 import '../../JsonEditor.css';
 
 /** Instance API we use from the CDN jsoneditor library (loaded in index.html). */
@@ -63,16 +64,19 @@ function buildJsonEditorOptions(reportError: (message: string) => void): JsonEdi
 function attachResizeObserver(
     container: HTMLElement,
     editor: JsonEditorInstance
-): ResizeObserver | undefined {
+): (() => void) | undefined {
     if (typeof ResizeObserver !== 'function') return undefined;
     const resizeObserver = new ResizeObserver(() => {
         editor.resize?.();
     });
     resizeObserver.observe(container);
-    requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
         editor.resize?.();
     });
-    return resizeObserver;
+    return () => {
+        cancelAnimationFrame(frame);
+        resizeObserver.disconnect();
+    };
 }
 
 function destroyJsonEditor(editor: JsonEditorInstance): void {
@@ -81,6 +85,11 @@ function destroyJsonEditor(editor: JsonEditorInstance): void {
     } catch {
         // A third-party cleanup failure must not prevent the owner from unmounting.
     }
+}
+
+interface ViewerState {
+    editor?: JsonEditorInstance | null;
+    error: string;
 }
 
 export interface JsonEditorProps {
@@ -102,67 +111,69 @@ const JsonEditor = forwardRef<JsonEditorHandle, JsonEditorProps>(function JsonEd
     ref
 ) {
     const errorId = useId();
-    const [editorError, setEditorError] = useState('');
     const containerRef = useRef<HTMLDivElement>(null);
-    const editorRef = useRef<JsonEditorInstance | null>(null);
-    const initialValue = useRef(value);
+    const latestValue = useRef(value);
+    const [viewer] = useState(() => createExternalSnapshot<ViewerState>({ error: '' }));
+    const { editor, error: editorError } = useSyncExternalStore(
+        viewer.subscribe, viewer.getSnapshot, viewer.getSnapshot
+    );
 
     useImperativeHandle(
         ref,
         () => ({
-            expandAll: () => editorRef.current?.expandAll?.(),
-            collapseAll: () => editorRef.current?.collapseAll?.(),
+            expandAll: () => viewer.getSnapshot().editor?.expandAll?.(),
+            collapseAll: () => viewer.getSnapshot().editor?.collapseAll?.(),
         }),
-        []
+        [viewer]
     );
-    const [useFallback, setUseFallback] = useState(false);
+
+    // A host can install the runtime in its layout effect.
     useEffect(() => {
         const container = containerRef.current;
-        if (!container) return undefined;
+        if (!container) return;
         const JSONEditorClass = getJsonEditorConstructor();
         if (!JSONEditorClass) {
-            setUseFallback(true);
-            return undefined;
+            viewer.set({ editor: null, error: '' });
+            return;
         }
-        setUseFallback(false);
+        let instance: JsonEditorInstance | undefined;
+        let stopResize: (() => void) | undefined;
         try {
-            const editor = new JSONEditorClass(
+            instance = new JSONEditorClass(
                 container,
-                buildJsonEditorOptions(setEditorError),
-                initialValue.current
+                buildJsonEditorOptions(error => viewer.set({ ...viewer.getSnapshot(), error })),
+                latestValue.current
             );
-            editorRef.current = editor;
-            const resizeObserver = attachResizeObserver(container, editor);
-            return () => {
-                resizeObserver?.disconnect();
-                destroyJsonEditor(editor);
-                editorRef.current = null;
-            };
+            stopResize = attachResizeObserver(container, instance);
+            viewer.set({ ...viewer.getSnapshot(), editor: instance });
         } catch {
-            setUseFallback(true);
-            return undefined;
+            if (instance) destroyJsonEditor(instance);
+            viewer.set({ editor: null, error: '' });
+            return;
         }
-    }, []);
+        return () => {
+            stopResize?.();
+            destroyJsonEditor(instance);
+            viewer.set({ error: '' });
+        };
+    }, [viewer]);
 
-    // Sync value from parent into editor (e.g. after load)
     useEffect(() => {
-        if (editorRef.current && !useFallback) {
+        latestValue.current = value;
+        const { editor: active, error } = viewer.getSnapshot();
+        if (active) {
             try {
-                if (typeof editorRef.current.update === 'function') {
-                    editorRef.current.update(value);
-                } else {
-                    editorRef.current.set(value);
-                }
+                if (typeof active.update === 'function') active.update(value);
+                else active.set(value);
             } catch {
-                editorRef.current.set(value);
+                active.set(value);
             }
+        } else if (error) {
+            viewer.set({ editor: null, error: '' });
         }
-        if (useFallback) {
-            setEditorError('');
-        }
-    }, [value, useFallback]);
+    }, [value, viewer]);
 
-    if (useFallback) {
+    if (editor === null) {
         return (
             <Form.Group
                 className={`h-100 d-flex flex-column min-h-0 json-editor-embedded-in-panel ${className ?? ''}`}

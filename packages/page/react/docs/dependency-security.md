@@ -73,18 +73,18 @@ or uses glob matching as an authorization control.
 
 ## uri-js: CVE-2026-103387, CVE-2026-93690, CVE-2026-93751
 
-The workspace lock resolves ESLint 10.17.0 → Ajv 6.15.0 → uri-js 4.4.1, a development-only
-dependency. The advisories describe an exception in the
+The workspace removed the ESLint 10 → Ajv 6 → uri-js 4.4.1 development path.
+Oxlint and React Compiler now perform the checks. Confirm the three findings
+are absent from a fresh hosted inventory before closing them. The advisories describe an exception in the
 [mailto handler](https://github.com/advisories/GHSA-cw9r-3wqp-32hm),
 [dot-segment processing denial of service](https://github.com/advisories/GHSA-ffpj-9hx9-929p),
 and [invalid UTF-8 decoding](https://github.com/advisories/GHSA-7g43-p94j-qr58).
 No fixed uri-js release is identified.
 
-Ajv's `lib/compile/resolve.js` calls URI parsing/resolution while compiling
-schema identifiers and references. Here those schemas belong to the locked
-ESLint toolchain and plugins; lint configuration is checked-in executable code.
-Imported page JSON is validated by the package's generated Zod validators and
-does not become an Ajv schema or URI reference. The Rollup module-graph test verifies the npm uri-js path is absent from generated application chunks. The standalone galleries now load the checksum-verified JSONEditor 9.10.0 minimalist distribution with local Ace assets. The minimalist script omits the bundled Ajv and uri-js implementation. Host-supplied runtimes remain the host’s responsibility. The ESLint path is still open.
+Generated Zod validators check imported pages. The Rollup module-graph test
+checks that uri-js stays out of the application chunks. Both galleries use the
+checksum-verified minimalist JSONEditor distribution with local Ace assets.
+Host applications remain responsible for runtimes they supply.
 Re-review if application data is ever compiled as a schema or these APIs become
 part of runtime URL processing.
 
