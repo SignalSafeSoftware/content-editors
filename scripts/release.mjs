@@ -181,18 +181,15 @@ export function packForConsumer(directory, packed) {
     return integrity(data);
 }
 
-function preview(directory, pkg, tag, stage) {
+function preview(directory, pkg, tag) {
     const archive = verifiedArchive(directory, pkg);
     const data = packCandidate(archive, pkg, tag);
     assert(data.equals(archive), 'Yarn archive bytes differ from tested archive');
-    if (stage) {
-        mkdirSync(stage);
-        writeFileSync(join(stage, archiveName(pkg)), archive, {flag: 'wx'});
-    }
     console.log('Verified ' + identity(pkg) + ' (' + tag + '). Publishing paused.');
+    return archive;
 }
 
-export function prepare(directory, receipt, env) {
+export function prepare(directory, receipt, env, evidenceDirectory) {
     assert.equal(receipt.publish, false);
     const request = env.RELEASE_CANDIDATE;
     if (request || env.RELEASE_APPROVAL !== 'none') {
@@ -202,15 +199,24 @@ export function prepare(directory, receipt, env) {
     }
     const packages = receipt.packages.filter(pkg => pkg.name.startsWith('@signalsafe/'));
     assert(packages.length > 0);
-    for (const pkg of packages) {
-        const stage = identity(pkg) === request ? join(env.RUNNER_TEMP, 'yarn-candidate') : null;
-        preview(directory, pkg, channel(pkg.version), stage);
-    }
+    // Retain only the original consumer bytes named in the receipt. The release
+    // candidate stays separate and always contains just the requested package.
+    const archives = packages.map(pkg => preview(directory, pkg, channel(pkg.version)));
+    if (evidenceDirectory) mkdirSync(evidenceDirectory, {mode: 0o700});
+    packages.forEach((pkg, index) => {
+        const save = path => writeFileSync(join(path, archiveName(pkg)), archives[index], {flag: 'wx'});
+        if (evidenceDirectory) save(evidenceDirectory);
+        if (identity(pkg) === request) {
+            const stage = join(env.RUNNER_TEMP, 'yarn-candidate');
+            mkdirSync(stage);
+            save(stage);
+        }
+    });
 }
 
 export function replay(directory, receipt, env) {
     assert.equal(receipt.publish, false);
     const pkg = selected(receipt, env.RELEASE_CANDIDATE);
     assert.deepEqual(readdirSync(directory), [archiveName(pkg)], 'Unexpected candidate contents');
-    preview(directory, pkg, env.DIST_TAG, null);
+    preview(directory, pkg, env.DIST_TAG);
 }

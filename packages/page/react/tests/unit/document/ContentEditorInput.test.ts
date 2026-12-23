@@ -61,3 +61,22 @@ it('accepts canonical numeric properties only at actual component property roots
         expect(() => assertContentEditorInput({ root: { props: { [key]: 'Field' } }, content: [] }, slotConfig)).toThrow('expected a literal, nonnumeric object key');
     }
 });
+
+it('checks root fields when the document omits the props container', () => {
+    const data = { root: { metadata: { 'item.name': 'Title' } }, content: [] };
+    expect(() => assertContentEditorInput(data, config)).toThrow('expected a literal, nonnumeric object key');
+});
+
+it('checks extension slots in effective root defaults and respects explicit overrides', () => {
+    const withDefaults: Config = {
+        root: {
+            fields: { sections: { type: 'slot' } },
+            defaultProps: { sections: [{ type: 'Card', props: { id: 'card', metadata: { '1': 'Title' } } }] },
+        },
+        components: { Card: { render: () => createElement('div') } },
+    };
+    const data = { root: { props: { title: 'Page' } }, content: [] };
+    expect(() => assertContentEditorInput(data, withDefaults)).toThrow('expected a literal, nonnumeric object key');
+    const override = { root: { props: { sections: [] } }, content: [] };
+    expect(() => assertContentEditorInput(override, withDefaults)).not.toThrow();
+});

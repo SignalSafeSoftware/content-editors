@@ -40,7 +40,9 @@ export function assertContentEditorInput(data: unknown, config: Config): void {
             throw new TypeError(`Invalid content editor data at ${path}: expected a component with object properties.`);
         }
         const fields = componentFields(value, root, config);
-        pending.push({ value: value.props, path: `${path}.props`, fields: fields ?? {}, propsRoot: true });
+        // Puck merges host defaults before indexing the root and uses the root itself when props are absent.
+        const props = root ? { ...config.root?.defaultProps, ...(value.props ?? value) } : value.props;
+        pending.push({ value: props, path: `${path}.props`, fields: fields ?? {}, propsRoot: true });
     }
     function addNodes(value: unknown, path: string) {
         assertDenseArray(value, path);

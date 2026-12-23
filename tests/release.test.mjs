@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
@@ -59,7 +59,7 @@ test('Yarn diagnostics remain visible alongside file progress', () => {
     assert.deepEqual(diagnostics(['{"file":"README.md"}', warning]), [warning]);
 });
 
-test('Yarn rehearses only consumer-tested bytes and stages only an explicit request', () => {
+test('Yarn retains only tested bytes and stages only an explicit request', () => {
     const root = mkdtempSync(join(tmpdir(), 'release-fixture-'));
     try {
         const dir = JSON.parse(readFileSync('package.json')).workspaces[0];
@@ -99,8 +99,13 @@ test('Yarn rehearses only consumer-tested bytes and stages only an explicit requ
         const dest = join(root, 'yarn-candidate');
         assert.throws(() => prepare(root, {...receipt, publish: true}, env));
         assert.throws(() => packForConsumer(root, {...seed, filename: '../other.tgz'}));
-        prepare(root, receipt, env);
+        const retained = join(root, 'retained');
+        writeFileSync(join(root, 'unrelated.tgz'), 'never upload');
+        prepare(root, receipt, env, retained);
+        assert.deepEqual(readdirSync(retained), [file]);
+        assert.deepEqual(readFileSync(join(retained, file)), readFileSync(archive));
         assert(!existsSync(dest));
+        rmSync(retained, {recursive: true});
         env.RELEASE_CANDIDATE = pkg.name + '@' + pkg.version;
         assert.throws(() => prepare(root, receipt, env));
         env.DIST_TAG = channel(pkg.version);

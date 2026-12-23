@@ -55,7 +55,7 @@ The scan uses `PACKAGES_SONAR_TOKEN`. The inventory step also needs `SONAR_READ_
 
 ## Release rehearsal
 
-Every verification checks both archives installed by the Slide Editor consumers on React 18 and 19. The default plan orders Page before Slide. The manual package selector limits only the receipt. A Slide-only rehearsal checks its Page range against the published baseline. All jobs still run.
+Every verification checks both archives installed by the Slide Editor consumers on React 18 and 19. The default plan orders Page before Slide. The manual package selector limits the receipt and the matching retained archives. A Slide-only rehearsal checks its Page range against the published baseline. All jobs still run.
 
 After building both packages in a clean checkout, reproduce the receipt from the root with the pinned tools. Start with a fresh `coverage` directory. The consumer check refuses to overwrite its evidence or the adjacent `consumers.json.archives` directory. Keep both local until all requested rehearsals finish. The verifier rechecks both installed tarballs against the consumer hashes and compares their packed manifests with the workspace. No second build is needed. Replay uses a fresh offline pack for byte comparison only.
 
@@ -67,7 +67,7 @@ bash tests/rehearse-release.sh content-editor-react
 bash tests/rehearse-release.sh slide-editor-react
 ```
 
-Hosted runs require this private repository and bind the consumer evidence to the current run ID, attempt and checkout revision. Ordinary rehearsals upload only the JSON receipt. An explicit label request also retains one candidate privately for one day. The job summary records the GitHub artifact ID and digest separately from the package hashes. The private seven-day receipt records the run identity, proposed package-scoped tags, dependencies, registry status and SHA-256 and SHA-512 seals of the tested archives. On a pull request the checkout is the GitHub test merge. Use the main receipt for the landed revision. Always check the complete workflow result separately. A receipt cannot authorize publication, including when a version is unpublished.
+Hosted runs require this private repository and bind the consumer evidence to the current run ID, attempt and checkout revision. Protected private main pushes and manual main rehearsals retain the exact tested Yarn tarballs listed in the receipt as `rehearsal-archives-<run_id>-<run_attempt>` for seven days, reduced to one day for a label request. Match the separate receipt from the same run and attempt, verify the revision and both file hashes before use, and reject missing or additional files. Pull requests retain only the receipt as rehearsal evidence. An explicit label request also retains one candidate privately for one day. The job summary records the GitHub artifact ID and digest separately from the package hashes. The private seven-day receipt records the run identity, proposed package-scoped tags, dependencies, registry status and SHA-256 and SHA-512 seals of the tested archives. On a pull request the checkout is the GitHub test merge. Use the main receipt for the landed revision. Always check the complete workflow result separately. A receipt cannot authorize publication, including when a version is unpublished.
 
 ### Before any publisher change
 

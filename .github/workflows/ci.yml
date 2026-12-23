@@ -176,8 +176,8 @@ jobs:
           node --input-type=module -e '
             import { readFileSync } from "node:fs";
             import { prepare } from "./scripts/release.mjs";
-            prepare(process.argv[1], JSON.parse(readFileSync("coverage/rehearsal.json")), process.env);
-          ' "coverage/consumers.json.archives"
+            prepare(process.argv[1], JSON.parse(readFileSync("coverage/rehearsal.json")), process.env, process.argv[2]);
+          ' "coverage/consumers.json.archives" "$RUNNER_TEMP/verified-archives"
           echo "sha256=$(sha256sum coverage/rehearsal.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           jq -er '"page_sri=" + .candidates["@signalsafe/content-editor-react"].integrity' coverage/consumers.json >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -195,6 +195,20 @@ jobs:
           path: coverage/rehearsal.json
           if-no-files-found: error
           retention-days: 7
+      - name: Retain the exact tested Yarn archives on private main
+        if: >-
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          github.repository_id == '1504760319' && github.repository_owner_id == '274973613' &&
+          github.repository == 'SignalSafeSoftware/content-editors' && github.event.repository.private &&
+          !github.event.repository.fork && !github.event.repository.archived &&
+          github.ref == 'refs/heads/main' && github.ref_protected
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rehearsal-archives-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verified-archives
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: ${{ inputs.release_candidate != '' && 1 || 7 }}
       - name: Record the private rehearsal receipt
         env:
           ARTIFACT_ID: ${{ steps.receipt.outputs.artifact-id }}
