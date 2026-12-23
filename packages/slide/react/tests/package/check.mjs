@@ -5,6 +5,7 @@ import { mkdir, mkdtemp, readFile, writeFile, rm, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { packForConsumer } from '../../../../../scripts/release.mjs';
 import { page, hostVersions } from './prepare-gallery-cohort.mjs';
 import { metadata as contentRelease, verifyRetainedContent } from './verify-retained-content.mjs';
 import { verifyInstalledArchive } from './verify-installed-archive.mjs';
@@ -19,7 +20,11 @@ function run(args, cwd) {
     return execFileSync(npm, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
 }
 try {
-    const pack = cwd => JSON.parse(run(['pack', '--ignore-scripts', '--json', '--pack-destination', temporary], cwd))[0];
+    const pack = cwd => {
+        const [candidate] = JSON.parse(run(['pack', '--ignore-scripts', '--json', '--pack-destination', temporary], cwd));
+        candidate.integrity = packForConsumer(temporary, candidate);
+        return candidate;
+    };
     const packed = pack(root);
     const archive = path.join(temporary, packed.filename);
     const packedPage = pack(page);

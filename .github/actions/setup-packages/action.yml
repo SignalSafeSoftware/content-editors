@@ -1,6 +1,9 @@
 name: Set up package verification
 description: Install the immutable workspace and pinned tools for isolated consumer checks
 inputs:
+  tools-only:
+    description: Skip the workspace install during isolated release replay
+    default: 'false'
   fetch-depth:
     description: Set to zero for publisher ancestry and Sonar history
     default: '1'
@@ -26,24 +29,34 @@ runs:
           const paths = require("node:fs").readFileSync(0, "utf8");
           if (/[\r\n\u2028\u2029]/u.test(paths)) throw new Error("Line terminator in repository path");
         '
-    - name: Verify the pinned npm distribution
+    - name: Verify package managers before installing the workspace
       shell: bash
       run: |
         set -euo pipefail
-        cd "$RUNNER_TEMP"
-        curl --proto '=https' -fsS --retry 3 https://registry.npmjs.org/npm/-/npm-11.21.2.tgz -o npm.tgz
-        test "$(openssl dgst -sha512 -binary npm.tgz | openssl base64 -A)" = '7HPApk+AflMUavSseL1Pm6CnYqMIHk53x+KmuhqmTDqPkjPMgxIpTPcTqsE91EKNw4gFBJV9fnXiSdGm1DXq9A=='
-        # Keep the command shims in the selected hosted Node toolchain.
         bin=$(dirname "$(command -v node)")
         [[ "$bin" == "$RUNNER_TOOL_CACHE"/node/*/bin ]]
-        mkdir npm-tool
-        tar -xzf npm.tgz --strip-components=1 -C npm-tool
-        for cli in npm npx; do
-          test -L "$bin/$cli"
-          ln -sfn "$RUNNER_TEMP/npm-tool/bin/$cli-cli.js" "$bin/$cli"
-        done
+        (
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' -fsS --fail-early --retry 3 \
+            https://registry.npmjs.org/npm/-/npm-11.21.2.tgz -o npm.tgz \
+            https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-4.19.0.tgz -o yarn.tgz
+          test "$(openssl dgst -sha512 -binary npm.tgz | openssl base64 -A)" = '7HPApk+AflMUavSseL1Pm6CnYqMIHk53x+KmuhqmTDqPkjPMgxIpTPcTqsE91EKNw4gFBJV9fnXiSdGm1DXq9A=='
+          test "$(openssl dgst -sha512 -binary yarn.tgz | openssl base64 -A)" = 'jjv4NIPlz974CUxGIdQDuK7mRb1f26BFIdkCkuFcM/64LT9tTRVj7/UqEv9bcB8DKFvtUw680CVo71bEBsHjuA=='
+          for manager in npm yarn; do
+            mkdir "$manager-tool"
+            tar -xzf "$manager.tgz" --strip-components=1 -C "$manager-tool"
+          done
+          # Keep npm and npx in the selected hosted Node toolchain.
+          modules="$bin/../lib/node_modules"
+          test -L "$bin/npm"
+          mv "$modules/npm" "$RUNNER_TEMP/bundled-npm"
+          ln -s "$RUNNER_TEMP/npm-tool" "$modules/npm"
+          ln -sfn "$RUNNER_TEMP/yarn-tool/bin/yarn.js" "$bin/yarn"
+        )
         test "$(npm --version)" = 11.21.2
+        test "$(yarn --version)" = 4.19.0
     - name: Install both editors
+      if: inputs.tools-only != 'true'
       shell: bash
       env:
         PLAYWRIGHT: ${{ inputs.playwright }}
@@ -53,8 +66,6 @@ runs:
           bash tests/run-playwright.sh --pull &
           pull_pid=$!
         fi
-        corepack enable
-        test "$(yarn --version)" = 4.19.0
         yarn install --immutable --mode=skip-build
         if [[ "$PLAYWRIGHT" == true ]]; then
           wait "$pull_pid"

@@ -1,3 +1,4 @@
+import { packForConsumer } from '../../../../scripts/release.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, readFileSync, writeFileSync, rmSync, realpathSync } from 'node:fs';
@@ -18,6 +19,7 @@ export function checkPackage() {
         for (const target of Object.values(pkg.exports)) {
             for (const filename of typeof target === 'string' ? [target] : [target.types, target.import]) assert(packedFiles.has(filename.slice(2)), `Missing export target ${filename}`);
         }
+        archive.integrity = packForConsumer(destination, archive);
         // Pin the consumer peers and tools to the versions installed from the workspace lock.
         // Resolve Puck's React peers at the consumer root so npm cannot select React DOM 19 for React 18.
         const pins = [
@@ -47,7 +49,7 @@ export function checkPackage() {
         run(process.execPath, [path.resolve(compilerRoot, compiler.bin.tsc), '-p', destination]);
         run(process.execPath, [path.join(destination, 'node_modules/vite/bin/vite.js'), 'build']);
         console.log(`Installed archive verified: ${modules.length} JavaScript/declaration subpaths and 2 CSS exports.`);
-        return { name: archive.filename, modules: modules.length };
+        return { name: archive.filename, modules: modules.length, integrity: archive.integrity };
     } finally { rmSync(destination, { recursive: true, force: true }); }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) checkPackage();

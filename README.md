@@ -57,7 +57,7 @@ The scan uses `PACKAGES_SONAR_TOKEN`. The inventory step also needs `SONAR_READ_
 
 Every verification checks both archives installed by the Slide Editor consumers on React 18 and 19. The default plan orders Page before Slide. The manual package selector limits only the receipt. A Slide-only rehearsal checks its Page range against the published baseline. All jobs still run.
 
-After building both packages in a clean checkout, reproduce the receipt from the root with the pinned tools. Start with a fresh `coverage` directory. The consumer check refuses to overwrite its evidence or the adjacent `consumers.json.archives` directory. Keep both local until all requested rehearsals finish. The verifier rechecks both installed tarballs against the consumer hashes and compares their packed manifests with the workspace. No second build or pack step is needed.
+After building both packages in a clean checkout, reproduce the receipt from the root with the pinned tools. Start with a fresh `coverage` directory. The consumer check refuses to overwrite its evidence or the adjacent `consumers.json.archives` directory. Keep both local until all requested rehearsals finish. The verifier rechecks both installed tarballs against the consumer hashes and compares their packed manifests with the workspace. No second build is needed. Replay uses a fresh offline pack for byte comparison only.
 
 ```sh
 mkdir -p coverage
@@ -67,7 +67,7 @@ bash tests/rehearse-release.sh content-editor-react
 bash tests/rehearse-release.sh slide-editor-react
 ```
 
-Hosted runs require this private repository and bind the consumer evidence to the current run ID, attempt and checkout revision. Only the JSON receipt is uploaded for rehearsal. The job summary records the GitHub artifact ID and digest separately from the package hashes. The private seven-day receipt records the run identity, proposed package-scoped tags, dependencies, registry status and SHA-256 and SHA-512 seals of the tested archives. On a pull request the checkout is the GitHub test merge. Use the main receipt for the landed revision. Always check the complete workflow result separately. A receipt cannot authorize publication, including when a version is unpublished.
+Hosted runs require this private repository and bind the consumer evidence to the current run ID, attempt and checkout revision. Ordinary rehearsals upload only the JSON receipt. An explicit label request also retains one candidate privately for one day. The job summary records the GitHub artifact ID and digest separately from the package hashes. The private seven-day receipt records the run identity, proposed package-scoped tags, dependencies, registry status and SHA-256 and SHA-512 seals of the tested archives. On a pull request the checkout is the GitHub test merge. Use the main receipt for the landed revision. Always check the complete workflow result separately. A receipt cannot authorize publication, including when a version is unpublished.
 
 ### Before any publisher change
 
@@ -96,11 +96,24 @@ Hosted runs require this private repository and bind the consumer evidence to th
 | `release:next` | `X.Y.Z-next.N` or `X.Y.Z-rc.N` | prerelease | `next` |
 | `release:stable` | `X.Y.Z` | production | `latest` |
 
-Ordinary verification uses **none** and a blank candidate. It compares offline
-`yarn npm publish --dry-run` output with the consumer-tested archive, normalizing
-only JSON formatting in the manifest. It can test occupied versions. The approved
-dry run rejects them and repeats verification on the selected archive. Independent
-consumer checks still use npm. Python distributions are outside the Yarn workflow.
+Ordinary verification uses **none** and a blank candidate. Run the read-only
+source check after installing the policy requirements.
+
+```sh
+python .codex/skills/sonar-code-audit/scripts/verify_publishing.py --root . --yarn-rehearsal --repository SignalSafeSoftware/content-editors
+```
+
+npm defines the allowed contents. Yarn 4.19.0 packs them offline, then isolated
+npm consumers install the final Yarn archives. Page Editor with Puck must match
+the SHA-512 integrity of the Page archive used by Slide without Puck. Slide
+also checks its historical Page integration on both React majors.
+
+The receipt binds each tested archive by SHA-256 and SHA-512 integrity.
+Rehearsal compares exact compressed bytes. Label requests require both
+packages in the plan. The replay job downloads the candidate and receipt by
+separate producer IDs, checks the receipt hash and rejects occupied versions.
+Any change to reviewed workflow and helper inputs requires a shared policy
+review. Replay cannot establish live upload bytes, grants or provenance.
 
 Production requires a fresh dispatch for the stable version. No label enables
 registry writes. Live publishing requires a separately reviewed change with

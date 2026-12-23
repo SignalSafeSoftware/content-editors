@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, expect, it, vi } from 'vitest';
 const execution = vi.hoisted(() => ({ commands: [], missing: false }));
+vi.mock('../../../../../scripts/release.mjs', () => ({packForConsumer: () => 'sha512-yarn'}));
 vi.mock('node:child_process', () => ({ execFileSync: vi.fn((command, args, options) => {
     execution.commands.push({command,args,options});
     if(args[0] === 'pack') {
@@ -16,7 +17,7 @@ vi.mock('node:child_process', () => ({ execFileSync: vi.fn((command, args, optio
         const owner = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
         expect(owner.dependencies).not.toHaveProperty('@puckeditor/core');
         expect(owner.peerDependenciesMeta['@puckeditor/core']).toEqual({optional:true});
-        const packages = {[`node_modules/${owner.name}`]: {integrity:'sha512-fixture'}};
+        const packages = {[`node_modules/${owner.name}`]: {integrity:'sha512-yarn'}};
         writeFileSync(path.join(options.cwd, 'package-lock.json'), JSON.stringify({packages}));
     }
     if(args[0] === 'ci') {
@@ -41,6 +42,7 @@ afterEach(()=>{execution.commands.length=0;execution.missing=false;vi.restoreAll
 it('qualifies every declared export through an isolated normal install, strict compilation and browser build',()=>{
     vi.spyOn(console,'log').mockImplementation(()=>{});
     const result=checkPackage();
+    expect(result.integrity).toBe('sha512-yarn');
     expect(result.modules).toBe(116);
     expect(execution.commands.map(call=>call.args[0])).toEqual(['pack','install','ci','audit',expect.stringContaining('/typescript/compiler-cli.cjs'),expect.stringContaining('/vite/bin/vite.js')]);
     expect(execution.commands[1].args).toContain('--strict-peer-deps');
