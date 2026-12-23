@@ -40,7 +40,7 @@ claim an upstream patch or automatically change a scanner risk status.
 
 ## flat: CVE-2026-119051
 
-Puck 0.24.2 depends on flat 5.0.2. The upstream advisory covers flat through 6.0.1 and currently lists no fixed version:
+Puck 0.24.3 depends on flat 5.0.2. The upstream advisory covers flat through 6.0.1 and currently lists no fixed version.
 https://security.snyk.io/vuln/SNYK-JS-FLAT-22148819
 https://github.com/hughsk/flat/issues/195
 
@@ -48,7 +48,9 @@ The reported attack supplies a flattened numeric path such as `a.4294967294` to 
 
 This editor validates every document before mounting Puck (`ContentEditor`) and every controlled document update before choosing an engine action (`contentEditorUpdate`). `assertContentEditorInput` rejects dotted property paths, numeric nested object keys, sparse arrays, and array named properties before Puck walks or expands them. Numeric component-root field names remain supported because they are object properties, not nested array paths. Slot documents are validated recursively using the component field configuration.
 
-Regression coverage in `ContentEditorInput.test.ts` exercises the advisory's maximal numeric key, equivalent numeric notation, and maximal sparse-array length without iterating the array. Existing tests preserve valid dense arrays, literal values, slots, and opaque zone identifiers.
+The guard checks implicit slot names on reachable components and treats nested React-like values as ordinary property data when Puck skips slot mapping. Puck 0.24.3 invokes `onAction` after its reducer and before the preview reads the updated store. The editor checks changed documents there as well. This callback cannot prevent earlier reducer or history work. Verify callback ordering again on any Puck upgrade.
+
+Regression coverage in `ContentEditorInput.test.ts` exercises ambiguous property keys, sparse arrays, implicit slots and React-like objects. `ContentEditorSynchronization.test.tsx` dispatches a native edit and checks rejection before preview and host notification, followed by a valid edit.
 
 This is an application-boundary mitigation, not an upstream dependency patch. The dependency remains in the inventory until Puck can select a compatible fixed release. Any scanner disposition needs independent review of the validation boundary and its regression tests; an application-specific Safe decision does not make the upstream release patched.
 

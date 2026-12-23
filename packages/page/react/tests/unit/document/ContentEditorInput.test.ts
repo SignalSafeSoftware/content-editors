@@ -67,6 +67,31 @@ it('checks root fields when the document omits the props container', () => {
     expect(() => assertContentEditorInput(data, config)).toThrow('expected a literal, nonnumeric object key');
 });
 
+it('checks implicit slot names at the root and on each rendered component', () => {
+    const fields = { 'part.name': { type: 'slot' } } as const;
+    const card = { type: 'Card', props: { id: 'card' } };
+    const data = { root: { props: {} }, content: [card] };
+    const withSlot: Config = { components: { Card: { fields, render: () => createElement('div') } } };
+    expect(() => assertContentEditorInput(data, withSlot)).toThrow('data.content[0].props["part.name"]');
+    const rootSlot: Config = { root: { fields }, components: {} };
+    expect(() => assertContentEditorInput({ root: {}, content: [] }, rootSlot)).toThrow('data.root.props["part.name"]');
+    const props = Object.defineProperty({}, 'part.name', { value: [] });
+    expect(() => assertContentEditorInput({ root: { props }, content: [] }, rootSlot)).toThrow('data.root.props["part.name"]');
+    expect(() => assertContentEditorInput({ ...data, content: [] }, withSlot)).not.toThrow();
+});
+
+it('keeps nested React-like values under ordinary object rules when Puck skips slot mapping', () => {
+    const slotConfig: Config = {
+        root: { fields: { group: { type: 'object', objectFields: { items: { type: 'slot' } } } } },
+        components: {},
+    };
+    const items = [{ type: 'Card', props: { id: 'card', '1': 'Label' } }];
+    const data = (group: object) => ({ root: { props: { group } }, content: [] });
+    expect(() => assertContentEditorInput(data({ items }), slotConfig)).not.toThrow();
+    expect(() => assertContentEditorInput(data({ $$typeof: 'custom', items }), slotConfig))
+        .toThrow('expected a literal, nonnumeric object key');
+});
+
 it('checks extension slots in effective root defaults and respects explicit overrides', () => {
     const withDefaults: Config = {
         root: {

@@ -39,10 +39,16 @@ export function assertContentEditorInput(data: unknown, config: Config): void {
         if (!isObject(value) || (value.props !== undefined && !isObject(value.props))) {
             throw new TypeError(`Invalid content editor data at ${path}: expected a component with object properties.`);
         }
-        const fields = componentFields(value, root, config);
+        const fields = componentFields(value, root, config) ?? {};
+        // Puck adds missing top-level slots before it flattens component properties.
+        for (const [key, field] of Object.entries(fields)) {
+            if (field.type === 'slot') {
+                assertLiteralKey(key, false, true, `${path}.props[${JSON.stringify(key)}]`);
+            }
+        }
         // Puck merges host defaults before indexing the root and uses the root itself when props are absent.
         const props = root ? { ...config.root?.defaultProps, ...(value.props ?? value) } : value.props;
-        pending.push({ value: props, path: `${path}.props`, fields: fields ?? {}, propsRoot: true });
+        pending.push({ value: props, path: `${path}.props`, fields, propsRoot: true });
     }
     function addNodes(value: unknown, path: string) {
         assertDenseArray(value, path);
@@ -61,7 +67,7 @@ export function assertContentEditorInput(data: unknown, config: Config): void {
 }
 
 function componentFields(value: Record<string, unknown>, root: boolean, config: Config) {
-    if (root) return config.root?.fields;
+    if (root || value.type === 'root') return config.root?.fields;
     if (typeof value.type === 'string') return config.components[value.type]?.fields;
     return undefined;
 }
@@ -81,16 +87,18 @@ function assertLiteralKey(key: string, array: boolean, propsRoot: boolean | unde
 type AddNodes = (value: unknown, path: string) => void;
 
 function visitPropertyChildren(next: PendingValue, value: object, array: boolean, pending: PendingValue[], addNodes: AddNodes) {
+    // Puck skips slot mapping inside React-like values. Their keys still reach flat.
+    const fields = !next.propsRoot && '$$typeof' in value ? {} : next.fields;
     for (const key of Object.keys(value)) {
         const childPath = `${next.path}[${JSON.stringify(key)}]`;
         assertLiteralKey(key, array, next.propsRoot, childPath);
         const child: unknown = Reflect.get(value, key);
-        const field = array ? undefined : next.fields[key];
+        const field = array ? undefined : fields[key];
         if (field?.type === 'slot') {
             if (child != null) addNodes(child, childPath);
             continue;
         }
-        pending.push({ value: child, path: childPath, fields: nestedFields(child, field, next.fields) });
+        pending.push({ value: child, path: childPath, fields: nestedFields(child, field, fields) });
     }
 }
 

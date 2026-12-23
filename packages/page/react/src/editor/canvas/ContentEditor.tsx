@@ -103,6 +103,10 @@ export function ContentEditor<C extends Config>({
             iframe={{ enabled: false }}
             permissions={{ delete: false, duplicate: false, insert: false }}
             overrides={{ actionBar: EmptyActionBar }}
+            onAction={(_, next, previous) => {
+                // Puck calls this before publishing the new store state to the preview.
+                if (next.data !== previous.data) assertContentEditorInput(next.data, config);
+            }}
             onChange={onChange}
         >
             <CanvasStateBridge<C>

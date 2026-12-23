@@ -8,7 +8,10 @@ const { actions } = vi.hoisted(() => { const actions: PuckAction[] = []; return 
 vi.mock('@puckeditor/core', async importOriginal => {
     const core = await importOriginal<typeof import('@puckeditor/core')>();
     function ObservedPuck<C extends Config>(props: ComponentProps<typeof core.Puck<C>>) {
-        return <core.Puck {...props} onAction={action => actions.push(action)} />;
+        return <core.Puck {...props} onAction={(action, next, previous) => {
+            props.onAction?.(action, next, previous);
+            actions.push(action);
+        }} />;
     }
     return { ...core, Puck: Object.assign(ObservedPuck, { Preview: core.Puck.Preview }) };
 });
@@ -16,11 +19,11 @@ vi.mock('@puckeditor/core', async importOriginal => {
 type Blocks = { Text: { text: string }; Group: { label: string; items: Slot } };
 type Root = { title?: string; items: Slot };
 const useEngine = createUsePuck<Config<Blocks, Root>>();
-let edit: (() => void) | undefined;
+let edit: ((extra?: Record<string, string>) => void) | undefined;
 function Text({ text }: Readonly<{ text: string }>) {
     const { dispatch, history } = useEngine(state => state);
     useLayoutEffect(() => {
-        edit = () => dispatch({ type: 'replace', destinationIndex: 0, destinationZone: 'group:items', data: { type: 'Text', props: { id: 'text', text: 'Native edit' } }, recordHistory: false });
+        edit = extra => dispatch({ type: 'replace', destinationIndex: 0, destinationZone: 'group:items', data: { type: 'Text', props: { id: 'text', text: 'Native edit', ...extra } }, recordHistory: false });
         return () => { edit = undefined; };
     }, [dispatch]);
     return <><span>{text}</span><output aria-label="Engine history">{history.histories.length}</output></>;
@@ -36,6 +39,19 @@ function document(text = 'Initial', title: string | null = 'Page'): Data<Blocks,
     return { root: { props: { ...(title === null ? {} : { title }), items: [{ type: 'Group', props: { id: 'group', label: 'Group', items: [{ type: 'Text', props: { id: 'text', text } }] } }] } }, content: [] };
 }
 afterEach(() => { cleanup(); actions.length = 0; });
+
+it('rejects ambiguous keys in native edits before preview or host notification and allows the next edit', async () => {
+    const change = vi.fn();
+    render(<ContentEditor config={config} data={document()} selectedId="text" onSelect={vi.fn()} onChange={change} />);
+    await screen.findByText('Initial');
+    change.mockClear();
+    expect(() => edit?.({ 'label.part': 'Unexpected' })).toThrow('expected a literal, nonnumeric object key');
+    expect(screen.getByText('Initial')).toBeVisible();
+    expect(change).not.toHaveBeenCalled();
+    await act(async () => { edit?.(); });
+    expect(screen.getByText('Native edit')).toBeVisible();
+    expect(change).toHaveBeenCalledTimes(1);
+});
 
 it('does not feed an accepted native edit back into the engine', async () => {
     function Controlled() {

@@ -58,7 +58,9 @@ unnecessary. Puck shares that stylesheet across mounted editors and releases it
 when the last editor unmounts.
 
 Before Puck processes initial or controlled data, `ContentEditor` checks its component
-property mappings. Use nested objects with literal, nonnumeric keys and actual dense
+property mappings, including slot names supplied by the configuration. It also
+checks native document edits before Puck updates the preview. Use nested
+objects with literal, nonnumeric keys and actual dense
 arrays. Canonical numeric field names remain supported directly on component
 properties, including configured slot children. Nested numeric object keys,
 noncanonical numeric names, dotted object keys, sparse arrays and circular mappings
