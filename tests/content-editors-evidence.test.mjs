@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { statement } from '../scripts/content-editors-evidence.mjs';
-import { bundle } from './private-bundle.mjs';
+import { dispatchInput, privateTransfer, statement } from '../scripts/content-editors-evidence.mjs';
+import { bundle, dispatchBundle, sha } from './private-bundle.mjs';
 
 test('the pinned bundle authenticates both subjects and the Page prerequisite', t => {
     const { directory, seal, receipt } = bundle(t);
@@ -48,3 +49,70 @@ test('a matching ZIP digest alone cannot establish the source, run, package or s
         assert.throws(() => statement(b.directory, pin), String(change));
     }
 });
+
+// The strict Yarn reader belongs to the shared signer. Inspect the test tar to
+// exercise the family-specific binding without importing a sibling repository.
+function metadata(input) {
+    return { manifest: JSON.parse(execFileSync('/usr/bin/tar', ['-xzOf', '-', 'package/package.json'], { input })) };
+}
+
+function readDispatch(b) {
+    b.policy.contextSHA256 = b.seal();
+    return dispatchInput(b.directory, b.policy, metadata);
+}
+
+for (const slot of ['page', 'slide']) {
+    test('dispatch binds the selected ' + slot + ' archive, both baselines and Git parent', t => {
+        const b = dispatchBundle(t, slot === 'page' ? { slot } : { slot, version: '0.1.14-rc.1' });
+        const { evidence, archives } = readDispatch(b);
+        // Exercise the host boundary with a recorder. Only the tested bytes may reach either operation.
+        const authority = ({ readQualified }) => ({
+            issue: (files, request) => [readQualified(), files, request],
+            redeem: (proof, files, request) => [proof, files, request],
+        });
+        const service = privateTransfer(b.directory, { authority, metadata }, { loadPolicy: () => b.policy });
+        assert.deepEqual(service.issue('request'), [evidence, archives, 'request']);
+        assert.deepEqual(service.redeem('proof', 'request'), ['proof', archives, 'request']);
+        const pkg = b.receipt.packages.find(item => item.status === 'unpublished');
+        assert.deepEqual(archives, { [pkg.filename]: b.approved.archive });
+        assert.equal(evidence.pkg.slot, slot);
+        assert.deepEqual(evidence.previous, pkg.previous);
+        assert.equal(evidence.priorVersion, pkg.previous.version);
+        assert.deepEqual(evidence.scan, b.scan);
+        assert.deepEqual(evidence.receipt, b.receipt);
+        assert.deepEqual(evidence.context, b.context);
+        assert.deepEqual(evidence.coverage, JSON.parse(readFileSync('sonar-coverage.json')));
+        for (const path of ['scripts/release.mjs', 'sonar-coverage.json', 'upstreams.json']) {
+            assert.equal(evidence.inputs[path], sha(readFileSync(path)));
+        }
+        assert.throws(() => statement(b.directory, b.policy.contextSHA256), /Unexpected evidence/);
+        assert.throws(() => dispatchInput(b.directory, b.policy, () => ({ manifest: {} })), /Manifest differs/);
+    });
+}
+
+test('dispatch rejects the reserved Slide Editor version', t => {
+    const b = dispatchBundle(t, { version: '0.1.12' });
+    assert.throws(() => readDispatch(b), /Reserved/);
+});
+
+test('dispatch needs a version change in the merged revision', t => {
+    const b = dispatchBundle(t, { version: '0.1.13' });
+    assert.throws(() => readDispatch(b), /Expected a version change/);
+});
+
+for (const [reason, mutate] of [
+    ['failed run', b => { b.context.conclusion = 'failure'; }],
+    ['different owner', b => { b.context.approval.actorId = '1'; }],
+    ['wrong channel', b => { b.policy.approval = 'prerelease'; }],
+    ['missing job', b => { b.context.approval.jobs.pop(); }],
+    ['rerun', b => { b.context.runAttempt = b.receipt.runAttempt = '2'; }],
+    ['stale upstream', b => { b.receipt.packages[0].previous.gitHead = '0'.repeat(40); }],
+    ['stale registry state', b => { b.receipt.packages[1].previous.integrity = 'wrong'; }],
+    ['different bytes', b => { b.artifacts.candidate[b.receipt.packages[1].filename] = 'repacked'; }],
+]) {
+    test('dispatch rejects a sealed bundle with ' + reason, t => {
+        const b = dispatchBundle(t);
+        mutate(b);
+        assert.throws(() => readDispatch(b));
+    });
+}

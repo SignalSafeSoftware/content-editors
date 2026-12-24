@@ -4,14 +4,15 @@ import { createHash } from 'node:crypto';
 import { closeSync, constants, fstatSync, lstatSync, mkdtempSync, openSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { channel } from './release.mjs';
+import { approve, channel } from './release.mjs';
 
 const slots = ['archives', 'receipt', 'scan'];
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const limit = 16 * 1024 * 1024;
 
 function exactNames(names, expected) {
-    assert.deepEqual(names.sort(), expected.sort(), 'Unexpected evidence files');
+    const compare = (a, b) => a.localeCompare(b, 'en');
+    assert.deepEqual(names.toSorted(compare), expected.toSorted(compare), 'Unexpected evidence files');
 }
 
 export function regularFile(path) {
@@ -30,23 +31,26 @@ export function checkDirectory(directory, expected) {
     exactNames(readdirSync(directory), expected);
 }
 
-function contextFor(directory, pin) {
-    checkDirectory(directory, ['context.json', ...slots.map(slot => slot + '.zip')]);
+function contextFor(directory, pin, dispatch) {
+    const expected = dispatch ? [...slots, 'candidate'] : slots;
+    checkDirectory(directory, ['context.json', ...expected.map(slot => slot + '.zip')]);
     const raw = regularFile(join(directory, 'context.json'));
     assert(sha256(raw) === pin, 'Untrusted collection');
     const context = JSON.parse(raw);
+    assert(raw.equals(Buffer.from(JSON.stringify(context))), 'Noncanonical context');
     const { revision, tree, runId, runAttempt, conclusion, artifacts } = context;
     assert.match(revision, /^[a-f0-9]{40}$/);
     assert.match(tree, /^[a-f0-9]{40}$/);
     assert(['success', 'failure'].includes(conclusion));
-    exactNames(Object.keys(artifacts), [...slots]);
-    const ids = slots.map(slot => artifacts[slot].id);
-    assert.equal(new Set(ids).size, slots.length);
+    exactNames(Object.keys(artifacts), expected);
+    const ids = expected.map(slot => artifacts[slot].id);
+    assert.equal(new Set(ids).size, expected.length);
     for (const id of [runId, runAttempt, ...ids]) assert(typeof id === 'string' && /^[1-9]\d*$/.test(id));
     assert.deepEqual(context, {
         repository: 'SignalSafeSoftware/content-editors', repositoryID: '1504760319', ownerID: '274973613',
         revision, tree, runId, runAttempt, conclusion, artifacts,
-        workflow: '.github/workflows/ci.yml', workflowID: '461705912', event: 'push', ref: 'refs/heads/main',
+        workflow: '.github/workflows/ci.yml', workflowID: '461705912', event: dispatch ? 'workflow_dispatch' : 'push', ref: 'refs/heads/main',
+        ...(dispatch ? { approval: context.approval } : {}),
     });
     return context;
 }
@@ -79,17 +83,21 @@ function members(directory, context, slot, names) {
     }
 }
 
-function buildInputs({ revision, tree, workflow }) {
-    const git = (...args) => execFileSync('/usr/bin/git', ['--no-lazy-fetch', '--no-replace-objects', ...args], {
+function git(...args) {
+    return execFileSync('/usr/bin/git', ['--no-lazy-fetch', '--no-replace-objects', ...args], {
         env: {
             TMPDIR: tmpdir(), GIT_ALLOW_PROTOCOL: '',
             GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null',
         },
         stdio: 'pipe', maxBuffer: limit, timeout: 10000,
     });
+}
+
+function buildInputs({ revision, tree, workflow }, dispatch) {
     assert.equal(git('rev-parse', '--verify', revision + '^{tree}').toString().trim(), tree);
     const paths = [workflow, '.github/actions/setup-packages/action.yml', 'yarn.lock', 'package.json',
         'packages/page/react/package.json', 'packages/slide/react/package.json', 'docs/release-baseline.json', 'upstreams.json'];
+    if (dispatch) paths.push('sonar-coverage.json', 'scripts/release.mjs');
     const inputs = Object.fromEntries(paths.map(path => [path, git('cat-file', 'blob', revision + ':' + path)]));
     return {
         hashes: Object.fromEntries(paths.map(path => [path, sha256(inputs[path])])),
@@ -124,7 +132,7 @@ function subjects(directory, context, packages, inputs) {
     ]);
     assert.notEqual(slide.version, '0.1.12', 'Reserved Slide Editor version');
     const contents = members(directory, context, 'archives', [page.filename, slide.filename]);
-    return [first, second].map((target, i) => {
+    const targets = [first, second].map((target, i) => {
         const pkg = packages[i];
         const bytes = contents[pkg.filename];
         const hash = createHash('sha512').update(bytes).digest();
@@ -133,10 +141,10 @@ function subjects(directory, context, packages, inputs) {
         assert.equal(pkg.integrity, 'sha512-' + hash.toString('base64'), 'Yarn integrity mismatch');
         return { ...target, files: [{ name: pkg.filename, digest, size: bytes.length }] };
     });
+    return { targets, contents };
 }
 
-function sonarEvidence(bytes, revision) {
-    const scan = JSON.parse(bytes);
+function sonarEvidence(bytes, revision, scan) {
     assert.equal(scan.project, 'SignalSafeSoftware_content-editors');
     assert.deepEqual(scan.scope, { branch: 'main' });
     assert(scan.revision === revision && scan.revisionEvidence.isMain === true && scan.revisionEvidence.commit.sha === revision);
@@ -151,16 +159,29 @@ function sonarEvidence(bytes, revision) {
         dependencyFindings: findings, inventoryFailures: scan.failures.length };
 }
 
-export function statement(directory, pin) {
-    const context = contextFor(directory, pin);
-    const { inputs, hashes, yarn } = buildInputs(context);
+function report(raw) {
+    const parsed = JSON.parse(raw);
+    assert(raw.equals(Buffer.from(JSON.stringify(parsed))) ||
+        raw.equals(Buffer.from(JSON.stringify(parsed, null, 2) + '\n')), 'Noncanonical report');
+    return parsed;
+}
+
+function reconstruct(directory, pin, dispatch) {
+    const context = contextFor(directory, pin, dispatch);
+    const { inputs, hashes, yarn } = buildInputs(context, dispatch);
     const raw = members(directory, context, 'receipt', ['rehearsal.json'])['rehearsal.json'];
-    const receipt = JSON.parse(raw);
+    const receipt = report(raw);
     assert(receipt.publish === false && receipt.revision === context.revision &&
         receipt.runId === context.runId && receipt.runAttempt === context.runAttempt, 'Wrong rehearsal receipt');
-    const packages = subjects(directory, context, receipt.packages, inputs);
+    const { targets: packages, contents } = subjects(directory, context, receipt.packages, inputs);
     const scan = members(directory, context, 'scan', ['sonar-verification.json'])['sonar-verification.json'];
-    const sonar = sonarEvidence(scan, context.revision);
+    const inventory = report(scan);
+    const sonar = sonarEvidence(scan, context.revision, inventory);
+    return { context, inputs, hashes, yarn, receipt, raw, packages, contents, inventory, sonar };
+}
+
+export function statement(directory, pin) {
+    const { context, hashes, yarn, raw, packages, sonar } = reconstruct(directory, pin, false);
     return {
         _type: 'https://in-toto.io/Statement/v1',
         subject: packages.flatMap(pkg => pkg.files.map(({ name, digest }) => ({ name, digest }))),
@@ -168,4 +189,76 @@ export function statement(directory, pin) {
         predicate: { publish: false, contextSHA256: pin, context, inputs: hashes, yarn,
             receiptSHA256: sha256(raw), sonar, packages },
     };
+}
+
+function authorize(context, receipt, policy) {
+    const { approval, revision, runId, runAttempt, ref, repository } = context;
+    assert.equal(policy.repo, 'content-editors');
+    assert.equal(context.conclusion, 'success');
+    assert.equal(revision, policy.revision);
+    assert.equal(runId, policy.runId);
+    assert.equal(approval.pull.number, policy.pull);
+    assert(Number.isSafeInteger(policy.pull) && policy.pull > 0);
+    assert.match(approval.actor, /^[a-zA-Z0-9-]+$/);
+    assert(Number.isFinite(Date.parse(approval.createdAt)));
+    assert(approval.pull.labels.every(label => typeof label.name === 'string'));
+    assert.deepEqual(approval.jobs, policy.required, 'Incomplete required checks');
+    return approve({
+        GITHUB_ACTOR: approval.actor, GITHUB_ACTOR_ID: approval.actorId, GITHUB_TRIGGERING_ACTOR: approval.triggeringActor,
+        GITHUB_RUN_ID: runId, GITHUB_RUN_ATTEMPT: runAttempt, GITHUB_REF: ref, GITHUB_SHA: revision,
+        GITHUB_REPOSITORY: repository, RELEASE_CANDIDATE: policy.candidate, RELEASE_APPROVAL: policy.approval,
+    }, revision, approval.pull, receipt);
+}
+
+function baseline(inputs, receipt) {
+    const releases = JSON.parse(inputs['docs/release-baseline.json']);
+    const upstreams = JSON.parse(inputs['upstreams.json']);
+    for (const { name, previous } of receipt.packages) {
+        const slug = name.slice('@signalsafe/'.length);
+        assert.deepEqual(previous, { ...releases[slug], gitHead: upstreams[slug] });
+        assert.match(previous.gitHead, /^[a-f0-9]{40}$/);
+        assert.match(previous.integrity, /^sha512-[A-Za-z0-9+/]{86}==$/);
+        assert.equal(channel(previous.version), 'latest');
+    }
+}
+
+// The shared transfer verifier enforces the complete Yarn header and file profile.
+// Bind its input here to this exact workspace without executing candidate code.
+function checkManifest(packed, source) {
+    assert.deepEqual(packed, JSON.parse(source), 'Manifest differs from source');
+    assert.deepEqual(packed.publishConfig, { access: 'public', registry: 'https://registry.npmjs.org/' });
+    for (const hook of ['preinstall', 'install', 'postinstall']) assert(!Object.hasOwn(packed.scripts, hook));
+}
+
+export function dispatchInput(directory, policy, metadata) {
+    const { context, inputs, hashes, yarn, receipt, packages, contents, inventory } =
+        reconstruct(directory, policy.contextSHA256, true);
+    assert.equal(yarn, 'yarn@4.19.0');
+    const tag = authorize(context, receipt, policy);
+    baseline(inputs, receipt);
+    const index = packages.findIndex(item => item.name + '@' + item.version === policy.candidate);
+    const pkg = packages[index];
+    assert.equal(pkg.channel, tag);
+    const source = 'packages/' + pkg.slot + '/react/package.json';
+    const prior = JSON.parse(git('cat-file', 'blob', context.revision + '^1:' + source));
+    assert.equal(prior.name, pkg.name);
+    assert.notEqual(prior.version, pkg.version, 'Expected a version change in the merged revision');
+    const filename = pkg.files[0].name;
+    const archives = members(directory, context, 'candidate', [filename]);
+    assert(archives[filename].equals(contents[filename]), 'Candidate differs from tested bytes');
+    checkManifest(metadata(archives[filename]).manifest, inputs[source]);
+    const evidence = { context, yarn, inputs: hashes, scan: inventory, coverage: JSON.parse(inputs['sonar-coverage.json']),
+        receipt, pkg, priorVersion: prior.version, previous: receipt.packages[index].previous };
+    return { evidence, archives };
+}
+
+// Installed on the trusted host with the independently pinned Platform verifier.
+// The caller supplies a captured request, never a replacement package or evidence reader.
+export function privateTransfer(directory, { authority, metadata }, services) {
+    const read = () => dispatchInput(directory, services.loadPolicy(), metadata);
+    const verifier = authority({ ...services, readQualified: () => read().evidence });
+    return Object.freeze({
+        issue: request => verifier.issue(read().archives, request),
+        redeem: (proof, request) => verifier.redeem(proof, read().archives, request),
+    });
 }
