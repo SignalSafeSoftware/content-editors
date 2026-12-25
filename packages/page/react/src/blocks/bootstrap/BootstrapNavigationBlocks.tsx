@@ -175,7 +175,7 @@ function renderNavbarBlock({
             return (
                 <Navbar.Toggle
                     {...shared}
-                    data-puck-overlay-portal={runtime.authoring || undefined}
+                    data-canvas-control={runtime.authoring || undefined}
                     aria-label="Toggle navigation"
                 />
             );
@@ -219,7 +219,7 @@ function renderNavBlock({
             return (
                 <Nav.Link
                     {...shared}
-                    data-puck-overlay-portal={runtime.authoring || undefined}
+                    data-canvas-control={runtime.authoring || undefined}
                     eventKey={block.props.eventKey ?? block.props.id}
                     {...(block.props.disabled === undefined
                         ? {}

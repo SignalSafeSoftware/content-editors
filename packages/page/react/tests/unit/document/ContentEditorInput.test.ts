@@ -1,4 +1,4 @@
-import type { Config } from '@puckeditor/core';
+import type { CanvasConfig as Config } from '../../../src/editor/canvas/ContentEditor';
 import { createElement } from 'react';
 import { expect, it } from 'vitest';
 import { assertContentEditorInput } from "../../../src/editor/canvas/contentEditorInput";
@@ -104,4 +104,30 @@ it('checks extension slots in effective root defaults and respects explicit over
     expect(() => assertContentEditorInput(data, withDefaults)).toThrow('expected a literal, nonnumeric object key');
     const override = { root: { props: { sections: [] } }, content: [] };
     expect(() => assertContentEditorInput(override, withDefaults)).not.toThrow();
+});
+
+it('checks component identity, defaults, cyclic slots and invalid dynamic permissions before render', () => {
+    const card = { type:'Card',props:{id:'card'} };
+    const data = {root:{},content:[card]};
+    const invalid = (item: unknown) => expect(() => assertContentEditorInput({ ...data, content:[item] },config)).toThrow('expected a component type and identifier');
+    invalid({}); invalid({type:1,props:{id:'test'}}); invalid({type:'Card'}); invalid({type:'Card',props:{}});
+    const definition = {render:()=>null,defaultProps:{ metadata:{'1':'unsafe'} }};
+    expect(() => assertContentEditorInput(data,{components:{Card:definition}})).toThrow('expected a literal, nonnumeric object key');
+    const cycle = {render:()=>null, fields:{body:{type:'slot' as const}},defaultProps:{body:[card]}};
+    expect(() => assertContentEditorInput(data,{components:{Card:cycle}})).toThrow('circular mapping');
+    const dynamic = {render:()=>null,resolvePermissions:()=>({drag:false})};
+    expect(() => assertContentEditorInput(data,{components:{Card:dynamic}})).not.toThrow();
+    for (const key of ['resolveData','resolvePermissions','resolveFields']) {
+        const invalidResolver = { ...dynamic, [key]: true };
+        expect(() => assertContentEditorInput(data,{components:{Card:invalidResolver}})).toThrow('Dynamic canvas resolvers');
+    }
+});
+
+it('validates slots in React-like array rows and accepts empty optional slots', () => {
+    const fields = { groups:{type:'array' as const,arrayFields:{items:{type:'slot' as const}}} };
+    const slotConfig: Config = {root:{fields},components:{}};
+    const data = (items:unknown) => ({root:{props:{groups:[{ $$typeof:'custom',items },{items:null}]}},content:[]});
+    expect(() => assertContentEditorInput(data([{}]),slotConfig)).toThrow('expected a component type and identifier');
+    expect(() => assertContentEditorInput(data(null),slotConfig)).not.toThrow();
+    expect(() => assertContentEditorInput(data([]),slotConfig)).not.toThrow();
 });

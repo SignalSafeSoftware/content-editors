@@ -4,7 +4,7 @@ import { bootstrapBlockDefinition, type BootstrapBlockType } from '../../blocks/
 /** One insertion guide with valid native markup for each empty container. */
 export function EmptyContent({ type, onClick, onPointerDown, className = '', ...props }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & {type: BootstrapBlockType}) {
     const button = <button {...props} type="button" className={`content-empty-component ${className}`}
-        data-puck-overlay-portal="true"
+        data-canvas-control="true"
         onPointerDown={event => { event.stopPropagation(); onPointerDown?.(event); }}
         onClick={event => { event.stopPropagation(); onClick?.(event); }}>Add content to {bootstrapBlockDefinition(type).label}</button>;
     switch (type) {

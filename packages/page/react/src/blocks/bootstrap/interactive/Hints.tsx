@@ -45,7 +45,7 @@ export function renderHintBlock({
                     >
                         <Button
                             {...shared}
-                            data-puck-overlay-portal={runtime.authoring || undefined}
+                            data-canvas-control={runtime.authoring || undefined}
                             variant="secondary"
                         >
                             {block.props.triggerText}

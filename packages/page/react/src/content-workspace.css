@@ -44,23 +44,9 @@
 .lesson-text-spacing > :last-child {
     margin-bottom: 0;
 }
-.content-authoring-workspace .slide-editor-canvas [data-puck-entry]:not([data-puck-dragging]) {
-    --puck-slot-border-width: 0px;
-    --puck-slot-color-bg: transparent;
-}
-.content-authoring-workspace .slide-editor-canvas
-    [data-puck-entry]:not([data-puck-dragging])
-    [data-puck-dropzone]:empty {
-    outline: none;
-    background: transparent;
-}
-.content-authoring-workspace .slide-editor-canvas table [data-puck-dropzone] {
+.content-authoring-workspace .slide-editor-canvas table [data-canvas-slot] {
     width: auto;
 }
-.content-authoring-workspace .slide-editor-canvas:has(.content-inline-editor) [data-puck-overlay] {
-    visibility: hidden;
-}
-
 
 .lesson-image {
     max-width: 100%;
@@ -76,7 +62,7 @@
 }
 
 .content-authoring-workspace .slide-editor-canvas
-    .content-inline-editor[data-puck-overlay-portal]:is(:hover, :focus-within) {
+    .content-inline-editor[data-canvas-control]:is(:hover, :focus-within) {
     outline: none;
 }
 .lesson-reorder-target {
@@ -120,28 +106,7 @@
     bottom: 0;
     transform: translateY(100%);
 }
-.content-authoring-workspace [data-puck-entry] {
-    --puck-slot-color-border: var(--bs-primary);
-    --puck-slot-color-bg: rgba(var(--bs-primary-rgb), 0.08);
-    --puck-slot-component-color-placeholder: var(--bs-primary);
-    --puck-line-placeholder-width: 4px;
-}
-.content-authoring-workspace [data-puck-line-placeholder] {
-    overflow: visible;
-}
-.content-authoring-workspace [data-puck-line-placeholder]::after {
-    content: 'Drop here';
-    position: absolute;
-    top: 0;
-    left: 8px;
-    padding: 2px 6px;
-    color: var(--bs-white);
-    background: var(--bs-primary);
-    font-size: 0.75rem;
-    white-space: nowrap;
-    border-radius: 3px;
-}
-.content-authoring-workspace [data-puck-dropzone]:empty::before {
+.content-authoring-workspace [data-canvas-slot]:empty::before {
     content: 'Drop content here';
     display: block;
     padding: 1rem;
@@ -151,8 +116,6 @@
 }
 .content-authoring-workspace .lesson-canvas-tools { margin-top: 0.5rem; }
 .content-authoring-workspace .slide-editor-canvas {
-    --puck-slot-component-border-width: 0px;
-    --puck-slot-component-color-overlay: transparent;
     position: relative;
 }
 @keyframes lesson-carousel-enter {

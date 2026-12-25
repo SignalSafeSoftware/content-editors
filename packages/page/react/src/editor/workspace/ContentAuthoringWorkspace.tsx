@@ -87,8 +87,8 @@ function componentLabel(block: ContentBlock) {
     return isBootstrapBlock(block) ? bootstrapBlockDefinition(block.type).label : block.type;
 }
 function canvasBlockId(node: Element | null) {
-    const block = node?.closest<HTMLElement>('[data-block-id], [data-puck-component]');
-    return block?.dataset.blockId ?? block?.dataset.puckComponent;
+    const block = node?.closest<HTMLElement>('[data-block-id], [data-canvas-component]');
+    return block?.dataset.blockId ?? block?.dataset.canvasComponent;
 }
 
 /** Shared authoring chrome and commands; hosts provide validation, rendering and genuine extensions. */
@@ -189,7 +189,7 @@ export function ContentAuthoringWorkspace<Root extends RootFields, Viewport exte
     transitionName?: string;
     focusIssueField?: (element: HTMLElement, field?: string) => HTMLElement | null | undefined;
     maxBlocks: number;
-    titleField: import('@puckeditor/core').Field<string>;
+    titleField: import('../canvas/ContentEditor').CanvasField<string>;
 }>) {
     const canvasThemeAttributes = useCanvasThemeAttributes();
     const tabs: readonly ContentWorkspaceTab[] =

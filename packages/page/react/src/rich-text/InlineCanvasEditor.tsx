@@ -21,7 +21,7 @@ export function InlineCanvasEditor({
             className="content-inline-editor"
             data-block-type={type}
             data-heading-level={headingLevel ?? 2}
-            data-puck-overlay-portal="true"
+            data-canvas-control="true"
             onPointerDown={(event) => event.stopPropagation()}
             onKeyDownCapture={(event) => {
                 if (event.key === 'Escape' && !(event.target instanceof Element && event.target.closest('[data-lexical-link], .content-text-toolbar .dropdown.show'))) {

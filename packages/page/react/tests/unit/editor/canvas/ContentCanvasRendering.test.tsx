@@ -1,4 +1,4 @@
-import type { PuckContext, SlotComponent } from '@puckeditor/core';
+import type { CanvasContext, CanvasSlotComponent as SlotComponent } from '../../../../src/editor/canvas/ContentEditor';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef, type ReactNode } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -11,7 +11,7 @@ vi.mock("../../../../src/rich-text/BootstrapInlineCanvasEditor", async importOri
 function provider(children: ReactNode, blocks: readonly ContentBlock[] = [], editing = true, timeMs = 0) {
     return <ContentCanvasRenderingProvider value={{ blocks, editing, timeMs }}>{children}</ContentCanvasRenderingProvider>;
 }
-const puck: PuckContext = { isEditing: true, dragRef: vi.fn(), metadata: {}, renderDropZone: () => null };
+const puck: CanvasContext = { isEditing: true, dragRef: vi.fn(), metadata: {}, renderDropZone: () => null };
 const slot: SlotComponent = (input) => { if (!input) return null; const { as: Component = 'div', ...props } = input; return <Component {...props} />; }
 it('requires a provider and renders empty text hints only while editing', () => {
     expect(() => renderToString(<CanvasText id="text" text="" type="Paragraph">Content</CanvasText>)).toThrow(/Provider/);

@@ -374,7 +374,7 @@
 .content-editor-shell .editor-list-row > .editor-icon-action { flex-shrink: 0; }
 
 .content-editor-shell [data-outline-block]:focus-visible { outline: 2px solid var(--editor-ui-text); outline-offset: -3px; }
-.content-editor-shell [data-puck-overlay-portal]:focus-visible { outline: 2px solid var(--editor-ui-text); }
+.content-editor-shell [data-canvas-control]:focus-visible { outline: 2px solid var(--editor-ui-text); }
 
 .content-editor-shell .lesson-reorder-handle:focus-visible { outline: 2px solid var(--editor-ui-text); outline-offset: -2px; }
 
@@ -470,9 +470,8 @@
     .component-picker .editor-tabs .nav-link { flex-shrink: 0; }
 }
 
-/* Puck and native columns share the same empty-slot geometry and theme tokens. */
+/* Projected and native columns share the same empty-slot geometry and theme tokens. */
 .content-authoring-canvas .content-column-content[data-empty='true'] {
-    --puck-slot-min-empty-height: 3rem;
     min-height: 3rem;
     height: auto;
     padding: 0;

@@ -62,8 +62,7 @@ export function useContentCanvasController<Data extends { content: ContentBlock[
     useEffect(() => {
         const pending = pendingFocus.current;
         if (!pending) return;
-        // Puck projects newly selected/inserted content in its own effect. Focus after
-        // that projection has mounted, rather than falling back to the slide button.
+        // Wait for inserted content to mount before looking for its focus target.
         const frame = requestAnimationFrame(() => {
             if (pendingFocus.current !== pending) return;
             // Consume this request before focus can synchronously enqueue a newer one.

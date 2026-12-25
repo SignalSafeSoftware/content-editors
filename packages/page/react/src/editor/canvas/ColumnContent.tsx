@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 import { EmptyContent } from './EmptyContent';
 
-/** One empty-slot surface for native content and Puck-managed column children. */
+/** One empty-slot surface for native content and host-projected column children. */
 export const ColumnContent = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & {
     empty: boolean;
     onAdd?: () => void;

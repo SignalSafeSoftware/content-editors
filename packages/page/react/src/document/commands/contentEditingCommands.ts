@@ -49,7 +49,7 @@ export function contentHistoryCommand(event: ContentEditingKey & Readonly<{ shif
 
 /** Authored disclosure controls and inline editors own their pointer/keyboard events. */
 export function isCanvasInteractionTarget(target: EventTarget | null): boolean {
-    return target instanceof Element && Boolean(target.closest('[data-puck-overlay-portal], .dropdown-toggle, .dropdown-menu, .content-inline-editor, .content-empty-component'));
+    return target instanceof Element && Boolean(target.closest('[data-canvas-control], .dropdown-toggle, .dropdown-menu, .content-inline-editor, .content-empty-component'));
 }
 
 /** Pointer selection may select authored menu items; their keyboard navigation stays native. */

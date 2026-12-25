@@ -99,7 +99,7 @@ export function ColumnResizeHandle({ id, content, onResize }: Readonly<{
             aria-valuetext={`${column.props.width} and ${next.props.width} of 12 desktop units`}
             title="Drag to resize columns. Arrow keys resize; Home and End use the minimum and maximum."
             className="lesson-column-resizer"
-            data-puck-overlay-portal="true"
+            data-canvas-control="true"
             onClickCapture={(event) => event.stopPropagation()}
             onPointerDown={(event) => {
                 event.preventDefault();

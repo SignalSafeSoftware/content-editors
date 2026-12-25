@@ -68,7 +68,7 @@ it('preserves native editing and dialog shortcuts while resolving platform histo
 });
 
 it('gives marked canvas controls, inline editors and insert controls ownership of their events', () => {
-    for (const markup of ['<div class="dropdown-menu"><a class="dropdown-item"><span>Item</span></a></div>', '<button class="dropdown-toggle"><span>Menu</span></button>', '<button data-puck-overlay-portal="true"><span>Toggle</span></button>', '<div class="content-inline-editor"><span>Text</span></div>', '<button class="content-empty-component"><span>Add</span></button>']) {
+    for (const markup of ['<div class="dropdown-menu"><a class="dropdown-item"><span>Item</span></a></div>', '<button class="dropdown-toggle"><span>Menu</span></button>', '<button data-canvas-control="true"><span>Toggle</span></button>', '<div class="content-inline-editor"><span>Text</span></div>', '<button class="content-empty-component"><span>Add</span></button>']) {
         const host = document.createElement('div'); host.innerHTML = markup;
         expect(isCanvasInteractionTarget(host.querySelector('span'))).toBe(true);
     }

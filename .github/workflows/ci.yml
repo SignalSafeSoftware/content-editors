@@ -254,7 +254,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.13'
-      - name: Require identical Page Editor archives with and without Puck
+      - name: Require identical standalone and Slide-integrated Page Editor archives
         env:
           PAGE_SRI: ${{ needs.preview.outputs.page_sri }}
           SLIDE_PAGE_SRI: ${{ needs.slide.outputs.page_sri }}

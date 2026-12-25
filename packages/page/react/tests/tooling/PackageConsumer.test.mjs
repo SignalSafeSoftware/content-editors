@@ -16,14 +16,16 @@ vi.mock('node:child_process', () => ({ execFileSync: vi.fn((command, args, optio
         expect(args).toContain('--package-lock-only');
         const owner = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
         expect(owner.dependencies).not.toHaveProperty('@puckeditor/core');
-        expect(owner.peerDependenciesMeta['@puckeditor/core']).toEqual({optional:true});
+        expect(owner.peerDependencies).not.toHaveProperty('@puckeditor/core');
+        expect(owner.devDependencies).not.toHaveProperty('@puckeditor/core');
         const packages = {[`node_modules/${owner.name}`]: {integrity:'sha512-yarn'}};
+        if (execution.unexpected) packages[execution.unexpected.path] = execution.unexpected.entry;
         writeFileSync(path.join(options.cwd, 'package-lock.json'), JSON.stringify({packages}));
     }
     if(args[0] === 'ci') {
         const pkg = JSON.parse(readFileSync(path.join(options.cwd,'package.json'),'utf8'));
         expect(pkg.dependencies['@signalsafe/content-editor-react']).toMatch(/^file:/);
-        expect(pkg.dependencies['@puckeditor/core']).toBe('0.24.3');
+        expect(pkg.dependencies).not.toHaveProperty('@puckeditor/core');
         mkdirSync(path.join(options.cwd,'node_modules/@signalsafe/content-editor-react'),{recursive:true});
         mkdirSync(path.join(options.cwd,'node_modules/typescript'),{recursive:true});
         writeFileSync(path.join(options.cwd,'node_modules/typescript/package.json'), JSON.stringify({bin:{tsc:'compiler-cli.cjs'}}));
@@ -38,7 +40,7 @@ vi.mock('node:child_process', () => ({ execFileSync: vi.fn((command, args, optio
     return '';
 }) }));
 import { checkPackage } from '../../scripts/check-package.mjs';
-afterEach(()=>{execution.commands.length=0;execution.missing=false;vi.restoreAllMocks();});
+afterEach(()=>{execution.commands.length=0;execution.missing=false;execution.unexpected=undefined;vi.restoreAllMocks();});
 it('qualifies every declared export through an isolated normal install, strict compilation and browser build',()=>{
     vi.spyOn(console,'log').mockImplementation(()=>{});
     const result=checkPackage();
@@ -58,4 +60,13 @@ it('runs the named CLI entry point with the same verification and cleanup',async
     const argv=process.argv;vi.spyOn(console,'log').mockImplementation(()=>{});vi.resetModules();
     try {process.argv=[process.execPath,fileURLToPath(new URL('../../scripts/check-package.mjs',import.meta.url))];await import('../../scripts/check-package.mjs');expect(execution.commands).toHaveLength(6);}
     finally{process.argv=argv;}
+});
+
+it.each([
+    {path:'node_modules/example/node_modules/flat',entry:{name:'flat'}},
+    {path:'node_modules/aliased',entry:{name:'@puckeditor/core'}},
+])('rejects the removed runtime and its transitive aliases before installation: $path', unexpected => {
+    execution.unexpected=unexpected;
+    expect(checkPackage).toThrow('Unexpected editor');
+    expect(execution.commands.map(call=>call.args[0])).toEqual(['pack','install']);
 });

@@ -1,7 +1,7 @@
-import type { Config, Data, DefaultComponents, PuckAction, Slot } from '@puckeditor/core';
+import type { CanvasConfig as Config, CanvasData as Data, CanvasSlot as Slot, CanvasComponents as DefaultComponents } from '../../../../src/editor/canvas/ContentEditor';
 import { createElement } from 'react';
 import { expect, it, vi } from 'vitest';
-import { contentEditorUpdate } from "../../../../src/editor/canvas/contentEditorUpdate";
+import { contentEditorUpdate, type ContentEditorAction } from "../../../../src/editor/canvas/contentEditorUpdate";
 
 const config: Config = {
     root: { fields: { sections: { type: 'slot' } } },
@@ -15,7 +15,7 @@ function document(): Data<DefaultComponents, { title?: string; sections?: Slot; 
     return { root: { props: { title: 'Page' } }, content: [text()] };
 }
 const selector = () => ({ index: 0, zone: 'root:default-zone' });
-function expectBulk(action: PuckAction | null, next: Data) {
+function expectBulk(action: ContentEditorAction | null, next: Data) {
     expect(action?.type).toBe('setData');
     if (action?.type !== 'setData' || typeof action.data !== 'function') throw new Error('Expected a full functional replacement');
     expect(action.recordHistory).toBe(false);

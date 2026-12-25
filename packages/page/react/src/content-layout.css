@@ -22,15 +22,15 @@
 }
 
 /* Nested authoring slots follow content instead of each filling the slide height. */
-.content-editor-shell .content-authoring-canvas[data-editing='true'] [data-puck-dropzone] {
+.content-editor-shell .content-authoring-canvas[data-editing='true'] [data-canvas-slot] {
     height: auto;
 }
 /* Native progress tracks retain the selected theme's height inside authoring slots. */
-.content-editor-shell .content-authoring-canvas[data-editing='true'] .progress[data-puck-dropzone] { height: var(--bs-progress-height); }
+.content-editor-shell .content-authoring-canvas[data-editing='true'] .progress[data-canvas-slot] { height: var(--bs-progress-height); }
 /* Dedicated insertion guides own empty-slot height; drag-engine defaults add no blank space. */
-.content-editor-shell .content-authoring-canvas[data-editing='true'] [data-puck-dropzone][data-block-id]:has(.content-empty-component) { min-height: 0; }
+.content-editor-shell .content-authoring-canvas[data-editing='true'] [data-canvas-slot][data-block-id]:has(.content-empty-component) { min-height: 0; }
 /* Rows retain Bootstrap's negative-gutter width instead of the drop zone's 100%. */
-.content-editor-shell .lesson-responsive-row[data-puck-dropzone] { width: auto; }
+.content-editor-shell .lesson-responsive-row[data-canvas-slot] { width: auto; }
 .content-editor-shell .lesson-layout-column {
     min-width: 0;
     max-width: 100%;
@@ -314,7 +314,7 @@
     flex: 0 0 1em;
 }
 
-/* Puck suppresses pointer input inside draggable blocks; the active text editor owns it. */
+/* The active text editor owns pointer input inside draggable blocks. */
 .content-editor-shell .content-inline-editor,
 .content-editor-shell .content-inline-editor * {
     pointer-events: auto;
@@ -543,16 +543,8 @@
     .content-editor-shell .content-authoring-canvas .navbar[data-block-id].navbar-expand-xxl .navbar-nav .dropdown-menu { position: static; }
 }
 
-/* Puck hides unregistered direct children of slots. Bootstrap creates real
-   internal wrappers (navbar containers, accordion bodies, dropdown controls);
-   keep those painted without changing Puck's drag placeholder rules. */
-.content-editor-shell .content-authoring-canvas[data-editing='true'] [data-puck-dropzone][data-block-id] > :not([data-puck-component]):not([data-puck-line-placeholder]),
-.content-editor-shell .content-authoring-canvas[data-editing='true'] [data-puck-dropzone] > .table-responsive:has(> table[data-puck-component]) {
-    opacity: 1;
-}
-
-/* Native disclosures own pointer input inside Puck's draggable surfaces in every host. */
-.content-editor-shell .content-authoring-canvas :is([role='tab'], .accordion-button, .dropdown-toggle, [data-puck-overlay-portal]) {
+/* Native disclosures own pointer input inside draggable surfaces. */
+.content-editor-shell .content-authoring-canvas :is([role='tab'], .accordion-button, .dropdown-toggle, [data-canvas-control]) {
     pointer-events: auto;
 }
 
@@ -573,7 +565,6 @@
 
 /* Authored Bootstrap content inherits its theme, not the drag engine's UI font. */
 .content-editor-shell .content-authoring-canvas {
-    --puck-font-family: var(--bs-body-font-family);
     font-family: var(--bs-body-font-family);
     font-size: var(--bs-body-font-size);
     font-weight: var(--bs-body-font-weight);

@@ -10,7 +10,7 @@ The package manifest is the current version authority. React 18.3.1 and 19.3.1 r
 
 Install with `npm install @signalsafe/content-editor-react` and provide the declared React, React DOM,
 React Bootstrap and Bootstrap peers. Node 24 is used for development and builds.
-Starting with 0.2.0, install `@puckeditor/core@0.24.3` directly if you use the Puck canvas or its types,
+For existing registry consumers of 0.2.0, install `@puckeditor/core@0.24.3` directly if you use the Puck canvas or its types,
 including `ContentEditor`, `ContentAuthoringWorkspace`, `ContentCanvasRendering`, `PropertyField`,
 `contentEditorInput` and `contentEditorUpdate`. Markdown controls and standalone panels work without Puck.
 The static demo uses synthetic example data and runs without a backend.
@@ -18,7 +18,7 @@ Publication status and validation scope are recorded in the current-state summar
 
 
 Reusable React Bootstrap content composition, extracted from lesson authoring. It owns
-component definitions, Bootstrap rendering, the controlled Puck canvas, the component
+component definitions, Bootstrap rendering, the controlled canvas, the component
 outline and picker, property and responsive-layout controls, compound starter content,
 selection/expansion state, subtree insertion/copy/removal/reordering helpers, and rich text.
 It has no dependency on the lesson editor, simulator packages, application APIs or an
@@ -39,27 +39,35 @@ containment checks and definitions reflect that selection. Use `ComponentPicker`
 `bootstrapFamilies`, and `authoringActions` within the host's existing authoring layout.
 All imports use their direct owning module; there are no forwarding exports.
 
-`ContentEditor` accepts a typed Puck configuration and document, selected ID, callbacks,
+`ContentEditor` accepts a typed canvas configuration and document, selected ID, callbacks,
 and a rejection revision. The host owns document projection, validation, history and
 persistence. Empty selection chooses the root; null represents a selection outside the
 content canvas. External changes synchronize without another history entry. Increment
 `rejectionRevision` when rejecting a canvas edit to restore the authoritative projection.
-Accepted engine changes are not echoed back into Puck. A single component edit uses
-`replace`; a root edit uses `replaceRoot` when its merge preserves every property.
-Structural changes, multiple-node edits and removed root properties use one full
-replacement through Puck's supported functional `setData` API. These replacements
-still walk the entire document; they preserve one authoritative transaction rather
-than dispatching partially applied documents. Every synchronization excludes Puck
-history, so the host remains its owner.
+The isolated native candidate exposes `useContentEditor` from the ContentEditor
+entry point for renderers that read data and selection or propose edits.
+Use `useContentSelector(state => state.selectedId)` for a projection during render.
+It subscribes to the editor context and can rerender on unrelated changes.
+Use `useGetContentEditor()` to obtain a stable reader for delayed events. Read the
+latest state inside the event. Captured commands expire and the getter throws after unmount.
 
-Keep importing this package's `styles.css` for the content UI. Puck 0.24 loads its
-own base stylesheet at runtime; a separate `@puckeditor/core/puck.css` import is
-unnecessary. Puck shares that stylesheet across mounted editors and releases it
-when the last editor unmounts.
+Only trusted configuration can supply sync or async `resolvePermissions`,
+`resolveFields` and `resolveData`. Permissions can restrict existing access.
+A mounted `controls` inspector reads selected fields via `getFields(id)`.
+Preview alone skips field resolution. Data callbacks propose property updates
+and additional locks. The host owns acceptance and persistence. The editor
+blocks writes pending resolution or after failure and reports an error.
+Await each explicit refresh or forced resolution before starting another.
+Raw `change` edits cannot replace identities, remove locks or reorder blocks.
+Use `move` for checked movement. With `moves={false}`, a host can supply
+`onMove` to validate same-slot reorders and own the result.
+It cannot supply the private provider required by extensions using Puck's
+`createUsePuck` or `useGetPuck`. Keep existing integrations on their current
+package and peer versions. Do not publish or adopt this candidate.
 
-Before Puck processes initial or controlled data, `ContentEditor` checks its component
-property mappings, including slot names supplied by the configuration. It also
-checks native document edits before Puck updates the preview. Use nested
+Keep importing the package's `styles.css` for the content UI.
+Before rendering, `ContentEditor` checks component property mappings, including
+configured slots. It also checks proposed edits before updating the preview. Use nested
 objects with literal, nonnumeric keys and actual dense
 arrays. Canonical numeric field names remain supported directly on component
 properties, including configured slot children. Nested numeric object keys,

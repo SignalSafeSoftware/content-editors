@@ -53,11 +53,8 @@ Root also ran the canonical host current-backend drift check (`frontend/scripts/
 Fresh npm consumers qualify the exact package archive with React/React DOM 18.3.1
 and 19.3.1, TypeScript 6.0.3 and the corresponding React declarations. Use normal
 `npm install --ignore-scripts --strict-peer-deps --engine-strict` and an npm-generated
-lock. The supported Puck peer roots are explicit ordinary dependencies: `@dnd-kit/react`
-0.4.0, `@tanstack/react-virtual` 3.14.29, `@radix-ui/react-popover` 1.3.1,
-`@tiptap/react` 3.35.1, `react-hotkeys-hook` 4.6.2, `use-debounce` 9.0.4 and
-`zustand` 5.1.0. They satisfy the published ranges and keep npm from choosing a second
-React version while resolving transitive peers. Do not use force, legacy peer
+lock. Check the generated lock for Puck and flat, including nested entries and
+aliases. Do not use force, legacy peer
 resolution, dependency overlays or handcrafted locks as normal-resolution evidence.
 The Vite consumer explicitly installs esbuild when selecting `cssMinify: 'esbuild'`.
 

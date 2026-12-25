@@ -110,7 +110,7 @@ export function renderStructureBlock({
             return (
                 <Accordion.Item {...shared} eventKey={block.props.eventKey}>
                     <Accordion.Header
-                        data-puck-overlay-portal={runtime.authoring || undefined}
+                        data-canvas-control={runtime.authoring || undefined}
                         data-content-edit-guide={runtime.authoring || undefined}
                     >
                         {block.props.title}

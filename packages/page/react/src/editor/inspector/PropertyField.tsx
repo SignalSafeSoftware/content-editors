@@ -1,4 +1,4 @@
-import type { Field } from '@puckeditor/core';
+import type { CanvasField as Field } from '../canvas/ContentEditor';
 import { useId } from 'react';
 import { Form } from 'react-bootstrap';
 type StringPropertyProps = Readonly<{
@@ -16,7 +16,7 @@ function stringProperty(
 ): props is StringPropertyProps {
     return typeof props.value === 'string';
 }
-/** Puck retains field declarations; Bootstrap owns the editor controls and labels. */
+/** Hosts retain field declarations; Bootstrap owns the editor controls and labels. */
 export function PropertyField<Value extends string | number>(
     props: Value extends string ? StringPropertyProps : NumberPropertyProps
 ) {

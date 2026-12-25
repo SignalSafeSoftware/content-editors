@@ -9,6 +9,40 @@ Private staging workspace for two independent React packages. Page Editor is the
 
 The two commits in [upstreams.json](upstreams.json) are parents of the import. Each package owns its source, tests, documentation and gallery. Slide Editor uses Page Editor through its public package API. Yarn links the compatible sibling during development. Installed consumer tests check that the published dependency range works without workspace links.
 
+## Native extension migration for the private draft
+
+Keep extensions that still import `@puckeditor/core` on the existing Puck editor.
+Move an extension to the native editor only after replacing its reads and testing
+it inside the matching provider. Use the same Page Editor installation as the host.
+
+| Previous read | Native equivalent |
+| --- | --- |
+| `createUsePuck()` selector of `state.appState.data` | Select from `state.data` with `useContentSelector` |
+| `useGetPuck()()` while rendering | Use that same reactive selector so a document switch renders the new value immediately |
+| `useGetPuck()` captured for an event | Capture `useGetContentEditor()` and call it inside the event to read the latest committed document |
+
+```tsx
+import {
+    useContentSelector, useGetContentEditor, type CanvasData,
+} from '@signalsafe/content-editor-react/ContentEditor';
+
+type Page = CanvasData<{ Title: { text: string } }, { title: string }>;
+
+function Title({ report }: Readonly<{ report: (title: string) => void }>) {
+    const title = useContentSelector<string, Page>(state => state.data.root.props?.title ?? '');
+    const read = useGetContentEditor<Page>();
+    return <button type="button" onClick={() => report(read().data.root.props?.title ?? '')}>
+        {title}
+    </button>;
+}
+```
+
+Cancel delayed work on unmount. The reader rejects reads after the editor closes.
+Use the host's existing authorization, history and save callbacks for changes.
+Extensions that use Puck dispatch, plugins or history require separate review.
+The [extension regression](packages/page/react/tests/integration/editor/ExtensionReads.test.tsx)
+covers an open document switch, an edit and a host rejection.
+
 ## Local verification
 
 Use Node 24 with Corepack, Yarn 4.19.0 and npm 11.21.2 for consumer checks and audits. From the repository root run
@@ -43,7 +77,7 @@ node showcase/run-ci-shard.mjs --shard=1/8
 yarn showcase:contrast:results --ci-shard=1/8
 ```
 
-Keep one root lockfile. The version-specific entries in [.yarnrc.yml](.yarnrc.yml) supply missing providers for Puck and Tiptap. Recheck and remove each entry when its upstream declares the providers. npm exercises independent installations outside the workspace. The lock audit includes development, optional and platform-specific packages.
+Keep one root lockfile. Strict peer checks remain enabled. npm exercises independent installations outside the workspace. The lock audit includes development, optional and platform-specific packages.
 
 ## Release boundary
 
@@ -104,8 +138,8 @@ python .codex/skills/sonar-code-audit/scripts/verify_publishing.py --root . --ya
 ```
 
 npm defines the allowed contents. Yarn 4.19.0 packs them offline, then isolated
-npm consumers install the final Yarn archives. Page Editor with Puck must match
-the SHA-512 integrity of the Page archive used by Slide without Puck. Slide
+npm consumers install the final Yarn archives. The standalone and Slide-integrated Page Editor
+archives must have identical SHA-512 integrity. Slide
 also checks its historical Page integration on both React majors.
 
 The receipt binds each tested archive by SHA-256 and SHA-512 integrity.

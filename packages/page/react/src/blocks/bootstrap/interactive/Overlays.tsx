@@ -238,7 +238,7 @@ export function renderDropdownBlock({
                 aria-label={
                     block.props.split ? 'Toggle dropdown' : block.props.text || 'Toggle options'
                 }
-                data-puck-overlay-portal={runtime.authoring || undefined}
+                data-canvas-control={runtime.authoring || undefined}
                 data-content-edit-guide={runtime.authoring || undefined}
                 onClickCapture={(event) => {
                     if (runtime.authoring) {

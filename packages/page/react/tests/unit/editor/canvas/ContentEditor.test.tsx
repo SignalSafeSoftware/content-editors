@@ -1,24 +1,23 @@
-import { createUsePuck, type Config, type Data, type Slot } from '@puckeditor/core';
+import type { CanvasConfig as Config, CanvasData as Data, CanvasSlot as Slot } from '../../../../src/editor/canvas/ContentEditor';
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import { useLayoutEffect } from 'react';
 import { Card } from 'react-bootstrap';
 import { afterEach, expect, it, vi } from 'vitest';
-import { ContentEditor } from "../../../../src/editor/canvas/ContentEditor";
+import { ContentEditor, useContentEditor } from "../../../../src/editor/canvas/ContentEditor";
 
 type Components = { Card: { text: string } };
 type Root = { title?: string; owner: string };
-const useEngine = createUsePuck<Config<Components, Root>>();
+
 
 let editEngine: (() => void) | undefined;
 let clearEngineSelection: (() => void) | undefined;
 
 function EngineCard({ text }: Readonly<{ text: string }>) {
-    const { dispatch, selectedItem, appState } = useEngine((state) => state);
+    const { change, select, data, selectedId } = useContentEditor<Data<Components, Root>>();
     useLayoutEffect(() => {
-        const clear = () => dispatch({ type: 'setUi', ui: { itemSelector: null }, recordHistory: false });
-        const edit = () => dispatch({
-            type: 'replace', destinationIndex: 0, destinationZone: 'root:default-zone',
-            data: { type: 'Card', props: { id: 'card', text: 'Engine edit' } },
+        const clear = () => select('');
+        const edit = () => change({
+            ...data, content: [{ type: 'Card', props: { id: 'card', text: 'Engine edit' } }],
         });
         clearEngineSelection = clear;
         editEngine = edit;
@@ -26,13 +25,13 @@ function EngineCard({ text }: Readonly<{ text: string }>) {
             if (clearEngineSelection === clear) clearEngineSelection = undefined;
             if (editEngine === edit) editEngine = undefined;
         };
-    }, [dispatch]);
+    }, [change, select, data]);
     return (
         <Card>
             <Card.Body>{text}</Card.Body>
-            <output aria-label="Selected component">{selectedItem?.props.id ?? 'root'}</output>
-            <output aria-label="Content owner">{appState.data.root.props?.owner}</output>
-            <output aria-label="Zone identifiers">{Object.keys(appState.data.zones ?? {}).join(', ')}</output>
+            <output aria-label="Selected component">{selectedId || 'root'}</output>
+            <output aria-label="Content owner">{data.root.props?.owner}</output>
+            <output aria-label="Zone identifiers">{Object.keys(data.zones ?? {}).join(', ')}</output>
         </Card>
     );
 }

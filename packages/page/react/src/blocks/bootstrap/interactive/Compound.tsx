@@ -235,7 +235,7 @@ export function renderTabNavigation({ block, runtime, selected, items, select }:
                         id={`${runtime.scopeId}-${block.props.id}-${item.key}-tab`}
                         eventKey={item.key}
                         role="tab"
-                        data-puck-overlay-portal={runtime.authoring || undefined}
+                        data-canvas-control={runtime.authoring || undefined}
                         data-content-edit-guide={runtime.authoring || undefined}
                         aria-selected={selected === item.key}
                         aria-controls={`${runtime.scopeId}-${block.props.id}-${item.key}`}

@@ -1,12 +1,13 @@
-import type { Config, Field } from '@puckeditor/core';
+import type { CanvasConfig as Config, CanvasField as Field } from '../canvas/ContentEditor';
 
-type PropertyFields = Readonly<Record<string, Field>>;
+type PropertyFields = Readonly<Record<string, Field | undefined>>;
 type PendingValue = Readonly<{
     value: unknown;
     path: string;
     fields: PropertyFields;
     propsRoot?: boolean;
     leaving?: boolean;
+    entering?: boolean;
 }>;
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -31,7 +32,7 @@ function assertDenseArray(value: unknown, path: string): asserts value is unknow
     }
 }
 
-/** Reject ambiguous property mappings before Puck's field paths flatten or expand them. */
+/** Reject ambiguous property mappings before projecting configured slots. */
 export function assertContentEditorInput(data: unknown, config: Config): void {
     const ancestors = new Set<object>();
     const pending: PendingValue[] = [];
@@ -39,16 +40,30 @@ export function assertContentEditorInput(data: unknown, config: Config): void {
         if (!isObject(value) || (value.props !== undefined && !isObject(value.props))) {
             throw new TypeError(`Invalid content editor data at ${path}: expected a component with object properties.`);
         }
-        const fields = componentFields(value, root, config) ?? {};
-        // Puck adds missing top-level slots before it flattens component properties.
+        if (!root && ((value.type !== undefined && typeof value.type !== 'string') || !isObject(value.props) || typeof value.props.id !== 'string')) {
+            throw new TypeError(`Invalid content editor data at ${path}: expected a component type and identifier.`);
+        }
+        const definition = root ? config.root : config.components[String(value.type)];
+        for (const key of ['resolvePermissions', 'resolveFields', 'resolveData'] as const) {
+            if (definition && key in definition && typeof definition[key] !== 'function') {
+                throw new TypeError('Dynamic canvas resolvers must be functions.');
+            }
+        }
+        const fields = definition?.fields ?? {};
+        // Missing top-level slots are still materialized by renderers.
         for (const [key, field] of Object.entries(fields)) {
-            if (field.type === 'slot') {
+            if (field?.type === 'slot') {
                 assertLiteralKey(key, false, true, `${path}.props[${JSON.stringify(key)}]`);
             }
         }
-        // Puck merges host defaults before indexing the root and uses the root itself when props are absent.
-        const props = root ? { ...config.root?.defaultProps, ...(value.props ?? value) } : value.props;
-        pending.push({ value: props, path: `${path}.props`, fields, propsRoot: true });
+        // Keep the original identity on the cycle stack even when applying defaults.
+        if (ancestors.has(value)) throw new TypeError(`Invalid content editor data at ${path}: circular mapping.`);
+        const props = { ...definition?.defaultProps, ...(value.props ?? value) };
+        pending.push(
+            { value, path, fields, leaving: true },
+            { value: props, path: `${path}.props`, fields, propsRoot: true },
+            { value, path, fields, entering: true },
+        );
     }
     function addNodes(value: unknown, path: string) {
         assertDenseArray(value, path);
@@ -66,12 +81,6 @@ export function assertContentEditorInput(data: unknown, config: Config): void {
     }
 }
 
-function componentFields(value: Record<string, unknown>, root: boolean, config: Config) {
-    if (root || value.type === 'root') return config.root?.fields;
-    if (typeof value.type === 'string') return config.components[value.type]?.fields;
-    return undefined;
-}
-
 function nestedFields(child: unknown, field: Field | undefined, inherited: PropertyFields): PropertyFields {
     if (Array.isArray(child)) return field?.type === 'array' ? field.arrayFields : {};
     return field?.type === 'object' ? field.objectFields : inherited;
@@ -87,13 +96,16 @@ function assertLiteralKey(key: string, array: boolean, propsRoot: boolean | unde
 type AddNodes = (value: unknown, path: string) => void;
 
 function visitPropertyChildren(next: PendingValue, value: object, array: boolean, pending: PendingValue[], addNodes: AddNodes) {
-    // Puck skips slot mapping inside React-like values. Their keys still reach flat.
-    const fields = !next.propsRoot && '$$typeof' in value ? {} : next.fields;
+    // Check both the stored object and every configured slot even if a React-like
+    // marker would make a consumer treat this subtree as opaque.
+    const fields = next.fields;
+    const opaque = !next.propsRoot && '$$typeof' in value && Object.keys(fields).length > 0;
     for (const key of Object.keys(value)) {
         const childPath = `${next.path}[${JSON.stringify(key)}]`;
         assertLiteralKey(key, array, next.propsRoot, childPath);
         const child: unknown = Reflect.get(value, key);
         const field = array ? undefined : fields[key];
+        if (opaque) pending.push({ value: child, path: childPath, fields: {} });
         if (field?.type === 'slot') {
             if (child != null) addNodes(child, childPath);
             continue;
@@ -105,6 +117,7 @@ function visitPropertyChildren(next: PendingValue, value: object, array: boolean
 function visitPropertyValue(next: PendingValue, ancestors: Set<object>, pending: PendingValue[], addNodes: AddNodes) {
     const {value, path} = next;
     if (value === null || typeof value !== 'object') return;
+    if (next.entering) { ancestors.add(value); return; }
     if (next.leaving) {
         ancestors.delete(value);
         return;

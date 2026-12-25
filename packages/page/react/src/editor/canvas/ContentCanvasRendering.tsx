@@ -1,4 +1,4 @@
-import type { Fields, PuckContext, SlotComponent } from '@puckeditor/core';
+import type { Fields, CanvasContext, CanvasSlotComponent as SlotComponent } from '../canvas/ContentEditor';
 import { createContext, forwardRef, useContext, type HTMLAttributes, type ReactNode } from 'react';
 import { Col } from 'react-bootstrap';
 import { BootstrapBlockRenderer } from '../../blocks/bootstrap/BootstrapBlockRenderer';
@@ -136,7 +136,7 @@ export function TimedCallout({
 
 type BootstrapSurfaceProps = HTMLAttributes<HTMLElement> & {
     block: BootstrapBlock;
-    canvasDragRef?: PuckContext['dragRef'];
+    canvasDragRef?: CanvasContext['dragRef'];
 };
 export const BootstrapSurface = forwardRef<HTMLElement, BootstrapSurfaceProps>(function BootstrapSurface(
     { block, children, canvasDragRef, ...surfaceProps },
@@ -155,8 +155,7 @@ export const BootstrapSurface = forwardRef<HTMLElement, BootstrapSurfaceProps>(f
             surfaceProps={surfaceProps}
             elementRef={(node) => {
                 canvasDragRef?.(node);
-                // Private callers supply Puck's drag callback/null; DropZoneEdit forwards
-                // its setRefs callback, while read-only rendering supplies no ref.
+                // Forward both the drag target and the host's own ref.
                 if (typeof ref === 'function') ref(node); else if (ref) ref.current = node;
             }}
         >
@@ -164,7 +163,7 @@ export const BootstrapSurface = forwardRef<HTMLElement, BootstrapSurfaceProps>(f
         </BootstrapBlockRenderer>
     );
 });
-export function BootstrapCanvasBlock({ id, puck, childBlocks: renderChildren }: Readonly<{ id: string; puck: PuckContext; childBlocks?: SlotComponent }>) {
+export function BootstrapCanvasBlock({ id, puck, childBlocks: renderChildren }: Readonly<{ id: string; puck: CanvasContext; childBlocks?: SlotComponent }>) {
     const { dragRef } = puck;
     const layout = useContentCanvasRendering();
     const tools = useContentCanvasRendering();
@@ -185,7 +184,7 @@ export function BootstrapCanvasBlock({ id, puck, childBlocks: renderChildren }: 
     return <BootstrapSurface block={block} ref={dragRef} {...appearance} />;
 }
 
-export function CanvasColumn({ id, width, mobileWidth, puck, childBlocks: renderChildren, ...appearance }: Readonly<Components['Column'] & { id: string; puck: PuckContext; childBlocks?: SlotComponent }>) {
+export function CanvasColumn({ id, width, mobileWidth, puck, childBlocks: renderChildren, ...appearance }: Readonly<Components['Column'] & { id: string; puck: CanvasContext; childBlocks?: SlotComponent }>) {
     const { dragRef } = puck;
     const layout = useContentCanvasRendering();
     const tools = useContentCanvasRendering();

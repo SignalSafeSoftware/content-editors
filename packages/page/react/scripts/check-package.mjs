@@ -21,11 +21,8 @@ export function checkPackage() {
         }
         archive.integrity = packForConsumer(destination, archive);
         // Pin the consumer peers and tools to the versions installed from the workspace lock.
-        // Resolve Puck's React peers at the consumer root so npm cannot select React DOM 19 for React 18.
         const pins = [
             ...Object.keys(pkg.peerDependencies), 'typescript', 'vite', '@types/react', '@types/react-dom', '@types/node',
-            '@dnd-kit/react', '@radix-ui/react-popover', '@tanstack/react-virtual', '@tiptap/react',
-            'react-hotkeys-hook', 'use-debounce', 'zustand',
         ];
         const dependencies = Object.fromEntries(pins.map(name => [
             name, JSON.parse(readFileSync(path.join(root, 'node_modules', name, 'package.json'), 'utf8')).version,
@@ -36,6 +33,10 @@ export function checkPackage() {
         run('npm', ['install', '--package-lock-only', ...flags]);
         const lock = JSON.parse(readFileSync(path.join(destination, 'package-lock.json'), 'utf8'));
         assert.equal(lock.packages[`node_modules/${pkg.name}`].integrity, archive.integrity);
+        for (const [location, entry] of Object.entries(lock.packages)) {
+            assert.doesNotMatch(location, /node_modules\/(?:@puckeditor\/[^/]+|flat)$/, 'Unexpected editor dependency');
+            assert.doesNotMatch(entry.name ?? '', /^(?:@puckeditor\/|flat$)/, 'Unexpected editor alias');
+        }
         run('npm', ['ci', ...flags]);
         run('npm', ['audit', '--audit-level=info', '--include=dev', '--include=optional', '--include=peer']);
         assert.equal(realpathSync(path.join(destination, 'node_modules', pkg.name)), path.join(destination, 'node_modules', pkg.name));
