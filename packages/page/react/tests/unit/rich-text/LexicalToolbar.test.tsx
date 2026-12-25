@@ -267,3 +267,17 @@ it('discards a draft when focus returns to the document', () => {
     fireEvent.blur(input, {relatedTarget:root});
     expect(input).not.toBeInTheDocument();
 });
+
+it('ignores the rest of a canvas opening click sequence but permits repeated toolbar commands', async () => {
+    setup();
+    const code = button('Inline code');
+    expect(fireEvent.mouseDown(code, { detail: 2 })).toBe(false);
+    expect(fireEvent.click(code, { detail: 2 })).toBe(false);
+    expect(code).toHaveAttribute('aria-pressed', 'false');
+    expect(fireEvent.mouseDown(code, { detail: 1 })).toBe(true);
+    fireEvent.click(code, { detail: 1 });
+    await waitFor(() => expect(code).toHaveAttribute('aria-pressed', 'true'));
+    fireEvent.mouseDown(code, { detail: 2 });
+    fireEvent.click(code, { detail: 2 });
+    await waitFor(() => expect(code).toHaveAttribute('aria-pressed', 'false'));
+});

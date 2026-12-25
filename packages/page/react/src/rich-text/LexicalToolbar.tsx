@@ -13,7 +13,7 @@ import {
     FORMAT_TEXT_COMMAND, KEY_DOWN_COMMAND, mergeRegister, REDO_COMMAND, UNDO_COMMAND,
     type RangeSelection,
 } from 'lexical';
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { Dropdown } from 'react-bootstrap';
 import { ReadableDropdownSurface } from '../appearance/contrast/ReadableDropdownSurface';
 import { ReadableDropdownToggle } from '../appearance/contrast/ReadableDropdownToggle';
@@ -106,6 +106,7 @@ export function LexicalToolbar({ metadata, minimal, showLinkControl, toolbarEnd,
     const titleInput = useRef<HTMLInputElement>(null);
     const anchorInput = useRef<HTMLInputElement>(null);
     const range = useRef<RangeSelection | null>(null);
+    const pressedHere = useRef(false);
     const menu = useId();
     const linkPanel = useId();
     const linkError = useId();
@@ -187,7 +188,18 @@ export function LexicalToolbar({ metadata, minimal, showLinkControl, toolbarEnd,
         }
     }
 
-    return <div className={metadata ? 'content-metadata-toolbar' : 'content-text-toolbar'}>
+    // Opening a canvas field can put a new button under the second click.
+    // Keep focus on the text until a click sequence starts on this toolbar.
+    function guardOpeningClick(event: MouseEvent) {
+        if (event.detail === 1) pressedHere.current = true;
+        if (event.detail > 1 && !pressedHere.current) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    }
+
+    return <div className={metadata ? 'content-metadata-toolbar' : 'content-text-toolbar'}
+        onMouseDownCapture={guardOpeningClick} onClickCapture={guardOpeningClick}>
         <fieldset aria-label="Text formatting" className="d-flex flex-wrap align-items-center gap-1">
             <button className="btn btn-sm" type="button" title="Undo typing" aria-label="Undo typing" disabled={locked || !undo}
                 onClick={() => editor.dispatchCommand(UNDO_COMMAND, undefined)}>↶</button>
