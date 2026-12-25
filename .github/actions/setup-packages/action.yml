@@ -70,3 +70,4 @@ runs:
         if [[ "$PLAYWRIGHT" == true ]]; then
           wait "$pull_pid"
         fi
+        node scripts/check-paths.mjs

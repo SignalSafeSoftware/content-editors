@@ -88,7 +88,7 @@ function dispatchSource(t, slot, version) {
     run('init', '--quiet', '--object-format=sha1');
     for (const path of ['.github/workflows/ci.yml', '.github/actions/setup-packages/action.yml', 'yarn.lock', 'package.json',
         'packages/page/react/package.json', 'packages/slide/react/package.json', 'docs/release-baseline.json',
-        'upstreams.json', 'sonar-coverage.json', 'scripts/release.mjs']) {
+        'upstreams.json', 'sonar-coverage.json', 'scripts/check-paths.mjs', 'scripts/release.mjs']) {
         mkdirSync(dirname(path), { recursive: true });
         copyFileSync(join(root, path), path);
     }
