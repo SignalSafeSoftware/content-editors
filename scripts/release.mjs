@@ -4,12 +4,13 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync, lstatSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { basename, dirname, join, posix, resolve } from 'node:path';
+// Shared from Platform. The rehearsal verifier pins this file across all five workspaces.
+import { archiveSeal, checkManifest, repo, retainEvidence } from './release-policy.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const byName = (left, right) => left.localeCompare(right, 'en');
 const identity = pkg => pkg.name + '@' + pkg.version;
 const registry = 'https://registry.npmjs.org';
-const repo = resolve(import.meta.dirname, '..');
 
 export function channel(version) {
     const match = /^\d+\.\d+\.\d+(?:-(alpha|beta|next|rc)\.\d+)?$/.exec(version);
@@ -61,14 +62,14 @@ function archiveName(pkg) {
 
 function verifiedArchive(directory, pkg) {
     const file = archiveName(pkg);
-    assert.equal(pkg.filename, file);
+    const seal = archiveSeal(pkg, file);
     const paths = readdirSync(directory, {recursive: true}).filter(path => basename(path) === file);
     assert.equal(paths.length, 1, 'Expected one tested archive');
     const archive = resolve(directory, paths[0]);
     assert(lstatSync(archive).isFile(), 'Expected regular archive');
     const data = readFileSync(archive);
-    assert.equal(createHash('sha256').update(data).digest('hex'), pkg.sha256, 'Archive digest changed');
-    assert.equal(integrity(data), pkg.integrity, 'Archive integrity changed');
+    assert.equal(createHash('sha256').update(data).digest('hex'), seal.sha256, 'Archive digest changed');
+    assert.equal(integrity(data), seal.integrity, 'Archive integrity changed');
     return data;
 }
 
@@ -193,10 +194,10 @@ function packCandidate(bytes, pkg, tag, seedFiles) {
         if (seedFiles) assert.deepEqual(files, seedFiles, 'Unexpected npm seed file list');
         const packed = read(join(cwd, 'package.json'));
         assert.equal(identity(packed), identity(pkg));
-        for (const hook of ['prepack', 'postpack', 'prepublish', 'prepublishOnly', 'prepare', 'publish', 'postpublish']) {
+        for (const hook of ['prepack', 'postpack', 'prepublish', 'publish', 'postpublish']) {
             assert.equal(packed.scripts[hook], undefined, 'Unexpected publishing hook');
         }
-        assert.deepEqual(packed.publishConfig, {access: 'public', registry: registry + '/'}, 'Unexpected publish configuration');
+        checkManifest(packed);
         assert.deepEqual(packed, source, 'Package manifest differs from workspace');
         return checkYarn(cwd, pkg, files, tag, work);
     } finally {
@@ -238,17 +239,17 @@ export function prepare(directory, receipt, env, evidenceDirectory) {
     assert(packages.length > 0);
     // Retain only the original consumer bytes named in the receipt. The release
     // candidate stays separate and always contains just the requested package.
-    const archives = packages.map(pkg => preview(directory, pkg, channel(pkg.version)));
-    if (evidenceDirectory) mkdirSync(evidenceDirectory, {mode: 0o700});
-    packages.forEach((pkg, index) => {
-        const save = path => writeFileSync(join(path, archiveName(pkg)), archives[index], {flag: 'wx'});
-        if (evidenceDirectory) save(evidenceDirectory);
+    const archives = packages.map(pkg => ({
+        pkg, file: archiveName(pkg), data: preview(directory, pkg, channel(pkg.version)),
+    }));
+    retainEvidence(evidenceDirectory, archives);
+    for (const {pkg, file, data} of archives) {
         if (identity(pkg) === request) {
             const stage = join(env.RUNNER_TEMP, 'yarn-candidate');
             mkdirSync(stage);
-            save(stage);
+            writeFileSync(join(stage, file), data, {flag: 'wx'});
         }
-    });
+    }
 }
 
 export function replay(directory, receipt, env) {

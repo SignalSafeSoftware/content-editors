@@ -97,7 +97,7 @@ function buildInputs({ revision, tree, workflow }, dispatch) {
     assert.equal(git('rev-parse', '--verify', revision + '^{tree}').toString().trim(), tree);
     const paths = [workflow, '.github/actions/setup-packages/action.yml', 'yarn.lock', 'package.json',
         'packages/page/react/package.json', 'packages/slide/react/package.json', 'docs/release-baseline.json', 'upstreams.json'];
-    if (dispatch) paths.push('sonar-coverage.json', 'scripts/check-paths.mjs', 'scripts/release.mjs');
+    if (dispatch) paths.push('sonar-coverage.json', 'scripts/check-paths.mjs', 'scripts/release.mjs', 'scripts/release-policy.mjs');
     const inputs = Object.fromEntries(paths.map(path => [path, git('cat-file', 'blob', revision + ':' + path)]));
     return {
         hashes: Object.fromEntries(paths.map(path => [path, sha256(inputs[path])])),
