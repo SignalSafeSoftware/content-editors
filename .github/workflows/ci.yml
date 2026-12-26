@@ -44,7 +44,9 @@ jobs:
       - name: Install React 19 in this disposable checkout
         if: matrix.react == 19
         working-directory: packages/page/react
-        run: node scripts/react19-peer-cohort.mjs
+        run: |
+          node scripts/react19-peer-cohort.mjs
+          node ../../../scripts/check-paths.mjs
       - name: Run the full Page Editor suite
         working-directory: packages/page/react
         env:

@@ -23,6 +23,7 @@ vi.mock('node:child_process', () => ({ execFileSync: vi.fn((command, args, optio
         writeFileSync(path.join(options.cwd, 'package-lock.json'), JSON.stringify({packages}));
     }
     if(args[0] === 'ci') {
+        if (execution.unsafePath) writeFileSync(path.join(options.cwd, 'invalid\nname'), '');
         const pkg = JSON.parse(readFileSync(path.join(options.cwd,'package.json'),'utf8'));
         expect(pkg.dependencies['@signalsafe/content-editor-react']).toMatch(/^file:/);
         expect(pkg.dependencies).not.toHaveProperty('@puckeditor/core');
@@ -40,7 +41,7 @@ vi.mock('node:child_process', () => ({ execFileSync: vi.fn((command, args, optio
     return '';
 }) }));
 import { checkPackage } from '../../scripts/check-package.mjs';
-afterEach(()=>{execution.commands.length=0;execution.missing=false;execution.unexpected=undefined;vi.restoreAllMocks();});
+afterEach(()=>{execution.commands.length=0;execution.missing=false;execution.unsafePath=false;execution.unexpected=undefined;vi.restoreAllMocks();});
 it('qualifies every declared export through an isolated normal install, strict compilation and browser build',()=>{
     vi.spyOn(console,'log').mockImplementation(()=>{});
     const result=checkPackage();
@@ -69,4 +70,10 @@ it.each([
     execution.unexpected=unexpected;
     expect(checkPackage).toThrow('Unexpected editor');
     expect(execution.commands.map(call=>call.args[0])).toEqual(['pack','install']);
+});
+
+it('checks the installed consumer paths before launching Vite', () => {
+    execution.unsafePath = true;
+    expect(checkPackage).toThrow('Line terminator in build path');
+    expect(execution.commands.some(call => call.args.at(-1) === 'build')).toBe(false);
 });

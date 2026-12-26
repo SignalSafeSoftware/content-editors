@@ -1,3 +1,4 @@
+import { checkBuildPaths } from '../../../../scripts/check-paths.mjs';
 import { packForConsumer } from '../../../../scripts/release.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -48,6 +49,7 @@ export function checkPackage() {
         const compilerRoot = path.join(destination, 'node_modules/typescript');
         const compiler = JSON.parse(readFileSync(path.join(compilerRoot, 'package.json'), 'utf8'));
         run(process.execPath, [path.resolve(compilerRoot, compiler.bin.tsc), '-p', destination]);
+        checkBuildPaths(destination);
         run(process.execPath, [path.join(destination, 'node_modules/vite/bin/vite.js'), 'build']);
         console.log(`Installed archive verified: ${modules.length} JavaScript/declaration subpaths and 2 CSS exports.`);
         return { name: archive.filename, modules: modules.length, integrity: archive.integrity };
