@@ -40,6 +40,9 @@ test('one fresh owner dispatch approves only the matching version and channel', 
 test('rejects stale, unauthorized, ambiguous and occupied requests', () => {
     const {env, pr, receipt} = fixture('1.2.3', 'stable', 'production');
     assert.throws(() => approve(env, 'old', pr, receipt));
+    for (const change of [{staged: true}, {decision: 'release'}]) {
+        assert.throws(() => approve(env, 'merge', pr, {...receipt, ...change}), /Unexpected rehearsal receipt/);
+    }
     for (const change of [{GITHUB_ACTOR_ID: '1'}, {GITHUB_TRIGGERING_ACTOR: 'other'}, {GITHUB_RUN_ATTEMPT: '2'},
         {RELEASE_CANDIDATE: 'wrong'}, {GITHUB_REF: 'refs/heads/untrusted'}]) {
         assert.throws(() => approve({...env, ...change}, 'merge', pr, receipt));
@@ -127,10 +130,11 @@ test('Yarn retains only tested bytes and stages only an explicit request', () =>
         seed.integrity = 'sha512-' + hash('sha512').digest('base64');
         assert.throws(() => packForConsumer(root, {...seed, files: []}), /seed file list/);
         const seal = {name: pkg.name, version: pkg.version, filename: file, integrity: convert(), sha256: hash('sha256').digest('hex')};
-        const receipt = {publish: false, packages: [seal]};
+        const receipt = {publish: false, revision: 'merge', runId: '10', runAttempt: '1', packages: [seal]};
         const env = {RUNNER_TEMP: root, GITHUB_REF: 'refs/heads/main', RELEASE_APPROVAL: 'none', RELEASE_CANDIDATE: ''};
         const dest = join(root, 'yarn-candidate');
         assert.throws(() => prepare(root, {...receipt, publish: true}, env));
+        assert.throws(() => prepare(root, {publish: false, packages: receipt.packages}, env), /Unexpected rehearsal receipt/);
         assert.throws(() => packForConsumer(root, {...seed, filename: '../other.tgz'}));
         const retained = join(root, 'retained');
         writeFileSync(join(root, 'unrelated.tgz'), 'never upload');
@@ -147,6 +151,7 @@ test('Yarn retains only tested bytes and stages only an explicit request', () =>
         assert.deepEqual(readFileSync(join(dest, file)), readFileSync(archive));
         replay(dest, receipt, env);
         assert.throws(() => replay(dest, {...receipt, publish: true}, env));
+        assert.throws(() => replay(dest, {...receipt, staged: true}, env), /Unexpected rehearsal receipt/);
         writeFileSync(join(dest, 'extra'), '');
         assert.throws(() => replay(dest, receipt, env), /Unexpected candidate/);
         rmSync(join(dest, 'extra'));

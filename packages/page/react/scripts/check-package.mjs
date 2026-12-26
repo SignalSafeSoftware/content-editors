@@ -1,4 +1,4 @@
-import { checkBuildPaths } from '../../../../scripts/check-paths.mjs';
+import { checkBuildPaths, checkNpmMatcher, matcherOverride } from '../../../../scripts/check-paths.mjs';
 import { packForConsumer } from '../../../../scripts/release.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -28,11 +28,12 @@ export function checkPackage() {
         const dependencies = Object.fromEntries(pins.map(name => [
             name, JSON.parse(readFileSync(path.join(root, 'node_modules', name, 'package.json'), 'utf8')).version,
         ]));
-        const consumer = { private: true, type: 'module', dependencies: { ...dependencies, [pkg.name]: `file:${path.join(destination, archive.filename)}` } };
+        const consumer = { private: true, overrides: matcherOverride, type: 'module', dependencies: { ...dependencies, [pkg.name]: `file:${path.join(destination, archive.filename)}` } };
         writeFileSync(path.join(destination, 'package.json'), JSON.stringify(consumer));
         const flags = ['--ignore-scripts', '--strict-peer-deps', '--engine-strict', '--no-fund'];
         run('npm', ['install', '--package-lock-only', ...flags]);
         const lock = JSON.parse(readFileSync(path.join(destination, 'package-lock.json'), 'utf8'));
+        checkNpmMatcher(lock.packages);
         assert.equal(lock.packages[`node_modules/${pkg.name}`].integrity, archive.integrity);
         for (const [location, entry] of Object.entries(lock.packages)) {
             assert.doesNotMatch(location, /node_modules\/(?:@puckeditor\/[^/]+|flat)$/, 'Unexpected editor dependency');

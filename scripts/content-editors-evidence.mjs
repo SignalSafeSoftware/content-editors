@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { closeSync, constants, fstatSync, lstatSync, mkdtempSync, openSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { approve, channel } from './release.mjs';
+import { approve, assertRehearsalReceipt, channel } from './release.mjs';
 
 const slots = ['archives', 'receipt', 'scan'];
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -171,7 +171,8 @@ function reconstruct(directory, pin, dispatch) {
     const { inputs, hashes, yarn } = buildInputs(context, dispatch);
     const raw = members(directory, context, 'receipt', ['rehearsal.json'])['rehearsal.json'];
     const receipt = report(raw);
-    assert(receipt.publish === false && receipt.revision === context.revision &&
+    assertRehearsalReceipt(receipt);
+    assert(receipt.revision === context.revision &&
         receipt.runId === context.runId && receipt.runAttempt === context.runAttempt, 'Wrong rehearsal receipt');
     const { targets: packages, contents } = subjects(directory, context, receipt.packages, inputs);
     const scan = members(directory, context, 'scan', ['sonar-verification.json'])['sonar-verification.json'];

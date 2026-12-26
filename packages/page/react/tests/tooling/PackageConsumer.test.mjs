@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { matcherPin } from '../../../../../scripts/check-paths.mjs';
 import { afterEach, expect, it, vi } from 'vitest';
 const execution = vi.hoisted(() => ({ commands: [], missing: false }));
 vi.mock('../../../../../scripts/release.mjs', () => ({packForConsumer: () => 'sha512-yarn'}));
@@ -18,7 +19,7 @@ vi.mock('node:child_process', () => ({ execFileSync: vi.fn((command, args, optio
         expect(owner.dependencies).not.toHaveProperty('@puckeditor/core');
         expect(owner.peerDependencies).not.toHaveProperty('@puckeditor/core');
         expect(owner.devDependencies).not.toHaveProperty('@puckeditor/core');
-        const packages = {[`node_modules/${owner.name}`]: {integrity:'sha512-yarn'}};
+        const packages = {'node_modules/picomatch': matcherPin, [`node_modules/${owner.name}`]: {integrity:'sha512-yarn'}};
         if (execution.unexpected) packages[execution.unexpected.path] = execution.unexpected.entry;
         writeFileSync(path.join(options.cwd, 'package-lock.json'), JSON.stringify({packages}));
     }
