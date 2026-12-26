@@ -111,6 +111,10 @@ Hosted runs require this private repository and bind the consumer evidence to th
 
 ## Label-controlled Yarn 4 releases (paused)
 
+The [private npm policy](.codex/skills/sonar-code-audit/references/publishing-enforcement.md#private-npm-cutover-requirements)
+requires signed private build evidence, stage-only OIDC and individual npm
+2FA approval. This workflow only rehearses the checks. It cannot stage or publish.
+
 1. Apply exactly one release label to a same-repository version PR. Use an unused
    version. A label alone cannot start a release.
 2. Merge the PR. While its merge is the tip of protected `main`, the release
