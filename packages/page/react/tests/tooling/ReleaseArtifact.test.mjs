@@ -20,7 +20,7 @@ vi.mock('node:child_process', async importOriginal => {
 });
 
 const directories = [];
-const documentation = ['LICENSE', 'README.md', 'CHANGELOG.md', 'RELEASING.md', 'docs/current-state-summary.md'];
+const documentation = ['LICENSE', 'README.md', 'CHANGELOG.md', 'RELEASING.md', 'docs/current-state-summary.md', 'docs/THIRD-PARTY-NOTICES.txt'];
 afterEach(() => {
     for (const directory of directories.splice(0)) rmSync(directory, { recursive: true, force: true });
     vi.unstubAllEnvs();
@@ -37,6 +37,13 @@ function fixture() {
     writeFileSync(path.join(root, packed.filename), 'archive bytes');
     return { root, pkg, packed, packedPath };
 }
+it('retains Bootstrap, Bootswatch and icon notices alongside the packaged styles', () => {
+    const root = new URL('../../', import.meta.url);
+    const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+    expect(pkg.files).toContain('docs');
+    const notice = readFileSync(new URL('docs/THIRD-PARTY-NOTICES.txt', root), 'utf8');
+    for (const owner of ['Bootstrap ', 'Bootswatch', 'Bootstrap Icons']) expect(notice).toContain(owner);
+});
 it.each(['branch', 'tag'])('seals the actual normal archive for a matching %s build', refType => {
     const value = fixture();
     sealArchive({ ...value, refType, refName: 'v0.1.19' });

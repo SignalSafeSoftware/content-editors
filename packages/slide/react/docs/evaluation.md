@@ -83,7 +83,7 @@ Evaluation date: December 13, 2026. Repository: [SignalSafeSoftware/slide-editor
 
 The audit is pinned to [902cf7a9a9953c2b85ba66d5a30fd1ae9599ee84](https://github.com/SignalSafeSoftware/slide-editor-react/tree/902cf7a9a9953c2b85ba66d5a30fd1ae9599ee84), with **105 original files and 11 tracked directories plus root**, package **@signalsafe/slide-editor-react 0.1.11**. The original inventory consists of 25 source files, 24 test/support files, 34 showcase files/assets, six automation files, three docs, two scripts and 11 root files. Every original path appears exactly once in Appendix C with immutable GitHub evidence, responsibility, proposed destination, disposition and review notes.
 
-The recorded current checkout is **bd5497715a9355c49c790ea23c8a14af00208ea6**, branch **codex/published-slide-review-20261204**, also package **0.1.11**. It differs from the audited commit and contains existing workflow edits. Reconciliation found **98 byte-identical audit paths, six changed and one missing**, with no current-only tracked or untracked paths. Byte comparison and Git dirty status measure different things: a file can equal the audit while differing from current HEAD. Appendix A includes both records. A missing historical guide is not an instruction to restore it automatically.
+The local comparison checkout also used package version **0.1.11**. It differs from the audited commit and contains existing workflow edits. Reconciliation found **98 byte-identical audit paths, six changed and one missing**, with no current-only tracked or untracked paths. Byte comparison and Git dirty status measure different things: a file can equal the audit while differing from current HEAD. Appendix A includes both records. A missing historical guide is not an instruction to restore it automatically.
 
 All finding IDs/severities below describe the pinned source. Their status on the current working tree is **unverified until reconciliation**. For each ID record open, partially addressed, resolved, superseded by intentional current design or no longer applicable, citing current code and regression evidence. Do not layer an older fix over an existing solution, reintroduce an obsolete guide, downgrade dependencies or overwrite current workflow edits to reproduce the old snapshot.
 
@@ -785,7 +785,7 @@ The final implementation report must state the selected current baseline, dispos
 
 ## Appendix A — Current reconciliation and unfinished-work preservation
 
-Recorded current HEAD **bd5497715a9355c49c790ea23c8a14af00208ea6**, branch **codex/published-slide-review-20261204**, package **@signalsafe/slide-editor-react 0.1.11**. Compare against pinned **902cf7a9a9953c2b85ba66d5a30fd1ae9599ee84**. This local current HEAD/status record is not a registry/publication claim or an assertion that the commit is remotely available.
+The local comparison used **@signalsafe/slide-editor-react 0.1.11**. Compare against pinned **902cf7a9a9953c2b85ba66d5a30fd1ae9599ee84**. This comparison describes local files only.
 
 The recorded comparison found **98 identical, six changed and one missing** original paths. No current-only tracked or untracked additions were found. Repeat discovery before editing: any subsequently added file needs an explicit responsibility/destination/preservation map rather than being absorbed into a blind bulk move.
 

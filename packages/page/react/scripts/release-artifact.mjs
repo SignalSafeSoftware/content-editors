@@ -16,7 +16,7 @@ export function sealArchive({ root, packedPath, refType, refName }) {
     assert.equal(pkg.publishConfig.access, 'public');
     assert.equal(pkg.license, 'MIT');
     const paths = new Set(packed.files.map(file => file.path));
-    for (const required of ['LICENSE', 'README.md', 'CHANGELOG.md', 'RELEASING.md', 'docs/current-state-summary.md']) {
+    for (const required of ['LICENSE', 'README.md', 'CHANGELOG.md', 'RELEASING.md', 'docs/current-state-summary.md', 'docs/THIRD-PARTY-NOTICES.txt']) {
         assert.ok(paths.has(required), `Missing package documentation: ${required}`);
     }
     if (refType === 'tag') assert.equal(refName, `v${pkg.version}`);
