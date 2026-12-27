@@ -82,7 +82,9 @@ for (const slot of ['page', 'slide']) {
         assert.deepEqual(evidence.receipt, b.receipt);
         assert.deepEqual(evidence.context, b.context);
         assert.deepEqual(evidence.coverage, JSON.parse(readFileSync('sonar-coverage.json')));
-        for (const path of ['scripts/check-paths.mjs', 'scripts/release.mjs', 'scripts/release-policy.mjs', 'sonar-coverage.json', 'upstreams.json']) {
+        for (const path of ['scripts/audit-dependencies.mjs',
+        '.yarn/patches/picomatch-npm-4.0.7-2906b103fe.patch',
+        'scripts/check-paths.mjs', 'scripts/release.mjs', 'scripts/release-policy.mjs', 'sonar-coverage.json', 'upstreams.json']) {
             assert.equal(evidence.inputs[path], sha(readFileSync(path)));
         }
         assert.throws(() => statement(b.directory, b.policy.contextSHA256), /Unexpected evidence/);
