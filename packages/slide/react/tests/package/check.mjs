@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { packForConsumer } from '../../../../../scripts/release.mjs';
 import { page, hostVersions } from './prepare-gallery-cohort.mjs';
-import { metadata as contentRelease, verifyRetainedContent } from './verify-retained-content.mjs';
+import { metadata as contentRelease, retainedOverrides, verifyRetainedContent } from './verify-retained-content.mjs';
 import { verifyInstalledArchive } from './verify-installed-archive.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -43,8 +43,13 @@ try {
     const combinations = profiles.flatMap(profile => [contentRelease.version, pageArchive].map(content => ({ ...profile, content })));
     for (const profile of combinations) {
         const consumer = await mkdtemp(path.join(temporary, 'profile-'));
-        const peers = profile.content === contentRelease.version ? registryPeers : {};
-        await writeFile(path.join(consumer, 'package.json'), JSON.stringify({ type: 'module', private: true, dependencies: { ...dependencies, ...profile.versions, ...peers, [contentRelease.package]: profile.content } }));
+        const retained = profile.content === contentRelease.version;
+        const peers = retained ? registryPeers : {};
+        await writeFile(path.join(consumer, 'package.json'), JSON.stringify({
+            type: 'module', private: true,
+            overrides: retained ? retainedOverrides : undefined,
+            dependencies: { ...dependencies, ...profile.versions, ...peers, [contentRelease.package]: profile.content },
+        }));
         run(['install', '--ignore-scripts', '--prefer-offline', '--strict-peer-deps', '--engine-strict', '--no-fund'], consumer);
         run(['audit', '--include=dev', '--include=peer', '--include=optional', '--audit-level=info'], consumer);
         const installed = path.join(consumer, 'node_modules/@signalsafe/slide-editor-react');
@@ -55,7 +60,7 @@ try {
         const lock = JSON.parse(await readFile(path.join(consumer, 'package-lock.json'), 'utf8'));
         const paths = Object.keys(lock.packages);
         assert.equal(paths.filter(key => key.endsWith(`node_modules/${contentRelease.package}`)).length, 1, 'Expected one Page Editor installation');
-        if (profile.content === pageArchive) assert.ok(!paths.some(key => /node_modules\/(?:@puckeditor\/core|flat)$/.test(key)), 'Standalone slides must install without Puck or flat');
+        if (!retained) assert.ok(!paths.some(key => /node_modules\/(?:@puckeditor\/core|flat|@mdxeditor\/editor)$/.test(key)), 'Workspace slides must install without Puck, flat or MDXEditor');
         const fingerprints = JSON.parse(await readFile(path.join(installed, 'dist/source-manifest.json'), 'utf8'));
         for (const [name, expected] of Object.entries(fingerprints)) {
             assert.equal(createHash('sha256').update(await readFile(path.join(root, name))).digest('hex'), expected, `Fingerprint ${name}`);

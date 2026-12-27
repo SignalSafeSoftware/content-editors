@@ -37,7 +37,13 @@ assert.ok(!packaged.private);
 const authorities = JSON.parse(readMember('package/dist/source-manifest.json'));
 assert.ok(Object.keys(authorities).some(name => name.startsWith('src/')), 'Normal archive source fingerprints');
 assert.equal(Object.keys(authorities).length, metadata.fingerprintedInputCount, 'Reviewed source fingerprint count');
-assert.equal(packaged.dependencies['@mdxeditor/editor'], '4.6.3', 'Reviewed MDX security minimum');
+// Verify the historical declaration separately from the patched consumer installation.
+const mdx = '@mdxeditor/editor';
+assert.equal(metadata.securityDependency.package, mdx);
+assert.equal(packaged.dependencies[mdx], metadata.securityDependency.version);
+assert.equal(packaged.dependencies[mdx], '4.6.3');
+const patched = '5.0.7';
+export const retainedOverrides = {[metadata.package + '@' + metadata.version]: {[mdx]: patched}};
 
 export async function verifyRetainedContent(consumer, declaredRange) {
     assertGalleryCohortVersion(declaredRange, packaged.version);
@@ -48,12 +54,14 @@ export async function verifyRetainedContent(consumer, declaredRange) {
     assert.equal(record.integrity, `sha512-${createHash('sha512').update(archiveBytes).digest('base64')}`, 'Registry release must match the approved archive');
     assert.deepEqual(record.dependencies, packaged.dependencies, 'Locked Content dependency declarations changed');
     assert.deepEqual(record.peerDependencies, packaged.peerDependencies, 'Locked Content peer requirements changed');
-    const security = metadata.securityDependency;
-    const securityRecord = locked.packages[`node_modules/${security.package}`];
-    assert.equal(securityRecord.version, security.version);
-    assert.equal(securityRecord.resolved, security.resolved);
-    assert.equal(securityRecord.integrity, security.integrity);
-    const securityInstalled = JSON.parse(await readFile(path.join(consumer, 'node_modules', security.package, 'package.json'), 'utf8'));
+    const mdxPath = 'node_modules/' + mdx;
+    assert.deepEqual(Object.keys(locked.packages).filter(key => key.endsWith(mdxPath)), [mdxPath]);
+    const securityRecord = locked.packages[mdxPath];
+    assert.equal(securityRecord.version, patched);
+    assert.equal(securityRecord.resolved, `https://registry.npmjs.org/@mdxeditor/editor/-/editor-${patched}.tgz`);
+    assert.equal(securityRecord.integrity, 'sha512-w0ERbJzVWj2ZGCcCBk0r2XLNUqC7vwta0H9hmUULOkNDnkqTzG4C+Eoijqmeu9ltWD/TPXf16vaoo3mcnYpdRQ==');
+    const securityInstalled = JSON.parse(await readFile(path.join(consumer, mdxPath, 'package.json'), 'utf8'));
+    assert.equal(securityInstalled.name, mdx);
     assert.equal(securityInstalled.version, securityRecord.version, 'Installed MDX must match the locked security patch');
     assert.deepEqual(securityInstalled.dependencies, securityRecord.dependencies, 'Installed MDX dependency declarations changed');
     // Each consumer is an isolated temporary install removed by check.mjs in its finally block.
