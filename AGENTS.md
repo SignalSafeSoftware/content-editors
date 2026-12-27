@@ -4,7 +4,7 @@ Keep the feature/framework layout in packages/page/react and packages/slide/reac
 
 Use the root Yarn 4 workspace, immutable install and full lock audit in README.md. Run each affected editor and its consumers. Keep the complete family checks on main. Use isolated npm consumers only for compatibility verification.
 
-This is a private verification workspace. Keep publishing and deployment in the original repositories. Never push, tag, transfer publisher grants or publish without explicit authorization.
+Keep the original workspace private. Treat successor verification output as public. Keep publishing and deployment in the original repositories. Never push, tag, transfer publisher grants or publish without explicit authorization.
 
 <!-- shared-sonar-policy:start -->
 

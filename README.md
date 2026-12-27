@@ -1,15 +1,17 @@
 # Content Editors
 
-Private staging workspace for two independent React packages. Page Editor is the workspace name for the existing content editor. Its npm name and public imports stay the same.
+Publishing remains paused. This successor preserves the import history with sanitized commit IDs. Original signatures apply only to the private originals, which must remain private.
 
-| Workspace | npm package | Imported version | Active publisher |
+Verification workspace for two independent React packages. Page Editor is the workspace name for the existing content editor. Its npm name and public imports stay the same.
+
+| Workspace | npm package | Imported version | Original repository |
 | --- | --- | --- | --- |
 | [Page Editor](packages/page/react) | `@signalsafe/content-editor-react` | 0.2.0 | [content-editor-react](https://github.com/SignalSafeSoftware/content-editor-react/actions/workflows/release.yml) |
 | [Slide Editor](packages/slide/react) | `@signalsafe/slide-editor-react` | 0.1.13 | [slide-editor-react](https://github.com/SignalSafeSoftware/slide-editor-react/actions/workflows/release.yml) |
 
 The two commits in [upstreams.json](upstreams.json) are parents of the import. Each package owns its source, tests, documentation and gallery. Slide Editor uses Page Editor through its public package API. Yarn links the compatible sibling during development. Installed consumer tests check that the published dependency range works without workspace links.
 
-## Native extension migration for the private draft
+## Native extension migration
 
 Keep extensions that still import `@puckeditor/core` on the existing Puck editor.
 Move an extension to the native editor only after replacing its reads and testing
@@ -83,11 +85,11 @@ Keep one root lockfile. Strict peer checks remain enabled. npm exercises indepen
 
 This repository verifies changes only. Standalone release guides and publication records belong to the original publishers. The policy checks validate the archived configurations at the imported revisions. Live npm grants, provenance, package qualification and publisher handoff require separate verification before any cutover. Keep Slide Editor 0.1.12 reserved.
 
-The protected main job scans the exact revision in the main-only `sonar-verification` environment. The separate inventory must also pass.
+The protected main job scans the exact revision. The separate inventory must also pass.
 
-Pull requests run without a credentialed environment. Only protected main can transfer the reviewed coverage reports to a fresh analysis runner. A future public successor requires a reviewed repository ID and a separate main-only `public-sonar-verification` environment with project-scoped credentials. Keep inventory artifacts private.
+Pull requests run without a credentialed environment. Only protected main can transfer the reviewed coverage reports to a fresh analysis runner. Bind verification to the reviewed successor repository ID. Use `sonar-verification` during private preparation and `public-sonar-verification` after public transition. Restrict each environment to protected main. Use distinct project-scoped scanner and reader credentials and rotate both before expiry. Keep detailed inventory artifacts private.
 
-The scan uses `PACKAGES_SONAR_TOKEN`. The inventory step also needs `SONAR_READ_TOKEN` with private project Browse access in that protected environment. Rotate it before expiry and prefer a dedicated reader. Keep detailed analysis artifacts private.
+The scan uses `PACKAGES_SONAR_TOKEN`. The inventory step also needs `SONAR_READ_TOKEN` with project-specific Browse access in that protected environment. Rotate it before expiry and prefer a dedicated reader. Keep detailed analysis artifacts private.
 
 ## Release rehearsal
 
@@ -103,7 +105,7 @@ bash tests/rehearse-release.sh content-editor-react
 bash tests/rehearse-release.sh slide-editor-react
 ```
 
-Hosted runs require this private repository and bind the consumer evidence to the current run ID, attempt and checkout revision. Protected private main pushes and manual main rehearsals retain the exact tested Yarn tarballs listed in the receipt as `rehearsal-archives-<run_id>-<run_attempt>` for seven days, reduced to one day for a label request. Match the separate receipt from the same run and attempt, verify the revision and both file hashes before use, and reject missing or additional files. Pull requests retain only the receipt as rehearsal evidence. An explicit label request also retains one candidate privately for one day. The job summary records the GitHub artifact ID and digest separately from the package hashes. The private seven-day receipt records the run identity, proposed package-scoped tags, dependencies, registry status and SHA-256 and SHA-512 seals of the tested archives. On a pull request the checkout is the GitHub test merge. Use the main receipt for the landed revision. Always check the complete workflow result separately. A receipt cannot authorize publication, including when a version is unpublished.
+Hosted runs bind the consumer evidence to the current run ID, attempt and checkout revision. In private repositories, protected main pushes and manual main rehearsals retain the exact tested Yarn tarballs listed in the receipt as `rehearsal-archives-<run_id>-<run_attempt>` for seven days, reduced to one day for a label request. Match the separate receipt from the same run and attempt, verify the revision and both file hashes before use, and reject missing or additional files. Pull requests retain only the receipt as rehearsal evidence. A private label rehearsal also retains one candidate privately for one day. The job summary records the GitHub artifact ID and digest separately from the package hashes. The seven-day receipt records the run identity, proposed package-scoped tags, dependencies, registry status and SHA-256 and SHA-512 seals of the tested archives. On a pull request the checkout is the GitHub test merge. Use the main receipt for the landed revision. Always check the complete workflow result separately. A receipt cannot authorize publication, including when a version is unpublished.
 
 ### Before any publisher change
 
@@ -112,6 +114,8 @@ Hosted runs require this private repository and bind the consumer evidence to th
 3. Transfer only after explicit approval. Verify registry integrity, provenance, host installs and gallery routes after each switch. Stop on a mismatch. Disable the new path before restoring the original publisher and gallery deployment. Restore host pins to the verified baseline. Correct a published defect with a new version and leave existing tags and versions intact.
 
 ## Label-controlled Yarn 4 releases (paused)
+
+The label procedure below is for private dry runs only. On the public successor, leave release approval at `none` and the release candidate blank. Public verification cannot authorize a release.
 
 The [private npm policy](.codex/skills/sonar-code-audit/references/publishing-enforcement.md#private-npm-cutover-requirements)
 requires signed private build evidence, stage-only OIDC and individual npm

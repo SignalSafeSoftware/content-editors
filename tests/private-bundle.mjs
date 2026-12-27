@@ -17,13 +17,13 @@ export function bundle(t, source = { revision, tree }) {
     const directory = join(base, 'bundle');
     mkdirSync(directory);
     const context = {
-        repository: 'SignalSafeSoftware/content-editors', repositoryID: '1504760319', ownerID: '274973613',
-        revision: commit, tree: rootTree, runId: '12', runAttempt: '1', workflow: '.github/workflows/ci.yml', workflowID: '461705912',
+        repository: 'SignalSafeSoftware/content-editors', repositoryID: '1513343452', ownerID: '274973613',
+        revision: commit, tree: rootTree, runId: '12', runAttempt: '1', workflow: '.github/workflows/ci.yml', workflowID: '469915064',
         event: 'push', ref: 'refs/heads/main', conclusion: 'failure', artifacts: {},
     };
     const receipt = { revision: commit, runId: '12', runAttempt: '1', publish: false, packages: [] };
     const scan = {
-        project: 'SignalSafeSoftware_content-editors', scope: { branch: 'main' }, revision: commit,
+        project: 'SignalSafeSoftware_content-editors-successor', scope: { branch: 'main' }, revision: commit,
         revisionEvidence: { isMain: true, commit: { sha: commit } },
         task: { analysisId: 'scan', status: 'SUCCESS' }, analysisId: 'scan', qualityGate: { status: 'OK' },
         failures: ['open finding'], measures: { sca_count_any_issue: '1' }, dependencyRisks: [{ status: 'OPEN' }, { status: 'SAFE' }, { status: 'FIXED' }],

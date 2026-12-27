@@ -6,10 +6,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const repository = 'SignalSafeSoftware/content-editors';
-const repositoryID = '1504760319';
+const repositoryID = '1513343452';
 const ownerID = '274973613';
 const workflow = '.github/workflows/ci.yml';
-const workflowID = '461705912';
+const workflowID = '469915064';
 const slots = {
     archives: 'rehearsal-archives', receipt: 'rehearsal', scan: 'sonar-completion',
 };
