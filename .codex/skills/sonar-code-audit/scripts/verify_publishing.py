@@ -1093,7 +1093,7 @@ YARN_REHEARSALS = {
         ),
     ),
     "SignalSafeSoftware/content-editors": YarnRehearsal(
-        "523b717def2fefbc9a66dc5277f5fd68f922c9f18c02db7b86e38a06aab5ac86",
+        "9abba4986ce3b130f41f42b0aa89c865d9fc61a22f31389e762ae6edd473bc4b",
         EDITOR_INPUTS + evidence_inputs("content-editors", "private-bundle") + (
             "packages/page/react/scripts/check-package.mjs",
             "packages/slide/react/tests/package/check.mjs",
