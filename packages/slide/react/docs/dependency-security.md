@@ -29,25 +29,15 @@ library's existing four-way 100% source/build coverage requirements remain intac
 
 ## Published Content release and gallery qualification
 
-The runtime now declares Content Editor `^0.1.19`; the normal registry lock selects
-0.1.19 and MDXEditor 4.6.3. The published Content archive is byte-identical to the
-approved SHA-256 below. MDXEditor's [4.6.3 release](https://github.com/mdx-editor/editor/releases/tag/v4.6.3)
-contains its [live HTML security fix](https://github.com/mdx-editor/editor/commit/6bc4b43caa2a8afd5fb39f5281999323e634ab8b).
-This is actual registry adoption; final Sonar risk status is verified separately.
+Slide declares Content Editor `^0.1.19 || ^0.2.0`. Its showcase uses the local
+Page workspace. The React 18 and 19 package checks qualify both the local Page
+archive and the registry 0.1.19 release with MDXEditor 4.6.3.
 
-`tests/fixtures/content-editor-security-candidate/` retains the unchanged normal
-Content 0.1.19 archive from upstream source
-`8ee7e63c528222782c78a15f174768690f600afb`. Its SHA-256 is
-`b340f2d4aa06515a68f6c2a9d73aa1ab4835e1cae32c8599f12a49ffaf989a17`.
-Both archive/provenance seals remain unchanged. The older `content-editor-candidate`
-archive still uses MDX 4.5.0 and remains inactive historical evidence.
-
-`showcase:prepare-cohort` now verifies the normal registry installation against
-all 306 approved archive members, 154 source fingerprints, the locked registry
-integrity, MDX security version and required host peers. It performs no install,
-file-archive override or authority mutation. Fresh React 18/19 consumer checks
-also compare every installed Slide and Content archive member, alongside exports,
-strict types, CSS and source fingerprints.
+The [security seal](../tests/fixtures/content-editor-security-candidate/README.md)
+pins SHA-256 `b340f2d4aa06515a68f6c2a9d73aa1ab4835e1cae32c8599f12a49ffaf989a17`.
+The verifier checks all 306 archive members, 154 source fingerprints, registry
+integrity, host peers and the MDX security version. The older MDX 4.5.0 fixture
+remains inactive in a private archive.
 
 ## Reconciled tooling compatibility
 

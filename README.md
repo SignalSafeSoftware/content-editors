@@ -83,7 +83,9 @@ Keep one root lockfile. Strict peer checks remain enabled. npm exercises indepen
 
 This repository verifies changes only. Standalone release guides and publication records belong to the original publishers. The policy checks validate the archived configurations at the imported revisions. Live npm grants, provenance, package qualification and publisher handoff require separate verification before any cutover. Keep Slide Editor 0.1.12 reserved.
 
-Main runs the private SonarCloud analysis and verifies the inventory for the exact commit. Pull requests run package and coverage checks without Sonar credentials. For pre-merge analysis, review the exact branch and temporarily allow it in the `sonar-verification` environment before the owner starts a fresh run without release approval or a candidate. Remove that branch rule after verification. Keep only main permanently allowed.
+The protected main job scans the exact revision in the main-only `sonar-verification` environment. The separate inventory must also pass.
+
+Pull requests run without a credentialed environment. Only protected main can transfer the reviewed coverage reports to a fresh analysis runner. A future public successor requires a reviewed repository ID and a separate main-only `public-sonar-verification` environment with project-scoped credentials. Keep inventory artifacts private.
 
 The scan uses `PACKAGES_SONAR_TOKEN`. The inventory step also needs `SONAR_READ_TOKEN` with private project Browse access in that protected environment. Rotate it before expiry and prefer a dedicated reader. Keep detailed analysis artifacts private.
 
