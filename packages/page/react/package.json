@@ -684,7 +684,8 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/SignalSafeSoftware/content-editor-react.git"
+        "url": "git+https://github.com/SignalSafeSoftware/content-editors.git",
+        "directory": "packages/page/react"
     },
     "homepage": "https://signalsafesoftware.github.io/content-editor-react/",
     "bugs": {

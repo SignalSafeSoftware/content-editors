@@ -105,7 +105,7 @@ bash tests/rehearse-release.sh content-editor-react
 bash tests/rehearse-release.sh slide-editor-react
 ```
 
-Hosted runs bind the consumer evidence to the current run ID, attempt and checkout revision. In private repositories, protected main pushes and manual main rehearsals retain the exact tested Yarn tarballs listed in the receipt as `rehearsal-archives-<run_id>-<run_attempt>` for seven days, reduced to one day for a label request. Match the separate receipt from the same run and attempt, verify the revision and both file hashes before use, and reject missing or additional files. Pull requests retain only the receipt as rehearsal evidence. A private label rehearsal also retains one candidate privately for one day. The job summary records the GitHub artifact ID and digest separately from the package hashes. The seven-day receipt records the run identity, proposed package-scoped tags, dependencies, registry status and SHA-256 and SHA-512 seals of the tested archives. On a pull request the checkout is the GitHub test merge. Use the main receipt for the landed revision. Always check the complete workflow result separately. A receipt cannot authorize publication, including when a version is unpublished.
+Hosted runs bind the consumer evidence to the current run ID, attempt and checkout revision. In private repositories, protected main pushes and manual main rehearsals retain the exact tested Yarn tarballs listed in the receipt as `rehearsal-archives-<run_id>-<run_attempt>` for seven days, reduced to one day for a label request. Match the separate receipt from the same run and attempt, verify the revision and both file hashes before use, and reject missing or additional files. Pull requests retain only the receipt as rehearsal evidence. The job summary records the GitHub artifact ID and digest separately from the package hashes. The seven-day receipt records the run identity, proposed package-scoped tags, dependencies, registry status and SHA-256 and SHA-512 seals of the tested archives. On a pull request the checkout is the GitHub test merge. Use the main receipt for the landed revision. Always check the complete workflow result separately. A receipt cannot authorize publication, including when a version is unpublished.
 
 ### Before any publisher change
 
@@ -115,11 +115,11 @@ Hosted runs bind the consumer evidence to the current run ID, attempt and checko
 
 ## Label-controlled Yarn 4 releases (paused)
 
-The label procedure below is for private dry runs only. On the public successor, leave release approval at `none` and the release candidate blank. Public verification cannot authorize a release.
-
-The [private npm policy](.codex/skills/sonar-code-audit/references/publishing-enforcement.md#private-npm-cutover-requirements)
-requires signed private build evidence, stage-only OIDC and individual npm
-2FA approval. This workflow only rehearses the checks. It cannot stage or publish.
+The public workflow can replay a single consumer-tested archive on protected
+main. The candidate is public for one day. Keep ordinary verification at
+`none` with a blank candidate. No rehearsal can stage, publish, or grant npm
+access. [Release controls](.codex/skills/sonar-code-audit/references/publishing-enforcement.md#public-successor-boundary)
+require a separate cutover before registry writes.
 
 1. Apply exactly one release label to a same-repository version PR. Use an unused
    version. A label alone cannot start a release.

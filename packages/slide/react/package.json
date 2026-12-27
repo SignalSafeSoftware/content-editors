@@ -166,7 +166,8 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/SignalSafeSoftware/slide-editor-react.git"
+        "url": "git+https://github.com/SignalSafeSoftware/content-editors.git",
+        "directory": "packages/slide/react"
     },
     "homepage": "https://signalsafesoftware.github.io/slide-editor-react/",
     "bugs": {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+export const successor = {name: 'SignalSafeSoftware/content-editors', id: 1513343452, selector: 'all'};
 export const repo = resolve(import.meta.dirname, '..');
 
 export function archiveSeal(pkg, file) {
