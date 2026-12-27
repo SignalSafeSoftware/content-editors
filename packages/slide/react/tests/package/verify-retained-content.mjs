@@ -28,13 +28,13 @@ for await (const chunk of response.body) {
 assert.equal(received, sealedSize, 'Truncated Content release');
 const digest = value => createHash('sha256').update(value).digest('hex');
 assert.equal(digest(archiveBytes), metadata.sha256, 'Candidate archive integrity');
-const tar = args => execFileSync('tar', args, { input: archiveBytes, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-const packaged = JSON.parse(tar(['-xOf', '-', 'package/package.json']));
+const readMember = member => execFileSync('tar', ['-xzOf', '-', member], { input: archiveBytes, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const packaged = JSON.parse(readMember('package/package.json'));
 assert.equal(packaged.name, metadata.package);
 assert.equal(packaged.version, metadata.version);
 assert.equal(packaged.license, 'MIT');
 assert.ok(!packaged.private);
-const authorities = JSON.parse(tar(['-xOf', '-', 'package/dist/source-manifest.json']));
+const authorities = JSON.parse(readMember('package/dist/source-manifest.json'));
 assert.ok(Object.keys(authorities).some(name => name.startsWith('src/')), 'Normal archive source fingerprints');
 assert.equal(Object.keys(authorities).length, metadata.fingerprintedInputCount, 'Reviewed source fingerprint count');
 assert.equal(packaged.dependencies['@mdxeditor/editor'], '4.6.3', 'Reviewed MDX security minimum');
