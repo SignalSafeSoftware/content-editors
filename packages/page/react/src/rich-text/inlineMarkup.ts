@@ -144,18 +144,29 @@ function acceptInlineTag(token: string, stack: string[]): boolean {
         if (!['br', 'wbr'].includes(tag)) stack.push(tag);
     return true;
 }
+// Advance past each quoted range once, including any embedded angle brackets.
+function inlineTagEnd(value: string, opening: number): number {
+    let cursor = opening + 1;
+    while (cursor < value.length) {
+        const character = value[cursor];
+        if (character === '>') return cursor;
+        if (character === '"' || character === "'") {
+            cursor = value.indexOf(character, cursor + 1);
+            if (cursor === -1) return -1;
+        }
+        cursor++;
+    }
+    return -1;
+}
+
 /** Tokenize authored source before a DOM parser can repair malformed nesting or duplicate attrs. */
 export function validInlineMarkup(value: string): boolean {
     const stack: string[] = [];
-    const tags = /<(?:[^>"']|"[^"]*"|'[^']*')*>/y;
     let opening = value.indexOf('<');
     while (opening !== -1) {
-        tags.lastIndex = opening;
-        const token = tags.exec(value);
-        if (!token) return false;
-        const offset = tags.lastIndex;
-        if (!acceptInlineTag(token[0], stack)) return false;
-        opening = value.indexOf('<', offset);
+        const end = inlineTagEnd(value, opening);
+        if (end === -1 || !acceptInlineTag(value.slice(opening, end + 1), stack)) return false;
+        opening = value.indexOf('<', end + 1);
     }
     return stack.length === 0;
 }

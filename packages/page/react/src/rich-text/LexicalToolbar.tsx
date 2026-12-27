@@ -22,7 +22,18 @@ import { validContentUrl } from './inlineMarkup';
 
 function focusLink(element: HTMLInputElement | null) { element?.focus(); }
 
-function LinkActions({ url, onKeyDown }: Readonly<{ url: string; onKeyDown: (event: KeyboardEvent<HTMLElement>) => void }>) {
+function linkDestination(url: string | null) {
+    if (!url || url.length > 2048 || !validContentUrl(url, true)) return null;
+    // Resolve local links against the host page, independent of an injected base element.
+    try {
+        const target = new URL(url, window.location.href);
+        return ['https:', 'http:', 'mailto:', 'tel:'].includes(target.protocol) ? target : null;
+    } catch {
+        return null;
+    }
+}
+
+function LinkActions({ url, target, onKeyDown }: Readonly<{ url: string; target: URL; onKeyDown: (event: KeyboardEvent<HTMLElement>) => void }>) {
     const [message, setMessage] = useState('');
     async function copy() {
         try {
@@ -33,7 +44,7 @@ function LinkActions({ url, onKeyDown }: Readonly<{ url: string; onKeyDown: (eve
         }
     }
     return <>
-        <a onKeyDown={onKeyDown} className="btn btn-sm" href={url} target="_blank" rel="noopener noreferrer">Open link in new tab</a>
+        <a onKeyDown={onKeyDown} className="btn btn-sm" href={target.href} target="_blank" rel="noopener noreferrer">Open link in new tab</a>
         <button onKeyDown={onKeyDown} className="btn btn-sm" type="button" onClick={copy}>Copy link</button>
         <output>{message}</output>
     </>;
@@ -111,7 +122,7 @@ export function LexicalToolbar({ metadata, minimal, showLinkControl, toolbarEnd,
     const linkPanel = useId();
     const linkError = useId();
     const block = active?.block ?? 'paragraph';
-    const valid = url !== null && url.length <= 2048 && validContentUrl(url, true);
+    const destination = linkDestination(url);
 
     // A permission change dismisses drafts so restoring access cannot reopen stale controls.
     if (!links && url !== null) setUrl(null);
@@ -154,7 +165,7 @@ export function LexicalToolbar({ metadata, minimal, showLinkControl, toolbarEnd,
     }
 
     function saveLink(value: string | null) {
-        if (value !== null && !valid) return;
+        if (value !== null && !destination) return;
         const title = titleInput.current?.value || null;
         const label = anchorInput.current?.value;
         setUrl(null);
@@ -237,14 +248,14 @@ export function LexicalToolbar({ metadata, minimal, showLinkControl, toolbarEnd,
             className="d-flex flex-wrap gap-1"
             onBlur={event => { if (event.relatedTarget && event.relatedTarget === editor.getRootElement()) setUrl(null); }}>
             <input onKeyDown={handleLinkKey} className="form-control form-control-sm" aria-label="Link URL" placeholder="Link URL" ref={focusLink}
-                value={url} onChange={event => setUrl(event.target.value)} aria-invalid={Boolean(url) && !valid} aria-describedby={url && !valid ? linkError : undefined} />
+                value={url} onChange={event => setUrl(event.target.value)} aria-invalid={Boolean(url) && !destination} aria-describedby={url && !destination ? linkError : undefined} />
             {(active?.anchor ?? true) && <input onKeyDown={handleLinkKey} className="form-control form-control-sm" aria-label="Anchor text"
                 placeholder="Anchor text" ref={anchorInput} defaultValue={active?.text} />}
             <input onKeyDown={handleLinkKey} className="form-control form-control-sm" aria-label="Link title" placeholder="Link title"
                 ref={titleInput} defaultValue={active?.title ?? ''} />
-            {valid && <LinkActions key={url} url={url} onKeyDown={handleLinkKey} />}
-            {url && !valid && <span id={linkError} role="alert">Enter a valid link destination.</span>}
-            <button onKeyDown={handleLinkKey} type="button" className="btn btn-sm" disabled={!valid} onClick={() => saveLink(url)}>Apply link</button>
+            {destination && <LinkActions key={url} url={url} target={destination} onKeyDown={handleLinkKey} />}
+            {url && !destination && <span id={linkError} role="alert">Enter a valid link destination.</span>}
+            <button onKeyDown={handleLinkKey} type="button" className="btn btn-sm" disabled={!destination} onClick={() => saveLink(url)}>Apply link</button>
             {active?.link && <button onKeyDown={handleLinkKey} type="button" className="btn btn-sm" onClick={() => saveLink(null)}>Remove link</button>}
             <button onKeyDown={handleLinkKey} type="button" className="btn btn-sm" onClick={() => { setUrl(null); editor.focus(); }}>Cancel</button>
         </fieldset>}

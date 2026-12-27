@@ -84,7 +84,7 @@ it('rejects executable URLs and allows a safe link to be edited and removed', as
     fireEvent.click(button('Edit link'));
     expect(screen.getByLabelText('Link URL')).toHaveValue('https://example.org');
     expect(screen.getByLabelText('Link title')).toHaveValue('Read more');
-    expect(screen.getByRole('link')).toHaveAttribute('href', 'https://example.org');
+    expect(screen.getByRole('link')).toHaveAttribute('href', 'https://example.org/');
     expect(screen.getByRole('link')).toHaveAttribute('rel', 'noopener noreferrer');
     fireEvent.change(screen.getByLabelText('Anchor text'), { target: { value: 'Docs' } });
     fireEvent.click(button('Apply link'));
@@ -161,6 +161,44 @@ it('opens the link field only for modified K and lets Escape and Cancel discard 
     expect(screen.getByLabelText('Link URL')).toHaveValue('');
     fireEvent.click(button('Cancel'));
     expect(screen.queryByLabelText('Link URL')).toBeNull();
+});
+
+it('resolves relative previews against the page and limits navigation to supported schemes', () => {
+    setup();
+    const base = document.createElement('base');
+    base.href = 'https://unrelated.example/';
+    document.head.append(base);
+    try {
+        fireEvent.click(button('Create link'));
+        const input = screen.getByLabelText('Link URL');
+        for (const value of ['/guide', '#anchor', 'mailto:a@example.test', 'tel:15550123']) {
+            fireEvent.change(input, { target: { value } });
+            expect(screen.getByRole('link')).toHaveAttribute('href', new URL(value, window.location.href).href);
+        }
+        for (const value of ['//example.org', '/' + 'a'.repeat(2048)]) {
+            fireEvent.change(input, { target: { value } });
+            expect(screen.queryByRole('link')).toBeNull();
+            expect(button('Apply link')).toBeDisabled();
+        }
+    } finally {
+        base.remove();
+    }
+});
+
+it('rejects local previews in a document without an HTTP base', () => {
+    setup();
+    fireEvent.click(button('Create link'));
+    const input = screen.getByLabelText('Link URL');
+    vi.stubGlobal('window', Object.create(window, { location: { value: { href: 'about:blank' } } }));
+    try {
+        for (const value of ['#anchor', '/guide']) {
+            fireEvent.change(input, { target: { value } });
+            expect(screen.queryByRole('link')).toBeNull();
+            expect(button('Apply link')).toBeDisabled();
+        }
+    } finally {
+        vi.unstubAllGlobals();
+    }
 });
 
 it('announces link copy success and offers manual copy if permission is denied', async () => {

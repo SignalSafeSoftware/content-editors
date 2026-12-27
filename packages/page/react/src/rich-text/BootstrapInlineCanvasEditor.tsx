@@ -15,23 +15,35 @@ export function hasBootstrapInlineTextContent(block: BootstrapBlock): boolean {
     return Boolean(blockText(block.props.text).replace(/&nbsp;|&#160;/g, ' ').trim());
 }
 
+function canvasSource(text: string, format: 'plain' | 'html'): string {
+    // Keep literal Markdown and entity-only HTML distinct without interpolating either into markup.
+    if (typeof DOMParser === 'undefined') return '';
+    // Start with a text node so the HTML parser retains leading spaces and whitespace entities.
+    const doc = new DOMParser().parseFromString(format === 'html' ? 'x' + text : '', 'text/html');
+    const span = doc.createElement('span');
+    if (format === 'plain') span.textContent = text;
+    else {
+        const first = doc.body.firstChild!;
+        first.textContent = first.textContent!.slice(1);
+        while (doc.body.firstChild) span.appendChild(doc.body.firstChild);
+    }
+    return sanitizeBootstrapHtml(span.outerHTML);
+}
+
 export function BootstrapInlineCanvasEditor({ text, format, onChange, onClose }: Readonly<{
     text: string;
     format: 'plain' | 'html';
     onChange: (text: string) => void;
     onClose: () => void;
 }>) {
-    // Make the canvas format explicit even for entity-only HTML or literal Markdown.
-    const content = format === 'html' ? text : text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-    const source = '<span>' + content + '</span>';
-    const [markdown, setMarkdown] = useState(source);
+    const [markdown, setMarkdown] = useState(() => canvasSource(text, format));
     const emitted = useRef(text);
     useEffect(() => {
         if (text !== emitted.current) {
             emitted.current = text;
-            setMarkdown(source);
+            setMarkdown(canvasSource(text, format));
         }
-    }, [text, source]);
+    }, [text, format]);
     return (
         <div role="none" className="content-inline-editor" data-canvas-control="true"
             onPointerDown={(event) => event.stopPropagation()}

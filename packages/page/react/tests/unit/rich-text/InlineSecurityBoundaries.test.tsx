@@ -16,13 +16,19 @@ it('preserves the extra NEL, backslash and ASCII control URL rejection policy', 
 it('accepts safe quoted attributes and rejects malformed assignment or duplicate names before DOM repair', () => {
     for (const source of [
         '<span title="a b">x</span>',
+        '<span title="a > b">x<br/><wbr title="break > here"/></span>',
+        "<span title='a < b'>x</span>",
         "<span title='a b'>x</span>",
         '<span title=plain>x</span>',
         '<span title="">x</span>',
     ])
         expect(validInlineMarkup(source)).toBe(true);
     for (const source of [
+        '<unsupported title="a > b">x</unsupported>',
         '<span title=>x</span>',
+        '<span title="unclosed>x</span>',
+        "<span title='unclosed>x</span>",
+        '<span' + ' '.repeat(40_000),
         '<span title>x</span>',
         '<span title="a" title="b">x</span>',
         '<span /title="a">x</span>',

@@ -26,6 +26,9 @@ it.each([
     ['plain', '# Literal heading & **stars**', '# Literal heading & **stars**'],
     ['plain', '1. not a list', '1. not a list'],
     ['html', 'Fish &amp; chips', 'Fish & chips'],
+    ['html', '  &#32; trimmed?  ', '    trimmed?  '],
+    ['html', '<script>ignored</script><span onclick="ignored()">Visible</span>', 'Visible'],
+    ['plain', '</span><strong>literal</strong>', '</span><strong>literal</strong>'],
     ['plain', '  Exact   spacing  ', '  Exact   spacing  '],
 ] as const)('keeps %s canvas text literal during edits to %s', (format, text, expected) => {
     const change = vi.fn();
@@ -34,4 +37,17 @@ it.each([
     expect(editor.textContent).toBe(expected);
     expect(editor.querySelector('h1,ol,strong')).toBeNull();
     expect(change).not.toHaveBeenCalled();
+});
+
+it('keeps authored HTML inert when the parser is unavailable', () => {
+    const change = vi.fn();
+    vi.stubGlobal('DOMParser', undefined);
+    try {
+        render(<BootstrapInlineCanvasEditor text="<strong>Unavailable</strong>" format="html" onChange={change} onClose={vi.fn()} />);
+        expect(screen.getByRole('textbox').textContent).toBe('');
+        expect(screen.getByRole('textbox').querySelector('strong')).toBeNull();
+        expect(change).not.toHaveBeenCalled();
+    } finally {
+        vi.unstubAllGlobals();
+    }
 });
