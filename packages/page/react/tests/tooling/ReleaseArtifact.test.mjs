@@ -29,7 +29,7 @@ afterEach(() => {
 function fixture() {
     const root = mkdtempSync(path.join(tmpdir(), 'content-release-test-'));
     directories.push(root);
-    const pkg = { name: '@signalsafe/content-editor-react', version: '0.1.19', license: 'MIT', repository: { url: 'git+https://github.com/SignalSafeSoftware/content-editor-react.git' }, publishConfig: { access: 'public' } };
+    const pkg = { name: '@signalsafe/content-editor-react', version: '0.1.19', license: 'MIT', repository: { url: 'git+https://github.com/SignalSafeSoftware/content-editors.git' }, publishConfig: { access: 'public' } };
     writeFileSync(path.join(root, 'package.json'), JSON.stringify(pkg));
     const packed = { name: pkg.name, version: pkg.version, filename: 'signalsafe-content-editor-react-0.1.19.tgz', files: documentation.map(file => ({ path: file })) };
     const packedPath = path.join(root, 'packed.json');

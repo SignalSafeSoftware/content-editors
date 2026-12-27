@@ -12,7 +12,7 @@ export function sealArchive({ root, packedPath, refType, refName }) {
     assert.equal(packed.name, '@signalsafe/content-editor-react');
     assert.equal(packed.version, pkg.version);
     assert.equal(packed.filename, `signalsafe-content-editor-react-${pkg.version}.tgz`);
-    assert.equal(pkg.repository.url, 'git+https://github.com/SignalSafeSoftware/content-editor-react.git');
+    assert.equal(pkg.repository.url, 'git+https://github.com/SignalSafeSoftware/content-editors.git');
     assert.equal(pkg.publishConfig.access, 'public');
     assert.equal(pkg.license, 'MIT');
     const paths = new Set(packed.files.map(file => file.path));
