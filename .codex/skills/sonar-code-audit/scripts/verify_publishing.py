@@ -29,6 +29,7 @@ from verify_sonar import repository_file
 
 PYPA_ACTION = "pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086"
 SCRIPTS_PATH = ".codex/skills/sonar-code-audit/scripts/"
+NPM_MANIFEST_NAME = "package.json"
 POLICY_FILE = Path(".github/publishing-policy.json")
 INVENTORY_VERIFIER = "verify_publishers.py"
 SOURCE_VERIFIER = "verify_publishing.py"
@@ -598,7 +599,7 @@ def check_npmrc(root: Path) -> None:
 
 def check_manifest(root: Path, publisher: Publisher) -> None:
     if publisher.registry == "npm":
-        require(publisher.manifest.endswith("package.json"), "npm manifest must be package.json")
+        require(publisher.manifest.endswith(NPM_MANIFEST_NAME), "npm manifest must be package.json")
         data = load_json(Path(publisher.manifest), root)
         check_publish_config(data)
     else:
@@ -1141,21 +1142,23 @@ PILOT_INPUTS = (
     "scripts/beta-pilot.mjs",
     "scripts/pilot-plugin.cjs",
     "tests/beta-pilot.test.mjs",
+    NPM_MANIFEST_NAME,
+    "upstreams.json",
     "packages/page/react/package.json",
     "packages/slide/react/package.json",
     ".codex/skills/sonar-code-audit/scripts/verify_publishers.py",
     ".codex/skills/sonar-code-audit/scripts/verify_sonar.py",
 )
-PILOT_DIGEST = "9e81345e212d78d3380f25e48c01c4dfe4dcdab80bf5d5aeb058322e404cdd90"
+PILOT_DIGEST = "9dde5ad33ec75cdb765f29753f68cc2c7ce74ab0efb120e5e5d32ae037a17abc"
 
 
 def check_pilot_job(job: dict[str, object], profile: YarnRehearsal) -> None:
-    require_gates(job, [*profile.gates, "release"], "Beta staging")
+    require_gates(job, [*profile.gates, "release"], "npm staging")
     require(job.get("environment") == {"name": "npm", "deployment": "false"}, "protected npm environment required")
     require(job.get("permissions") == {
         "contents": "read", "pull-requests": "read", "id-token": "write",
-    }, "unexpected beta staging permissions")
-    require(job.get("runs-on") == "ubuntu-latest", "hosted beta staging runner required")
+    }, "unexpected npm staging permissions")
+    require(job.get("runs-on") == "ubuntu-latest", "hosted npm staging runner required")
 
 
 def verify_yarn_rehearsal(root: Path, repository: str, *, pilot: bool = False) -> dict[str, object]:
@@ -1164,13 +1167,13 @@ def verify_yarn_rehearsal(root: Path, repository: str, *, pilot: bool = False) -
     if pilot:
         require(repository == PILOT_REPOSITORY, "pilot restricted to the reviewed repository")
         profile = replace(profile, digest=PILOT_DIGEST, paths=profile.paths + PILOT_INPUTS)
-    manifest = load_json(Path("package.json"), root)
+    manifest = load_json(Path(NPM_MANIFEST_NAME), root)
     require(manifest.get("private") is True, "workspace root must be private")
     require(manifest.get("packageManager") == "yarn@4.19.0", "unexpected Yarn version")
     check_npmrc(root)
     workflows = read_workflows(root)
     if pilot:
-        check_pilot_job(job_at(workflows, CI_WORKFLOW, "stage_beta"), profile)
+        check_pilot_job(job_at(workflows, CI_WORKFLOW, "stage_package"), profile)
     allowed = {"contents": "read", "pull-requests": "read"}
     for filename, workflow in workflows.items():
         source = json.dumps(workflow)
@@ -1183,7 +1186,7 @@ def verify_yarn_rehearsal(root: Path, repository: str, *, pilot: bool = False) -
         for name, raw in jobs(workflow).items():
             job = mapping(raw, name)
             # The only exception also requires the exact whole-workflow and helper digest below.
-            if pilot and (filename, name) == (CI_WORKFLOW, "stage_beta"):
+            if pilot and (filename, name) == (CI_WORKFLOW, "stage_package"):
                 continue
             require(
                 permission(job, workflow).items() <= allowed.items(),
@@ -1206,7 +1209,7 @@ def verify_yarn_rehearsal(root: Path, repository: str, *, pilot: bool = False) -
         "schemaVersion": 1,
         "repository": repository,
         "status": "passed",
-        "scope": "beta-stage-source-only" if pilot else "yarn-rehearsal-only",
+        "scope": "npm-stage-source-only" if pilot else "yarn-rehearsal-only",
         "sharedSourceSha256": shared,
         "profileSha256": actual,
         "sourceSha256": hashlib.sha256(bytes.fromhex(shared + actual)).hexdigest(),
@@ -1230,7 +1233,7 @@ def main(
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--policy", type=Path)
     mode.add_argument("--yarn-rehearsal", action="store_true", help="Read-only source check only")
-    mode.add_argument("--yarn-stage-pilot", action="store_true", help="Verify the pinned beta stage-only workflow")
+    mode.add_argument("--yarn-stage-pilot", action="store_true", help="Verify the pinned npm stage-only workflow")
     parser.add_argument("--repository", required=True)
     args = parser.parse_args(argv)
     try:
