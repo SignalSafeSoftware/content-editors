@@ -3,7 +3,7 @@
 ## Current checkout maintenance
 
 The workspace keeps the 0.1.13 manifest and the public Content Editor range
-`^0.1.19 || ^0.2.0`. The gallery uses Page Editor from the Yarn workspace.
+`^0.1.19 || ^0.2.0 || 0.3.0-beta.0`. The gallery uses Page Editor from the Yarn workspace.
 The installed package checks verify the sealed 0.1.19 registry release and its
 MDX 4.6.3 dependency separately from the local archives. The standalone repository
 retains publishing authority. See the [workspace instructions](../README.md#development-and-migration)
