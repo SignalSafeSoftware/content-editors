@@ -63,6 +63,8 @@ function readDispatch(b) {
 
 for (const slot of ['page', 'slide']) {
     test('dispatch binds the selected ' + slot + ' archive, both baselines and Git parent', t => {
+        const prior = JSON.parse(readFileSync('packages/' + slot + '/react/package.json'));
+        const releases = JSON.parse(readFileSync('docs/release-baseline.json'));
         const b = dispatchBundle(t, slot === 'page' ? { slot } : { slot, version: '0.1.14-rc.1' });
         const { evidence, archives } = readDispatch(b);
         // Exercise the host boundary with a recorder. Only the tested bytes may reach either operation.
@@ -77,7 +79,8 @@ for (const slot of ['page', 'slide']) {
         assert.deepEqual(archives, { [pkg.filename]: b.approved.archive });
         assert.equal(evidence.pkg.slot, slot);
         assert.deepEqual(evidence.previous, pkg.previous);
-        assert.equal(evidence.priorVersion, pkg.previous.version);
+        assert.equal(evidence.priorVersion, prior.version);
+        assert.equal(evidence.previous.version, releases[prior.name.split('/')[1]].version);
         assert.deepEqual(evidence.scan, b.scan);
         assert.deepEqual(evidence.receipt, b.receipt);
         assert.deepEqual(evidence.context, b.context);

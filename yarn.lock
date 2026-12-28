@@ -1484,7 +1484,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@signalsafe/content-editor-react@npm:^0.1.19 || ^0.2.0, @signalsafe/content-editor-react@workspace:packages/page/react":
+"@signalsafe/content-editor-react@npm:^0.1.19 || ^0.2.0 || 0.3.0-beta.0, @signalsafe/content-editor-react@workspace:packages/page/react":
   version: 0.0.0-use.local
   resolution: "@signalsafe/content-editor-react@workspace:packages/page/react"
   dependencies:
@@ -1564,7 +1564,7 @@ __metadata:
   dependencies:
     "@playwright/test": "npm:1.66.0"
     "@popperjs/core": "npm:2.11.8"
-    "@signalsafe/content-editor-react": "npm:^0.1.19 || ^0.2.0"
+    "@signalsafe/content-editor-react": "npm:^0.1.19 || ^0.2.0 || 0.3.0-beta.0"
     "@testing-library/dom": "npm:^10.4.0"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.0.1"

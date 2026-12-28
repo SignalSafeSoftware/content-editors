@@ -29,7 +29,7 @@ library's existing four-way 100% source/build coverage requirements remain intac
 
 ## Published Content release and gallery qualification
 
-Slide declares Content Editor `^0.1.19 || ^0.2.0`. Its showcase uses the local
+Slide declares Content Editor `^0.1.19 || ^0.2.0 || 0.3.0-beta.0`. Its showcase uses the local
 Page workspace. The React 18 and 19 package checks qualify both the local Page
 archive and the registry 0.1.19 release with MDXEditor 4.6.3.
 
