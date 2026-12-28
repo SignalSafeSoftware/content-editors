@@ -61,7 +61,9 @@ test('a new Page version cannot satisfy a standalone Slide release until publish
     });
     pkg.version = '99.0.0';
     consumer[pkg.name] = '^99.0.0';
-    const [first, second] = rehearse(inputs(t)).packages;
+    const data = inputs(t);
+    data.registry[slide].versions.push(packages.get('@signalsafe/' + slide).pkg.version);
+    const [first, second] = rehearse(data).packages;
     assert.equal(first.status, 'unpublished');
     assert.equal(second.status, 'occupied');
     assert.equal(second.requires[0].resolved, pkg.version);

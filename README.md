@@ -162,9 +162,9 @@ review. Replay cannot establish live upload bytes, grants or provenance.
 ### Stage-only beta pilot
 
 Leave `stage_beta` off for ordinary verification and dry replays. The only
-eligible candidate is `@signalsafe/content-editor-react@0.3.0-beta.0`.
+eligible candidate is `@signalsafe/slide-editor-react@0.2.0-beta.0`.
 First prepare a reviewed version PR, check sibling ranges and the immutable
-install, and review the updated source fingerprint. Set the package selector to `all`. The Slide job supplies the receipt for both packages. Recreate the Page workspace from the verified archive to exclude unrelated source files.
+install, and review the updated source fingerprint. Set the package selector to `all`. The Slide job supplies the receipt for both packages. Recreate the Slide workspace from the verified archive to exclude unrelated source files.
 
 1. Verify the main-only `npm` environment and the entire [stage policy](.github/stage-policy.json)
    against authenticated npm settings. Only `createStagedPackage` is allowed.

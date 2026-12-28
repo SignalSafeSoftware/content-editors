@@ -101,7 +101,8 @@ test('dispatch rejects the reserved Slide Editor version', t => {
 });
 
 test('dispatch needs a version change in the merged revision', t => {
-    const b = dispatchBundle(t, { version: '0.1.13' });
+    const { version } = JSON.parse(readFileSync('packages/slide/react/package.json'));
+    const b = dispatchBundle(t, { version });
     assert.throws(() => readDispatch(b), /Expected a version change/);
 });
 

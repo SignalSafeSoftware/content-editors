@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { channel } from '../scripts/release.mjs';
 
 export const sha = data => createHash('sha256').update(data).digest('hex');
 const root = join(import.meta.dirname, '..');
@@ -108,8 +109,9 @@ export function dispatchBundle(t, { slot = 'slide', jobs = ['Required migration 
     version = slot === 'slide' ? '0.1.14' : '0.2.1' } = {}) {
     const { manifest, revision, tree } = dispatchSource(t, slot, version);
     const { name } = manifest;
-    const prerelease = version.endsWith('-rc.1');
-    const { approved, request } = wire(version, prerelease ? 'next' : 'latest', manifest, revision, name);
+    const tag = channel(version);
+    const prerelease = tag !== 'latest';
+    const { approved, request } = wire(version, tag, manifest, revision, name);
     const b = bundle(t, { revision, tree, archive: approved.archive, candidate: name });
     const baseline = read('docs/release-baseline.json');
     const upstreams = read('upstreams.json');
@@ -122,7 +124,7 @@ export function dispatchBundle(t, { slot = 'slide', jobs = ['Required migration 
         }
     }
     const repo = { full_name: b.context.repository };
-    const labels = [{ name: prerelease ? 'release:next' : 'release:stable' }];
+    const labels = [{ name: prerelease ? 'release:' + tag : 'release:stable' }];
     b.context.event = 'workflow_dispatch';
     b.context.conclusion = 'success';
     b.context.approval = {

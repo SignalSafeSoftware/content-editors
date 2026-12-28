@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       stage_beta:
-        description: Request evaluated staging of content-editor-react 0.3.0-beta.0 only. Never approves publication.
+        description: Request evaluated staging of slide-editor-react 0.2.0-beta.0 only. Never approves publication.
         type: boolean
         default: false
       release_approval:
@@ -478,13 +478,13 @@ jobs:
       - uses: $/.github/actions/replay
 
   stage_beta:
-    name: Stage content-editor-react beta for independent review
+    name: Stage slide-editor-react beta for independent review
     needs: [complete, verify, slide, release]
     if: >-
       needs.complete.result == 'success' && needs.verify.result == 'success' && needs.slide.result == 'success' && needs.release.result == 'success' &&
       github.event_name == 'workflow_dispatch' && inputs.stage_beta == true &&
       github.event.inputs.stage_beta == 'true' && inputs.release_approval == 'prerelease' &&
-      inputs.package == 'all' && inputs.release_candidate == '@signalsafe/content-editor-react@0.3.0-beta.0' &&
+      inputs.package == 'all' && inputs.release_candidate == '@signalsafe/slide-editor-react@0.2.0-beta.0' &&
       github.repository == 'SignalSafeSoftware/content-editors' && github.event.repository.private == false &&
       github.event.repository.fork == false && github.event.repository.archived == false &&
       github.repository_id == '1513343452' && github.repository_owner_id == '274973613' &&
@@ -511,17 +511,17 @@ jobs:
         with:
           tools-only: 'true'
       - uses: $/.github/actions/replay
-      - name: Submit the verified content-editor-react beta once
+      - name: Submit the verified slide-editor-react beta once
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/stage-proof"
           mkdir -m 700 "$proof" "$RUNNER_TEMP/clean-home"
-          archive="$RUNNER_TEMP/candidate/signalsafe-content-editor-react-0.3.0-beta.0.tgz"
-          target=packages/page/react
+          archive="$RUNNER_TEMP/candidate/signalsafe-slide-editor-react-0.2.0-beta.0.tgz"
+          target=packages/slide/react
           test ! -e "$target/dist"
           # Yarn also packs nested README and license files from a source checkout.
           # Recreate only the package verified by replay, including its checked manifest.
-          mv "$target" "$RUNNER_TEMP/page-source"
+          mv "$target" "$RUNNER_TEMP/slide-source"
           mkdir "$target"
           tar -xzf "$archive" --strip-components=1 -C "$target"
           printf '\nhttpRetry: 0\nplugins:\n  - path: ./scripts/pilot-plugin.cjs\n    spec: "@signalsafe/content-editors-pilot"\n' >> .yarnrc.yml
@@ -538,7 +538,7 @@ jobs:
             yarn npm publish --staged --provenance --access public --tag beta --json | tee "$RUNNER_TEMP/result.jsonl"
           tail -n 1 "$RUNNER_TEMP/result.jsonl" | jq -e --slurpfile stage "$proof/stage.json" '
             select(.stageId == $stage[0].stageId and .staged == true and .published == false and .dryRun == false and
-              .name == "@signalsafe/content-editor-react" and .version == "0.3.0-beta.0" and .tag == "beta" and
+              .name == "@signalsafe/slide-editor-react" and .version == "0.2.0-beta.0" and .tag == "beta" and
               .provenance == true and .registry == "https://registry.npmjs.org" and .access == "public")
           ' > "$proof/receipt.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
