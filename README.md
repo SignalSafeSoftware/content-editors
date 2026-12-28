@@ -83,7 +83,7 @@ Keep one root lockfile. Strict peer checks remain enabled. npm exercises indepen
 
 ## Release boundary
 
-This repository verifies changes only. Standalone release guides and publication records belong to the original publishers. The policy checks validate the archived configurations at the imported revisions. Live npm grants, provenance, package qualification and publisher handoff require separate verification before any cutover. Keep Slide Editor 0.1.12 reserved.
+Verification is the default. The optional beta job requires a separate staging review. Standalone release guides and publication records belong to the original publishers. The policy checks validate the archived configurations at the imported revisions. Live npm grants, provenance, package qualification and publisher handoff require separate verification before any cutover. Keep Slide Editor 0.1.12 reserved.
 
 The protected main job scans the exact revision. The separate inventory must also pass.
 
@@ -144,7 +144,7 @@ Ordinary verification uses **none** and a blank candidate. Run the read-only
 source check after installing the policy requirements.
 
 ```sh
-python .codex/skills/sonar-code-audit/scripts/verify_publishing.py --root . --yarn-rehearsal --repository SignalSafeSoftware/content-editors
+python .codex/skills/sonar-code-audit/scripts/verify_publishing.py --root . --yarn-stage-pilot --repository SignalSafeSoftware/content-editors
 ```
 
 npm defines the allowed contents. Yarn 4.19.0 packs them offline, then isolated
@@ -159,7 +159,34 @@ separate producer IDs, checks the receipt hash and rejects occupied versions.
 Any change to reviewed workflow and helper inputs requires a shared policy
 review. Replay cannot establish live upload bytes, grants or provenance.
 
-Production requires a fresh dispatch for the stable version. No label enables
-registry writes. Live publishing requires a separately reviewed change with
-current publisher inventory, trusted authentication, verified provenance and all
-release checks. There is no publish switch, token fallback or OIDC write permission.
+### Stage-only beta pilot
+
+Leave `stage_beta` off for ordinary verification and dry replays. The only
+eligible candidate is `@signalsafe/content-editor-react@0.3.0-beta.0`.
+First prepare a reviewed version PR, check sibling ranges and the immutable
+install, and review the updated source fingerprint. Set the package selector to `all`. The Slide job supplies the receipt for both packages. Recreate the Page workspace from the verified archive to exclude unrelated source files.
+
+1. Verify the main-only `npm` environment and the entire [stage policy](.github/stage-policy.json)
+   against authenticated npm settings. Only `createStagedPackage` is allowed.
+   Require two-factor authentication with token bypass disabled, an empty
+   queue and independent readback access. Keep production paused.
+2. Reserve one run in the repository variable `NPM_STAGE_REVIEW`. Set
+   `revision` to the exact main merge SHA, `number` to the next CI run number
+   as a string and `inventory` to the complete [reviewed snapshot](.codex/skills/sonar-code-audit/references/publishing-enforcement.md).
+   The observer must be `denverprogrammer` and the observation less than one
+   hour old at both checks. Set `tokenBypassDisabled`, `queueEmpty` and
+   `independentReadbackReady` to true only after verification. Include no secrets.
+3. Only the owner may opt in on the first attempt with `release:beta`,
+   `prerelease` approval and the exact candidate. Both replay and staging
+   validate the same-run evidence. Only the staging job can request OIDC.
+   Yarn verifies the signed request and submits it once. Remove the reservation
+   after the attempt. Reconcile ambiguous outcomes with npm before any retry.
+4. Retain the one-day proof and digest. Independently run [reviewStage](scripts/stage.mjs)
+   against the signed request and authenticated stage download. Check the ID,
+   publisher, package, version, time, tag, access and exact archive. Check any
+   returned signature and record unknown retention if npm omits it.
+
+**Approving a stage publishes it.** Leave it pending until separately authorized.
+After approval, use [verifyPublished](scripts/registry-evidence.mjs) to verify
+the downloaded bytes, tag, registry signature, attestation and provenance.
+Block promotion and adoption until independent consumer checks pass.
