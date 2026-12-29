@@ -1,12 +1,12 @@
 # @signalsafe/content-editor-react
 
-Published `0.1.21` uses API Philosophy runtime `0.4.0`. The public npm archive was verified against the qualified candidate, including all 330 file bytes and modes. See the [publication record](docs/changes/0.1.21.md).
+Version 0.3.0 uses the native editor. Hosts with Puck extensions should review the [breaking changes](CHANGELOG.md) before upgrading.
 
 The package manifest is the current version authority. React 18.3.1 and 19.3.1 remain the supported peer cohort; see [current state](docs/current-state-summary.md) and [verification](docs/verification.md) for maintained ownership and validation procedures. Dated publication receipts are preserved in [history](docs/history/pre-organization-current-state-summary.md).
 
 [Documentation](docs/README.md) · [Current state](docs/current-state-summary.md) ·
 [Live demo](https://signalsafesoftware.github.io/content-editor-react/) ·
-[GitHub](https://github.com/SignalSafeSoftware/content-editor-react) · [MIT license](LICENSE)
+[GitHub](https://github.com/SignalSafeSoftware/content-editors/tree/main/packages/page/react) · [MIT license](LICENSE)
 
 Install with `npm install @signalsafe/content-editor-react` and provide the declared React, React DOM,
 React Bootstrap and Bootstrap peers. Node 24 is used for development and builds.
@@ -14,7 +14,7 @@ For existing registry consumers of 0.2.0, install `@puckeditor/core@0.24.3` dire
 including `ContentEditor`, `ContentAuthoringWorkspace`, `ContentCanvasRendering`, `PropertyField`,
 `contentEditorInput` and `contentEditorUpdate`. Markdown controls and standalone panels work without Puck.
 The static demo uses synthetic example data and runs without a backend.
-Publication status and validation scope are recorded in the current-state summary.
+See the [release checks](RELEASING.md) for registry verification.
 
 
 Reusable React Bootstrap content composition, extracted from lesson authoring. It owns
@@ -146,19 +146,17 @@ cursors and automatic bracket pairing.
 
 ## Slide and lesson integration
 
-The reusable [slide-editor-react](https://github.com/SignalSafeSoftware/slide-editor-react)
+The reusable [slide-editor-react](https://github.com/SignalSafeSoftware/content-editors/tree/main/packages/slide/react)
 package owns deck editing, playback and narration. Its
 [live demo](https://signalsafesoftware.github.io/slide-editor-react/) exercises generic slides.
-[learning-react](https://github.com/SignalSafeSoftware/learning-react) owns lesson-specific editor composition. The lesson editor selects its
+[learning-react](https://github.com/SignalSafeSoftware/learning/tree/main/packages/react) owns lesson-specific editor composition. The lesson editor selects its
 palette through `slideContentPolicy`, adds its core slide components, adapts navigation
 and playback to content interactions, and retains slide validation, narration, timing,
 transitions, simulator integration, publication and recovery. The saved slide format is
 unchanged. Other existing generic text fields may use their owning text primitives;
 there is no parallel slide editor in DeliveryPlus.
 
-Run `npm ci --ignore-scripts`, `npm run typecheck`, `npm run lint`, `npm run test:coverage`
-and `npm run build`. `npm pack --ignore-scripts` produces portable ESM, declarations, CSS
-and a source fingerprint manifest. Local candidate archives are not published releases.
+Follow the [workspace verification instructions](RELEASING.md) to test the portable package and its consumers.
 
 ## Sandstone showcase
 
@@ -167,8 +165,7 @@ Sandstone theme and the built package. Explore nested components, edit propertie
 try interactions, change canvas width, and inspect/import/export JSON. Save draft
 captures an explicit checkpoint; confirmed Cancel restores it separately from
 automatic recovery drafts.
-The Pages workflow deploys checked demo assets on main pushes or manual main runs;
-pull requests build artifacts without deployment. See RELEASING.md.
+The Content Editors workflow tests the gallery independently of its deployment.
 
 ## Shared editing contract
 
@@ -215,43 +212,14 @@ Version 0.1.1 owns the reusable read-only `JsonViewer` (including expand/collaps
 
 Empty containers and columns use one native insertion guide. Guide actions retain their Puck event boundary, while cycle-safe `layoutSelectionPath` centralizes outline and insertion ancestry. Control observers share one event registration list. Coverage includes the real portable build, scoped theme generation, pointer/keyboard controls, rich-text formatting, and contrast cleanup; the existing thresholds are unchanged.
 
-## GitHub maintenance and verified releases
+## Verification and release history
 
-The maintained source is [SignalSafeSoftware/content-editor-react](https://github.com/SignalSafeSoftware/content-editor-react).
-Dependabot checks npm dependencies and GitHub Actions weekly, groups related
-updates, and preserves the React 18 peer contract.
+The [Content Editors workflow](https://github.com/SignalSafeSoftware/content-editors/blob/main/.github/workflows/ci.yml)
+combines React 18 and 19 coverage, checks the installed packages and runs
+the browser matrix. Protected main also requires the SonarCloud quality
+gate and inventory. Follow the [Yarn 4 release checks](RELEASING.md).
 
-The combined React 18/19 coverage gate measures generated validators and the
-authored showcase, including its build, reference-conversion and CI runner scripts.
-Browser specifications and their Playwright-only fixtures/assertion helpers are
-classified as tests. `npm test` and `npm run test:coverage` build the portable
-package first so contrast-inventory checks discover the actual package-backed
-browser cases. Sonar analysis runs in CI after both peer reports are combined;
-the scanner imports that LCOV report only after verifying its source revision.
-Automatic Sonar analysis cannot import external coverage reports and must remain
-disabled for this project.
-The required completion job also checks every eligible executable file against
-the native reports, then verifies exact-revision Sonar code findings, hotspot
-review, raw overall/new uncovered counts and dependency risks. Missing evidence
-fails completion. The shared Python verifier is source-indexed and requires 100%
-line and branch coverage itself. Release archive identity guards are maintained
-in `scripts/release-artifact.mjs` and exercised by the tooling suite.
-
-Tag workflows retain their existing verification and publication sequence; the
-non-tag completion check qualifies the source revision. A tag-only verification
-run does not independently establish a fresh Sonar analysis.
-
-Pushes to `main`, pull requests and manual runs enforce strict types, lint, the
-unchanged coverage thresholds, the package build, showcase assets and reference
-fixtures. A `v<VERSION>` tag runs the same checks and packs one archive. The release
-job verifies its SHA-256, package identity and version against the tag, then publishes
-that exact archive using npm OIDC trusted publishing and provenance. No long-lived
-npm publishing token is needed. The npm trusted publisher is bound to this
-repository and `.github/workflows/release.yml`.
-
-Version `0.1.2` was published before this repository existed. Its npm artifact remains
-unchanged; provenance applies to future versions released by this workflow. Bump the
-package version and commit the change before creating a new matching release tag.
+Version `0.1.2` predates the standalone repository.
 
 ## 0.1.3
 

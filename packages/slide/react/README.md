@@ -1,6 +1,6 @@
 # @signalsafe/slide-editor-react
 
-The manifest currently identifies version 0.1.13. This checkout includes unreleased maintenance changes; merge or local verification does not establish npm publication. React 18.3.1 and 19.3.1 remain supported. Release archives and tags are immutable.
+See the [package manifest](package.json) for the candidate version. Local verification and merging do not establish npm publication. React 18.3.1 and 19.3.1 remain supported. Release archives and tags are immutable.
 
 [Documentation](docs/README.md) · [Current state](docs/current-state-summary.md) ·
 [Live demo](https://signalsafesoftware.github.io/slide-editor-react/) ·
@@ -86,9 +86,7 @@ The gallery uses the sibling Page Editor workspace. Isolated npm 11.21.2
 consumers verify both the packed workspace pair and the sealed registry
 baseline on React 18 and 19.
 
-The standalone Slide Editor repository still owns releases and Pages.
-New slide releases use
-`slide-editor-vVERSION` tags so historical lesson-editor tags remain unchanged.
+The [Content Editors workflow](../../../.github/workflows/ci.yml) verifies release candidates. Production publishing remains paused. Historical tags remain unchanged.
 DeliveryPlus retains the `deliveryplus-slides-v3` envelope and existing storage keys;
 this package does not rename persisted lesson JSON or provide old lesson API aliases.
 See [release procedure](RELEASING.md) and [migration boundaries](docs/README.md).

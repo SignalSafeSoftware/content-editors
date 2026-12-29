@@ -5,9 +5,9 @@ import {
     Button,
     OverlayTrigger,
     Popover,
-    Tooltip,
-    type OverlayTriggerProps
+    Tooltip
 } from 'react-bootstrap';
+import type { OverlayTriggerProps } from 'react-bootstrap/OverlayTrigger';
 import { BootstrapProgressBlock } from '.././BootstrapProgressGroup';
 import type { BlockSurface, InteractiveBlock, InteractiveRuntime } from './contracts';
 import { CANVAS_OVERLAY_POSITION, useOverlayPalette } from './Palette';

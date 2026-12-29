@@ -1,3 +1,18 @@
+## 0.3.0
+
+**Breaking change for Puck extensions.** The native editor replaces the Puck
+provider. Keep unmodified extensions on 0.2.0 with their Puck peer until
+migrated. Replace render-time reads of `state.appState.data` with
+`useContentSelector(state => state.data)` and capture `useGetContentEditor()`
+for event-time reads. Import both from `@signalsafe/content-editor-react/ContentEditor`.
+Review dispatch, plugin and history integrations separately. See the
+[extension migration guide](https://github.com/SignalSafeSoftware/content-editors#native-extension-migration).
+
+Markdown editing now uses Lexical. Code blocks retain highlighting and
+indentation. CodeMirror search, folding, line numbers, multiple cursors and
+automatic bracket pairing are unavailable. Bootstrap overlay declarations
+import their types directly for strict TypeScript consumers.
+
 ## 0.2.0
 
 Puck is now an optional peer. Install `@puckeditor/core@0.24.3` explicitly before upgrading hosts that use the Puck canvas or field types. Standalone controls no longer install the canvas engine.
