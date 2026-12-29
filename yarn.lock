@@ -549,6 +549,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@lexical/a11y@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/a11y@npm:0.54.0"
+  dependencies:
+    "@lexical/extension": "npm:0.54.0"
+    "@lexical/utils": "npm:0.54.0"
+    lexical: "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/29b55c938e8aeca50495fa1d4af1a3c437246b09abcdb4168c445ce0e161f51ed9e60e92e368a25927fe32a56154f577a6e2561678fbcd27101ea52be71437f5
+  languageName: node
+  linkType: hard
+
 "@lexical/clipboard@npm:0.48.0":
   version: 0.48.0
   resolution: "@lexical/clipboard@npm:0.48.0"
@@ -567,6 +583,27 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/77b0e85e3988196d061a1bfcdb4576f51368b5a7fbee874b32eed643e61eb7e63e58c80ed3fd5365f0fbc5e4e8d73c36d934adc45d276f67ac67335b1eaf56e6
+  languageName: node
+  linkType: hard
+
+"@lexical/clipboard@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/clipboard@npm:0.54.0"
+  dependencies:
+    "@lexical/extension": "npm:0.54.0"
+    "@lexical/html": "npm:0.54.0"
+    "@lexical/internal": "npm:0.54.0"
+    "@lexical/list": "npm:0.54.0"
+    "@lexical/selection": "npm:0.54.0"
+    "@lexical/utils": "npm:0.54.0"
+    "@types/trusted-types": "npm:^2.0.7"
+    lexical: "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/3811437a3645ea7f07b960bb560a626aa022564b276f2bda4d21bf74bdbbb92d0f336debf4bfc5d3f0b2e4170b3c2543eefe009761054fe2140b0840b20e5e09
   languageName: node
   linkType: hard
 
@@ -658,6 +695,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@lexical/dragon@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/dragon@npm:0.54.0"
+  dependencies:
+    "@lexical/extension": "npm:0.54.0"
+    lexical: "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/a1edde4116e278bd1441ce16c749e9934d4e41d44de4498927f7b7d83443f453e4d27fba04c1d58d90342b77eaa0508f2aafe38315eeb33159df9c9f74cfafcc
+  languageName: node
+  linkType: hard
+
 "@lexical/extension@npm:0.48.0":
   version: 0.48.0
   resolution: "@lexical/extension@npm:0.48.0"
@@ -672,6 +724,23 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/8b1092c49a500743209c341eb5379b9fbc32bc69189e579be36b4dff46b34ac921dedb2953ab6873ee8314467b05102211603b1e739d8bdc26550435f2ae327b
+  languageName: node
+  linkType: hard
+
+"@lexical/extension@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/extension@npm:0.54.0"
+  dependencies:
+    "@lexical/internal": "npm:0.54.0"
+    "@lexical/utils": "npm:0.54.0"
+    "@preact/signals-core": "npm:^1.14.4"
+    lexical: "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/c005510c801ceb7ad423943997e19a9027c109dfbe45034938c8a21cafedc43e0e45383da54787330c8a06ecb0101159ca839621ec57751d49e53691aa1bae01
   languageName: node
   linkType: hard
 
@@ -725,6 +794,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@lexical/html@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/html@npm:0.54.0"
+  dependencies:
+    "@lexical/extension": "npm:0.54.0"
+    "@lexical/internal": "npm:0.54.0"
+    "@lexical/selection": "npm:0.54.0"
+    "@lexical/utils": "npm:0.54.0"
+    lexical: "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/2e828a32ced50068d49d5786820639e7c5e43131851d074444f68a69f44d255bb0021e774eadd566467b3c73e410d057feff5fe7d8a83c191f5b099c97c5c2cc
+  languageName: node
+  linkType: hard
+
 "@lexical/internal@npm:0.48.0":
   version: 0.48.0
   resolution: "@lexical/internal@npm:0.48.0"
@@ -734,6 +821,18 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/431698987343a29344c5cdd5ce0ae7b67a4fa69deea94fb68f7e5ff1a31f09b4433a0b81416af694da4ceaa0d063aa520c20c6eee3fa17fb21e24162474a855f
+  languageName: node
+  linkType: hard
+
+"@lexical/internal@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/internal@npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/a15797f6b2ad652d1e7a9e56aaa33be6d0d1e6303151ad84aecd091a8887f6dc27f492a1d5d0eebef0407460327609ac0ce0dc72d440bfafe27fde869bf869ca
   languageName: node
   linkType: hard
 
@@ -770,6 +869,24 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/51675cfc73d43b3c4cc0f1ad30a11b1901371940a3700fa2c8f0a65fe93b5544fe745e13dd616cf25782c0d3d125d92b7358649ccf5a0ad511abef966e7e854e
+  languageName: node
+  linkType: hard
+
+"@lexical/list@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/list@npm:0.54.0"
+  dependencies:
+    "@lexical/extension": "npm:0.54.0"
+    "@lexical/html": "npm:0.54.0"
+    "@lexical/internal": "npm:0.54.0"
+    "@lexical/utils": "npm:0.54.0"
+    lexical: "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/8cee8d4509261775a3bb7f303d89326b3fc971638d4cf86e0976df35c65e9ef077e9be27aaf525d6913c9d05e4a8c35ddc82f443e7cf04180729c6100e9ddbec
   languageName: node
   linkType: hard
 
@@ -901,6 +1018,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@lexical/rich-text@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/rich-text@npm:0.54.0"
+  dependencies:
+    "@lexical/a11y": "npm:0.54.0"
+    "@lexical/clipboard": "npm:0.54.0"
+    "@lexical/dragon": "npm:0.54.0"
+    "@lexical/extension": "npm:0.54.0"
+    "@lexical/html": "npm:0.54.0"
+    "@lexical/selection": "npm:0.54.0"
+    "@lexical/utils": "npm:0.54.0"
+    lexical: "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/92ca92bfee84546355f0bff11ba28d4f11d8e93de423b823118e2b1539599ecde3e69039800d9c7d85ede21ab4a8c5f9569aa17f489e417d89267c070ace4223
+  languageName: node
+  linkType: hard
+
 "@lexical/selection@npm:0.48.0":
   version: 0.48.0
   resolution: "@lexical/selection@npm:0.48.0"
@@ -913,6 +1051,21 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/11a39f5f5875334bf9d302b20c44ace8a1224dfab214e3e0baa9d6395b2cc9d45496e9d4130e0b6f1f4db239c49155069f40095fd38d2732381cf9dce2c7d546
+  languageName: node
+  linkType: hard
+
+"@lexical/selection@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/selection@npm:0.54.0"
+  dependencies:
+    "@lexical/internal": "npm:0.54.0"
+    lexical: "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/e2a249740e638f09d0aaa860ee7d86d836246159f9e0301ada931eafb2e625d577b6c08d7b244daddbbab6e7897b502bef6029c121fe32ef966fdef0e8d6451d
   languageName: node
   linkType: hard
 
@@ -963,6 +1116,22 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/01ef784d004fdfe61469c1a675a78a4a524414b51430ec129aba550282cdfb971d1c243fb1b1d1c74d0ee99408e997df6c0363d7b7598f8cb4634638c9c1da16
+  languageName: node
+  linkType: hard
+
+"@lexical/utils@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/utils@npm:0.54.0"
+  dependencies:
+    "@lexical/internal": "npm:0.54.0"
+    "@lexical/selection": "npm:0.54.0"
+    lexical: "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/85f495b6a2a9ea8aabd73d98267635bd8e608f85740650bee060161d0171d40d7f9ae7b27844fc192c7c50d2faad16e2e617756e221a6b1409e035e0df9aef0d
   languageName: node
   linkType: hard
 
@@ -1274,7 +1443,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@preact/signals-core@npm:^1.14.1":
+"@preact/signals-core@npm:^1.14.1, @preact/signals-core@npm:^1.14.4":
   version: 1.15.0
   resolution: "@preact/signals-core@npm:1.15.0"
   checksum: 10c0/2ebe39fe0811bc18f39534aa5cb3780a5ba156b068696e900bb1c4d3ed58709ddd45dfcd50aa9494ea7dc36b848900bce1a53fbc2f3e7fb8e3df14038473bb71
@@ -1497,7 +1666,7 @@ __metadata:
     "@lexical/list": "npm:0.48.0"
     "@lexical/markdown": "npm:0.48.0"
     "@lexical/react": "npm:0.48.0"
-    "@lexical/rich-text": "npm:0.48.0"
+    "@lexical/rich-text": "npm:0.54.0"
     "@lexical/selection": "npm:0.48.0"
     "@lexical/table": "npm:0.48.0"
     "@playwright/test": "npm:1.66.0"
@@ -2945,6 +3114,20 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/dbc2d07f1fdbd7ca32510df77ebe9c217a515026d5019b8fdb6ba7b3d18af6a4731e64fc579be9b581dc906c1fb4798e5a899060e8f9a3c89834f4acf1d0488a
+  languageName: node
+  linkType: hard
+
+"lexical@npm:0.54.0":
+  version: 0.54.0
+  resolution: "lexical@npm:0.54.0"
+  dependencies:
+    "@lexical/internal": "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/6bda3e8bc60eb0970288d845e16b2b67ce72621992e2bd04443c0443701e87e55108efa691ae18b91aac51391750182d47870edd2711b2da80cc33282732b60e
   languageName: node
   linkType: hard
 

@@ -662,7 +662,7 @@
         "@lexical/list": "0.48.0",
         "@lexical/markdown": "0.48.0",
         "@lexical/react": "0.48.0",
-        "@lexical/rich-text": "0.48.0",
+        "@lexical/rich-text": "0.54.0",
         "@lexical/selection": "0.48.0",
         "@lexical/table": "0.48.0",
         "@signalsafe/api-philosophy": "0.4.0",
