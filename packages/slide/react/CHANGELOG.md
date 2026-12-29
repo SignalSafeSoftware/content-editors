@@ -1,3 +1,9 @@
+## 0.2.0
+
+Support Page Editor 0.3.0 alongside the existing `^0.1.19` and `^0.2.0` ranges.
+The gallery uses the sibling Page Editor workspace. See the [release guide](RELEASING.md)
+for the Content Editors verification and approval process.
+
 ## 0.1.13
 
 Ship the shared Content Editor compatibility update with corrected Sonar verification for release tags. Include the slide narration and speech controls from main.
