@@ -53,16 +53,18 @@ test('the family uses the Page candidate first and never grants publication', t 
 
 test('a new Page version cannot satisfy a standalone Slide release until published', t => {
     const { pkg } = packages.get('@signalsafe/' + page);
-    const consumer = packages.get('@signalsafe/' + slide).pkg.dependencies;
-    const before = { version: pkg.version, range: consumer[pkg.name] };
+    const companion = packages.get('@signalsafe/' + slide).pkg;
+    const consumer = companion.dependencies;
+    const before = { version: pkg.version, range: consumer[pkg.name], slideVersion: companion.version };
     t.after(() => {
         pkg.version = before.version;
         consumer[pkg.name] = before.range;
+        companion.version = before.slideVersion;
     });
+    companion.version = read('docs/release-baseline.json')[slide].version;
     pkg.version = '99.0.0';
     consumer[pkg.name] = '^99.0.0';
     const data = inputs(t);
-    data.registry[slide].versions.push(packages.get('@signalsafe/' + slide).pkg.version);
     const [first, second] = rehearse(data).packages;
     assert.equal(first.status, 'unpublished');
     assert.equal(second.status, 'occupied');
