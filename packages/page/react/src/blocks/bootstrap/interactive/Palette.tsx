@@ -3,9 +3,7 @@ import {
     useState,
     useSyncExternalStore
 } from 'react';
-import {
-    type OverlayTriggerProps
-} from 'react-bootstrap';
+import type { OverlayTriggerProps } from 'react-bootstrap/OverlayTrigger';
 import { useCanvasThemeAttributes } from '../../../appearance/CanvasTheme';
 import { createExternalSnapshot } from '../../../internal/externalSnapshot';
 

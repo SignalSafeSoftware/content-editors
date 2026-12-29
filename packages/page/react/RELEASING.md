@@ -1,50 +1,34 @@
-# Releases and demo publication
+# Page Editor release checks
 
-## Verify locally
+Follow the [Content Editors release policy](https://github.com/SignalSafeSoftware/content-editors#label-controlled-yarn-4-releases-paused)
+and [verification workflow](https://github.com/SignalSafeSoftware/content-editors/blob/main/.github/workflows/ci.yml).
+The package name remains `@signalsafe/content-editor-react`. The [package manifest](package.json)
+identifies the candidate. The [registry baseline](https://github.com/SignalSafeSoftware/content-editors/blob/main/docs/release-baseline.json)
+records the last independently verified release.
 
-Use Node 24 and the locked npm 11.21.2 toolchain. From this repository:
+## Local verification
 
-```sh
-npm ci --ignore-scripts --engine-strict
-npm run typecheck
-npm run typecheck:tests
-npm run lint
-npm run test:coverage
-npm run build
-npm run showcase:build
-npm run showcase:check
-npm run reference:check
-npm run themes:check
-npm run package:check
-node node_modules/@playwright/test/cli.js install chromium
-npm run showcase:test
-npm pack --ignore-scripts --dry-run
-```
+From the Content Editors workspace root, use Node 24 and the pinned Yarn 4 and
+npm 11 toolchains. Run the [family checks](https://github.com/SignalSafeSoftware/content-editors#local-verification)
+and the [release rehearsal](https://github.com/SignalSafeSoftware/content-editors#release-rehearsal).
+Keep both React peer suites, the per-file coverage gate, gallery and contrast
+tests, the retained Slide consumer and the installed workspace pair. Check
+the archive's ESM, declarations, styles, documentation, licenses and source
+fingerprint. Read the [migration notes](CHANGELOG.md) before testing hosts.
 
-Inspect the pack for ESM, declarations, CSS, README, MIT LICENSE, changelog and
-maintained docs. Keep strict coverage and source-fingerprint checks. Test packed
-consumers as well as source when changing runtime exports. Do not modify generated
-contracts by hand or publish an existing version again.
+## Staging and approval
 
-## Publish the demo
+Ordinary verification leaves release approval at `none`, the candidate empty
+and staging off. A stable candidate needs its own reviewed `release:stable`
+PR and separate owner authorization for that exact protected main revision.
+Only the monorepo workflow may stage the consumer-tested Yarn archive via
+OIDC. A Git tag cannot trigger publication.
 
-Repository Settings → Pages must use GitHub Actions. The Pages workflow builds and
-checks the complete static demo on pull requests and pushes to main. Deployment
-runs only on a main push or a manually dispatched main workflow, using the
-`github-pages` environment, Pages write and OIDC permissions. No npm token, API
-credentials, backend or customer data is required. Project-relative asset URLs and
-bundled theme/JSONEditor licenses must pass the build checker before deployment.
-Confirm the Actions deployment and visit the returned Pages URL; a README link
-alone does not establish publication. Keep repository visibility unchanged.
+Approving a stage publishes the package. First independently verify the
+staged bytes, signatures and provenance. After approval, repeat those checks
+against npm, test clean installations and update the reviewed baseline before
+advancing Slide Editor. Never reuse an occupied version. Demo deployment is
+separate from release verification.
 
-## npm release
-
-A demo deployment is separate from registry publication. Bump the package version
-only for an authorized release, update the lockfile and dependent editor pin when
-needed, run the checks above and the host adoption gates, then use the repository's
-reviewed release procedure. Never put local file dependencies or private credentials
-in a published manifest. Release tags and npm publication require their own scope.
-
-## Historical receipts
-
-See [prior release scope receipts](docs/history/release-scope-receipts.md). Read the current version from package.json and wait for the explicitly authorized integration/publication workflow.
+Preserve the [historical receipts](docs/history/release-scope-receipts.md) from
+the standalone publisher.

@@ -1,4 +1,10 @@
-# Current package state: 0.1.21
+# Page Editor status
+
+Check the [manifest](../package.json) for the candidate version and the
+[release checks](../RELEASING.md) for publication evidence. The current
+native editor requires [migration of Puck extensions](../CHANGELOG.md).
+
+## Historical release 0.1.21
 
 Content Editor `0.1.21` is publicly available from npm. It uses exact API Philosophy
 runtime `0.4.0`; generated content contracts do not import API compiler tooling.
@@ -25,7 +31,7 @@ Source ownership is organized under `src/document`, `src/blocks/bootstrap`,
 Generated `src/contracts` retains its generator authority. Public exports map
 directly to declaring modules.
 
-## Verification
+## Verification for 0.1.21
 
 React 18/19 package and installed-consumer checks passed with zero uncovered
 statements, branches or functions. Fresh exact-source main analysis covers all
