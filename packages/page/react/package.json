@@ -62,7 +62,7 @@
         "react": "^18.3.1",
         "react-bootstrap": "^2.10.2",
         "react-dom": "^18.3.1",
-        "typescript": "7.0.2",
+        "typescript": "7.1.2",
         "vite": "8.4.4",
         "vitest": "5.1.2",
         "vitest-fail-on-console": "0.10.1"
