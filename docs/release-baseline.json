@@ -1,7 +1,7 @@
 {
     "content-editor-react": {
-        "version": "0.2.0",
-        "integrity": "sha512-UbPDwGaJB9JftltOMVTA4o3XwDvP4ahRVGgzsuljKI//t2Vc0VCGYVJ5ulZNAkGR02XO02a7rtsLuGUcw6hOQw=="
+        "version": "0.3.0",
+        "integrity": "sha512-ORRiPGm16HI9qrV0AHCMKVLZJwEhkbl2c6EoMFNM5xAS8WUw1QIHFYnyv2SKWQqhuPBTb/pE0DGiqWgCTkQftQ=="
     },
     "slide-editor-react": {
         "version": "0.1.13",
