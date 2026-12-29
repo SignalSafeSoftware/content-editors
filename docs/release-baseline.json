@@ -4,7 +4,7 @@
         "integrity": "sha512-ORRiPGm16HI9qrV0AHCMKVLZJwEhkbl2c6EoMFNM5xAS8WUw1QIHFYnyv2SKWQqhuPBTb/pE0DGiqWgCTkQftQ=="
     },
     "slide-editor-react": {
-        "version": "0.1.13",
-        "integrity": "sha512-1XOUocXaloa1j5RBY4eMIn7gsXDgUB8vP8HoGjoKohAfi/0XBjC3Ktid92YJc/apZPAJFccok9PPWXe5K1fxOA=="
+        "version": "0.2.0",
+        "integrity": "sha512-p7mFvSz5WwmL01XmHxChlefJwaS1iUuPN0L5NS0/davBc9kATNbiWtyKDuEvleo7aOa1vYFDlydMf70l1ZYbgQ=="
     }
 }
