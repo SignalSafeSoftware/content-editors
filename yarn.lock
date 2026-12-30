@@ -737,6 +737,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@lexical/internal@npm:0.54.0":
+  version: 0.54.0
+  resolution: "@lexical/internal@npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/a15797f6b2ad652d1e7a9e56aaa33be6d0d1e6303151ad84aecd091a8887f6dc27f492a1d5d0eebef0407460327609ac0ce0dc72d440bfafe27fde869bf869ca
+  languageName: node
+  linkType: hard
+
 "@lexical/link@npm:0.48.0":
   version: 0.48.0
   resolution: "@lexical/link@npm:0.48.0"
@@ -1515,7 +1527,7 @@ __metadata:
     bootstrap: "npm:^5.3.3"
     esbuild: "npm:0.28.2"
     jsdom: "npm:31.3.0"
-    lexical: "npm:0.48.0"
+    lexical: "npm:0.54.0"
     mdast-util-from-markdown: "npm:2.1.0"
     mdast-util-gfm-table: "npm:2.0.1"
     micromark-extension-gfm-table: "npm:2.1.2"
@@ -2945,6 +2957,20 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/dbc2d07f1fdbd7ca32510df77ebe9c217a515026d5019b8fdb6ba7b3d18af6a4731e64fc579be9b581dc906c1fb4798e5a899060e8f9a3c89834f4acf1d0488a
+  languageName: node
+  linkType: hard
+
+"lexical@npm:0.54.0":
+  version: 0.54.0
+  resolution: "lexical@npm:0.54.0"
+  dependencies:
+    "@lexical/internal": "npm:0.54.0"
+  peerDependencies:
+    typescript: ">=5.2"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/6bda3e8bc60eb0970288d845e16b2b67ce72621992e2bd04443c0443701e87e55108efa691ae18b91aac51391750182d47870edd2711b2da80cc33282732b60e
   languageName: node
   linkType: hard
 

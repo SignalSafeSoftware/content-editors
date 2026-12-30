@@ -666,7 +666,7 @@
         "@lexical/selection": "0.48.0",
         "@lexical/table": "0.48.0",
         "@signalsafe/api-philosophy": "0.4.0",
-        "lexical": "0.48.0",
+        "lexical": "0.54.0",
         "mdast-util-from-markdown": "2.1.0",
         "mdast-util-gfm-table": "2.0.1",
         "micromark-extension-gfm-table": "2.1.2",
